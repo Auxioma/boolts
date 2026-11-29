@@ -28,7 +28,7 @@
             <div class="modal-body locale-modal__body">
                 <section class="locale-modal__section">
                     <h3 class="locale-modal__heading">{{ 'home.locale_banner.modal.suggested'|trans }}</h3>
-                    <a class="locale-modal__link locale-modal__link--suggested p-accent" href="{{ locale_switch_url(currentLocale, suggestedCountryIsoCode) }}">
+                    <a class="locale-modal__link locale-modal__link--suggested p-accent" href="{{ country_switch_url(suggestedCountryIsoCode) }}">
                         {{ suggestedCountryIsoCode|country_name(currentLocale) }}
                     </a>
                 </section>
@@ -40,7 +40,7 @@
                             <li>
                                 <a
                                     class="locale-modal__link p-accent{{ country.iso == siteIsoCode ? ' is-current' }}"
-                                    href="{{ locale_switch_url(currentLocale, country.iso) }}"
+                                    href="{{ country_switch_url(country.iso) }}"
                                     {{ country.iso == siteIsoCode ? 'aria-current="true"' }}
                                 >{{ country.name }}</a>
                             </li>

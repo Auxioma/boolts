@@ -2,7 +2,7 @@
  Template: templates/dashboard/agence_immobiliere/agence_immobiliere_aide/index.html.twig
  Role: Renders the dashboard/agence_immobiliere/agence_immobiliere_aide Twig view.
  Context: Provided by the rendering controller, parent template, or including template.
- Maintenance: Preserve blocks, includes, macros, and data attributes used by this view.
+ Maintenance: Figma « Aide » 7025:18212. Preserve blocks, includes, macros, and data attributes used by this view.
 #}
 
 {% extends 'base.html.twig' %}
@@ -10,15 +10,89 @@
 {% block title %}{{ 'agency_dashboard.sidebar.help'|trans }}{% endblock %}
 
 {% block body %}
-    <main id=dashboard" class="dashboard">
-        <div class="container-fluid">
+    {% set faq_items = ['q1', 'q2', 'q3', 'q4'] %}
+
+    <main id="dashboard" class="dashboard">
+        <div class="container-fluid dashboard-container">
             <div class="row">
-                {# div 4 pour le menu du dashboard #}
+
+                {# Sidebar existante #}
                 {{ include('composant/__agence_immobiliere/_tableau_de_bord.html.twig') }}
 
-                {# contenu du dashboard #}
-                <div class="col-8">
-                    <h2>{{ 'agency_dashboard.sidebar.help'|trans }}</h2>
+                {# Topbar mobile — Figma « TopBar » 6934:17370 #}
+                {{ include('composant/__agence_immobiliere/_topbar_contenu.html.twig', {title: 'agency_dashboard.sidebar.help'|trans}) }}
+
+                {# Contenu principal #}
+                <div class="col-md-9 col-lg-10 col-12 dashboard-main bg-white">
+                    <div class="row">
+                        <div class="col-12 col-md-10 mx-auto">
+                            <section id="agence-aide" class="aide-page">
+                                <h2 class="aide-page__title d-none d-md-block">{{ 'agency_dashboard.sidebar.help'|trans }}</h2>
+
+                                <div class="row g-4 g-xl-5">
+                                    {# FAQ — Figma 7030:13781 #}
+                                    <div class="col-12 col-lg-7 col-xl-8">
+                                        <div class="aide-faq__header">
+                                            <h3 class="mb-0">{{ 'agency_help.faq.title'|trans }}</h3>
+                                            <p class="aide-text-muted mb-0">{{ 'agency_help.faq.subtitle'|trans }}</p>
+                                        </div>
+
+                                        <div class="accordion aide-faq" id="aideFaqAccordion">
+                                            {% for item in faq_items %}
+                                                <div class="accordion-item aide-faq__item">
+                                                    <h4 class="accordion-header" id="aideFaqHeading-{{ item }}">
+                                                        <button class="accordion-button aide-faq__question p-accent"
+                                                                type="button"
+                                                                data-bs-toggle="collapse"
+                                                                data-bs-target="#aideFaqCollapse-{{ item }}"
+                                                                aria-expanded="true"
+                                                                aria-controls="aideFaqCollapse-{{ item }}">
+                                                            {{ ('agency_help.faq.' ~ item ~ '.question')|trans }}
+                                                        </button>
+                                                    </h4>
+                                                    <div id="aideFaqCollapse-{{ item }}"
+                                                         class="accordion-collapse collapse show"
+                                                         aria-labelledby="aideFaqHeading-{{ item }}">
+                                                        <div class="accordion-body aide-faq__answer">
+                                                            <p class="aide-text-muted mb-0">{{ ('agency_help.faq.' ~ item ~ '.answer')|trans }}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+
+                                    {# Service client — Figma 7030:13814 #}
+                                    <div class="col-12 col-lg-5 col-xl-4">
+                                        <aside class="aide-support">
+                                            <div class="aide-support__header">
+                                                <h3 class="mb-0">{{ 'agency_help.support.title'|trans }}</h3>
+                                                <p class="aide-text-muted mb-0">{{ 'agency_help.support.subtitle'|trans }}</p>
+                                            </div>
+
+                                            <ul class="aide-support__infos list-unstyled mb-0">
+                                                <li class="aide-support__info">
+                                                    <i class="icon-bell" aria-hidden="true"></i>
+                                                    <span class="aide-text-muted">{{ 'agency_help.support.personal_help'|trans }}</span>
+                                                </li>
+                                                <li class="aide-support__info">
+                                                    <i class="icon-message-square-more" aria-hidden="true"></i>
+                                                    <span class="aide-text-muted">{{ 'agency_help.support.chat_team'|trans }}</span>
+                                                </li>
+                                            </ul>
+
+                                            <a href="{{ path('agence_immobiliere_messagerie') }}" class="btn-full-blue w-100">
+                                                <i class="icon-message-square-more mr-6" aria-hidden="true"></i>
+                                                {{ 'agency_help.support.contact'|trans }}
+                                            </a>
+
+                                            <p class="aide-support__note mb-0">{{ 'agency_help.support.password_warning'|trans }}</p>
+                                        </aside>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

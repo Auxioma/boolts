@@ -2995,3 +2995,107 @@ width: 100%;
 .bleu-hover:hover {
     color: #5d00ff!important;
 }
+
+/* ===== Aide — Figma « Aide » 7025:18212 ===== */
+.aide-page__title {
+    margin-bottom: 24px;
+}
+
+.aide-text-muted {
+    color: #858789;
+}
+
+.aide-faq__header,
+.aide-support__header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.aide-faq__header {
+    margin-bottom: 24px;
+}
+
+.aide-faq {
+    --bs-accordion-border-color: transparent;
+    --bs-accordion-btn-focus-box-shadow: none;
+    --bs-accordion-active-bg: transparent;
+    --bs-accordion-active-color: #0b0f14;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.aide-faq .aide-faq__item {
+    padding: 16px;
+    background: #f8f8f8;
+    border: 1px solid #ebecec;
+    border-radius: 16px;
+}
+
+.aide-faq__question {
+    padding: 0;
+    color: #0b0f14;
+    background: transparent;
+    font-family: "Eudoxus Sans", Arial, sans-serif;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.aide-faq__question:not(.collapsed) {
+    color: #0b0f14;
+    background: transparent;
+    box-shadow: none;
+}
+
+.aide-faq__question::after {
+    width: 24px;
+    height: 24px;
+    margin-left: 12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9L12 15L18 9' stroke='%23858789' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: 24px;
+}
+
+.aide-faq__answer {
+    padding: 8px 0 0;
+}
+
+.aide-support {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background: #f8f8f8;
+    border: 1px solid #ebecec;
+    border-radius: 24px;
+}
+
+.aide-support__infos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+}
+
+.aide-support__info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.aide-support__info i {
+    color: #858789;
+    font-size: 24px;
+}
+
+.aide-support .btn-full-blue i {
+    font-size: 24px;
+}
+
+.aide-support__note {
+    color: #858789;
+    font-size: 12px;
+    line-height: 20px;
+}

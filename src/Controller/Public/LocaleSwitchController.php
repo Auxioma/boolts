@@ -15,6 +15,7 @@ namespace App\Controller\Public;
 use App\Entity\User;
 use App\Repository\LanguesRepository;
 use App\Routing\PublicRoute;
+use App\Service\Intl\VisitorCurrencyResolver;
 use App\Service\Intl\VisitorLocaleResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -31,6 +32,9 @@ use Symfony\Component\Routing\Attribute\Route;
  */
 final class LocaleSwitchController extends AbstractController
 {
+    /** Paramètre posé par le changement de pays : la devise suit alors celle du pays. */
+    public const RESET_CURRENCY_PARAM = 'reset_currency';
+
     private const COOKIE_LIFETIME = '+1 year';
 
     #[Route(
@@ -59,6 +63,11 @@ final class LocaleSwitchController extends AbstractController
         $response = new RedirectResponse($this->safeRedirect($request, $target));
         $response->headers->setCookie($this->cookie(VisitorLocaleResolver::MANUAL_COOKIE, $target, $request));
         $response->headers->setCookie($this->cookie(VisitorLocaleResolver::AUTO_COOKIE, $target, $request));
+
+        // Changement de pays : on oublie la devise choisie à la main, la devise du pays (Pays::$devise) s'applique.
+        if ($request->query->getBoolean(self::RESET_CURRENCY_PARAM)) {
+            $response->headers->clearCookie(VisitorCurrencyResolver::MANUAL_COOKIE, '/', null, $request->isSecure(), true, Cookie::SAMESITE_LAX);
+        }
 
         return $response;
     }

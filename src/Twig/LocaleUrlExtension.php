@@ -12,6 +12,8 @@
 
 namespace App\Twig;
 
+use App\Controller\Public\LocaleSwitchController;
+use App\Data\LocaleCountryCatalog;
 use App\Service\Intl\LocalizedUrlGenerator;
 use App\Service\Intl\UrlCountryResolver;
 use App\Service\Intl\VisitorLocaleResolver;
@@ -39,6 +41,7 @@ final class LocaleUrlExtension extends AbstractExtension
         return [
             new TwigFunction('locale_page_url', $this->pageUrl(...)),
             new TwigFunction('locale_switch_url', $this->switchUrl(...)),
+            new TwigFunction('country_switch_url', $this->countrySwitchUrl(...)),
             new TwigFunction('locale_alternate_urls', $this->alternateUrls(...)),
             new TwigFunction('locale_canonical_url', $this->canonicalUrl(...)),
         ];
@@ -76,6 +79,23 @@ final class LocaleUrlExtension extends AbstractExtension
         return $this->urlGenerator->generate('app_locale_switch', [
             'target' => $locale,
             'redirect' => $this->pageUrl($locale, true, $country),
+        ]);
+    }
+
+    /**
+     * Lien de la modale des pays : bascule vers le pays choisi avec sa langue
+     * (LocaleCountryCatalog::siteLocaleFor, sinon langue actuelle) et sa devise
+     * (Pays::$devise, le choix manuel de devise est effacé).
+     */
+    public function countrySwitchUrl(string $country): string
+    {
+        $currentLocale = $this->requestStack->getMainRequest()?->getLocale() ?? 'fr';
+        $locale = LocaleCountryCatalog::siteLocaleFor($country, VisitorLocaleResolver::SUPPORTED) ?? $currentLocale;
+
+        return $this->urlGenerator->generate('app_locale_switch', [
+            'target' => $locale,
+            'redirect' => $this->pageUrl($locale, true, $country),
+            LocaleSwitchController::RESET_CURRENCY_PARAM => 1,
         ]);
     }
 

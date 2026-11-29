@@ -78,4 +78,30 @@ final class LocaleCountryCatalog
 
         return self::REGIONS[$country][$region] ?? self::COUNTRIES[$country];
     }
+
+    /**
+     * Langue du site à afficher quand le visiteur choisit un pays dans la modale :
+     *  1. pays francophone / anglophone du catalogue (ex. CH => "fr", BE => "fr") ;
+     *  2. sinon langue principale du pays selon ICU (ex. DE => "de", HU => "hu"),
+     *     si elle fait partie des langues du site ($supported) ;
+     *  3. sinon null (le visiteur garde sa langue actuelle).
+     *
+     * @param list<string> $supported
+     */
+    public static function siteLocaleFor(?string $countryCode, array $supported): ?string
+    {
+        if (null !== $locale = self::localeFor($countryCode)) {
+            return $locale;
+        }
+
+        $country = strtoupper(trim((string) $countryCode));
+
+        if (1 !== preg_match('/^[A-Z]{2}$/', $country) || !method_exists(\Locale::class, 'addLikelySubtags')) {
+            return null;
+        }
+
+        $language = \Locale::getPrimaryLanguage((string) \Locale::addLikelySubtags('und_'.$country));
+
+        return \in_array($language, $supported, true) ? $language : null;
+    }
 }
