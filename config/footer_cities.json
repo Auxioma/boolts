@@ -96,110 +96,201 @@
         {
             "default": "Berlin",
             "fr": "Berlin",
-            "en": "Berlin"
+            "en": "Berlin",
+            "es": "Berlín",
+            "de": "Berlin",
+            "pt": "Berlim",
+            "it": "Berlino",
+            "nl": "Berlijn",
+            "hu": "Berlin"
         },
         {
             "default": "Hamburg",
             "fr": "Hambourg",
-            "en": "Hamburg"
+            "en": "Hamburg",
+            "es": "Hamburgo",
+            "de": "Hamburg",
+            "pt": "Hamburgo",
+            "it": "Amburgo",
+            "nl": "Hamburg",
+            "hu": "Hamburg"
         },
         {
             "default": "München",
             "fr": "Munich",
-            "en": "Munich"
+            "en": "Munich",
+            "es": "Múnich",
+            "de": "München",
+            "pt": "Munique",
+            "it": "Monaco di Baviera",
+            "nl": "München",
+            "hu": "München"
         },
         {
             "default": "Köln",
             "fr": "Cologne",
-            "en": "Cologne"
+            "en": "Cologne",
+            "es": "Colonia",
+            "de": "Köln",
+            "pt": "Colônia",
+            "it": "Colonia",
+            "nl": "Keulen",
+            "hu": "Köln"
         },
         {
             "default": "Frankfurt am Main",
             "fr": "Francfort-sur-le-Main",
-            "en": "Frankfurt"
+            "en": "Frankfurt",
+            "es": "Fráncfort del Meno",
+            "de": "Frankfurt am Main",
+            "it": "Francoforte sul Meno",
+            "hu": "Frankfurt am Main"
         },
         {
             "default": "Düsseldorf",
             "fr": "Düsseldorf",
-            "en": "Dusseldorf"
+            "en": "Dusseldorf",
+            "de": "Düsseldorf",
+            "hu": "Düsseldorf"
         },
         {
             "default": "Leipzig",
-            "fr": "Leipzig"
+            "fr": "Leipzig",
+            "de": "Leipzig",
+            "it": "Lipsia",
+            "hu": "Lipcse"
         },
         {
             "default": "Stuttgart",
             "fr": "Stuttgart",
-            "en": "Stuttgart"
+            "en": "Stuttgart",
+            "de": "Stuttgart",
+            "pt": "Estugarda",
+            "it": "Stoccarda"
         },
         {
-            "default": "Dortmund"
+            "default": "Dortmund",
+            "es": "Dortmund",
+            "de": "Dortmund",
+            "hu": "Dortmund"
         },
         {
             "default": "Dresden",
-            "fr": "Dresde"
+            "fr": "Dresde",
+            "es": "Dresde",
+            "de": "Dresden",
+            "it": "Dresda",
+            "hu": "Drezda"
         },
         {
-            "default": "Essen"
+            "default": "Essen",
+            "de": "Essen",
+            "nl": "Essen",
+            "hu": "Essen"
         },
         {
             "default": "Hannover",
             "fr": "Hanovre",
-            "en": "Hanover"
+            "en": "Hanover",
+            "es": "Hanóver",
+            "de": "Hannover",
+            "pt": "Hanôver",
+            "nl": "Hannover",
+            "hu": "Hannover"
         },
         {
             "default": "Bremen",
             "fr": "Brême",
-            "en": "Bremen"
+            "en": "Bremen",
+            "de": "Bremen",
+            "it": "Brema",
+            "nl": "Bremen",
+            "hu": "Bréma"
         },
         {
             "default": "Nürnberg",
             "fr": "Nuremberg",
-            "en": "Nuremberg"
+            "en": "Nuremberg",
+            "es": "Núremberg",
+            "de": "Nürnberg",
+            "pt": "Nuremberga",
+            "it": "Norimberga",
+            "nl": "Neurenberg",
+            "hu": "Nürnberg"
         },
         {
             "default": "Duisburg",
-            "fr": "Duisbourg"
+            "fr": "Duisbourg",
+            "es": "Duisburgo",
+            "de": "Duisburg",
+            "pt": "Duisburgo"
         },
         {
             "default": "Bochum",
             "fr": "Bochum"
         },
         {
-            "default": "Wuppertal"
+            "default": "Wuppertal",
+            "de": "Wuppertal"
         },
         {
-            "default": "Bonn"
+            "default": "Bonn",
+            "de": "Bonn",
+            "hu": "Bonn"
         }
     ],
     "FR": [
         {
             "default": "Paris",
             "fr": "Paris",
-            "en": "Paris"
+            "en": "Paris",
+            "es": "París",
+            "de": "Paris",
+            "pt": "Paris",
+            "it": "Parigi",
+            "nl": "Parijs",
+            "hu": "Párizs"
         },
         {
             "default": "Marseille",
             "fr": "Marseille",
-            "en": "Marseille"
+            "en": "Marseille",
+            "es": "Marsella",
+            "de": "Marseille",
+            "pt": "Marselha",
+            "it": "Marsiglia"
         },
         {
             "default": "Lyon",
             "fr": "Lyon",
-            "en": "Lyon"
+            "en": "Lyon",
+            "pt": "Lião",
+            "it": "Lione",
+            "hu": "Lyon"
         },
         {
             "default": "Toulouse",
-            "fr": "Toulouse"
+            "fr": "Toulouse",
+            "es": "Toulouse",
+            "it": "Tolosa",
+            "nl": "Toulouse",
+            "hu": "Toulouse"
         },
         {
             "default": "Nice",
             "fr": "Nice",
-            "en": "Nice"
+            "en": "Nice",
+            "es": "Niza",
+            "de": "Nizza",
+            "pt": "Nice",
+            "it": "Nizza",
+            "hu": "Nizza"
         },
         {
             "default": "Nantes",
-            "fr": "Nantes"
+            "fr": "Nantes",
+            "it": "Nante",
+            "hu": "Nantes"
         },
         {
             "default": "Montpellier",
@@ -207,52 +298,455 @@
         },
         {
             "default": "Strasbourg",
-            "fr": "Strasbourg"
+            "fr": "Strasbourg",
+            "es": "Estrasburgo",
+            "de": "Straßburg",
+            "pt": "Estrasburgo",
+            "it": "Strasburgo",
+            "nl": "Straatsburg",
+            "hu": "Strasbourg"
         },
         {
             "default": "Bordeaux",
-            "fr": "Bordeaux"
+            "fr": "Bordeaux",
+            "es": "Burdeos",
+            "pt": "Bordéus",
+            "nl": "Bordeaux"
         },
         {
             "default": "Lille",
-            "fr": "Lille"
+            "fr": "Lille",
+            "it": "Lilla",
+            "nl": "Rijsel",
+            "hu": "Lille"
         },
         {
             "default": "Rennes",
             "fr": "Rennes",
-            "en": "Rennes"
+            "en": "Rennes",
+            "hu": "Rennes"
         },
         {
-            "default": "Toulon"
+            "default": "Toulon",
+            "es": "Tolón",
+            "it": "Tolone",
+            "hu": "Toulon"
         },
         {
             "default": "Reims",
-            "fr": "Reims"
+            "fr": "Reims",
+            "nl": "Riemen",
+            "hu": "Reims"
         },
         {
             "default": "Saint-Étienne",
-            "fr": "Saint-Étienne"
+            "fr": "Saint-Étienne",
+            "hu": "Saint-Étienne"
         },
         {
             "default": "Le Havre",
-            "fr": "Le Havre"
+            "fr": "Le Havre",
+            "es": "El Havre",
+            "hu": "Le Havre"
         },
         {
             "default": "Dijon",
-            "fr": "Dijon"
+            "fr": "Dijon",
+            "de": "Dijon",
+            "it": "Digione",
+            "hu": "Dijon"
         },
         {
-            "default": "Grenoble"
+            "default": "Grenoble",
+            "hu": "Grenoble"
         },
         {
             "default": "Angers",
             "fr": "Angers"
         }
     ],
+    "IT": [
+        {
+            "default": "Roma",
+            "fr": "Rome",
+            "en": "Rome",
+            "es": "Roma",
+            "de": "Rom",
+            "pt": "Roma",
+            "it": "Roma",
+            "nl": "Rome",
+            "hu": "Róma"
+        },
+        {
+            "default": "Milano",
+            "fr": "Milan",
+            "en": "Milan",
+            "es": "Milán",
+            "de": "Mailand",
+            "pt": "Milão",
+            "it": "Milano",
+            "nl": "Milaan",
+            "hu": "Milánó"
+        },
+        {
+            "default": "Napoli",
+            "fr": "Naples",
+            "en": "Naples",
+            "es": "Nápoles",
+            "de": "Neapel",
+            "pt": "Nápoles",
+            "it": "Napoli",
+            "nl": "Napels",
+            "hu": "Nápoly"
+        },
+        {
+            "default": "Torino",
+            "fr": "Turin",
+            "en": "Turin",
+            "es": "Turín",
+            "de": "Turin",
+            "pt": "Turim",
+            "it": "Torino",
+            "nl": "Turijn",
+            "hu": "Torino"
+        },
+        {
+            "default": "Palermo",
+            "fr": "Palerme",
+            "en": "Palermo",
+            "es": "Palermo",
+            "de": "Palermo",
+            "pt": "Palermo",
+            "it": "Palermo",
+            "nl": "Palermo",
+            "hu": "Palermo"
+        },
+        {
+            "default": "Genova",
+            "fr": "Gênes",
+            "en": "Genoa",
+            "es": "Génova",
+            "de": "Genua",
+            "pt": "Génova",
+            "it": "Genova",
+            "nl": "Genua"
+        },
+        {
+            "default": "Bologna",
+            "fr": "Bologne",
+            "en": "Bologna",
+            "es": "Bolonia",
+            "de": "Bologna",
+            "pt": "Bolonha",
+            "nl": "Bologna"
+        },
+        {
+            "default": "Firenze",
+            "fr": "Florence",
+            "en": "Florence",
+            "es": "Florencia",
+            "de": "Florenz",
+            "pt": "Florença",
+            "it": "Firenze",
+            "nl": "Florence",
+            "hu": "Firenze"
+        },
+        {
+            "default": "Bari",
+            "en": "Bari",
+            "it": "Bari",
+            "nl": "Bari"
+        },
+        {
+            "default": "Catania",
+            "fr": "Catane",
+            "en": "Catania",
+            "es": "Catania",
+            "pt": "Catânia",
+            "it": "Catania"
+        },
+        {
+            "default": "Verona",
+            "fr": "Vérone",
+            "en": "Verona",
+            "es": "Verona",
+            "de": "Verona",
+            "it": "Verona",
+            "nl": "Verona",
+            "hu": "Verona"
+        },
+        {
+            "default": "Messina",
+            "fr": "Messine",
+            "en": "Messina",
+            "es": "Mesina",
+            "it": "Messina"
+        },
+        {
+            "default": "Padova",
+            "fr": "Padoue",
+            "en": "Padua",
+            "es": "Padua",
+            "de": "Padua",
+            "pt": "Pádua",
+            "it": "Padova",
+            "nl": "Padua"
+        },
+        {
+            "default": "Parma",
+            "fr": "Parme",
+            "en": "Parma",
+            "it": "Parma",
+            "nl": "Parma",
+            "hu": "Parma"
+        },
+        {
+            "default": "Taranto",
+            "fr": "Tarente",
+            "en": "Taranto",
+            "es": "Tarento",
+            "de": "Tarent",
+            "pt": "Tarento",
+            "it": "Taranto",
+            "nl": "Tarente"
+        },
+        {
+            "default": "Prato",
+            "en": "Prato",
+            "it": "Prato"
+        },
+        {
+            "default": "Brescia",
+            "en": "Brescia",
+            "it": "Brescia"
+        },
+        {
+            "default": "Modena",
+            "fr": "Modène",
+            "en": "Modena",
+            "es": "Módena",
+            "pt": "Módena",
+            "it": "Modena",
+            "nl": "Modena"
+        }
+    ],
     "MC": [
         {
             "default": "Monaco",
             "en": "Monaco"
+        }
+    ],
+    "NL": [
+        {
+            "default": "Amsterdam",
+            "fr": "Amsterdam",
+            "en": "Amsterdam",
+            "es": "Ámsterdam",
+            "de": "Amsterdam",
+            "pt": "Amsterdão",
+            "it": "Amsterdam",
+            "nl": "Amsterdam",
+            "hu": "Amszterdam"
+        },
+        {
+            "default": "Rotterdam",
+            "en": "Rotterdam",
+            "es": "Róterdam",
+            "de": "Rotterdam",
+            "pt": "Roterdão",
+            "nl": "Rotterdam"
+        },
+        {
+            "default": "Den Haag",
+            "fr": "La Haye",
+            "en": "The Hague",
+            "es": "La Haya",
+            "de": "Den Haag",
+            "pt": "A Haia",
+            "it": "L'Aia",
+            "nl": "Den Haag",
+            "hu": "Hága"
+        },
+        {
+            "default": "Utrecht",
+            "fr": "Utrecht",
+            "en": "Utrecht",
+            "es": "Utrecht",
+            "de": "Utrecht",
+            "nl": "Utrecht",
+            "hu": "Utrecht"
+        },
+        {
+            "default": "Eindhoven",
+            "nl": "Eindhoven"
+        },
+        {
+            "default": "Groningen",
+            "fr": "Groningue",
+            "en": "Groningen",
+            "es": "Groninga",
+            "de": "Groningen",
+            "pt": "Groninga",
+            "it": "Groninga",
+            "nl": "Groningen",
+            "hu": "Groningen"
+        },
+        {
+            "default": "Almere",
+            "nl": "Almere"
+        },
+        {
+            "default": "Tilburg",
+            "fr": "Tilbourg",
+            "es": "Tilburgo",
+            "pt": "Tilburgo",
+            "nl": "Tilburg"
+        },
+        {
+            "default": "Nijmegen",
+            "fr": "Nimègue",
+            "es": "Nimega",
+            "de": "Nimwegen",
+            "it": "Nimega",
+            "nl": "Nijmegen"
+        },
+        {
+            "default": "Arnhem",
+            "fr": "Arnhem",
+            "en": "Arnhem",
+            "es": "Arnhem",
+            "de": "Arnheim",
+            "nl": "Arnhem"
+        },
+        {
+            "default": "Haarlem",
+            "fr": "Haarlem",
+            "en": "Haarlem",
+            "es": "Haarlem",
+            "de": "Haarlem",
+            "nl": "Haarlem"
+        },
+        {
+            "default": "Enschede",
+            "de": "Enschede",
+            "nl": "Enschede"
+        },
+        {
+            "default": "Breda",
+            "fr": "Bréda",
+            "es": "Breda",
+            "nl": "Breda"
+        },
+        {
+            "default": "Amersfoort",
+            "nl": "Amersfoort"
+        },
+        {
+            "default": "Apeldoorn",
+            "de": "Apeldorn",
+            "nl": "Apeldoorn"
+        },
+        {
+            "default": "Zwolle",
+            "fr": "Zwolle",
+            "en": "Zwolle",
+            "es": "Zwolle",
+            "de": "Zwolle",
+            "nl": "Zwolle"
+        },
+        {
+            "default": "Zoetermeer",
+            "nl": "Zoetermeer"
+        },
+        {
+            "default": "Leiden",
+            "fr": "Leyde",
+            "pt": "Leida",
+            "it": "Leida",
+            "nl": "Leiden"
+        }
+    ],
+    "PT": [
+        {
+            "default": "Lisboa",
+            "fr": "Lisbonne",
+            "en": "Lisbon",
+            "es": "Lisboa",
+            "de": "Lissabon",
+            "pt": "Lisboa",
+            "it": "Lisbona",
+            "nl": "Lissabon",
+            "hu": "Lisszabon"
+        },
+        {
+            "default": "Porto",
+            "fr": "Porto",
+            "en": "Porto",
+            "es": "Oporto",
+            "it": "Porto",
+            "nl": "Porto",
+            "hu": "Porto"
+        },
+        {
+            "default": "Vila Nova de Gaia"
+        },
+        {
+            "default": "Amadora",
+            "pt": "Amadora"
+        },
+        {
+            "default": "Braga",
+            "hu": "Braga"
+        },
+        {
+            "default": "Funchal",
+            "hu": "Funchal"
+        },
+        {
+            "default": "Coimbra",
+            "fr": "Coïmbre",
+            "es": "Coímbra",
+            "hu": "Coimbra"
+        },
+        {
+            "default": "Setúbal",
+            "en": "Setúbal",
+            "hu": "Setúbal"
+        },
+        {
+            "default": "Agualva-Cacém"
+        },
+        {
+            "default": "Queluz"
+        },
+        {
+            "default": "Rio Tinto"
+        },
+        {
+            "default": "Aveiro",
+            "hu": "Aveiro"
+        },
+        {
+            "default": "Viseu",
+            "hu": "Viseu"
+        },
+        {
+            "default": "Odivelas",
+            "pt": "Odivelas"
+        },
+        {
+            "default": "Leiria",
+            "hu": "Leiria"
+        },
+        {
+            "default": "Matosinhos",
+            "es": "Matosiños"
+        },
+        {
+            "default": "Guimarães"
+        },
+        {
+            "default": "Ourém"
         }
     ]
 }

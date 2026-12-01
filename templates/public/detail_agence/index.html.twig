@@ -300,7 +300,7 @@
 
                                     <div class="d-grid gap-2 mt-3">
                                         {% if user.whatsApp is not empty %}
-                                            <a href="https://wa.me/{{ user.whatsApp }}" class="agence-btn agence-btn-whatsapp p-accent">
+                                            <a href="https://wa.me/{{ user.whatsApp|replace({' ': '', '+': ''}) }}" class="agence-btn agence-btn-whatsapp p-accent">
                                                 {{ 'detail_bien.contact.whatsapp'|trans }}
                                             </a>
                                         {% endif %}

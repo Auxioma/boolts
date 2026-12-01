@@ -12,6 +12,8 @@
 
 namespace App\Controller\Dashboard\Visiteur;
 
+use App\Entity\Faq;
+use App\Repository\FaqRepository;
 use App\Routing\PublicRoute;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,10 +24,10 @@ final class AidesController extends AbstractController
 {
     #[Route(PublicRoute::PREFIX.'/dashboard/user/help', name: 'app_dashboard_visiteur_aides', requirements: PublicRoute::REQUIREMENTS)]
     #[IsGranted('ROLE_USER')]
-    public function index(): Response
+    public function index(FaqRepository $faqRepository): Response
     {
         return $this->render('dashboard/visiteur/aides/index.html.twig', [
-            'controller_name' => 'AidesController',
+            'faqs' => $faqRepository->findByAudience(Faq::AUDIENCE_USER),
         ]);
     }
 }

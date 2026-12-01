@@ -12,6 +12,8 @@
 
 namespace App\Controller\Dashboard\AgenceImmobiliere;
 
+use App\Entity\Faq;
+use App\Repository\FaqRepository;
 use App\Routing\PublicRoute;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -33,10 +35,10 @@ final class AgenceImmobiliereAideController extends AbstractController
     /**
      * Handles the index controller action.
      */
-    public function index(): Response
+    public function index(FaqRepository $faqRepository): Response
     {
         return $this->render('dashboard/agence_immobiliere/agence_immobiliere_aide/index.html.twig', [
-            'controller_name' => 'AgenceImmobiliereAideController',
+            'faqs' => $faqRepository->findByAudience(Faq::AUDIENCE_AGENCY),
         ]);
     }
 }

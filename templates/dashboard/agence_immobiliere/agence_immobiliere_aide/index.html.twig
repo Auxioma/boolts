@@ -10,7 +10,6 @@
 {% block title %}{{ 'agency_dashboard.sidebar.help'|trans }}{% endblock %}
 
 {% block body %}
-    {% set faq_items = ['q1', 'q2', 'q3', 'q4'] %}
 
     <main id="dashboard" class="dashboard">
         <div class="container-fluid dashboard-container">
@@ -38,23 +37,23 @@
                                         </div>
 
                                         <div class="accordion aide-faq" id="aideFaqAccordion">
-                                            {% for item in faq_items %}
+                                            {% for faq in faqs %}
                                                 <div class="accordion-item aide-faq__item">
-                                                    <h4 class="accordion-header" id="aideFaqHeading-{{ item }}">
+                                                    <h4 class="accordion-header" id="aideFaqHeading-{{ faq.id }}">
                                                         <button class="accordion-button aide-faq__question p-accent"
                                                                 type="button"
                                                                 data-bs-toggle="collapse"
-                                                                data-bs-target="#aideFaqCollapse-{{ item }}"
+                                                                data-bs-target="#aideFaqCollapse-{{ faq.id }}"
                                                                 aria-expanded="true"
-                                                                aria-controls="aideFaqCollapse-{{ item }}">
-                                                            {{ ('agency_help.faq.' ~ item ~ '.question')|trans }}
+                                                                aria-controls="aideFaqCollapse-{{ faq.id }}">
+                                                            {{ faq.question }}
                                                         </button>
                                                     </h4>
-                                                    <div id="aideFaqCollapse-{{ item }}"
+                                                    <div id="aideFaqCollapse-{{ faq.id }}"
                                                          class="accordion-collapse collapse show"
-                                                         aria-labelledby="aideFaqHeading-{{ item }}">
+                                                         aria-labelledby="aideFaqHeading-{{ faq.id }}">
                                                         <div class="accordion-body aide-faq__answer">
-                                                            <p class="aide-text-muted mb-0">{{ ('agency_help.faq.' ~ item ~ '.answer')|trans }}</p>
+                                                            <p class="aide-text-muted mb-0">{{ faq.answer }}</p>
                                                         </div>
                                                     </div>
                                                 </div>
