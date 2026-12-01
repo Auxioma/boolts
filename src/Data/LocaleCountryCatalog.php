@@ -59,6 +59,32 @@ final class LocaleCountryCatalog
     ];
 
     /**
+     * Pays dont la langue principale est une autre langue du site, pour le
+     * changement de pays (siteLocaleFor). Liste fixe : ne dépend pas de
+     * \Locale::addLikelySubtags (PHP >= 8.4 / ICU), absente sur certains serveurs.
+     *
+     * @var array<string, string>
+     */
+    public const SITE_LANGUAGE_COUNTRIES = [
+        // Allemand
+        'DE' => 'de', 'AT' => 'de', 'LI' => 'de',
+        // Espagnol
+        'ES' => 'es', 'MX' => 'es', 'AR' => 'es', 'CO' => 'es', 'CL' => 'es', 'PE' => 'es',
+        'VE' => 'es', 'EC' => 'es', 'GT' => 'es', 'CU' => 'es', 'BO' => 'es', 'DO' => 'es',
+        'HN' => 'es', 'SV' => 'es', 'NI' => 'es', 'CR' => 'es', 'PA' => 'es',
+        'UY' => 'es', 'PR' => 'es',
+        // Italien
+        'IT' => 'it', 'SM' => 'it', 'VA' => 'it',
+        // Portugais
+        'PT' => 'pt', 'BR' => 'pt', 'AO' => 'pt', 'MZ' => 'pt', 'CV' => 'pt', 'GW' => 'pt',
+        'ST' => 'pt', 'TL' => 'pt',
+        // Néerlandais
+        'NL' => 'nl', 'SR' => 'nl', 'AW' => 'nl',
+        // Hongrois
+        'HU' => 'hu',
+    ];
+
+    /**
      * Locale du site ("fr" ou "en") pour un pays et, si connue, sa région ;
      * null si le pays n'est ni francophone ni anglophone.
      */
@@ -82,9 +108,10 @@ final class LocaleCountryCatalog
     /**
      * Langue du site à afficher quand le visiteur choisit un pays dans la modale :
      *  1. pays francophone / anglophone du catalogue (ex. CH => "fr", BE => "fr") ;
-     *  2. sinon langue principale du pays selon ICU (ex. DE => "de", HU => "hu"),
-     *     si elle fait partie des langues du site ($supported) ;
-     *  3. sinon null (le visiteur garde sa langue actuelle).
+     *  2. sinon pays de SITE_LANGUAGE_COUNTRIES (ex. DE => "de", HU => "hu") ;
+     *  3. sinon langue principale du pays selon ICU (PHP >= 8.4), si elle fait
+     *     partie des langues du site ($supported) ;
+     *  4. sinon null (le visiteur garde sa langue actuelle).
      *
      * @param list<string> $supported
      */
@@ -95,6 +122,12 @@ final class LocaleCountryCatalog
         }
 
         $country = strtoupper(trim((string) $countryCode));
+
+        if (isset(self::SITE_LANGUAGE_COUNTRIES[$country])) {
+            $language = self::SITE_LANGUAGE_COUNTRIES[$country];
+
+            return \in_array($language, $supported, true) ? $language : null;
+        }
 
         if (1 !== preg_match('/^[A-Z]{2}$/', $country) || !method_exists(\Locale::class, 'addLikelySubtags')) {
             return null;
