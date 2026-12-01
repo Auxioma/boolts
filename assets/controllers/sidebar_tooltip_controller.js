@@ -35,7 +35,7 @@ export default class extends Controller {
             placement: 'right',
             trigger: 'hover focus',
             container: 'body',
-        }));
+        })); 
     }
 
     dispose() {
