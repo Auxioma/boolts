@@ -92,6 +92,332 @@
             "en": "The Valley"
         }
     ],
+    "BE": [
+        {
+            "default": "Antwerpen",
+            "fr": "Anvers",
+            "en": "Antwerp",
+            "es": "Amberes",
+            "de": "Antwerpen",
+            "pt": "Antuérpia",
+            "it": "Anversa",
+            "nl": "Antwerpen"
+        },
+        {
+            "default": "Gent",
+            "fr": "Gand",
+            "en": "Ghent",
+            "es": "Gante",
+            "de": "Gent",
+            "pt": "Gante",
+            "it": "Gand",
+            "nl": "Gent"
+        },
+        {
+            "default": "Charleroi",
+            "fr": "Charleroi",
+            "hu": "Charleroi"
+        },
+        {
+            "default": "Liège",
+            "fr": "Liège",
+            "es": "Lieja",
+            "de": "Lüttich",
+            "it": "Liegi",
+            "nl": "Luik"
+        },
+        {
+            "default": "Bruxelles - Brussel",
+            "fr": "Bruxelles",
+            "en": "Brussels",
+            "es": "Bruselas",
+            "de": "Brüssel",
+            "pt": "Bruxelas",
+            "nl": "Brussel",
+            "hu": "Brüsszel"
+        },
+        {
+            "default": "Brugge",
+            "fr": "Bruges",
+            "en": "Bruges",
+            "es": "Brujas",
+            "de": "Brügge",
+            "pt": "Bruges",
+            "it": "Bruges",
+            "nl": "Brugge",
+            "hu": "Bruges"
+        },
+        {
+            "default": "Namur",
+            "fr": "Namur",
+            "en": "Namur",
+            "es": "Namur",
+            "de": "Namur",
+            "it": "Namur",
+            "nl": "Namen"
+        },
+        {
+            "default": "Leuven",
+            "fr": "Louvain",
+            "en": "Leuven",
+            "es": "Lovaina",
+            "de": "Löwen",
+            "pt": "Lovaina",
+            "it": "Lovanio",
+            "nl": "Leuven"
+        },
+        {
+            "default": "Mons",
+            "fr": "Mons",
+            "de": "Bergen",
+            "nl": "Bergen"
+        },
+        {
+            "default": "Kortrijk",
+            "fr": "Courtrai",
+            "en": "Kortrijk",
+            "es": "Cortrique",
+            "pt": "Courtrai",
+            "it": "Courtrai",
+            "nl": "Kortrijk"
+        },
+        {
+            "default": "Oostende",
+            "fr": "Ostende",
+            "en": "Ostend",
+            "es": "Ostende",
+            "de": "Ostende",
+            "it": "Ostenda",
+            "nl": "Oostende"
+        },
+        {
+            "default": "Tournai",
+            "fr": "Tournai",
+            "nl": "Doornik"
+        }
+    ],
+    "CA": [
+        {
+            "default": "Toronto",
+            "fr": "Toronto",
+            "en": "Toronto",
+            "es": "Toronto",
+            "de": "Toronto",
+            "pt": "Toronto"
+        },
+        {
+            "default": "Montréal",
+            "fr": "Montréal",
+            "en": "Montreal",
+            "es": "Montreal",
+            "de": "Montreal",
+            "pt": "Montreal",
+            "nl": "Montreal"
+        },
+        {
+            "default": "Calgary",
+            "fr": "Calgary",
+            "en": "Calgary",
+            "pt": "Calgary"
+        },
+        {
+            "default": "Edmonton",
+            "fr": "Edmonton",
+            "en": "Edmonton",
+            "de": "Edmonton"
+        },
+        {
+            "default": "Ottawa",
+            "fr": "Ottawa",
+            "en": "Ottawa",
+            "es": "Ottawa",
+            "de": "Ottawa",
+            "nl": "Ottawa",
+            "hu": "Ottawa"
+        },
+        {
+            "default": "Mississauga"
+        },
+        {
+            "default": "Winnipeg",
+            "en": "Winnipeg",
+            "de": "Winnipeg"
+        },
+        {
+            "default": "Vancouver",
+            "en": "Vancouver"
+        },
+        {
+            "default": "Brampton"
+        },
+        {
+            "default": "Hamilton"
+        },
+        {
+            "default": "Surrey"
+        },
+        {
+            "default": "Québec",
+            "fr": "Québec",
+            "en": "Quebec",
+            "es": "Quebec",
+            "de": "Quebec",
+            "pt": "Quebec",
+            "it": "Québec",
+            "nl": "Quebec",
+            "hu": "Québec"
+        },
+        {
+            "default": "Laval",
+            "fr": "Laval",
+            "en": "Laval"
+        },
+        {
+            "default": "London",
+            "fr": "London",
+            "en": "London",
+            "es": "Londres"
+        },
+        {
+            "default": "Halifax",
+            "en": "Halifax"
+        },
+        {
+            "default": "Markham"
+        },
+        {
+            "default": "Vaughan"
+        },
+        {
+            "default": "Gatineau",
+            "fr": "Gatineau",
+            "en": "Gatineau"
+        }
+    ],
+    "CH": [
+        {
+            "default": "Zürich",
+            "fr": "Zurich",
+            "en": "Zurich",
+            "es": "Zúrich",
+            "de": "Zürich",
+            "pt": "Zurique",
+            "it": "Zurigo",
+            "nl": "Zürich",
+            "hu": "Zürich"
+        },
+        {
+            "default": "Genève",
+            "fr": "Genève",
+            "en": "Geneva",
+            "es": "Ginebra",
+            "de": "Genf",
+            "pt": "Genebra",
+            "it": "Ginevra",
+            "nl": "Genève",
+            "hu": "Genf"
+        },
+        {
+            "default": "Basel",
+            "fr": "Bâle",
+            "en": "Basel",
+            "es": "Basilea",
+            "de": "Basel",
+            "it": "Basilea",
+            "nl": "Bazel",
+            "hu": "Bázel"
+        },
+        {
+            "default": "Lausanne",
+            "fr": "Lausanne",
+            "es": "Lausana",
+            "de": "Lausanne",
+            "it": "Losanna"
+        },
+        {
+            "default": "Bern",
+            "fr": "Berne",
+            "en": "Bern",
+            "es": "Berna",
+            "de": "Bern",
+            "pt": "Berna",
+            "it": "Berna",
+            "nl": "Bern",
+            "hu": "Bern"
+        },
+        {
+            "default": "Winterthur",
+            "fr": "Winterthour",
+            "de": "Winterthur"
+        },
+        {
+            "default": "Luzern",
+            "fr": "Lucerne",
+            "en": "Lucerne",
+            "es": "Lucerna",
+            "de": "Luzern",
+            "pt": "Lucerna",
+            "it": "Lucerna"
+        },
+        {
+            "default": "St. Gallen",
+            "fr": "Saint-Gall",
+            "de": "Sankt Gallen",
+            "it": "San Gallo",
+            "hu": "Szentgallen"
+        },
+        {
+            "default": "Lugano"
+        },
+        {
+            "default": "Biel/Bienne",
+            "fr": "Bienne",
+            "en": "Biel/Bienne",
+            "de": "Biel"
+        },
+        {
+            "default": "Thun",
+            "fr": "Thoune",
+            "de": "Thun"
+        },
+        {
+            "default": "Bellinzona",
+            "fr": "Bellinzone"
+        },
+        {
+            "default": "Köniz"
+        },
+        {
+            "default": "La Chaux-de-Fonds"
+        },
+        {
+            "default": "Fribourg",
+            "fr": "Fribourg",
+            "es": "Friburgo",
+            "de": "Freiburg",
+            "it": "Friburgo"
+        },
+        {
+            "default": "Chur",
+            "fr": "Coire",
+            "es": "Coira",
+            "de": "Chur",
+            "pt": "Coira",
+            "it": "Coira"
+        },
+        {
+            "default": "Schaffhausen",
+            "fr": "Schaffhouse",
+            "es": "Escafusa",
+            "de": "Schaffhausen",
+            "it": "Sciaffusa"
+        },
+        {
+            "default": "Sion",
+            "fr": "Sion",
+            "de": "Sitten"
+        }
+    ],
     "DE": [
         {
             "default": "Berlin",
@@ -239,6 +565,138 @@
             "hu": "Bonn"
         }
     ],
+    "ES": [
+        {
+            "default": "Madrid",
+            "fr": "Madrid",
+            "en": "Madrid",
+            "es": "Madrid",
+            "de": "Madrid",
+            "it": "Madrid",
+            "nl": "Madrid",
+            "hu": "Madrid"
+        },
+        {
+            "default": "Barcelona",
+            "fr": "Barcelone",
+            "en": "Barcelona",
+            "es": "Barcelona",
+            "de": "Barcelona",
+            "pt": "Barcelona",
+            "it": "Barcellona"
+        },
+        {
+            "default": "València",
+            "fr": "Valence",
+            "en": "Valencia",
+            "es": "Valencia",
+            "de": "Valencia",
+            "pt": "Valência",
+            "it": "Valencia",
+            "nl": "Valencia",
+            "hu": "Valencia"
+        },
+        {
+            "default": "Sevilla",
+            "fr": "Séville",
+            "en": "Seville",
+            "es": "Sevilla",
+            "de": "Sevilla",
+            "pt": "Sevilha",
+            "it": "Siviglia",
+            "nl": "Sevilla"
+        },
+        {
+            "default": "Zaragoza",
+            "fr": "Saragosse",
+            "es": "Zaragoza",
+            "de": "Saragossa",
+            "pt": "Saragoça",
+            "it": "Saragozza",
+            "nl": "Zaragoza"
+        },
+        {
+            "default": "Málaga",
+            "fr": "Malaga",
+            "es": "Málaga",
+            "de": "Malaga",
+            "it": "Malaga",
+            "nl": "Málaga",
+            "hu": "Málaga"
+        },
+        {
+            "default": "Alacant / Alicante",
+            "fr": "Alicante",
+            "en": "Alicante",
+            "es": "Alicante",
+            "de": "Alicante",
+            "it": "Alicante",
+            "nl": "Alicante",
+            "hu": "Alicante"
+        },
+        {
+            "default": "Bilbao",
+            "fr": "Bilbao",
+            "es": "Bilbao",
+            "pt": "Bilbau",
+            "hu": "Bilbao"
+        },
+        {
+            "default": "Palma",
+            "en": "Palma de Mallorca",
+            "es": "Palma",
+            "pt": "Palma",
+            "it": "Palma di Maiorca",
+            "nl": "Palma",
+            "hu": "Palma de Mallorca"
+        },
+        {
+            "default": "Las Palmas de Gran Canaria",
+            "fr": "Las Palmas de Grande Canarie",
+            "en": "Las Palmas"
+        },
+        {
+            "default": "Valladolid",
+            "es": "Valladolid"
+        },
+        {
+            "default": "l'Hospitalet de Llobregat"
+        },
+        {
+            "default": "Córdoba",
+            "fr": "Cordoue",
+            "en": "Córdoba",
+            "es": "Córdoba",
+            "pt": "Córdova",
+            "it": "Cordova",
+            "hu": "Córdoba"
+        },
+        {
+            "default": "Gijón / Xixón",
+            "fr": "Gijon",
+            "en": "Gijón",
+            "es": "Gijón"
+        },
+        {
+            "default": "Vitoria-Gasteiz",
+            "fr": "Vitoria-Gasteiz",
+            "en": "Vitoria-Gasteiz",
+            "es": "Vitoria",
+            "hu": "Vitoria-Gasteiz"
+        },
+        {
+            "default": "Granada",
+            "fr": "Grenade",
+            "en": "Granada"
+        },
+        {
+            "default": "Badalona"
+        },
+        {
+            "default": "Terrassa",
+            "es": "Tarrasa"
+        }
+    ],
     "FR": [
         {
             "default": "Paris",
@@ -363,6 +821,232 @@
         {
             "default": "Angers",
             "fr": "Angers"
+        }
+    ],
+    "GB": [
+        {
+            "default": "London",
+            "fr": "Londres",
+            "en": "London",
+            "es": "Londres",
+            "de": "London",
+            "pt": "Londres",
+            "it": "Londra",
+            "nl": "Londen",
+            "hu": "London"
+        },
+        {
+            "default": "Birmingham",
+            "fr": "Birmingham",
+            "en": "Birmingham",
+            "es": "Birmingham",
+            "de": "Birmingham",
+            "pt": "Birmingham",
+            "it": "Birmingham",
+            "nl": "Birmingham",
+            "hu": "Birmingham"
+        },
+        {
+            "default": "Leeds",
+            "fr": "Leeds",
+            "en": "Leeds",
+            "es": "Leeds",
+            "de": "Leeds",
+            "pt": "Leeds",
+            "it": "Leeds",
+            "nl": "Leeds",
+            "hu": "Leeds"
+        },
+        {
+            "default": "Glasgow",
+            "fr": "Glasgow",
+            "en": "Glasgow",
+            "es": "Glasgow",
+            "de": "Glasgow",
+            "pt": "Glasgow",
+            "it": "Glasgow",
+            "nl": "Glasgow",
+            "hu": "Glasgow"
+        },
+        {
+            "default": "Sheffield",
+            "es": "Sheffield"
+        },
+        {
+            "default": "Manchester",
+            "fr": "Manchester",
+            "en": "Manchester",
+            "es": "Mánchester",
+            "de": "Manchester",
+            "pt": "Manchester",
+            "it": "Manchester",
+            "nl": "Manchester",
+            "hu": "Manchester"
+        },
+        {
+            "default": "Edinburgh",
+            "fr": "Édimbourg",
+            "en": "Edinburgh",
+            "es": "Edimburgo",
+            "de": "Edinburg",
+            "pt": "Edimburgo",
+            "it": "Edimburgo",
+            "nl": "Edinburgh",
+            "hu": "Edinburgh"
+        },
+        {
+            "default": "Bristol",
+            "fr": "Bristol",
+            "en": "Bristol",
+            "nl": "Bristol",
+            "hu": "Bristol"
+        },
+        {
+            "default": "Liverpool",
+            "fr": "Liverpool",
+            "en": "Liverpool",
+            "es": "Liverpool",
+            "de": "Liverpool",
+            "pt": "Liverpool",
+            "it": "Liverpool",
+            "nl": "Liverpool",
+            "hu": "Liverpool"
+        },
+        {
+            "default": "Cardiff",
+            "fr": "Cardiff",
+            "en": "Cardiff",
+            "es": "Cardiff",
+            "de": "Cardiff",
+            "pt": "Cardiff",
+            "it": "Cardiff",
+            "nl": "Cardiff",
+            "hu": "Cardiff"
+        },
+        {
+            "default": "Coventry"
+        },
+        {
+            "default": "Belfast",
+            "fr": "Belfast",
+            "en": "Belfast",
+            "es": "Belfast",
+            "de": "Belfast",
+            "pt": "Belfast",
+            "it": "Belfast",
+            "nl": "Belfast",
+            "hu": "Belfast"
+        },
+        {
+            "default": "Wakefield",
+            "en": "Wakefield",
+            "hu": "Wakefield"
+        },
+        {
+            "default": "Newcastle upon Tyne",
+            "fr": "Newcastle upon Tyne",
+            "hu": "Newcastle"
+        },
+        {
+            "default": "Leicester",
+            "es": "Leicester",
+            "hu": "Leicester"
+        },
+        {
+            "default": "Nottingham",
+            "en": "Nottingham",
+            "hu": "Nottingham"
+        },
+        {
+            "default": "Bradford",
+            "en": "Bradford",
+            "hu": "Bradford"
+        },
+        {
+            "default": "Sunderland",
+            "en": "Sunderland",
+            "hu": "Sunderland"
+        }
+    ],
+    "HU": [
+        {
+            "default": "Budapest",
+            "fr": "Budapest",
+            "en": "Budapest",
+            "es": "Budapest",
+            "de": "Budapest",
+            "pt": "Budapeste",
+            "it": "Budapest",
+            "nl": "Boedapest",
+            "hu": "Budapest"
+        },
+        {
+            "default": "Debrecen"
+        },
+        {
+            "default": "Szeged",
+            "it": "Seghedino",
+            "hu": "Szeged"
+        },
+        {
+            "default": "Miskolc",
+            "hu": "Miskolc"
+        },
+        {
+            "default": "Pécs",
+            "de": "Fünfkirchen",
+            "it": "Cinquechiese"
+        },
+        {
+            "default": "Győr",
+            "en": "Gyor",
+            "de": "Raab"
+        },
+        {
+            "default": "Nyíregyháza"
+        },
+        {
+            "default": "Kecskemét",
+            "hu": "Kecskemét"
+        },
+        {
+            "default": "Székesfehérvár"
+        },
+        {
+            "default": "Szombathely",
+            "de": "Steinamanger",
+            "hu": "Szombathely"
+        },
+        {
+            "default": "Szolnok"
+        },
+        {
+            "default": "Tatabánya"
+        },
+        {
+            "default": "Kaposvár",
+            "hu": "Kaposvár"
+        },
+        {
+            "default": "Veszprém",
+            "de": "Veszprém"
+        },
+        {
+            "default": "Zalaegerszeg"
+        },
+        {
+            "default": "Békéscsaba"
+        },
+        {
+            "default": "Eger",
+            "fr": "Eger",
+            "en": "Eger",
+            "de": "Eger",
+            "nl": "Eger",
+            "hu": "Eger"
+        },
+        {
+            "default": "Salgótarján"
         }
     ],
     "IT": [
@@ -528,6 +1212,164 @@
             "pt": "Módena",
             "it": "Modena",
             "nl": "Modena"
+        }
+    ],
+    "MA": [
+        {
+            "default": "Casablanca ⵜⴰⴷⴷⴰⵔⵜ ⵜⵓⵎⵍⵉⵍⵜ الدار البيضاء",
+            "fr": "Casablanca",
+            "en": "Casablanca",
+            "es": "Casablanca",
+            "de": "Casablanca",
+            "pt": "Casablanca",
+            "it": "Casablanca",
+            "nl": "Casablanca",
+            "hu": "Casablanca"
+        },
+        {
+            "default": "Rabat ⵔⴱⴰⵟ الرباط",
+            "fr": "Rabat",
+            "en": "Rabat",
+            "es": "Rabat",
+            "de": "Rabat",
+            "pt": "Rabat",
+            "nl": "Rabat",
+            "hu": "Rabat"
+        },
+        {
+            "default": "Fès ⴼⴰⵙ فاس",
+            "fr": "Fès",
+            "en": "Fez",
+            "es": "Fez",
+            "de": "Fès",
+            "pt": "Fez",
+            "it": "Fes",
+            "nl": "Fez",
+            "hu": "Fez"
+        },
+        {
+            "default": "راكش",
+            "fr": "Marrakech",
+            "en": "Marrakesh",
+            "es": "Marrakesh",
+            "de": "Marrakesch",
+            "pt": "Marraquexe",
+            "it": "Marrakech",
+            "nl": "Marrakesh",
+            "hu": "Marrákes"
+        },
+        {
+            "default": "Salé ⵙⵍⴰ سلا",
+            "fr": "Salé",
+            "en": "Salé",
+            "de": "Salé"
+        },
+        {
+            "default": "Tanger ⵟⴰⵏⵊⴰ طنجة",
+            "fr": "Tanger",
+            "en": "Tangier",
+            "es": "Tánger",
+            "de": "Tanger",
+            "pt": "Tânger",
+            "it": "Tangeri",
+            "nl": "Tanger",
+            "hu": "Tanger"
+        },
+        {
+            "default": "كناس",
+            "fr": "Meknès",
+            "en": "Meknes",
+            "es": "Mequinez",
+            "de": "Meknes"
+        },
+        {
+            "default": "Kénitra ⵇⵏⵉⵟⵔⴰ القنيطرة",
+            "fr": "Kénitra",
+            "es": "Kenitra",
+            "de": "Kenitra"
+        },
+        {
+            "default": "Agadir ⴰⴳⴰⴷⵉⵔ أكادير",
+            "fr": "Agadir",
+            "en": "Agadir",
+            "es": "Agadir",
+            "de": "Agadir",
+            "pt": "Agadir",
+            "it": "Agadir",
+            "nl": "Agadir",
+            "hu": "Agadir"
+        },
+        {
+            "default": "Oujda ⵡⵊⴷⴰ وجدة",
+            "fr": "Oujda",
+            "en": "Oujda",
+            "es": "Uchda",
+            "de": "Oujda",
+            "pt": "Ujda",
+            "it": "Oujda",
+            "nl": "Oujda",
+            "hu": "Vuzsda"
+        },
+        {
+            "default": "Safi ⴰⵙⴼⵉ آسفي",
+            "fr": "Safi",
+            "en": "Safi",
+            "es": "Safí",
+            "de": "Safi"
+        },
+        {
+            "default": "دية",
+            "fr": "Mohammédia",
+            "en": "Mohammedia",
+            "es": "Mohamedía",
+            "de": "Mohammedia"
+        },
+        {
+            "default": "Tétouan ⵜⵉⵟⵟⴰⵡⵉⵏ تطوان",
+            "fr": "Tétouan",
+            "es": "Tetuán",
+            "nl": "Tétouan"
+        },
+        {
+            "default": "Laâyoune ⵍⵄⵢⵓⵏ العيون",
+            "fr": "Laâyoune",
+            "en": "Laayoune",
+            "es": "El Aaiún",
+            "de": "El Aaiún",
+            "pt": "El Aiune",
+            "it": "El Aaiún",
+            "nl": "Al Ajoen",
+            "hu": "El-Ajún"
+        },
+        {
+            "default": "ⵯⵔⵉⴱⴳⴰ خريبكة",
+            "fr": "Khouribga",
+            "en": "Khouribga",
+            "es": "Juribga",
+            "de": "Khouribga"
+        },
+        {
+            "default": "El Jadida ⵊⴷⵉⴷⴰ الجديدة",
+            "fr": "El Jadida",
+            "en": "El Jadida",
+            "es": "El-Yadida",
+            "de": "El Jadida"
+        },
+        {
+            "default": "لول",
+            "fr": "Aït Melloul",
+            "en": "Aït Melloul"
+        },
+        {
+            "default": "ⵍⴰ الداخلة",
+            "fr": "Dakhla",
+            "en": "Dakhla",
+            "es": "Dajla",
+            "de": "Ad-Dakhla",
+            "pt": "Dakhla",
+            "it": "Dakhla",
+            "nl": "Dakhla",
+            "hu": "Dakhla"
         }
     ],
     "MC": [

@@ -23,7 +23,7 @@
             {% set location = loyerHorsCharge + charges %}
 
             <div class="bt-price">
-                {{ location|number_format(0, ',', ' ') }} {{ devise }}
+                {{ location|number_format(0, ',', ' ') }} {{ devise }}<small>{{ 'detail_bien.similar.card.per_month'|trans }}</small>
             </div>
 
             <div class="bt-charge-badge">
