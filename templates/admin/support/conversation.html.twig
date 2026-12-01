@@ -1,0 +1,81 @@
+{#
+ Template: templates/admin/support/conversation.html.twig
+ Role: Discussion d'un ticket « Service client » dans le back-office (réponse, fermeture, réouverture).
+ Context: Rendue par App\Controller\Admin\SupportTicketCrudController::conversation().
+#}
+{% extends '@EasyAdmin/layout.html.twig' %}
+
+{% block content_title %}
+    Ticket #{{ ticket.id }} — {{ agency_label }}
+    {% if ticket.closed %}
+        <span class="badge badge-secondary bg-secondary ms-2">Fermé</span>
+    {% else %}
+        <span class="badge badge-success bg-success ms-2">Ouvert</span>
+    {% endif %}
+{% endblock %}
+
+{% block page_actions %}
+    <form method="post" action="{{ conversation_url }}" class="d-inline">
+        <input type="hidden" name="_token" value="{{ csrf_token('support_ticket_' ~ ticket.id) }}">
+        {% if ticket.closed %}
+            <input type="hidden" name="operation" value="reopen">
+            <button type="submit" class="btn btn-secondary"><i class="fa fa-lock-open"></i> Rouvrir le ticket</button>
+        {% else %}
+            <input type="hidden" name="operation" value="close">
+            <button type="submit" class="btn btn-danger"><i class="fa fa-lock"></i> Fermer le ticket</button>
+        {% endif %}
+    </form>
+{% endblock %}
+
+{% block main %}
+    <div class="row">
+        <div class="col-12 col-xl-8">
+
+            <div class="mb-3">
+                <a href="{{ back_to_index_url }}" class="btn btn-link ps-0">
+                    <i class="fa fa-arrow-left"></i> Retour aux tickets
+                </a>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-body d-flex flex-column gap-3" style="max-height: 60vh; overflow-y: auto;">
+                    {% for message in messages %}
+                        <div class="d-flex flex-column {{ message.fromAdmin ? 'align-items-end' : 'align-items-start' }}">
+                            <div class="small text-muted mb-1">
+                                {% if message.fromAdmin %}
+                                    Service client{% if message.sender %} · {{ message.sender.email }}{% endif %}
+                                {% else %}
+                                    {{ agency_label }}
+                                {% endif %}
+                                · {{ message.createdAt|date('d/m/Y H:i') }}
+                                {% if not message.fromAdmin and message.readAt is null %}
+                                    <span class="badge bg-primary ms-1">Nouveau</span>
+                                {% endif %}
+                            </div>
+                            <div class="p-3 rounded {{ message.fromAdmin ? 'bg-primary text-white' : 'bg-light border' }}" style="max-width: 80%; white-space: pre-line;">{{ message.content }}</div>
+                        </div>
+                    {% else %}
+                        <p class="text-muted mb-0">Aucun message.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if ticket.closed %}
+                <div class="alert alert-secondary mb-0">
+                    Ticket fermé{% if ticket.closedAt %} le {{ ticket.closedAt|date('d/m/Y à H:i') }}{% endif %}. L’agence ne peut plus y répondre. Rouvrez-le pour reprendre la discussion.
+                </div>
+            {% else %}
+                <form method="post" action="{{ conversation_url }}" class="card">
+                    <div class="card-body">
+                        <input type="hidden" name="_token" value="{{ csrf_token('support_ticket_' ~ ticket.id) }}">
+                        <input type="hidden" name="operation" value="reply">
+                        <label for="support-reply" class="form-label fw-bold">Répondre à l’agence</label>
+                        <textarea id="support-reply" name="content" class="form-control mb-3" rows="4" required maxlength="{{ constant('App\\Service\\Messagerie\\MessagerieManager::MAX_CONTENT_LENGTH') }}"></textarea>
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> Envoyer</button>
+                    </div>
+                </form>
+            {% endif %}
+
+        </div>
+    </div>
+{% endblock %}

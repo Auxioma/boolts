@@ -31,26 +31,8 @@
         time: '19:03',
     }) %}
 
-    {# Contenu statique de la maquette — Figma « Messagerie — Service client » 6987:17827 #}
-    {% set conversations_service_client = conversations_service_client|default([
-        {name: 'Support Boolts', time: '19:03', preview: 'Bonjour, nous avons bien reçu votre demande. Un conseiller vous répondra sous 24h.', letter: 'B', active: true},
-        {name: 'Support Boolts', time: '09:36', preview: 'Votre dossier a été transmis à notre équipe. Nous vous recontacterons dès validation.', letter: 'B', unread: 2},
-        {name: 'Support Boolts', time: 'Hier', preview: 'Votre abonnement a bien été mis à jour. Vos nouvelles options sont désormais actives.', letter: 'B', unread: 1},
-        {name: 'Support Boolts', time: 'Hier', preview: 'Votre facture a été générée. Vous pouvez la télécharger depuis votre espace client.', letter: 'B', unread: 1},
-        {name: 'Support Boolts', time: '12 févr.', preview: 'Votre compte a été réactivé. Vous pouvez à nouveau accéder à votre tableau de bord.', letter: 'B'},
-        {name: 'Support Boolts', time: '12 févr.', preview: 'Merci pour votre message. Nous vous aidons à rétablir l’accès à votre compte.', letter: 'B', unread: 1, compact: true},
-        {name: 'Support Boolts', time: '11 févr.', preview: 'Votre paiement a été confirmé. Votre abonnement est désormais actif.', letter: 'B', compact: true},
-    ]) %}
-
-    {% set thread_service_client = thread_service_client|default({
-        letter: 'B',
-        name: 'Support Boolts',
-        subtitle: 'Service client Boolts',
-        date: '14 février 2026',
-        received: 'Bonjour, nous avons bien reçu votre demande. Un conseiller vous répondra sous 24h.',
-        sent: 'Merci ! Je n’arrive plus à me connecter à mon compte. Comment réinitialiser mon mot de passe ?',
-        time: '19:03',
-    }) %}
+    {# Ouverture directe de l'onglet « Service client » (bouton « Contacter le service client » de l'aide) #}
+    {% set support_tab = app.request.query.get('tab') == 'support' %}
 
     <main id="dashboard" class="dashboard">
         <div class="container-fluid dashboard-container">
@@ -69,7 +51,7 @@
                             {# Onglets #}
                             <ul class="messagerie-annonces__tabs nav nav-underline border-bottom" role="tablist">
                                 <li class="nav-item" role="presentation">
-                                    <button type="button" id="messagerie-tab-annonce" class="messagerie-annonces__tab nav-link active position-relative p-accent fw-bold pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-annonce" role="tab" aria-controls="messagerie-pane-annonce" aria-selected="true">
+                                    <button type="button" id="messagerie-tab-annonce" class="messagerie-annonces__tab nav-link {{ support_tab ? '' : 'active' }} position-relative p-accent fw-bold pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-annonce" role="tab" aria-controls="messagerie-pane-annonce" aria-selected="{{ support_tab ? 'false' : 'true' }}">
                                         <span class="messagerie-annonces__tab-dot messagerie-annonces__tab-dot--annonce position-absolute rounded-circle bg-primary" aria-hidden="true"></span>
                                         {{ 'messaging.tab.listing'|trans }}
                                     </button>
@@ -81,14 +63,14 @@
                                     </button>
                                 </li>
                                 <li class="nav-item" role="presentation">
-                                    <button type="button" id="messagerie-tab-service-client" class="messagerie-annonces__tab nav-link p-accent fw-bold pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-service-client" role="tab" aria-controls="messagerie-pane-service-client" aria-selected="false">{{ 'messaging.tab.customer_service'|trans }}</button>
+                                    <button type="button" id="messagerie-tab-service-client" class="messagerie-annonces__tab nav-link {{ support_tab ? 'active' }} p-accent fw-bold pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-service-client" role="tab" aria-controls="messagerie-pane-service-client" aria-selected="{{ support_tab ? 'true' : 'false' }}">{{ 'messaging.tab.customer_service'|trans }}</button>
                                 </li>
                             </ul>
 
                             <div class="tab-content">
 
                                 {# Onglet Annonce — Figma 6973:15993 et 6973:16301 — messagerie en direct (Live Component) #}
-                                <div id="messagerie-pane-annonce" class="tab-pane active" role="tabpanel" aria-labelledby="messagerie-tab-annonce" tabindex="0">
+                                <div id="messagerie-pane-annonce" class="tab-pane {{ support_tab ? '' : 'active' }}" role="tabpanel" aria-labelledby="messagerie-tab-annonce" tabindex="0">
                                     {{ component('Messagerie:AgenceInbox') }}
                                 </div>
 
@@ -97,9 +79,9 @@
                                     {{ component('Messagerie:AgenceContacts') }}
                                 </div>
 
-                                {# Onglet Service client — Figma 6987:17827 #}
-                                <div id="messagerie-pane-service-client" class="tab-pane" role="tabpanel" aria-labelledby="messagerie-tab-service-client" tabindex="0">
-                                    {{ include('dashboard/agence_immobiliere/_partials/messagerie/_conversations.html.twig', {conversations: conversations_service_client, thread: thread_service_client}) }}
+                                {# Onglet Service client — Figma 6987:17827 — tickets avec l'administration (Live Component) #}
+                                <div id="messagerie-pane-service-client" class="tab-pane {{ support_tab ? 'active' }}" role="tabpanel" aria-labelledby="messagerie-tab-service-client" tabindex="0">
+                                    {{ component('Messagerie:AgenceSupport', {newTicket: support_tab and app.request.query.getBoolean('new')}) }}
                                 </div>
 
                             </div>

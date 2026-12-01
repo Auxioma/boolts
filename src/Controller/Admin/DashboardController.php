@@ -70,6 +70,9 @@ class DashboardController extends AbstractDashboardController
             ->setAction(Action::INDEX)
             ->setQueryParameter('role', 'ROLE_AGENCE');
 
+        yield MenuItem::linkTo(SupportTicketCrudController::class, 'Service client', 'fas fa-headset')
+            ->setAction(Action::INDEX);
+
         yield MenuItem::section('Documents', 'fas fa-file-lines');
 
         yield MenuItem::linkTo(RequiredDocumentCrudController::class, 'Types de documents', 'fas fa-list-check')

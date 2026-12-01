@@ -191,19 +191,6 @@
 
 
 
-                                            {# Connecté : "Envoyer un message" ; non connecté : "Contacter par email" (plus bas) #}
-                                            {% if app.user %}
-<a href="{{ path('app_public_detail_bien_messagerie', {slug: property.slug}) }}" class="agence-btn agence-btn-whatsapp p-accent" data-turbo="false">
-{{ 'detail_bien.contact.message'|trans }}
-</a>
-                                            {% endif %}
-
-
-
-
-
-
-
                                             {% if property.user.numeroContact is not empty %}
                                                 <a href="tel:{{ property.user.numeroContact }}" class="agence-btn agence-btn-primary p-accent">
                                                     <i class="icon-phone"></i>
@@ -211,7 +198,17 @@
                                                 </a>
                                             {% endif %}
 
-                                            {% if not app.user %}
+                                            {# Connecté : "Envoyer un message" ; non connecté : "Contacter par email" — même bouton, même place #}
+                                            {% if app.user %}
+                                            <a
+                                                href="{{ path('app_public_detail_bien_messagerie', {slug: property.slug}) }}"
+                                                class="bt-btn bt-btn--outline-primary w-100 p-accent"
+                                                data-turbo="false"
+                                            >
+                                                <i class="icon-message-square-more"></i>
+                                                {{ 'detail_bien.contact.message'|trans }}
+                                            </a>
+                                            {% else %}
                                             <button
                                                 type="button"
                                                 class="bt-btn bt-btn--outline-primary w-100 p-accent"
