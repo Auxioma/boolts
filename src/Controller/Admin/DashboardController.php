@@ -116,6 +116,9 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(TranslationCrudController::class, 'Traductions', 'fas fa-language')
             ->setAction(Action::INDEX);
 
+        yield MenuItem::linkTo(FaqCrudController::class, 'FAQ', 'fas fa-circle-question')
+            ->setAction(Action::INDEX);
+
         yield MenuItem::section('Système', 'fas fa-gears');
 
         yield MenuItem::linkTo(

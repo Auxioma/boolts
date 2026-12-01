@@ -8,11 +8,12 @@
 {% set agency_restricted_dashboard_enabled = is_granted(constant('App\\Security\\Voter\\AgencyDocumentVoter::ACCESS_RESTRICTED_DASHBOARD')) %}
 
 <!-- Sidebar 1 -->
-<aside class="col-3 col-lg-2 pt-48 pb-32 px-12 aside-dashboard-navbar d-none d-md-block">
+<aside class="col-3 col-lg-2 pt-48 pb-32 px-12 aside-dashboard-navbar d-none d-md-block" data-controller="sidebar-tooltip">
     <div class="h-100">
 
         <div class="px-10 py-10 color-active">
-            <a href="{{ path('agence_immobiliere_dashboard') }}"
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.dashboard'|trans }}"
+               href="{{ path('agence_immobiliere_dashboard') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_dashboard' ? 'active' : '' }}">
                 <span>
                     <i class="icon-layout-dashboard mr-10"></i>
@@ -26,7 +27,8 @@
         </div>
 
         <div class="px-10 py-10 mt-22 color-active">
-            <a href="{{ path('agence_immobiliere_mes_biens_list') }}"
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.listings'|trans }}"
+               href="{{ path('agence_immobiliere_mes_biens_list') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) starts with 'agence_immobiliere_mes_biens' ? 'active' : '' }}">
                 <span>
                     <i class="icon-building-2 mr-10"></i>
@@ -39,7 +41,8 @@
            de l'agence ne sont pas encore déposés ou validés : c'est là que
            l'agence lit l'issue de la revue de ses documents. #}
         <div class="px-10 py-10 mt-8 color-active">
-            <a href="{{ path('agence_immobiliere_notifications') }}"
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.notifications'|trans }}"
+               href="{{ path('agence_immobiliere_notifications') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_notifications' ? 'active' : '' }}">
                 <span>
                     <i class="icon-bell mr-10"></i>
@@ -49,7 +52,8 @@
         </div>
 
         <div class="px-10 py-10 mt-8 color-active">
-            <a {% if agency_restricted_dashboard_enabled %}href="{{ path('agence_immobiliere_messagerie') }}"{% else %}aria-disabled="true" tabindex="-1"{% endif %}
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.messaging'|trans }}"
+               {% if agency_restricted_dashboard_enabled %}href="{{ path('agence_immobiliere_messagerie') }}"{% else %}aria-disabled="true" tabindex="-1"{% endif %}
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_messagerie' ? 'active' : '' }} {{ agency_restricted_dashboard_enabled ? '' : 'menu-dashboard-title--disabled' }}">
                 <span>
                     <i class="icon-message-circle-more mr-10"></i>
@@ -63,7 +67,8 @@
         </div>
 
         <div class="px-10 py-10 mt-22 color-active">
-            <a {% if agency_restricted_dashboard_enabled %}href="{{ path('agence_immobiliere_options') }}"{% else %}aria-disabled="true" tabindex="-1"{% endif %}
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.options'|trans }}"
+               {% if agency_restricted_dashboard_enabled %}href="{{ path('agence_immobiliere_options') }}"{% else %}aria-disabled="true" tabindex="-1"{% endif %}
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_options' ? 'active' : '' }} {{ agency_restricted_dashboard_enabled ? '' : 'menu-dashboard-title--disabled' }}">
                 <span>
                     <i class="icon-credit-card mr-10"></i>
@@ -73,7 +78,8 @@
         </div>
 
         <div class="px-10 py-10 mt-8 color-active">
-            <a {% if agency_restricted_dashboard_enabled %}href="{{ path('agence_immobiliere_mes_factures') }}"{% else %}aria-disabled="true" tabindex="-1"{% endif %}
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.invoices'|trans }}"
+               {% if agency_restricted_dashboard_enabled %}href="{{ path('agence_immobiliere_mes_factures') }}"{% else %}aria-disabled="true" tabindex="-1"{% endif %}
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_mes_factures' ? 'active' : '' }} {{ agency_restricted_dashboard_enabled ? '' : 'menu-dashboard-title--disabled' }}">
                 <span>
                     <i class="icon-receipt mr-10"></i>
@@ -83,7 +89,8 @@
         </div>
 
         <div class="px-10 py-10 mt-8 color-active">
-            <a href="{{ path('agence_immobiliere_parametres') }}"
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.settings'|trans }}"
+               href="{{ path('agence_immobiliere_parametres') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_parametres' ? 'active' : '' }}">
                 <span>
                     <i class="icon-settings mr-10"></i>
@@ -97,7 +104,8 @@
         </div>
 
         <div class="px-10 py-10 mt-22 color-active">
-            <a href="{{ path('agence_immobiliere_aide') }}"
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.help'|trans }}"
+               href="{{ path('agence_immobiliere_aide') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_aide' ? 'active' : '' }}">
                 <span>
                     <i class="icon-circle-help mr-10"></i>
@@ -107,7 +115,8 @@
         </div>
 
         <div class="mt-8 px-10 py-10 mt-8 deconnection">
-            <a href="{{ path('app_logout') }}" class="menu-dashboard-title p-accent ">
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.logout'|trans }}"
+               href="{{ path('app_logout') }}" class="menu-dashboard-title p-accent ">
                 <span>
                     <i class="icon-log-out mr-10"></i>
                     {{ 'agency_dashboard.sidebar.logout'|trans }}

@@ -92,7 +92,6 @@ final class DetailAgenceController extends AbstractController
         $allowedSorts = [
             'p.createdAt',
             'p.views',
-            'favorisCount',
         ];
 
         if (!\in_array($sort, $allowedSorts, true)) {
