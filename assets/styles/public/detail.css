@@ -1934,3 +1934,110 @@ body.bt-modal-open {
         overflow: visible;
     }
 }
+/* Barre de contact mobile (< 768px) — Figma « Call info mobile » 7345:9642 */
+.bt-call-mobile {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1030;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border: 2px solid #ebecec;
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 4px 32px rgba(0, 0, 0, .35);
+}
+
+.bt-call-mobile__handle {
+    display: block;
+    width: 100px;
+    height: 5px;
+    border-radius: 5px;
+    background: #ebecec;
+}
+
+.bt-call-mobile__price {
+    width: 100%;
+}
+
+.bt-call-mobile__price > div {
+    margin: 0 !important;
+}
+
+.bt-call-mobile__row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.bt-call-mobile__agency {
+    display: flex;
+    flex: 1 0 0;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: #0b0f14;
+    text-decoration: none;
+}
+
+.bt-call-mobile__avatar {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.bt-call-mobile__avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bt-call-mobile__label {
+    display: flex;
+    flex: 1 0 0;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+/* Nom de l'agence : 2 lignes maximum (Figma), coupé par des points de suspension */
+.bt-call-mobile__name {
+    display: -webkit-box;
+    min-width: 0;
+    overflow: hidden;
+    color: #0b0f14;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.bt-call-mobile__agency .icon-chevron-right::before {
+    font-size: 24px;
+    color: #0b0f14;
+}
+
+.bt-call-mobile__cta {
+    flex: 1 0 0;
+    min-width: 0;
+    text-decoration: none;
+}
+
+@media (max-width: 767.98px) {
+    /* Le contenu (pied de page) ne passe pas sous la barre */
+    body:has(.bt-call-mobile) {
+        padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #bt-contact-card {
+        scroll-margin-top: 90px;
+    }
+}

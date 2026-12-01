@@ -128,7 +128,7 @@
 
                             <div class="col-lg-5 bt-contact-sticky-wrapper">
                                 <aside class="bt-contact-sticky">
-                                    <div class="bt-contact-card" data-controller="agence-contact-form">
+                                    <div class="bt-contact-card" id="bt-contact-card" data-controller="agence-contact-form">
 
                                         <div class="d-flex align-items-start gap-4 mb-3">
                                             <div class="bt-contact-card__avatar">
@@ -232,6 +232,8 @@
         </div>
         </section>
         </main>
+
+        {{ include('public/detail_bien/_partials/composant/call_info_mobile.html.twig') }}
 
 
 

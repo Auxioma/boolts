@@ -1,0 +1,30 @@
+{#
+ Template: templates/public/detail_bien/_partials/composant/call_info_mobile.html.twig
+ Role: Barre de contact fixée en bas d'écran sur mobile (< 768px) — Figma « Call info mobile » 7345:9642.
+ Context: property, propertyAmounts, devise (comme la carte de contact de la page annonce).
+ Maintenance: « Contacter » fait défiler jusqu'à la carte de contact complète (#bt-contact-card).
+#}
+
+<div class="bt-call-mobile d-md-none">
+    <span class="bt-call-mobile__handle" aria-hidden="true"></span>
+
+    <div class="bt-call-mobile__price">
+        {{ include('public/detail_bien/_partials/composant/loyer.html.twig') }}
+    </div>
+
+    <div class="bt-call-mobile__row">
+        <a href="{{ path('app_public_detail_agence', {slug: property.user.slug}) }}" class="bt-call-mobile__agency">
+            <span class="bt-call-mobile__avatar">
+                {{ include('public/detail_bien/_partials/composant/image_entreprise.html.twig') }}
+            </span>
+            <span class="bt-call-mobile__label">
+                <span class="bt-call-mobile__name p-accent">{{ property.user.entreprise }}</span>
+                <i class="icon-chevron-right" aria-hidden="true"></i>
+            </span>
+        </a>
+
+        <a href="#bt-contact-card" class="btn-full-blue bt-call-mobile__cta p-accent">
+            {{ 'detail_bien.contact.mobile_cta'|trans }}
+        </a>
+    </div>
+</div>
