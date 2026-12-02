@@ -1562,24 +1562,70 @@ width: 100%;
     height: 8px;
 }
 
+/* Barre de recherche de la messagerie : même design que celle de la homepage
+   (.home-bt-search-bar__field dans public/home.css). */
 .messagerie-annonces__search {
-    height: 48px;
+    height: 60px;
+
+    border: 2px solid #ebecec !important;
+
+    border-radius: var(--radius-full) !important;
+
+    background: #fff;
+}
+
+.messagerie-annonces__search:focus-within {
+    border-color: var(--color-primary) !important;
 }
 
 .messagerie-annonces__search-input {
     min-width: 0;
 }
 
+.messagerie-annonces__search .messagerie-annonces__search-input {
+    height: 100%;
+
+    color: #0b0f14;
+
+    outline: none;
+}
+
 .messagerie-annonces__search-input::placeholder {
     color: #858789;
 }
 
+.messagerie-annonces__search .messagerie-annonces__search-input::placeholder {
+    font-weight: 600;
+}
+
 .messagerie-annonces__search-button {
-    width: 32px;
+    width: 44px;
 
-    height: 32px;
+    height: 44px;
 
-    font-size: 16px;
+    background: #5d00ff !important;
+
+    transition: background-color .15s ease;
+}
+
+.messagerie-annonces__search:hover .messagerie-annonces__search-button {
+    background: #3f02aa !important;
+}
+
+.messagerie-annonces__search-button svg {
+    width: 24px;
+
+    height: 24px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
 }
 
 .messagerie-annonces__filter {
