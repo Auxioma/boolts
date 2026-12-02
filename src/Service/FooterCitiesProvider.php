@@ -12,12 +12,13 @@
 
 namespace App\Service;
 
+use App\Service\Intl\UrlCountryResolver;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
- * Les 18 plus grandes villes du pays du visiteur (pays déduit de l'adresse IP),
- * dans la langue de la page.
+ * Les 18 plus grandes villes du pays du site (pays de l'URL, ex. /it-it/ → Italie ;
+ * à défaut, pays du visiteur), dans la langue de la page.
  *
  * Aucun appel extérieur à l'affichage : les villes sont lues dans config/footer_cities.json,
  * généré par la commande app:footer-cities:generate (OpenStreetMap).
@@ -49,6 +50,7 @@ final class FooterCitiesProvider
     public function __construct(
         private readonly RequestStack $requestStack,
         private readonly GeoIpLocationService $geoIpLocationService,
+        private readonly UrlCountryResolver $urlCountryResolver,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
     ) {
@@ -60,8 +62,9 @@ final class FooterCitiesProvider
     public function getCities(): array
     {
         $data = $this->data ??= $this->readFile();
+        // Pays du site (URL /{pays}-{langue}/, sinon pays du visiteur).
         // Pays sans ville connue (ex. Vatican) ou absent du fichier → France.
-        $cities = ($data[$this->getCountryCode()] ?? []) ?: ($data[self::DEFAULT_COUNTRY] ?? []);
+        $cities = ($data[$this->urlCountryResolver->currentIso()] ?? []) ?: ($data[self::DEFAULT_COUNTRY] ?? []);
 
         if ([] === $cities) {
             return self::FALLBACK_CITIES;
