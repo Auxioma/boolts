@@ -7,7 +7,7 @@
 
 
 <!-- Sidebar 1 -->
-<aside class="col-3 col-lg-2 pt-48 pb-32 px-12 aside-dashboard-navbar d-none d-md-block">
+<aside class="col-3 col-lg-2 pt-48 pb-32 px-12 aside-dashboard-navbar d-none d-md-block" data-controller="sidebar-tooltip">
     <div class="h-100">
 
         <div class="mt-16"> 
@@ -15,7 +15,8 @@
         </div>
 
         <div class="px-10 py-10 mt-22 color-active">
-            <a href="{{ path('app_dashboard_visiteur_favoris_bien') }}"
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'navbar.mobile.favorites'|trans }}"
+               href="{{ path('app_dashboard_visiteur_favoris_bien') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) starts with 'app_dashboard_visiteur_favoris_bien' ? 'active' : '' }}">
                 <span>
                     <i class="icon-building-2 mr-10"></i>
@@ -25,7 +26,8 @@
         </div>
 
         <div class="px-10 py-10 mt-8 color-active">
-            <a href="{{ path('app_dashboard_visiteur_notifications') }}"
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.notifications'|trans }}"
+               href="{{ path('app_dashboard_visiteur_notifications') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_notifications' ? 'active' : '' }}">
                 <span>
                     <i class="icon-bell mr-10"></i>
@@ -35,7 +37,8 @@
         </div>
 
         <div class="px-10 py-10 mt-8 color-active">
-            <a href="{{ path('app_dashboard_visiteur_messagerie') }}"
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.messaging'|trans }}"
+               href="{{ path('app_dashboard_visiteur_messagerie') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_messagerie' ? 'active' : '' }}">
                 <span>
                     <i class="icon-message-circle-more mr-10"></i>
@@ -49,7 +52,8 @@
         </div>
 
         <div class="px-10 py-10 mt-22 color-active">
-            <a href="{{ path('app_dashboard_visiteur_parametres') }}"
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.settings'|trans }}"
+               href="{{ path('app_dashboard_visiteur_parametres') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'app_dashboard_visiteur_parametres' ? 'active' : '' }}">
                 <span>
                     <i class="icon-settings mr-10"></i>
@@ -63,7 +67,8 @@
         </div>
 
         <div class="px-10 py-10 mt-22 color-active">
-            <a href="{{ path('app_dashboard_visiteur_aides') }}"  
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.help'|trans }}"
+               href="{{ path('app_dashboard_visiteur_aides') }}"  
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_aide' ? 'active' : '' }}">
                 <span>
                     <i class="icon-circle-help mr-10"></i>
@@ -73,7 +78,8 @@
         </div>
 
         <div class="mt-8 px-10 py-10 mt-8 deconnection">
-            <a href="{{ path('app_logout') }}" class="menu-dashboard-title p-accent ">
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.logout'|trans }}"
+               href="{{ path('app_logout') }}" class="menu-dashboard-title p-accent ">
                 <span>
                     <i class="icon-log-out mr-10"></i>
                     {{ 'agency_dashboard.sidebar.logout'|trans }}

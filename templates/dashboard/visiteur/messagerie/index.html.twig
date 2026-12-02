@@ -27,11 +27,15 @@
 
                             <h2 class="mb-0">{{ 'navbar.mobile.messaging'|trans }}</h2>
 
-                            {# Onglets (« Agences » ouvert d'office pour un contact direct, ex. depuis la page agence) #}
-                            {% set is_agences = (active_tab|default('annonce')) == 'agences' %}
+                            {# Onglets (« Agences » ouvert d'office pour un contact direct, ex. depuis la page agence ;
+                               « Service client » depuis le bouton « Contacter le service client » de l'aide) #}
+                            {% set active_tab = active_tab|default('annonce') %}
+                            {% set is_agences = active_tab == 'agences' %}
+                            {% set is_support = active_tab == 'support' %}
+                            {% set is_annonce = not is_agences and not is_support %}
                             <ul class="messagerie-annonces__tabs nav nav-underline border-bottom" role="tablist">
                                 <li class="nav-item" role="presentation">
-                                    <button type="button" id="messagerie-tab-annonce" class="messagerie-annonces__tab nav-link{{ is_agences ? '' : ' active' }} position-relative p-accent fw-bold pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-annonce" role="tab" aria-controls="messagerie-pane-annonce" aria-selected="{{ is_agences ? 'false' : 'true' }}">
+                                    <button type="button" id="messagerie-tab-annonce" class="messagerie-annonces__tab nav-link{{ is_annonce ? ' active' }} position-relative p-accent fw-bold pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-annonce" role="tab" aria-controls="messagerie-pane-annonce" aria-selected="{{ is_annonce ? 'true' : 'false' }}">
                                         <span class="messagerie-annonces__tab-dot messagerie-annonces__tab-dot--annonce position-absolute rounded-circle bg-primary" aria-hidden="true"></span>
                                         {{ 'messaging.tab.listing'|trans }}
                                     </button>
@@ -42,18 +46,26 @@
                                         {{ 'messaging.tab.agencies'|trans }}
                                     </button>
                                 </li>
+                                <li class="nav-item" role="presentation">
+                                    <button type="button" id="messagerie-tab-service-client" class="messagerie-annonces__tab nav-link{{ is_support ? ' active' }} p-accent fw-bold pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-service-client" role="tab" aria-controls="messagerie-pane-service-client" aria-selected="{{ is_support ? 'true' : 'false' }}">{{ 'messaging.tab.customer_service'|trans }}</button>
+                                </li>
                             </ul>
 
                             <div class="tab-content">
 
                                 {# Onglet Annonce — messagerie en direct (Live Component) #}
-                                <div id="messagerie-pane-annonce" class="tab-pane{{ is_agences ? '' : ' active' }}" role="tabpanel" aria-labelledby="messagerie-tab-annonce" tabindex="0">
+                                <div id="messagerie-pane-annonce" class="tab-pane{{ is_annonce ? ' active' }}" role="tabpanel" aria-labelledby="messagerie-tab-annonce" tabindex="0">
                                     {{ component('Messagerie:VisiteurInbox') }}
                                 </div>
 
                                 {# Onglet Agences — contact direct avec les agences (Live Component) #}
                                 <div id="messagerie-pane-agences" class="tab-pane{{ is_agences ? ' active' }}" role="tabpanel" aria-labelledby="messagerie-tab-agences" tabindex="0">
                                     {{ component('Messagerie:VisiteurAgences') }}
+                                </div>
+
+                                {# Onglet Service client — tickets avec l'administration (Live Component) #}
+                                <div id="messagerie-pane-service-client" class="tab-pane{{ is_support ? ' active' }}" role="tabpanel" aria-labelledby="messagerie-tab-service-client" tabindex="0">
+                                    {{ component('Messagerie:Support', {newTicket: is_support and app.request.query.getBoolean('new')}) }}
                                 </div>
                             </div>
                         </section>

@@ -21,9 +21,13 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * Ticket « Service client » : discussion entre une agence et l'administration
- * (back-office EasyAdmin). L'administrateur peut fermer le ticket : l'agence
- * ne peut alors plus y répondre et ouvre une nouvelle discussion si besoin.
+ * Ticket « Service client » : discussion entre une agence ou un particulier et
+ * l'administration (back-office EasyAdmin). L'administrateur peut fermer le
+ * ticket : le demandeur ne peut alors plus y répondre et ouvre une nouvelle
+ * discussion si besoin.
+ *
+ * `agence` désigne le demandeur (agence ou particulier) ; le nom de la colonne
+ * est conservé pour ne pas migrer les données existantes.
  */
 #[ORM\Entity(repositoryClass: SupportTicketRepository::class)]
 #[ORM\Table(name: 'support_ticket')]

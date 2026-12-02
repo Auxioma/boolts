@@ -36,7 +36,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Back-office : tickets « Service client » ouverts par les agences.
+ * Back-office : tickets « Service client » ouverts par les agences et les particuliers.
  *
  * L'administrateur lit la discussion, répond, et peut fermer (ou rouvrir) le ticket.
  *
@@ -66,7 +66,7 @@ class SupportTicketCrudController extends AbstractCrudController
             ->setEntityLabelInPlural('Tickets service client')
             ->setPageTitle(Crud::PAGE_INDEX, 'Service client')
             ->setDefaultSort(['lastMessageAt' => 'DESC', 'id' => 'DESC'])
-            ->setSearchFields(['id', 'lastMessagePreview', 'agence.entreprise', 'agence.email']);
+            ->setSearchFields(['id', 'lastMessagePreview', 'agence.entreprise', 'agence.nom', 'agence.prenom', 'agence.email']);
     }
 
     public function configureActions(Actions $actions): Actions
@@ -88,8 +88,12 @@ class SupportTicketCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         yield IdField::new('id', 'N°');
-        yield AssociationField::new('agence', 'Agence')
+        yield AssociationField::new('agence', 'Demandeur')
             ->formatValue(static fn ($value, SupportTicket $ticket): string => self::agencyLabel($ticket->getAgence()));
+        yield TextField::new('requesterType', 'Type')
+            ->setVirtual(true)
+            ->setSortable(false)
+            ->formatValue(static fn ($value, SupportTicket $ticket): string => self::requesterType($ticket->getAgence()));
         yield ChoiceField::new('status', 'Statut')
             ->setChoices(self::STATUS_CHOICES)
             ->renderAsBadges([
@@ -185,16 +189,30 @@ class SupportTicketCrudController extends AbstractCrudController
         $this->addFlash('success', 'Le ticket a été rouvert.');
     }
 
+    /**
+     * Libellé du demandeur : entreprise (agence) ou prénom nom (particulier), suivi de l'e-mail.
+     */
     private static function agencyLabel(?User $agence): string
     {
         if (null === $agence) {
             return '—';
         }
 
-        $entreprise = trim((string) $agence->getEntreprise());
+        $name = in_array('ROLE_AGENCE', $agence->getRoles(), true)
+            ? trim((string) $agence->getEntreprise())
+            : trim($agence->getPrenom().' '.$agence->getNom());
 
-        return '' === $entreprise
+        return '' === $name
             ? (string) $agence->getEmail()
-            : $entreprise.' ('.$agence->getEmail().')';
+            : $name.' ('.$agence->getEmail().')';
+    }
+
+    private static function requesterType(?User $user): string
+    {
+        if (null === $user) {
+            return '—';
+        }
+
+        return in_array('ROLE_AGENCE', $user->getRoles(), true) ? 'Agence' : 'Particulier';
     }
 }

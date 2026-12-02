@@ -27,7 +27,7 @@ use Symfony\UX\LiveComponent\DefaultActionTrait;
 use Symfony\UX\TwigComponent\Attribute\PostMount;
 
 /**
- * Fil d'un ticket « Service client », côté agence (rafraîchi par polling).
+ * Fil d'un ticket « Service client », côté agence ou particulier (rafraîchi par polling).
  * Les réponses de l'administration sont marquées comme lues à l'ouverture
  * puis à chaque rafraîchissement. Un ticket fermé n'accepte plus de message.
  */

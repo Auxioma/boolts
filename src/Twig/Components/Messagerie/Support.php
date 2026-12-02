@@ -27,11 +27,12 @@ use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
 /**
- * Messagerie agence, onglet « Service client » : tickets de l'agence avec
- * l'administration + fil sélectionné, ou rédaction d'une nouvelle discussion.
+ * Messagerie agence ou particulier, onglet « Service client » : tickets de
+ * l'utilisateur avec l'administration + fil sélectionné, ou rédaction d'une
+ * nouvelle discussion.
  */
-#[AsLiveComponent('Messagerie:AgenceSupport')]
-final class AgenceSupport
+#[AsLiveComponent('Messagerie:Support')]
+final class Support
 {
     use DefaultActionTrait;
 
@@ -87,7 +88,7 @@ final class AgenceSupport
     #[LiveAction]
     public function create(): void
     {
-        [$ticket, $this->errors] = $this->supportTicketManager->open($this->getAgence(), $this->content);
+        [$ticket, $this->errors] = $this->supportTicketManager->open($this->getOwner(), $this->content);
 
         if (null === $ticket) {
             return;
@@ -105,7 +106,7 @@ final class AgenceSupport
      */
     public function getTickets(): array
     {
-        return $this->tickets ??= $this->ticketRepository->findForAgence($this->getAgence());
+        return $this->tickets ??= $this->ticketRepository->findForAgence($this->getOwner());
     }
 
     /**
@@ -137,14 +138,20 @@ final class AgenceSupport
         return $tickets[0] ?? null;
     }
 
-    private function getAgence(): User
+    /**
+     * Auteur des tickets : particulier connecté, ou agence dont les documents sont validés.
+     */
+    private function getOwner(): User
     {
         $user = $this->security->getUser();
 
+        if (!$user instanceof User) {
+            throw new AccessDeniedException();
+        }
+
         if (
-            !$user instanceof User
-            || !$this->security->isGranted('ROLE_AGENCE')
-            || !$this->security->isGranted(AgencyDocumentVoter::ACCESS_RESTRICTED_DASHBOARD)
+            $this->security->isGranted('ROLE_AGENCE')
+            && !$this->security->isGranted(AgencyDocumentVoter::ACCESS_RESTRICTED_DASHBOARD)
         ) {
             throw new AccessDeniedException();
         }

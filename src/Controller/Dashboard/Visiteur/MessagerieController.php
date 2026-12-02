@@ -32,8 +32,15 @@ final class MessagerieController extends AbstractController
         }
 
         /*
+         * ?tab=support (bouton « Contacter le service client » de l'aide) : onglet « Service client ».
          * ?conversation=ID d'un contact direct (sans annonce) : on ouvre l'onglet « Agences ».
          */
+        if ('support' === $request->query->get('tab')) {
+            return $this->render('dashboard/visiteur/messagerie/index.html.twig', [
+                'active_tab' => 'support',
+            ]);
+        }
+
         $conversation = $conversationRepository->find($request->query->getInt('conversation'));
         $openAgences = null !== $conversation
             && $conversation->isDirect()

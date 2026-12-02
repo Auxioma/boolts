@@ -27,7 +27,7 @@
 
                                 <div class="row g-4 g-xl-5">
                                     {# FAQ — Figma 7030:13781 #}
-                                    <div class="col-12 col-lg-7 col-xl-8">
+                                    <div class="col-12 col-lg-6 col-xl-7">
                                         <div class="aide-faq__header">
                                             <h3 class="mb-0">{{ 'agency_help.faq.title'|trans }}</h3>
                                             <p class="aide-text-muted mb-0">{{ 'visitor_help.faq.subtitle'|trans }}</p>
@@ -59,7 +59,7 @@
                                     </div>
 
                                     {# Service client — Figma 7030:13814 #}
-                                    <div class="col-12 col-lg-5 col-xl-4">
+                                    <div class="col-12 col-lg-6 col-xl-5">
                                         <aside class="aide-support">
                                             <div class="aide-support__header">
                                                 <h3 class="mb-0">{{ 'agency_help.support.title'|trans }}</h3>
@@ -77,7 +77,7 @@
                                                 </li>
                                             </ul>
 
-                                            <a href="{{ path('app_dashboard_visiteur_messagerie') }}" class="btn-full-blue w-100">
+                                            <a href="{{ path('app_dashboard_visiteur_messagerie', {tab: 'support', new: 1}) }}" class="btn-full-blue w-100">
                                                 <i class="icon-message-square-more mr-6" aria-hidden="true"></i>
                                                 {{ 'agency_help.support.contact'|trans }}
                                             </a>

@@ -81,7 +81,7 @@
 
                                 {# Onglet Service client — Figma 6987:17827 — tickets avec l'administration (Live Component) #}
                                 <div id="messagerie-pane-service-client" class="tab-pane {{ support_tab ? 'active' }}" role="tabpanel" aria-labelledby="messagerie-tab-service-client" tabindex="0">
-                                    {{ component('Messagerie:AgenceSupport', {newTicket: support_tab and app.request.query.getBoolean('new')}) }}
+                                    {{ component('Messagerie:Support', {newTicket: support_tab and app.request.query.getBoolean('new')}) }}
                                 </div>
 
                             </div>

@@ -62,14 +62,14 @@
 
             {% if ticket.closed %}
                 <div class="alert alert-secondary mb-0">
-                    Ticket fermé{% if ticket.closedAt %} le {{ ticket.closedAt|date('d/m/Y à H:i') }}{% endif %}. L’agence ne peut plus y répondre. Rouvrez-le pour reprendre la discussion.
+                    Ticket fermé{% if ticket.closedAt %} le {{ ticket.closedAt|date('d/m/Y à H:i') }}{% endif %}. Le demandeur ne peut plus y répondre. Rouvrez-le pour reprendre la discussion.
                 </div>
             {% else %}
                 <form method="post" action="{{ conversation_url }}" class="card">
                     <div class="card-body">
                         <input type="hidden" name="_token" value="{{ csrf_token('support_ticket_' ~ ticket.id) }}">
                         <input type="hidden" name="operation" value="reply">
-                        <label for="support-reply" class="form-label fw-bold">Répondre à l’agence</label>
+                        <label for="support-reply" class="form-label fw-bold">Répondre au demandeur</label>
                         <textarea id="support-reply" name="content" class="form-control mb-3" rows="4" required maxlength="{{ constant('App\\Service\\Messagerie\\MessagerieManager::MAX_CONTENT_LENGTH') }}"></textarea>
                         <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> Envoyer</button>
                     </div>
