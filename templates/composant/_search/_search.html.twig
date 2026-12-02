@@ -270,16 +270,19 @@
                                     </div>
                                 </div>
 
-                                {# Bouton qui ouvre/ferme les types supplémentaires #}
+                                {# Bouton qui ouvre/ferme les types supplémentaires :
+                                   « Voir plus » quand replié, « Voir moins » quand ouvert
+                                   (Bootstrap pose la classe .collapsed sur le bouton quand la zone est repliée) #}
                                 <button
                                     type="button"
-                                    class="boolts-filter-more p-accent"
+                                    class="boolts-filter-more p-accent collapsed"
                                     data-bs-toggle="collapse"
                                     data-bs-target="#propertyTypeMore"
                                     aria-expanded="false"
                                     aria-controls="propertyTypeMore"
                                 >
-                                    {{ 'search.filters.see_more'|trans }}
+                                    <span class="boolts-filter-more__more">{{ 'search.filters.see_more'|trans }}</span>
+                                    <span class="boolts-filter-more__less">{{ 'search.filters.see_less'|trans }}</span>
                                 </button>
                             {% endif %}
 

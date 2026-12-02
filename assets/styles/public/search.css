@@ -542,6 +542,16 @@ width: 44px;
     background: transparent;
 }
 
+/* « Voir plus » quand la liste est repliée (.collapsed), « Voir moins » quand elle est ouverte */
+.boolts-filter-more .boolts-filter-more__more,
+.boolts-filter-more.collapsed .boolts-filter-more__less {
+    display: none;
+}
+
+.boolts-filter-more.collapsed .boolts-filter-more__more {
+    display: inline;
+}
+
 .boolts-filter-block,
 .boolts-filter-accordion .accordion-item {
     border: 0;
