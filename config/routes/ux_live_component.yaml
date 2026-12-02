@@ -1,5 +1,9 @@
 live_component:
     resource: '@LiveComponentBundle/config/routes.php'
-    prefix: '/_components'
-    # adjust prefix to add localization to your components
-    #prefix: '/{_locale}/_components'
+    # Même préfixe que les URLs publiques (/{pays}-{langue}/, cf. App\Routing\PublicRoute) :
+    # les re-rendus Ajax des Live Components (messagerie) gardent la langue de la page.
+    # _country et _locale sont repris du contexte du routeur, rien à passer côté Twig.
+    prefix: '/{_country}-{_locale}/_components'
+    requirements:
+        _country: '[a-z]{2}'
+        _locale: 'fr|en|es|de|pt|it|nl|hu'
