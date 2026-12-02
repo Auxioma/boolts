@@ -319,7 +319,7 @@ export default class extends Controller {
 
     buildLocation(feature) {
         const context = feature.context || [];
-        const featureType = feature.place_type?.[0] || '';
+        const featureType = this.resolveFeatureType(feature.place_type || []);
         const coordinates = feature.center || [];
         const featureText = feature.text || '';
         const fullAddress = feature.place_name || featureText;
@@ -396,6 +396,29 @@ export default class extends Controller {
             longitude: coordinates[0] || '',
             fullAddress: fullAddress,
         };
+    }
+
+    /*
+     * Mapbox peut fusionner plusieurs types sur un même résultat :
+     *   Paris, Berlin        => ['region', 'place']           (ville-région)
+     *   Monaco, Singapour    => ['country', 'place']          (ville-État)
+     *   Vatican              => ['country', 'region', 'place']
+     *
+     * 1. pays d'abord : les villes-États restent des pays (leur contexte est vide,
+     *    le pays ne serait pas renseigné si on les traitait comme des villes) ;
+     * 2. puis ville : Paris / Berlin sont des villes, pas des régions ;
+     * 3. sinon le premier type, comme avant (locality, postcode, région seule…).
+     */
+    resolveFeatureType(placeTypes) {
+        if (placeTypes.includes('country')) {
+            return 'country';
+        }
+
+        if (placeTypes.includes('place')) {
+            return 'place';
+        }
+
+        return placeTypes[0] || '';
     }
 
     findContext(context, type) {
