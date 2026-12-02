@@ -14,6 +14,7 @@ namespace App\Repository\Support;
 
 use App\Entity\Support\SupportMessage;
 use App\Entity\Support\SupportTicket;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -91,5 +92,21 @@ class SupportMessageRepository extends ServiceEntityRepository
         }
 
         return $counts;
+    }
+
+    /**
+     * Réponses de l'administration non lues par le demandeur, tous tickets confondus.
+     */
+    public function countUnreadForRequester(User $requester): int
+    {
+        return (int) $this->createQueryBuilder('m')
+            ->select('COUNT(m.id)')
+            ->join('m.ticket', 't')
+            ->andWhere('t.agence = :requester')
+            ->andWhere('m.fromAdmin = true')
+            ->andWhere('m.readAt IS NULL')
+            ->setParameter('requester', $requester)
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 }

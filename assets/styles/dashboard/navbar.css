@@ -377,3 +377,33 @@
 .dashboard-settings-menu__item .icon-languages::before {
     font-weight: initial;
 }
+/* Pastilles de notification (Messagerie / Notifications) du dashboard pro :
+   affichées uniquement s'il existe un élément non consulté (attribut hidden sinon). */
+.dashboard-unread-icon {
+    position: relative;
+}
+
+.dashboard-unread-icon .dashboard-unread-dot {
+    position: absolute;
+
+    top: -2px;
+
+    right: -3px;
+
+    display: block !important;
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #5d00ff;
+
+    pointer-events: none;
+}
+
+.dashboard-unread-icon .dashboard-unread-dot[hidden],
+.messagerie-annonces__tab-dot[hidden] {
+    display: none !important;
+}

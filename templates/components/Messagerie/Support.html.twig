@@ -19,8 +19,8 @@
 
             <div class="messagerie-annonces__tools d-flex flex-column flex-shrink-0 pt-20 pb-12 px-3">
                 <div class="d-flex align-items-center justify-content-between text-nowrap">
-                    <span class="p-accent fw-bold text-dark">{{ 'messaging.conversations'|trans }}</span>
-                    <span class="messagerie-annonces__mini text-secondary">{{ 'messaging.total'|trans({'%count%': this.tickets|length}) }}</span>
+                    <span class="p-accent text-dark">{{ 'messaging.conversations'|trans }}</span>
+                    <span class="paragraphe text-secondary">{{ 'messaging.total'|trans({'%count%': this.tickets|length}) }}</span>
                 </div>
 
                 <button
@@ -50,25 +50,25 @@
 
                         <div class="messagerie-annonces__summary d-flex flex-column flex-grow-1">
                             <div class="d-flex align-items-center justify-content-between gap-2 text-nowrap">
-                                <span class="paragraphe {{ unread > 0 ? 'fw-bold' : 'fw-normal' }} text-dark text-truncate">{{ 'messaging.support.ticket'|trans({'%id%': ticket.id}) }}</span>
-                                <span class="messagerie-annonces__mini text-secondary">{{ m.short_date(ticket.lastMessageAt) }}</span>
+                                <span class="paragraphe{{ unread > 0 ? ' fw-bold' }} text-dark text-truncate">{{ 'messaging.support.ticket'|trans({'%id%': ticket.id}) }}</span>
+                                <span class="paragraphe text-secondary">{{ m.short_date(ticket.lastMessageAt) }}</span>
                             </div>
 
                             <div class="d-flex align-items-center gap-2">
-                                <p class="messagerie-annonces__clamp flex-grow-1 fw-normal text-secondary mb-0">{{ ticket.lastMessagePreview }}</p>
+                                <p class="paragraphe messagerie-annonces__clamp flex-grow-1 text-secondary mb-0">{{ ticket.lastMessagePreview }}</p>
 
                                 {% if unread > 0 %}
                                     <span class="messagerie-annonces__badge messagerie-annonces__mini d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle bg-primary text-white" aria-label="{{ 'messaging.unread_aria'|trans({'%count%': unread}) }}">{{ unread }}</span>
                                 {% endif %}
                             </div>
 
-                            <span class="messagerie-annonces__mini {{ ticket.closed ? 'text-secondary' : 'text-primary' }} fw-bold">
+                            <span class="paragraphe {{ ticket.closed ? 'text-secondary' : 'text-primary' }} fw-bold">
                                 {{ (ticket.closed ? 'messaging.support.status.closed' : 'messaging.support.status.open')|trans }}
                             </span>
                         </div>
                     </button>
                 {% else %}
-                    <p class="text-secondary text-center py-4 mb-0">{{ 'messaging.support.empty'|trans }}</p>
+                    <p class="paragraphe text-secondary text-center py-4 mb-0">{{ 'messaging.support.empty'|trans }}</p>
                 {% endfor %}
             </div>
 
@@ -88,19 +88,19 @@
                     <span class="messagerie-annonces__avatar messagerie-annonces__avatar--letter messagerie-annonces__avatar--large d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-primary fw-bold">{{ support_name|first|upper }}</span>
 
                     <div class="messagerie-annonces__summary d-flex flex-column flex-grow-1 gap-1">
-                        <span class="p-accent fw-bold text-dark">{{ support_name }}</span>
-                        <span class="messagerie-annonces__mini text-secondary text-truncate">{{ 'messaging.new_conversation'|trans }}</span>
+                        <span class="p-accent text-dark">{{ support_name }}</span>
+                        <span class="paragraphe text-secondary text-truncate">{{ 'messaging.new_conversation'|trans }}</span>
                     </div>
                 </div>
 
                 <div class="messagerie-annonces__messages d-flex flex-column gap-4 flex-grow-1 p-4">
-                    <p class="text-secondary text-center my-auto mb-0">{{ 'messaging.support.new_intro'|trans }}</p>
+                    <p class="paragraphe text-secondary text-center my-auto mb-0">{{ 'messaging.support.new_intro'|trans }}</p>
                 </div>
 
                 {% if errors is not empty %}
                     <div class="px-24">
                         {% for error in errors %}
-                            <p class="text-danger messagerie-annonces__mini mb-1">{{ error }}</p>
+                            <p class="paragraphe text-danger mb-1">{{ error }}</p>
                         {% endfor %}
                     </div>
                 {% endif %}

@@ -55,7 +55,7 @@
                                         <article class="notification-card{{ notification.read ? ' notification-card--read' }}"
                                                  data-read="{{ notification.read ? 'true' : 'false' }}"
                                                  data-agence-notifications-target="card"
-                                                 data-action="mouseenter->agence-notifications#markRead"
+                                                 data-action="click->agence-notifications#markRead"
                                                  data-mark-read-url="{{ path('agence_immobiliere_notifications_mark_read', {id: notification.id}) }}">
                                             {% if not notification.read %}
                                                 <span class="notification-card__dot js-notification-dot" aria-hidden="true"></span>

@@ -27,6 +27,8 @@ export default class extends Controller {
 
         fetch(url, {
             method: 'POST',
+            // La requête aboutit même si le clic ouvre le lien de la carte.
+            keepalive: true,
             headers: {
                 'X-CSRF-TOKEN': this.csrfTokenValue,
                 'X-Requested-With': 'XMLHttpRequest',
@@ -39,6 +41,9 @@ export default class extends Controller {
                 card.querySelector('.js-notification-dot')?.remove();
 
                 this.setUnreadCount(data?.unreadCount);
+
+                // Met à jour les pastilles du dashboard (sidebar, barre du bas).
+                window.dispatchEvent(new CustomEvent('dashboard-unread:refresh'));
 
                 if (this.activeFilter() === 'unread') {
                     card.hidden = true;

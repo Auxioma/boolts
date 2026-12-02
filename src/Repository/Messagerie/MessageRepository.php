@@ -95,4 +95,22 @@ class MessageRepository extends ServiceEntityRepository
 
         return $counts;
     }
+
+    /**
+     * Nombre de messages reçus par l'agence et pas encore lus :
+     * conversations liées à une annonce ($withProperty = true) ou contacts directs (false).
+     */
+    public function countUnreadForAgence(User $agence, bool $withProperty): int
+    {
+        return (int) $this->createQueryBuilder('m')
+            ->select('COUNT(m.id)')
+            ->join('m.conversation', 'c')
+            ->andWhere('c.agence = :agence')
+            ->andWhere($withProperty ? 'c.property IS NOT NULL' : 'c.property IS NULL')
+            ->andWhere('m.sender <> :agence')
+            ->andWhere('m.readAt IS NULL')
+            ->setParameter('agence', $agence)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

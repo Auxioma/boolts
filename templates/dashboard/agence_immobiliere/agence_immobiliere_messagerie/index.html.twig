@@ -48,22 +48,28 @@
 
                             <h2 class="mb-0">{{ 'agency_dashboard.sidebar.messaging'|trans }}</h2>
 
+                            {# Pastilles des onglets : uniquement s'il y a des messages non lus (mises à jour par « dashboard-unread ») #}
+                            {% set unread_counts = pro_unread_counts() %}
+
                             {# Onglets #}
                             <ul class="messagerie-annonces__tabs nav nav-underline border-bottom" role="tablist">
                                 <li class="nav-item" role="presentation">
                                     <button type="button" id="messagerie-tab-annonce" class="messagerie-annonces__tab nav-link {{ support_tab ? '' : 'active' }} position-relative p-accent  pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-annonce" role="tab" aria-controls="messagerie-pane-annonce" aria-selected="{{ support_tab ? 'false' : 'true' }}">
-                                        <span class="messagerie-annonces__tab-dot messagerie-annonces__tab-dot--annonce position-absolute rounded-circle bg-primary" aria-hidden="true"></span>
+                                        <span class="messagerie-annonces__tab-dot messagerie-annonces__tab-dot--annonce position-absolute rounded-circle bg-primary" data-unread-key="annonce" aria-hidden="true"{{ unread_counts.annonce > 0 ? '' : ' hidden' }}></span>
                                         {{ 'messaging.tab.listing'|trans }}
                                     </button>
                                 </li>
                                 <li class="nav-item" role="presentation">
                                     <button type="button" id="messagerie-tab-contact" class="messagerie-annonces__tab nav-link position-relative p-accent pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-contact" role="tab" aria-controls="messagerie-pane-contact" aria-selected="false">
-                                        <span class="messagerie-annonces__tab-dot position-absolute rounded-circle bg-primary" aria-hidden="true"></span>
+                                        <span class="messagerie-annonces__tab-dot position-absolute rounded-circle bg-primary" data-unread-key="contact" aria-hidden="true"{{ unread_counts.contact > 0 ? '' : ' hidden' }}></span>
                                         {{ 'messaging.tab.contact'|trans }}
                                     </button>
                                 </li>
                                 <li class="nav-item" role="presentation">
-                                    <button type="button" id="messagerie-tab-service-client" class="messagerie-annonces__tab nav-link {{ support_tab ? 'active' }} p-accent  pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-service-client" role="tab" aria-controls="messagerie-pane-service-client" aria-selected="{{ support_tab ? 'true' : 'false' }}">{{ 'messaging.tab.customer_service'|trans }}</button>
+                                    <button type="button" id="messagerie-tab-service-client" class="messagerie-annonces__tab nav-link {{ support_tab ? 'active' }} position-relative p-accent  pt-0" data-bs-toggle="tab" data-bs-target="#messagerie-pane-service-client" role="tab" aria-controls="messagerie-pane-service-client" aria-selected="{{ support_tab ? 'true' : 'false' }}">
+                                        <span class="messagerie-annonces__tab-dot position-absolute rounded-circle bg-primary" data-unread-key="support" aria-hidden="true"{{ unread_counts.support > 0 ? '' : ' hidden' }}></span>
+                                        {{ 'messaging.tab.customer_service'|trans }}
+                                    </button>
                                 </li>
                             </ul>
 

@@ -22,14 +22,14 @@
             {{ m.avatar(interlocutor, 'messagerie-annonces__avatar--large') }}
 
             <div class="messagerie-annonces__summary d-flex flex-column flex-grow-1 gap-1">
-                <span class="p-accent fw-bold text-dark">{{ m.name(interlocutor) }}</span>
+                <span class="p-accent text-dark">{{ m.name(interlocutor) }}</span>
                 {% if property %}
-                    <a href="{{ path('app_public_detail_bien', {slug: property.slug}) }}" class="messagerie-annonces__mini text-secondary text-truncate">
+                    <a href="{{ path('app_public_detail_bien', {slug: property.slug}) }}" class="paragraphe text-secondary text-truncate">
                         {{ 'messaging.thread.about'|trans({'%title%': property.titreDuLogement ?: property}) }}
                     </a>
                 {% else %}
                     {# Contact direct (sans annonce) #}
-                    <span class="messagerie-annonces__mini text-secondary text-truncate">{{ (interlocutor is same as(this.conversation.agence) ? 'messaging.thread.agency' : 'messaging.thread.direct_contact')|trans }}</span>
+                    <span class="paragraphe text-secondary text-truncate">{{ (interlocutor is same as(this.conversation.agence) ? 'messaging.thread.agency' : 'messaging.thread.direct_contact')|trans }}</span>
                 {% endif %}
             </div>
         </div>
@@ -44,7 +44,7 @@
             {% for message in this.messages %}
                 {% set day = message.createdAt|date('Y-m-d') %}
                 {% if day != previous_day %}
-                    <p class="messagerie-annonces__mini w-100 fw-normal text-secondary text-center mb-0">
+                    <p class="paragraphe w-100 text-secondary text-center mb-0">
                         {{ message.createdAt|format_date(pattern: 'd MMMM y', locale: app.request.locale|default('fr')) }}
                     </p>
                     {% set previous_day = day %}
@@ -64,19 +64,19 @@
                         {# Document : téléchargement contrôlé (participants uniquement) #}
                         <a href="{{ path('app_messagerie_document', {id: message.id}) }}" class="d-inline-flex align-items-center gap-2 mw-100 border rounded-3 bg-white p-3 text-dark">
                             <i class="icon-file-text text-primary" aria-hidden="true"></i>
-                            <span class="text-truncate">{{ message.documentOriginalName ?? message.documentName }}</span>
+                            <span class="paragraphe text-truncate">{{ message.documentOriginalName ?? message.documentName }}</span>
                             {% if message.documentSize %}
-                                <span class="messagerie-annonces__mini text-secondary text-nowrap">{{ 'messaging.thread.kb'|trans({'%size%': (message.documentSize / 1024)|round(0, 'ceil')|number_format(0, ',', ' ')}) }}</span>
+                                <span class="paragraphe text-secondary text-nowrap">{{ 'messaging.thread.kb'|trans({'%size%': (message.documentSize / 1024)|round(0, 'ceil')|number_format(0, ',', ' ')}) }}</span>
                             {% endif %}
                             <i class="icon-download" aria-hidden="true"></i>
                         </a>
                     {% endif %}
 
                     {% if message.content %}
-                        <p class="messagerie-annonces__bubble {{ is_mine ? 'messagerie-annonces__bubble--sent bg-primary text-white' : 'messagerie-annonces__bubble--received' }} fw-normal p-3 mb-0" style="white-space: pre-line;">{{ message.content }}</p>
+                        <p class="messagerie-annonces__bubble {{ is_mine ? 'messagerie-annonces__bubble--sent bg-primary text-white' : 'messagerie-annonces__bubble--received' }} paragraphe p-3 mb-0" style="white-space: pre-line;">{{ message.content }}</p>
                     {% endif %}
 
-                    <span class="messagerie-annonces__mini d-flex align-items-end gap-2 text-body-secondary">
+                    <span class="paragraphe d-flex align-items-end gap-2 text-body-secondary">
                         {{ message.createdAt|date('H:i') }}
                         {% if is_mine %}
                             <span class="messagerie-annonces__action {{ message.readAt ? 'text-primary' : 'text-body-secondary' }}" title="{{ (message.readAt ? 'messaging.thread.read' : 'messaging.thread.sent')|trans }}">
@@ -86,7 +86,7 @@
                     </span>
                 </div>
             {% else %}
-                <p class="text-secondary text-center my-auto mb-0">
+                <p class="paragraphe text-secondary text-center my-auto mb-0">
                     {{ (this.agenceView ? 'messaging.thread.empty_agency' : 'messaging.thread.empty_visitor')|trans }}
                 </p>
             {% endfor %}
@@ -95,7 +95,7 @@
         {% if errors is not empty %}
             <div class="px-24">
                 {% for error in errors %}
-                    <p class="text-danger messagerie-annonces__mini mb-1">{{ error }}</p>
+                    <p class="paragraphe text-danger mb-1">{{ error }}</p>
                 {% endfor %}
             </div>
         {% endif %}
@@ -106,7 +106,7 @@
                 <img src="" alt="" width="56" height="56" class="object-fit-cover rounded" data-messagerie-thread-target="previewImage">
                 <span class="d-none align-items-center gap-2 text-truncate" data-messagerie-thread-target="previewDocument">
                     <i class="icon-file-text text-primary" aria-hidden="true"></i>
-                    <span class="text-truncate" data-messagerie-thread-target="previewName"></span>
+                    <span class="paragraphe text-truncate" data-messagerie-thread-target="previewName"></span>
                 </span>
                 <button type="button" class="border-0 bg-transparent p-0 text-dark" aria-label="{{ 'messaging.thread.remove_attachment'|trans }}" data-action="messagerie-thread#clearImage">
                     <i class="icon-x" aria-hidden="true"></i>

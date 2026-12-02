@@ -6,9 +6,11 @@
 #}
 
 {% set agency_restricted_dashboard_enabled = is_granted(constant('App\\Security\\Voter\\AgencyDocumentVoter::ACCESS_RESTRICTED_DASHBOARD')) %}
+{# Pastilles : affichées uniquement s'il existe une notification / un message non consulté #}
+{% set unread_counts = pro_unread_counts() %}
 
 <!-- Sidebar 1 -->
-<aside class="col-3 col-lg-2 pt-48 pb-32 px-12 aside-dashboard-navbar d-none d-md-block" data-controller="sidebar-tooltip">
+<aside class="col-3 col-lg-2 pt-48 pb-32 px-12 aside-dashboard-navbar d-none d-md-block" data-controller="sidebar-tooltip dashboard-unread" data-dashboard-unread-url-value="{{ path('agence_immobiliere_unread_counts') }}">
     <div class="h-100">
 
         <div class="px-10 py-10 color-active">
@@ -45,7 +47,7 @@
                href="{{ path('agence_immobiliere_notifications') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_notifications' ? 'active' : '' }}">
                 <span>
-                    <i class="icon-bell mr-10"></i>
+                    <i class="icon-bell mr-10 dashboard-unread-icon"><span class="dashboard-unread-dot" data-unread-key="notifications" aria-hidden="true"{{ unread_counts.notifications > 0 ? '' : ' hidden' }}></span></i>
                     {{ 'agency_dashboard.notifications'|trans }}
                 </span>
             </a>
@@ -56,7 +58,7 @@
                {% if agency_restricted_dashboard_enabled %}href="{{ path('agence_immobiliere_messagerie') }}"{% else %}aria-disabled="true" tabindex="-1"{% endif %}
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_messagerie' ? 'active' : '' }} {{ agency_restricted_dashboard_enabled ? '' : 'menu-dashboard-title--disabled' }}">
                 <span>
-                    <i class="icon-message-circle-more mr-10"></i>
+                    <i class="icon-message-circle-more mr-10 dashboard-unread-icon"><span class="dashboard-unread-dot" data-unread-key="messagerie" aria-hidden="true"{{ unread_counts.messagerie > 0 ? '' : ' hidden' }}></span></i>
                     {{ 'agency_dashboard.sidebar.messaging'|trans }}
                 </span>
             </a>
@@ -150,7 +152,7 @@
                 <a href="{{ path('agence_immobiliere_notifications') }}"
                    class="dashboard-settings-menu__item {{ current_route == 'agence_immobiliere_notifications' ? 'active' : '' }}">
                     <span class="dashboard-settings-menu__item-label p-accent">
-                        <i class="icon-bell"></i>
+                        <i class="icon-bell dashboard-unread-icon"><span class="dashboard-unread-dot" data-unread-key="notifications" aria-hidden="true"{{ unread_counts.notifications > 0 ? '' : ' hidden' }}></span></i>
                         {{ 'agency_dashboard.notifications'|trans }}
                     </span>
                     <i class="icon-chevron-right"></i>
@@ -220,7 +222,7 @@
 
     <a {% if agency_restricted_dashboard_enabled %}href="{{ path('agence_immobiliere_messagerie') }}"{% else %}aria-disabled="true" tabindex="-1"{% endif %}
        class="dashboard-bottom-bar__item {{ current_route == 'agence_immobiliere_messagerie' ? 'active' : '' }} {{ agency_restricted_dashboard_enabled ? '' : 'is-disabled' }}">
-        <i class="icon-message-circle-more"></i>
+        <i class="icon-message-circle-more dashboard-unread-icon"><span class="dashboard-unread-dot" data-unread-key="messagerie" aria-hidden="true"{{ unread_counts.messagerie > 0 ? '' : ' hidden' }}></span></i>
         <span>{{ 'agency_dashboard.sidebar.messaging'|trans }}</span>
     </a>
 
@@ -241,7 +243,7 @@
             aria-expanded="false"
             data-dashboard-bottom-bar-target="moreButton"
             data-action="dashboard-bottom-bar#toggleMore">
-        <i class="icon-grid-2x2"></i>
+        <i class="icon-grid-2x2 dashboard-unread-icon"><span class="dashboard-unread-dot" data-unread-key="notifications" aria-hidden="true"{{ unread_counts.notifications > 0 ? '' : ' hidden' }}></span></i>
         <span>{{ 'dashboard.more'|trans }}</span>
     </button>
 </nav>
