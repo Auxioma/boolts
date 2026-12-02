@@ -111,9 +111,12 @@
                 {{ price }} <span>{{ period }}</span>
             </p>
 
-            <span class="property-card__badge">
-                {{ badge }}
-            </span>
+            {# Pas de badge vide (ex. biens en vente) #}
+            {% if badge|trim is not empty %}
+                <span class="property-card__badge">
+                    {{ badge }}
+                </span>
+            {% endif %}
         </div>
 
         <twig:Card:Description class="property-card__description">

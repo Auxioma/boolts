@@ -225,7 +225,7 @@
                                     %}
 
                                     {% set propertyPeriod = isLocation ? '/mois' : '' %}
-                                    {% set propertyBadge = isLocation ? 'C. Comprises' : transactionName|capitalize %}
+                                    {% set propertyBadge = isLocation ? 'C. Comprises' : '' %}{# Vente : pas de badge #}
 
                                     {% set details = [] %}
 

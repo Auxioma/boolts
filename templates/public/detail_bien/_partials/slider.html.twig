@@ -77,7 +77,7 @@
 
                                         {% set propertyPrice = propertyAmount is not null ? propertyAmount|number_format(0, ',', ' ') ~ ' ' ~ similarAmounts.signe : ' ' %}
                                         {% set propertyPeriod = isLocation ? 'detail_bien.similar.card.per_month'|trans : '' %}
-                                        {% set propertyBadge = isLocation ? 'detail_bien.similar.card.charges_included'|trans : transactionName|capitalize %}
+                                        {% set propertyBadge = isLocation ? 'detail_bien.similar.card.charges_included'|trans : '' %}
 
                                         {% set details = [] %}
 

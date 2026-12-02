@@ -158,11 +158,11 @@
                                         {% elseif price.prix is not null %}
                                             {% set propertyPrice = price.prix|number_format(0, ',', ' ') ~ ' ' ~ devise %}
                                             {% set propertyPeriod = '' %}
-                                            {% set propertyBadge = transactionName is not empty ? transactionName|capitalize : 'detail_agence.card.sale'|trans %}
+                                            {% set propertyBadge = '' %}{# Vente : pas de badge #}
                                         {% else %}
                                             {% set propertyPrice = 'detail_agence.card.price_on_request'|trans %}
                                             {% set propertyPeriod = '' %}
-                                            {% set propertyBadge = transactionName|capitalize %}
+                                            {% set propertyBadge = isLocation ? transactionName|capitalize : '' %}
                                         {% endif %}
 
                                         {% set details = [] %}
