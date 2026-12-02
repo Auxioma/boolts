@@ -1,16 +1,17 @@
 {#
- Template: templates/dashboard/agence_immobiliere/dashboard/index.html.twig
- Role: Renders the dashboard/agence_immobiliere/dashboard Twig view.
- Context: Provided by the rendering controller, parent template, or including template.
- Maintenance: Preserve blocks, includes, macros, and data attributes used by this view.
+ Template: templates/dashboard/visiteur/notifications/index.html.twig
+ Role: Notifications du particulier.
+ Context: Provided by App\Controller\Dashboard\Visiteur\NotificationsController::index (notifications, unreadCount).
+ Maintenance: Même design que les notifications pro (agence_immobiliere_notifications/index.html.twig).
 #}
 
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ 'agency_dashboard.title'|trans }}{% endblock %}
+{% block title %}{{ 'agency_notifications.page_title'|trans }}{% endblock %}
 
 {% block body %}
-    {% set documents_validated = is_granted(constant('App\\Security\\Voter\\AgencyDocumentVoter::ACCESS_RESTRICTED_DASHBOARD')) %}
+    {% set notifications = notifications|default([]) %}
+    {% set unreadCount = unreadCount|default(0) %}
 
     <main id="dashboard" class="dashboard">
         <div class="container-fluid dashboard-container">
@@ -19,15 +20,58 @@
                 {# Sidebar existante #}
                 {{ include('composant/_visiteurs/_tableau_de_bord.html.twig') }}
 
+                {# Topbar mobile — Figma « TopBar » 6934:17370 #}
+                {{ include('composant/__agence_immobiliere/_topbar_contenu.html.twig', {title: 'agency_notifications.title'|trans}) }}
+
                 {# Contenu principal #}
-                <div class="col-md-9 col-lg-10 col-12 dashboard-main">
-                    <div class="col-12 col-md-10 mx-auto">
-                        
+                <div class="col-md-9 col-lg-10 col-12 dashboard-main bg-white">
+                    <div class="row">
+                        <div class="col-12 col-md-10 mx-auto">
+                        <section id="visiteur-notifications" class="js-agence-notifications" data-controller="agence-notifications"
+                                 data-agence-notifications-csrf-token-value="{{ csrf_token('user_notification_read') }}">
+                            <h2 class="notifications-page__title d-none d-md-block">{{ 'agency_notifications.title'|trans }}</h2>
 
-                        notifications content
+                            <div class="notifications-page__body">
+                                <div class="notifications-filter" role="tablist">
+                                    <button type="button" class="p-accent notifications-filter__button active" data-filter="all"
+                                            data-agence-notifications-target="filterButton"
+                                            data-action="agence-notifications#filter">
+                                        {{ 'agency_notifications.filter.all'|trans }}
+                                    </button>
 
-                    </div>
+                                    <button type="button" class="p-accent notifications-filter__button" data-filter="unread"
+                                            data-agence-notifications-target="filterButton"
+                                            data-action="agence-notifications#filter">
+                                        {{ 'agency_notifications.filter.unread'|trans }}
+                                        <span class="notifications-filter__count" data-agence-notifications-target="unreadCount">{{ unreadCount }}</span>
+                                    </button>
+                                </div>
+
+                                <div class="notifications-feed">
+                                    {% for notification in notifications %}
+                                        {% set notification_label = notification.translationKey ? notification.translationKey|trans(notification.translationParameters) : notification.nom %}
+                                        <article class="notification-card{{ notification.read ? ' notification-card--read' }}"
+                                                 data-read="{{ notification.read ? 'true' : 'false' }}"
+                                                 data-agence-notifications-target="card"
+                                                 data-action="mouseenter->agence-notifications#markRead"
+                                                 data-mark-read-url="{{ path('app_dashboard_visiteur_notifications_mark_read', {id: notification.id}) }}">
+                                            {% if not notification.read %}
+                                                <span class="notification-card__dot js-notification-dot" aria-hidden="true"></span>
+                                            {% endif %}
+
+                                            <p class="notification-card__text paragraphe">{{ notification_label }}</p>
+
+                                            <p class="notification-card__date paragraphe">{{ notification.date|date('d/m/Y') }}</p>
+                                        </article>
+                                    {% else %}
+                                        <p class="notification-card__text paragraphe">{{ 'agency_notifications.empty'|trans }}</p>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </section>
+                    </div></div>
                 </div>
+
             </div>
         </div>
     </main>

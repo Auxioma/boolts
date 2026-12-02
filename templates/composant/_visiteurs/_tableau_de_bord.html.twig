@@ -10,7 +10,18 @@
 <aside class="col-3 col-lg-2 pt-48 pb-32 px-12 aside-dashboard-navbar d-none d-md-block" data-controller="sidebar-tooltip">
     <div class="h-100">
 
-        <div class="mt-16"> 
+        <div class="px-10 py-10 color-active">
+            <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.dashboard'|trans }}"
+               href="{{ path('app_visiteur_dashboard') }}"
+               class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'app_visiteur_dashboard' ? 'active' : '' }}">
+                <span>
+                    <i class="icon-layout-dashboard mr-10"></i>
+                    {{ 'agency_dashboard.sidebar.dashboard'|trans }}
+                </span>
+            </a>
+        </div>
+
+        <div class="mt-16">
             <p class="mb-0">{{ 'agency_dashboard.sidebar.activity'|trans }}</p>
         </div>
 
@@ -19,7 +30,7 @@
                href="{{ path('app_dashboard_visiteur_favoris_bien') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) starts with 'app_dashboard_visiteur_favoris_bien' ? 'active' : '' }}">
                 <span>
-                    <i class="icon-building-2 mr-10"></i>
+                    <i class="icon-heart mr-10"></i>
                     {{ 'navbar.mobile.favorites'|trans }}
                 </span>
             </a>
@@ -28,7 +39,7 @@
         <div class="px-10 py-10 mt-8 color-active">
             <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.notifications'|trans }}"
                href="{{ path('app_dashboard_visiteur_notifications') }}"
-               class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_notifications' ? 'active' : '' }}">
+               class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'app_dashboard_visiteur_notifications' ? 'active' : '' }}">
                 <span>
                     <i class="icon-bell mr-10"></i>
                     {{ 'agency_dashboard.notifications'|trans }}
@@ -39,7 +50,7 @@
         <div class="px-10 py-10 mt-8 color-active">
             <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.messaging'|trans }}"
                href="{{ path('app_dashboard_visiteur_messagerie') }}"
-               class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_messagerie' ? 'active' : '' }}">
+               class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'app_dashboard_visiteur_messagerie' ? 'active' : '' }}">
                 <span>
                     <i class="icon-message-circle-more mr-10"></i>
                     {{ 'agency_dashboard.sidebar.messaging'|trans }}
@@ -69,7 +80,7 @@
         <div class="px-10 py-10 mt-22 color-active">
             <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.help'|trans }}"
                href="{{ path('app_dashboard_visiteur_aides') }}"  
-               class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'agence_immobiliere_aide' ? 'active' : '' }}">
+               class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'app_dashboard_visiteur_aides' ? 'active' : '' }}">
                 <span>
                     <i class="icon-circle-help mr-10"></i>
                     {{ 'agency_dashboard.sidebar.help'|trans }}
@@ -145,9 +156,15 @@
 </div>
 
 <nav class="dashboard-bottom-bar" aria-label="{{ 'dashboard.bottom_bar.aria_label'|trans }}">
+    <a href="{{ path('app_visiteur_dashboard') }}"
+       class="dashboard-bottom-bar__item {{ current_route == 'app_visiteur_dashboard' ? 'active' : '' }}">
+        <i class="icon-layout-dashboard"></i>
+        <span>{{ 'agency_dashboard.sidebar.dashboard'|trans }}</span>
+    </a>
+
     <a href="{{ path('app_dashboard_visiteur_favoris_bien') }}"
        class="dashboard-bottom-bar__item {{ current_route starts with 'app_dashboard_visiteur_favoris_bien' ? 'active' : '' }}">
-        <i class="icon-building-2"></i>
+        <i class="icon-heart"></i>
         <span>{{ 'navbar.mobile.favorites'|trans }}</span>
     </a>
 

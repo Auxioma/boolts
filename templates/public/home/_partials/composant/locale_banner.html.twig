@@ -82,7 +82,11 @@
 </section>
 
 <style>
+    /* Fixé sous la navbar (sticky) : `top` est ajusté à la hauteur réelle de la navbar par locale-banner_controller.js */
     .home-locale-banner {
+        position: sticky;
+        top: var(--locale-banner-top, 72px);
+        z-index: 1020;
         display: flex;
         justify-content: center;
         padding: 16px 0;
@@ -127,6 +131,7 @@
     .home-locale-banner__close .icon-x::before {
         font-size: 24px;
         color: var(--color-text-primary, #000);
+        position:initial;
     }
 
     .home-locale-banner__text {

@@ -47,11 +47,15 @@
                 %}
 
                 {# Montants dans la devise locale du visiteur (IP). #}
+                {# Location : loyer + charges (le prix de vente est vide) ; vente : prix. Même logique que _cards.html.twig. #}
                 {% set price = property_price(bienImmobilier) %}
-                {% set propertyPrice = price.prix is not null
-                    ? price.prix|number_format(0, ',', ' ') ~ ' ' ~ price.signe
-                    : ''
-                %}
+                {% if isLocation and price.loyer is not null %}
+                    {% set propertyPrice = (price.loyer + (price.charges ?? 0))|number_format(0, ',', ' ') ~ ' ' ~ price.signe %}
+                {% elseif price.prix is not null %}
+                    {% set propertyPrice = price.prix|number_format(0, ',', ' ') ~ ' ' ~ price.signe %}
+                {% else %}
+                    {% set propertyPrice = 'search.card.price_on_request'|trans %}
+                {% endif %}
 
                 {% set propertyPeriod = isLocation ? 'search.card.per_month'|trans : '' %}
                 {% set propertyBadge = isLocation ? 'search.card.charges_included'|trans : transactionName|capitalize %}

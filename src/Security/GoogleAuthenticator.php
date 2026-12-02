@@ -163,7 +163,7 @@ class GoogleAuthenticator extends OAuth2Authenticator
             return new RedirectResponse($targetPath);
         }
 
-        return new RedirectResponse($this->urlGen->generate('app_visiteur_dashboard'));
+        return new RedirectResponse($this->urlGen->generate('app_home'));
     }
 
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response

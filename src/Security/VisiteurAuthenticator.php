@@ -72,9 +72,8 @@ class VisiteurAuthenticator extends AbstractLoginFormAuthenticator
             return new RedirectResponse($targetPath);
         }
 
-        // For example:
-        return new RedirectResponse($this->urlGenerator->generate('app_visiteur_dashboard'));
-        // throw new \Exception('TODO: provide a valid redirect inside '.__FILE__);
+        // Particulier : retour à la page d'accueil.
+        return new RedirectResponse($this->urlGenerator->generate('app_home'));
     }
 
     protected function getLoginUrl(Request $request): string

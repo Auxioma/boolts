@@ -82,6 +82,6 @@ final class LoginController extends AbstractController
             return $this->redirectToRoute('agence_immobiliere_dashboard');
         }
 
-        return $this->redirectToRoute('app_visiteur_dashboard');
+        return $this->redirectToRoute('app_home');
     }
 }

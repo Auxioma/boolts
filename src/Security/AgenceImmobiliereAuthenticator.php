@@ -86,7 +86,7 @@ class AgenceImmobiliereAuthenticator extends AbstractLoginFormAuthenticator
         }
 
         return new RedirectResponse(
-            $this->urlGenerator->generate('app_visiteur_dashboard')
+            $this->urlGenerator->generate('app_home')
         );
     }
 

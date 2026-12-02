@@ -1,5 +1,5 @@
 .menu-dashboard-title span {
-    color: #0b0f14;
+    color: #0b0f14!important;
     display: inline-flex;
     align-items: center;
 }
@@ -9,10 +9,18 @@
     font-size: 24px;
     font-weight: initial;
     line-height: 1;
+    color: #0b0f14!important;
 }
 
-.menu-dashboard-title.active span {
-    color: #5d00ff;
+.menu-dashboard-title.active span,
+.menu-dashboard-title.active span i:before {
+    color: #5d00ff !important;
+}
+
+/* .icon-heart est gris en global (home.css) : dans la barre du bas mobile,
+   le cœur suit la couleur du lien comme les autres icônes. */
+.dashboard-bottom-bar__item .icon-heart {
+    color: inherit;
 }
 
 .menu-dashboard-title--disabled {

@@ -18,6 +18,12 @@
         {% set dashboardPath = path('app_visiteur_dashboard') %}
     {% endif %}
 
+    {# Icône de profil : un particulier est envoyé vers ses paramètres de profil #}
+    {% set profilePath = app.user and not is_granted('ROLE_ADMIN') and not is_granted('ROLE_AGENCE')
+        ? path('app_dashboard_visiteur_parametres')
+        : dashboardPath|default(null)
+    %}
+
     <div class="container-fluid g-0">
         <nav class="navbar navbar-expand-xl topbar-nav">
 
@@ -96,7 +102,7 @@
                             %}
 
                             <a
-                                href="{{ dashboardPath }}"
+                                href="{{ profilePath }}"
                                 class="topbar-avatar-link me-0"
                                 aria-label="{{ 'navbar.account.aria_label'|trans }}"
                             >

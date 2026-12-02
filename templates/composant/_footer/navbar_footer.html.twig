@@ -111,8 +111,8 @@
 
         {% elseif is_granted('ROLE_USER') %}
 
-            {# Utilisateur connecté : photo du compte (ou initiale du prénom) + lien vers le dashboard visiteur #}
-            {% set isAccount = currentRoute starts with 'app_visiteur_dashboard' %}
+            {# Utilisateur connecté : photo du compte (ou initiale du prénom) + lien vers les paramètres du profil #}
+            {% set isAccount = currentRoute == 'app_dashboard_visiteur_parametres' %}
 
             {% set avatar = app.user.imageName
                 ? vich_uploader_asset(app.user, 'imageFile')
@@ -125,7 +125,7 @@
             %}
 
             <a
-                href="{{ path('app_visiteur_dashboard') }}"
+                href="{{ path('app_dashboard_visiteur_parametres') }}"
                 class="boolts-mobile-tabbar__item{{ isAccount ? ' boolts-mobile-tabbar__item--active' }}"
                 {% if isAccount %}aria-current="page"{% endif %}
             >
