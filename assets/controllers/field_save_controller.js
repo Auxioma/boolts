@@ -51,6 +51,7 @@ export default class extends Controller {
 
         if (!isEditing) {
             field.dataset.initialValue = this.serializeValue(finalValue);
+            this.storeInitialWhatsApp(field, button, finalValue);
 
             if (input) {
                 input.dataset.initialValue = this.serializeValue(finalValue);
@@ -79,7 +80,7 @@ export default class extends Controller {
 
         if (
             this.serializeValue(finalValue) === initialValue
-            && whatsAppValue === undefined
+            && !this.hasWhatsAppChanged(field, whatsAppValue)
         ) {
             if (!isAppend && value) {
                 value.classList.remove('d-none');
@@ -175,6 +176,7 @@ export default class extends Controller {
 
                 field.dataset.editing = 'false';
                 field.dataset.initialValue = this.serializeValue(finalValue);
+                this.storeInitialWhatsApp(field, button, finalValue);
 
                 if (input) {
                     input.dataset.initialValue = this.serializeValue(finalValue);
@@ -254,18 +256,67 @@ export default class extends Controller {
                         ? this.getSelectedLanguagesValue(input)
                         : this.getFinalValue(field, input, isMultiple);
 
-                    this.setButtonState(
-                        button,
-                        this.serializeValue(currentValue) !== field.dataset.initialValue
-                            ? 'save'
-                            : 'editing'
-                    );
+                    const hasChanged = this.serializeValue(currentValue) !== field.dataset.initialValue
+                        || this.hasWhatsAppChanged(field, this.getWhatsAppValue(button, currentValue));
+
+                    this.setButtonState(button, hasChanged ? 'save' : 'editing');
                 };
 
                 item.addEventListener('input', refreshButtonState);
                 item.addEventListener('change', refreshButtonState);
+
+                /*
+                 * Numéro de téléphone + WhatsApp : activer / désactiver WhatsApp,
+                 * cocher / décocher « même numéro » ou saisir un autre numéro
+                 * WhatsApp doit aussi proposer « Enregistrer ».
+                 * Différé d'un tour : le contrôleur whatsapp met d'abord à jour
+                 * la case « même numéro » et le champ WhatsApp sur le même événement.
+                 */
+                this.whatsAppControls(button).forEach((control) => {
+                    const deferredRefresh = () => setTimeout(refreshButtonState, 0);
+
+                    control.addEventListener('input', deferredRefresh);
+                    control.addEventListener('change', deferredRefresh);
+                    control.addEventListener('countrychange', deferredRefresh);
+                });
             });
+
+            this.storeInitialWhatsApp(field, button, initialValue);
         });
+    }
+
+    /**
+     * Interrupteur WhatsApp, case « même numéro » et champ WhatsApp liés au bouton.
+     */
+    whatsAppControls(button) {
+        return [
+            button.dataset.fieldSaveWhatsappSwitchParam,
+            button.dataset.fieldSaveSameNumberParam,
+            button.dataset.fieldSaveWhatsappInputParam,
+        ]
+            .filter(Boolean)
+            .map((selector) => document.querySelector(selector))
+            .filter(Boolean);
+    }
+
+    storeInitialWhatsApp(field, button, phoneValue) {
+        const whatsAppValue = this.getWhatsAppValue(button, phoneValue);
+
+        if (whatsAppValue === undefined) {
+            delete field.dataset.initialWhatsApp;
+
+            return;
+        }
+
+        field.dataset.initialWhatsApp = this.serializeValue(whatsAppValue);
+    }
+
+    hasWhatsAppChanged(field, whatsAppValue) {
+        if (whatsAppValue === undefined || field.dataset.initialWhatsApp === undefined) {
+            return false;
+        }
+
+        return this.serializeValue(whatsAppValue) !== field.dataset.initialWhatsApp;
     }
 
     getSelectedLanguagesValue(input) {
@@ -472,6 +523,11 @@ export default class extends Controller {
         }
 
         if (whatsappInput) {
+            // Champ vidé par le contrôleur whatsapp : fullPhoneValue peut encore contenir l'ancien numéro.
+            if (whatsappInput.value.trim() === '') {
+                return null;
+            }
+
             const whatsAppValue = whatsappInput.dataset.fullPhoneValue ?? whatsappInput.value;
 
             return whatsAppValue || null;

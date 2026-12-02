@@ -357,19 +357,27 @@
                                         }) }}
                                     </div>
 
+                                    {# État WhatsApp enregistré : interrupteur activé si un numéro WhatsApp existe,
+                                       « même numéro » coché s'il est identique au numéro de contact (chiffres comparés). #}
+                                    {% set savedWhatsApp = app.user.whatsApp|default('')|trim %}
+                                    {% set hasWhatsApp = savedWhatsApp is not empty %}
+                                    {% set whatsAppIsSameNumber = hasWhatsApp
+                                        and (savedWhatsApp|u.replaceMatches('/[^0-9]/', '')).toString() == (app.user.numeroContact|default('')|u.replaceMatches('/[^0-9]/', '')).toString()
+                                    %}
+
                                     <div class="mt-12">
                                         <div class="d-flex justify-content-between align-items-center w-100">
                                             <span class="fw-semibold">{{ 'agency_profile.whatsapp'|trans }}</span>
 
                                             <label class="contenue-des-page-des-parametres-switch">
-                                                <input type="checkbox" id="whatsapp-switch">
+                                                <input type="checkbox" id="whatsapp-switch"{{ hasWhatsApp ? ' checked' }}>
                                                 <span class="contenue-des-page-des-parametres-switch-slider"></span>
                                             </label>
                                         </div>
 
-                                        <div class="contenue-des-page-des-parametres-checkbox-wrapper mt-12 d-none" id="whatsapp-checkbox-wrapper">
+                                        <div class="contenue-des-page-des-parametres-checkbox-wrapper mt-12{{ hasWhatsApp ? '' : ' d-none' }}" id="whatsapp-checkbox-wrapper">
                                             <label class="contenue-des-page-des-parametres-checkbox">
-                                                <input type="checkbox" id="same-number-checkbox">
+                                                <input type="checkbox" id="same-number-checkbox"{{ whatsAppIsSameNumber ? ' checked' }}>
 
                                                 <span class="contenue-des-page-des-parametres-checkbox-custom"></span>
 
@@ -379,7 +387,7 @@
                                             </label>
                                         </div>
 
-                                        <div class="mt-12 d-none" id="whatsapp-phone-wrapper">
+                                        <div class="mt-12{{ hasWhatsApp and not whatsAppIsSameNumber ? '' : ' d-none' }}" id="whatsapp-phone-wrapper">
                                             <div data-controller="phone">
                                                 {{ form_widget(form.whatsApp, {
                                                     id: 'whatsapp-phone',
