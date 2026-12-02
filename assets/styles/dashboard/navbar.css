@@ -111,7 +111,7 @@
 }
 
 .color-active:hover,
-.color-active:hover span {
+.color-active:hover span:not(.dashboard-unread-dot) {
     border-radius: 10px;
 
     background: #ebecec;
