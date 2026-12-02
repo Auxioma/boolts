@@ -32,7 +32,7 @@ final class MessagerieContactController extends AbstractController
     use TranslatesMessages;
 
     #[Route(
-        path: PublicRoute::PREFIX.'/public/detail/bien/{slug}/messagerie',
+        path: PublicRoute::PREFIX.'/dashboard/pro/inbox/{slug}',
         name: 'app_public_detail_bien_messagerie',
         requirements: PublicRoute::REQUIREMENTS,
         methods: ['GET'],
