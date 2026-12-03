@@ -14,6 +14,7 @@ namespace App\Controller\Dashboard\Visiteur;
 
 use App\Repository\Messagerie\ConversationRepository;
 use App\Routing\PublicRoute;
+use App\Service\Dashboard\VisiteurUnreadCounter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,7 +25,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class MessagerieController extends AbstractController
 {
     #[Route(PublicRoute::PREFIX.'/dashboard/user/inbox', name: 'app_dashboard_visiteur_messagerie', requirements: PublicRoute::REQUIREMENTS)]
-    public function index(Request $request, ConversationRepository $conversationRepository): Response
+    public function index(Request $request, ConversationRepository $conversationRepository, VisiteurUnreadCounter $visiteurUnreadCounter): Response
     {
         // Les agences ont leur propre messagerie.
         if ($this->isGranted('ROLE_AGENCE')) {
@@ -38,6 +39,7 @@ final class MessagerieController extends AbstractController
         if ('support' === $request->query->get('tab')) {
             return $this->render('dashboard/visiteur/messagerie/index.html.twig', [
                 'active_tab' => 'support',
+                'unread_counts' => $visiteurUnreadCounter->compute(),
             ]);
         }
 
@@ -48,6 +50,7 @@ final class MessagerieController extends AbstractController
 
         return $this->render('dashboard/visiteur/messagerie/index.html.twig', [
             'active_tab' => $openAgences ? 'agences' : 'annonce',
+            'unread_counts' => $visiteurUnreadCounter->compute(),
         ]);
     }
 }

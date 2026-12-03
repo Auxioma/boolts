@@ -113,4 +113,22 @@ class MessageRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+
+    /**
+     * Nombre de messages reçus par le visiteur et pas encore lus :
+     * conversations liées à une annonce ($withProperty = true) ou contacts directs avec une agence (false).
+     */
+    public function countUnreadForVisiteur(User $visiteur, bool $withProperty): int
+    {
+        return (int) $this->createQueryBuilder('m')
+            ->select('COUNT(m.id)')
+            ->join('m.conversation', 'c')
+            ->andWhere('c.visiteur = :visiteur')
+            ->andWhere($withProperty ? 'c.property IS NOT NULL' : 'c.property IS NULL')
+            ->andWhere('m.sender <> :visiteur')
+            ->andWhere('m.readAt IS NULL')
+            ->setParameter('visiteur', $visiteur)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

@@ -1397,6 +1397,52 @@ input {
     .splide__track {
         overflow: visible;
     }
+
+    /* Sliders d'annonces (splide_controller, mobileSnap) : défilement natif +
+       aimantation, une carte à la fois, alignée sur la marge gauche du contenu.
+       Safari iOS arbitre lui-même scroll horizontal (piste) / vertical (page).
+       --bt-snap-left / --bt-snap-right : marges du contenu, mesurées en JS. */
+    .home-bt-page .bt-related-slider.is-native-scroll .splide__track {
+        margin-right: calc(-1 * var(--bt-snap-right, 0px));
+        margin-left: calc(-1 * var(--bt-snap-left, 0px));
+
+        padding-left: var(--bt-snap-left, 0px) !important;
+        padding-right: 0 !important;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        overscroll-behavior-x: contain;
+
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: var(--bt-snap-left, 0px);
+
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+
+        scrollbar-width: none;
+    }
+
+    .home-bt-page .bt-related-slider.is-native-scroll .splide__track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .home-bt-page .bt-related-slider.is-native-scroll .splide__list {
+        transform: none !important;
+    }
+
+    .home-bt-page .bt-related-slider.is-native-scroll .splide__slide {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    /* Marge de fin : la dernière carte s'arrête à la marge droite du contenu
+       (12px = gap Splide déjà posé en margin-right sur la dernière carte). */
+    .home-bt-page .bt-related-slider.is-native-scroll .splide__list::after {
+        content: "";
+
+        flex: 0 0 max(0px, calc(var(--bt-snap-right, 0px) - 12px));
+    }
 }
 
 .home-bt-une {

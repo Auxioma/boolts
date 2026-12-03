@@ -2,14 +2,30 @@ import { Controller } from '@hotwired/stimulus';
 import Splide from '@splidejs/splide';
 import { bindTrackpadSwipe, splideSwipe } from '../lib/trackpad_swipe.js';
 
+/*
+ * mobileSnap (page d'accueil) : sur mobile (≤ 768px), le drag JS de Splide est
+ * désactivé au profit du défilement natif de la piste avec scroll-snap (voir
+ * home.css). Splide 4 appelle preventDefault() sur le premier touchmove dès qu'il
+ * est un peu plus horizontal que vertical : Safari iOS annule alors le scroll
+ * vertical de la page pour tout le geste. En natif, Safari arbitre seul entre
+ * les deux directions, et l'aimantation aligne une carte à la fois à gauche.
+ */
+const MOBILE_QUERY = '(max-width: 768px)';
+
 /* stimulusFetch: 'lazy' */
 export default class extends Controller {
     static targets = ['slider', 'previous', 'next'];
+
+    static values = {
+        mobileSnap: { type: Boolean, default: false },
+    };
 
     connect() {
         if (this.splide) {
             return;
         }
+
+        const mobileSnap = this.mobileSnapValue ? { drag: false } : {};
 
         this.splide = new Splide(this.sliderTarget, {
             type: 'slide',
@@ -53,10 +69,12 @@ export default class extends Controller {
                 768: {
                     fixedWidth: '270px',
                     gap: '12px',
+                    ...mobileSnap,
                 },
                 576: {
                     fixedWidth: '290px',
                     gap: '12px',
+                    ...mobileSnap,
                 },
             },
         });
@@ -68,7 +86,79 @@ export default class extends Controller {
         this.splide.mount();
         this.updateButtons();
 
-        this.unbindTrackpad = bindTrackpadSwipe(this.sliderTarget, splideSwipe(this.splide));
+        const swipe = splideSwipe(this.splide);
+        this.unbindTrackpad = bindTrackpadSwipe(this.sliderTarget, (direction) => (
+            this.isNativeScroll() ? this.scrollByCard(direction) : swipe(direction)
+        ));
+
+        if (this.mobileSnapValue) {
+            this.setupMobileSnap();
+        }
+    }
+
+    isNativeScroll() {
+        return this.mobileSnapValue && this.mobileQuery?.matches;
+    }
+
+    /**
+     * Défilement natif sur mobile : la piste déborde jusqu'aux bords de l'écran
+     * (les cartes voisines restent visibles, comme avant) et la marge d'aimantation
+     * reprend la marge du contenu, pour que chaque carte s'arrête exactement à
+     * l'alignement du titre de section.
+     */
+    setupMobileSnap() {
+        this.track = this.sliderTarget.querySelector('.splide__track');
+        this.mobileQuery = window.matchMedia(MOBILE_QUERY);
+
+        this.onMobileChange = () => {
+            if (this.mobileQuery.matches) {
+                // Repart de la première carte (translate Splide à zéro) :
+                // le défilement se fait ensuite sur la piste.
+                this.splide.go(0);
+                this.measureGutters();
+            } else if (this.track) {
+                this.track.scrollLeft = 0;
+            }
+
+            this.sliderTarget.classList.toggle('is-native-scroll', this.mobileQuery.matches);
+        };
+
+        this.mobileQuery.addEventListener('change', this.onMobileChange);
+
+        // Panneaux Vente / Location masqués au chargement : on mesure dès qu'ils s'affichent.
+        this.resizeObserver = new ResizeObserver(() => this.measureGutters());
+        this.resizeObserver.observe(this.sliderTarget);
+
+        this.onMobileChange();
+    }
+
+    measureGutters() {
+        if (!this.isNativeScroll()) {
+            return;
+        }
+
+        const rect = this.sliderTarget.getBoundingClientRect();
+
+        if (!rect.width) {
+            return;
+        }
+
+        const viewport = document.documentElement.clientWidth;
+
+        this.sliderTarget.style.setProperty('--bt-snap-left', `${Math.max(0, rect.left)}px`);
+        this.sliderTarget.style.setProperty('--bt-snap-right', `${Math.max(0, viewport - rect.right)}px`);
+    }
+
+    scrollByCard(direction) {
+        const slide = this.track?.querySelector('.splide__slide');
+
+        if (!slide) {
+            return;
+        }
+
+        const gap = parseFloat(getComputedStyle(slide).marginRight) || 0;
+
+        this.track.scrollBy({ left: direction * (slide.getBoundingClientRect().width + gap), behavior: 'smooth' });
     }
 
     previous() {
@@ -110,6 +200,14 @@ export default class extends Controller {
         }
 
         this.unbindTrackpad?.();
+        this.mobileQuery?.removeEventListener('change', this.onMobileChange);
+        this.resizeObserver?.disconnect();
+        this.sliderTarget.classList.remove('is-native-scroll');
+        this.sliderTarget.style.removeProperty('--bt-snap-left');
+        this.sliderTarget.style.removeProperty('--bt-snap-right');
+        this.mobileQuery = null;
+        this.resizeObserver = null;
+        this.track = null;
         this.splide.destroy();
         this.splide = null;
     }
