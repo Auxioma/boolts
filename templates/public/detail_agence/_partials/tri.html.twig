@@ -12,7 +12,6 @@
 
                                     {% set currentSort = app.request.query.get('sort', 'p.createdAt') %}
                                     {% set currentDirection = app.request.query.get('direction', 'desc') %}
-                                    {% set showFavoritesSort = show_favorites_sort ?? true %}
 
                                     {% set currentLabel = 'detail_agence.sort.current.newest'|trans %}
 
@@ -22,10 +21,6 @@
                                         {% set currentLabel = 'detail_agence.sort.current.views_desc'|trans %}
                                     {% elseif currentSort == 'p.views' and currentDirection == 'asc' %}
                                         {% set currentLabel = 'detail_agence.sort.current.views_asc'|trans %}
-                                    {% elseif showFavoritesSort and currentSort == 'favorisCount' and currentDirection == 'desc' %}
-                                        {% set currentLabel = 'detail_agence.sort.current.favorites_desc'|trans %}
-                                    {% elseif showFavoritesSort and currentSort == 'favorisCount' and currentDirection == 'asc' %}
-                                        {% set currentLabel = 'detail_agence.sort.current.favorites_asc'|trans %}
                                     {% endif %}
 <div class="agence-filter-sort" data-controller="agence-sort">
     <button
@@ -77,22 +72,5 @@
             {{ 'detail_agence.sort.option.views_asc'|trans }}
         </a>
 
-        {% if showFavoritesSort %}
-        <a
-            href="{{ path(routeName, baseParams|merge({sort: 'favorisCount', direction: 'desc'})) }}"
-            class="agence-filter-sort__item {{ currentSort == 'favorisCount' and currentDirection == 'desc' ? 'agence-filter-sort__item--active' : '' }}"
-            role="menuitem"
-        >
-            {{ 'detail_agence.sort.option.favorites_desc'|trans }}
-        </a>
-
-        <a
-            href="{{ path(routeName, baseParams|merge({sort: 'favorisCount', direction: 'asc'})) }}"
-            class="agence-filter-sort__item {{ currentSort == 'favorisCount' and currentDirection == 'asc' ? 'agence-filter-sort__item--active' : '' }}"
-            role="menuitem"
-        >
-            {{ 'detail_agence.sort.option.favorites_asc'|trans }}
-        </a>
-        {% endif %}
     </div>
 </div>

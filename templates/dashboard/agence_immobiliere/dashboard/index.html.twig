@@ -1057,30 +1057,6 @@
                                                 >
                                                     {{ 'agency_dashboard.sort.views_asc'|trans }}
                                                 </button>
-
-                                                <button
-                                                    class="sort-menu__item {{ performance_sort == 'favorites' and performance_direction == 'DESC' ? 'sort-menu__item--active' }}"
-                                                    type="button"
-                                                    role="option"
-                                                    aria-selected="{{ performance_sort == 'favorites' and performance_direction == 'DESC' ? 'true' : 'false' }}"
-                                                    data-sort="favorites"
-                                                    data-direction="desc"
-                                                    data-action="dashboard-property-performance#selectSort"
-                                                >
-                                                    {{ 'agency_dashboard.sort.favorites_desc'|trans }}
-                                                </button>
-
-                                                <button
-                                                    class="sort-menu__item {{ performance_sort == 'favorites' and performance_direction == 'ASC' ? 'sort-menu__item--active' }}"
-                                                    type="button"
-                                                    role="option"
-                                                    aria-selected="{{ performance_sort == 'favorites' and performance_direction == 'ASC' ? 'true' : 'false' }}"
-                                                    data-sort="favorites"
-                                                    data-direction="asc"
-                                                    data-action="dashboard-property-performance#selectSort"
-                                                >
-                                                    {{ 'agency_dashboard.sort.favorites_asc'|trans }}
-                                                </button>
                                             </div>
                                         </div>
 

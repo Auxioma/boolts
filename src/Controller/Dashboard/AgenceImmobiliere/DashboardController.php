@@ -963,7 +963,7 @@ final class DashboardController extends AbstractController
         $sort = $request->query->getString('performance_sort', 'created');
         $direction = mb_strtoupper($request->query->getString('performance_direction', 'desc'));
 
-        if (!\in_array($sort, ['created', 'views', 'favorites'], true)) {
+        if (!\in_array($sort, ['created', 'views'], true)) {
             $sort = 'created';
         }
 

@@ -249,7 +249,7 @@ final class SearchController extends AbstractController
         $sort = (string) $request->query->get('sort', 'p.createdAt');
         $direction = mb_strtolower((string) $request->query->get('direction', 'desc'));
 
-        if (!\in_array($sort, ['p.createdAt', 'p.views', 'favorisCount'], true)) {
+        if (!\in_array($sort, ['p.createdAt', 'p.views'], true)) {
             $sort = 'p.createdAt';
         }
 
