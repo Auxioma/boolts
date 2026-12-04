@@ -53,26 +53,35 @@
 
             {# Menu desktop uniquement #}
             <div class="d-none d-xl-flex ms-auto">
+                {# Onglets principaux et leurs sous-menus (clés de traduction) #}
+                {% set topbarMenus = [
+                    {label: 'navbar.buy', items: ['navbar.buy.all', 'navbar.buy.apartment_house', 'navbar.buy.land', 'navbar.buy.office_commerce', 'navbar.buy.new_build']},
+                    {label: 'navbar.rent', items: ['navbar.rent.all', 'navbar.rent.apartment_house', 'navbar.rent.office_commerce', 'navbar.rent.long_term']},
+                    {label: 'navbar.sell', items: ['navbar.sell.post_listing', 'navbar.sell.estimate', 'navbar.sell.find_agency', 'navbar.sell.advice']},
+                    {label: 'navbar.invest', items: ['navbar.invest.opportunities', 'navbar.invest.properties', 'navbar.invest.rental', 'navbar.invest.abroad', 'navbar.invest.country_guide']},
+                    {label: 'navbar.find_professional', items: ['navbar.pro.all', 'navbar.pro.agencies', 'navbar.pro.independent_agents', 'navbar.pro.developers', 'navbar.pro.property_management', 'navbar.pro.brokers']},
+                ] %}
+
                 <ul class="navbar-nav align-items-center topbar-menu">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">{{ 'navbar.buy'|trans }}</a>
-                    </li>
+                    {% for menu in topbarMenus %}
+                        <li class="nav-item dropdown">
+                            <a
+                                class="nav-link dropdown-toggle topbar-menu__toggle"
+                                href="#"
+                                role="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                {{ menu.label|trans }}
+                            </a>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">{{ 'navbar.rent'|trans }}</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">{{ 'navbar.sell'|trans }}</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">{{ 'navbar.find_professional'|trans }}</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">{{ 'navbar.exclusives'|trans }}</a>
-                    </li>
+                            <ul class="dropdown-menu topbar-menu__dropdown">
+                                {% for item in menu.items %}
+                                    <li><a class="dropdown-item topbar-menu__item p-accent" href="#">{{ item|trans }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                    {% endfor %}
 
                     <li class="nav-item ms-3">
                         <a href="{{ path('agence_immobiliere_mes_biens') }}" class="btn-full-white">
