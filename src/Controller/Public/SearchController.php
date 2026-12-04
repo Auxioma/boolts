@@ -1354,16 +1354,24 @@ final class SearchController extends AbstractController
         $modalFilter = $this->getSessionModalFilter($criteria);
         $countryCode = mb_strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, ''));
 
+        /*
+         * Pays de l'URL au lancement de la recherche : tant que l'utilisateur
+         * ne change pas de pays, la recherche est conservée telle quelle
+         * (ex. villes françaises proposées par défaut sur /us-en/).
+         */
+        $searchCountryCode = mb_strtoupper((string) ($criteria['urlCountry'] ?? $criteria['selectedCountryCode'] ?? ''));
+
         if (
             [] === $modalFilter
             || !Countries::exists($countryCode)
-            || $countryCode === mb_strtoupper((string) ($criteria['selectedCountryCode'] ?? ''))
+            || $countryCode === $searchCountryCode
         ) {
             return $criteria;
         }
 
         $countryName = Countries::getName($countryCode, $request->getLocale());
 
+        $criteria['urlCountry'] = $countryCode;
         $criteria['pays'] = $countryName;
         $criteria['selectedCountryCode'] = $countryCode;
         $criteria['selectedCountryName'] = $countryName;

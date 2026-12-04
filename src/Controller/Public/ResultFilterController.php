@@ -18,6 +18,7 @@ use App\Entity\CategoryBienTransactionTranslation;
 use App\Entity\CategoryBienTranslation;
 use App\Routing\PublicRoute;
 use App\Service\FooterCitiesProvider;
+use App\Service\Intl\UrlCountryResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -97,6 +98,9 @@ final class ResultFilterController extends AbstractController
             'selectedLocale' => null,
             'selectedLocationJson' => null,
 
+            // Pays de l'URL au lancement de la recherche (cf. SearchController::localizeSessionModalFilterCountry()).
+            'urlCountry' => strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, '')),
+
             /*
              * Filtres de la modale correspondant au lien : transaction + type de bien + pays.
              * Le pays est passé en français et en anglais (noms stockés sur les annonces).
@@ -175,6 +179,9 @@ final class ResultFilterController extends AbstractController
             'selectedCountryName' => $countryName,
             'selectedLocale' => null,
             'selectedLocationJson' => null,
+
+            // Pays de l'URL au lancement de la recherche (cf. SearchController::localizeSessionModalFilterCountry()).
+            'urlCountry' => strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, '')),
 
             /*
              * Filtres de la modale : pays + ville, sous tous leurs noms connus
