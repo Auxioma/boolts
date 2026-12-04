@@ -1,12 +1,33 @@
 {#
  Template: templates/public/navbar_pages/sell/advice.html.twig
- Role: Page « Conseils vendeurs » (navbar › sous-menu).
+ Role: Page « Conseils vendeurs » (navbar › Vendre) — Figma 7396:1226.
  Context: SellController::advice(), route app_sell_advice.
- Maintenance: Mise en page commune public/navbar_pages/_layout.html.twig ;
-              ajouter ici les blocs guide_intro, guide_hero_image et guide_content de la page.
+ Maintenance: Textes dans NavbarPagesTranslationFixtures (clés navbar_pages.seller_advice.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
 #}
 
 {% extends 'public/navbar_pages/_layout.html.twig' %}
 
+{% set p = 'navbar_pages.seller_advice.' %}
+
 {% block guide_label %}{{ 'navbar.sell'|trans }}{% endblock %}
 {% block guide_title %}{{ 'navbar.sell.advice'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/vendre/maison-preparee-visites.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/vendre/salon-appartement-a-vendre.jpg',
+        related_src: 'images/pages/vendre/evaluation-prix-appartement.jpg',
+        related_title: 'navbar.sell.estimate'|trans,
+        related_href: path('app_sell_valuation'),
+    } only %}
+{% endblock %}

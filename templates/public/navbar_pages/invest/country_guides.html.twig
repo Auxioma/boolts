@@ -1,12 +1,34 @@
 {#
  Template: templates/public/navbar_pages/invest/country_guides.html.twig
- Role: Page « Guides par pays » (navbar › sous-menu).
+ Role: Page « Guide par pays » (navbar › Investir) — Figma 7396:2571.
  Context: InvestController::countryGuides(), route app_invest_country_guides.
- Maintenance: Mise en page commune public/navbar_pages/_layout.html.twig ;
-              ajouter ici les blocs guide_intro, guide_hero_image et guide_content de la page.
+ Maintenance: Textes dans NavbarPagesTranslationFixtures (clés navbar_pages.country_guides.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
 #}
 
 {% extends 'public/navbar_pages/_layout.html.twig' %}
 
+{% set p = 'navbar_pages.country_guides.' %}
+
 {% block guide_label %}{{ 'navbar.invest'|trans }}{% endblock %}
 {% block guide_title %}{{ 'navbar.invest.country_guide'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/investir/quartier-historique-sud-europe.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/investir/illustration-investissement.jpg',
+        related_src: 'images/pages/investir/quartier-residentiel-etranger.jpg',
+        related_title: 'navbar.invest.abroad'|trans,
+        related_href: path('app_invest_abroad'),
+        eyebrow_style: 'chapter',
+    } only %}
+{% endblock %}

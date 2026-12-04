@@ -1,12 +1,33 @@
 {#
  Template: templates/public/navbar_pages/invest/rental_investment.html.twig
- Role: Page « Investissement locatif » (navbar › sous-menu).
+ Role: Page « Investissement locatif » (navbar › Investir) — Figma 7396:2033.
  Context: InvestController::rentalInvestment(), route app_invest_rental_investment.
- Maintenance: Mise en page commune public/navbar_pages/_layout.html.twig ;
-              ajouter ici les blocs guide_intro, guide_hero_image et guide_content de la page.
+ Maintenance: Textes dans NavbarPagesTranslationFixtures (clés navbar_pages.rental_investment.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
 #}
 
 {% extends 'public/navbar_pages/_layout.html.twig' %}
 
+{% set p = 'navbar_pages.rental_investment.' %}
+
 {% block guide_label %}{{ 'navbar.invest'|trans }}{% endblock %}
 {% block guide_title %}{{ 'navbar.invest.rental'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/investir/appartement-destine-location.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/investir/illustration-investissement.jpg',
+        related_src: 'images/pages/investir/quartier-a-etudier.jpg',
+        related_title: 'navbar.invest.opportunities'|trans,
+        related_href: path('app_invest_opportunities'),
+    } only %}
+{% endblock %}

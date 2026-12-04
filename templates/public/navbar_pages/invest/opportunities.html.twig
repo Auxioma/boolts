@@ -1,12 +1,33 @@
 {#
  Template: templates/public/navbar_pages/invest/opportunities.html.twig
- Role: Page « Opportunités d’investissement » (navbar › sous-menu).
+ Role: Page « Opportunités d’investissement » (navbar › Investir) — Figma 7396:1495.
  Context: InvestController::opportunities(), route app_invest_opportunities.
- Maintenance: Mise en page commune public/navbar_pages/_layout.html.twig ;
-              ajouter ici les blocs guide_intro, guide_hero_image et guide_content de la page.
+ Maintenance: Textes dans NavbarPagesTranslationFixtures (clés navbar_pages.invest_opportunities.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
 #}
 
 {% extends 'public/navbar_pages/_layout.html.twig' %}
 
+{% set p = 'navbar_pages.invest_opportunities.' %}
+
 {% block guide_label %}{{ 'navbar.invest'|trans }}{% endblock %}
 {% block guide_title %}{{ 'navbar.invest.opportunities'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/investir/quartier-a-etudier.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/investir/illustration-investissement.jpg',
+        related_src: 'images/pages/investir/petit-immeuble-a-evaluer.jpg',
+        related_title: 'navbar.invest.properties'|trans,
+        related_href: path('app_invest_properties'),
+    } only %}
+{% endblock %}

@@ -19,6 +19,11 @@
     text-transform: uppercase;
 }
 
+/* Variante sans majuscules forcées (« Chapitre 1 » — Guides par pays) */
+.guide-page__eyebrow--plain {
+    text-transform: none;
+}
+
 /* ---------- Ouverture ---------- */
 
 .guide-page__opening {

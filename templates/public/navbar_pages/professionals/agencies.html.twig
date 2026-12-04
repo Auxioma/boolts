@@ -1,12 +1,33 @@
 {#
  Template: templates/public/navbar_pages/professionals/agencies.html.twig
- Role: Page « Agences immobilières » (navbar › sous-menu).
+ Role: Page « Agences immobilières » (navbar › Trouver un pro) — Figma 7396:3109.
  Context: ProfessionalsController::agencies(), route app_professionals_agencies.
- Maintenance: Mise en page commune public/navbar_pages/_layout.html.twig ;
-              ajouter ici les blocs guide_intro, guide_hero_image et guide_content de la page.
+ Maintenance: Textes dans NavbarPagesTranslationFixtures (clés navbar_pages.pro_agencies.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
 #}
 
 {% extends 'public/navbar_pages/_layout.html.twig' %}
 
+{% set p = 'navbar_pages.pro_agencies.' %}
+
 {% block guide_label %}{{ 'navbar.find_professional'|trans }}{% endblock %}
 {% block guide_title %}{{ 'navbar.pro.agencies'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/professionnels/accueil-agence-immobiliere.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/professionnels/illustration-professionnels.jpg',
+        related_src: 'images/pages/professionnels/agent-independant-rendez-vous.jpg',
+        related_title: 'navbar.pro.independent_agents'|trans,
+        related_href: path('app_professionals_independent_agents'),
+    } only %}
+{% endblock %}
