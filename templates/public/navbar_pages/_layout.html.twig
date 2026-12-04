@@ -1,0 +1,44 @@
+{#
+ Template: templates/public/navbar_pages/_layout.html.twig
+ Role: Mise en page éditoriale commune aux pages des sous-menus de la navbar
+       (Acheter, Louer, Vendre, Investir, Trouver un pro) — Figma « Immobilier neuf » 7389:422.
+ Context: Étendu par un template par page (public/navbar_pages/{onglet}/{page}.html.twig).
+ Maintenance: Chaque page définit au minimum les blocs guide_label et guide_title ;
+              les autres blocs (intro, image, article, FAQ, à lire aussi) sont optionnels.
+#}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ block('guide_title') }} | Boolts{% endblock %}
+
+{% block body %}
+    <main class="guide-page">
+
+        {# Ouverture : rubrique, H1, résumé et photo #}
+        <section class="guide-page__opening">
+            <div class="container guide-page__container">
+                <div class="guide-page__header">
+                    <div class="guide-page__intro">
+                        <span class="guide-page__label">{% block guide_label %}{% endblock %}</span>
+                        <h1 class="mb-0">{% block guide_title %}{% endblock %}</h1>
+                        {% set guideIntro = block('guide_intro') is defined ? block('guide_intro')|trim : '' %}
+                        {% if guideIntro is not empty %}
+                            <p class="guide-page__text mb-0">{{ guideIntro|raw }}</p>
+                        {% endif %}
+                    </div>
+
+                    {% if block('guide_hero_image') is defined and block('guide_hero_image')|trim is not empty %}
+                        <div class="guide-page__hero">
+                            {% block guide_hero_image %}{% endblock %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <hr class="guide-page__separator">
+            </div>
+        </section>
+
+        {% block guide_content %}{% endblock %}
+
+    </main>
+{% endblock %}

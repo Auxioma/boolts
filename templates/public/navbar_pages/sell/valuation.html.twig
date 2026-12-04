@@ -1,0 +1,12 @@
+{#
+ Template: templates/public/navbar_pages/sell/valuation.html.twig
+ Role: Page « Estimer mon bien » (navbar › sous-menu).
+ Context: SellController::valuation(), route app_sell_valuation.
+ Maintenance: Mise en page commune public/navbar_pages/_layout.html.twig ;
+              ajouter ici les blocs guide_intro, guide_hero_image et guide_content de la page.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% block guide_label %}{{ 'navbar.sell'|trans }}{% endblock %}
+{% block guide_title %}{{ 'navbar.sell.estimate'|trans }}{% endblock %}

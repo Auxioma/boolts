@@ -1,0 +1,12 @@
+{#
+ Template: templates/public/navbar_pages/invest/properties.html.twig
+ Role: Page « Biens d’investissement » (navbar › sous-menu).
+ Context: InvestController::properties(), route app_invest_properties.
+ Maintenance: Mise en page commune public/navbar_pages/_layout.html.twig ;
+              ajouter ici les blocs guide_intro, guide_hero_image et guide_content de la page.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% block guide_label %}{{ 'navbar.invest'|trans }}{% endblock %}
+{% block guide_title %}{{ 'navbar.invest.properties'|trans }}{% endblock %}

@@ -1,0 +1,270 @@
+/*
+ * Pages éditoriales des sous-menus de la navbar (Acheter, Louer, Vendre, Investir, Trouver un pro).
+ * Figma « Immobilier neuf » 7389:422.
+ * Typographie : h1 / h2 / h3 / p / .p-accent de base/global.css (non redéfinies ici).
+ */
+
+.guide-page__container {
+    max-width: calc(1200px + 1.5rem);
+}
+
+/* Couleur « text-secondary » du Figma */
+.guide-page__text {
+    color: #6d6f72;
+}
+
+/* Petit intitulé violet (rubriques, « 01 / GUIDE D’ACHAT », « LE CONSEIL BOOLTS »…) */
+.guide-page__eyebrow {
+    color: var(--color-primary);
+    text-transform: uppercase;
+}
+
+/* ---------- Ouverture ---------- */
+
+.guide-page__opening {
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+.guide-page__header {
+    display: grid;
+    grid-template-columns: minmax(0, 544px) minmax(0, 592px);
+    gap: 64px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.guide-page__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.guide-page__label {
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    background: var(--color-une-bg);
+    color: var(--color-primary);
+    font-size: 14px;
+    line-height: 20px;
+    text-transform: uppercase;
+}
+
+.guide-page__hero-img {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border-radius: var(--radius-11);
+    object-fit: cover;
+}
+
+.guide-page__separator {
+    margin: 32px 0 0;
+    border: 0;
+    border-top: 1px solid var(--color-gray-light);
+    opacity: 1;
+}
+
+/* ---------- Guide : article + repères de lecture ---------- */
+
+.guide-page__guide {
+    padding-bottom: 80px;
+}
+
+.guide-page__article-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 360px;
+    gap: 80px;
+    align-items: start;
+}
+
+.guide-page__article {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.guide-page__section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-margin-top: 100px;
+}
+
+.guide-page__figure {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.guide-page__figure-img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    border-radius: var(--radius-10);
+    object-fit: cover;
+}
+
+.guide-page__caption {
+    color: #6d6f72;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.guide-page__aside {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.guide-page__summary,
+.guide-page__tip {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border-radius: var(--radius-10);
+}
+
+.guide-page__summary {
+    gap: 16px;
+    border: 1px solid var(--color-gray-light);
+}
+
+.guide-page__summary-item {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    transition: color var(--transition-fast);
+}
+
+.guide-page__summary-item:hover {
+    color: var(--color-primary);
+}
+
+.guide-page__summary-number {
+    color: var(--color-primary);
+}
+
+.guide-page__tip {
+    gap: 8px;
+    background: var(--color-une-bg);
+}
+
+/* ---------- Questions fréquentes ---------- */
+
+.guide-page__faq {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    background: var(--color-une-bg);
+}
+
+.guide-page__faq-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 760px;
+    margin-bottom: 32px;
+}
+
+.guide-page__faq-list {
+    max-width: 900px;
+    border-bottom: 1px solid var(--color-gray-light);
+}
+
+.guide-page__faq-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 0;
+    border-top: 1px solid var(--color-gray-light);
+}
+
+/* ---------- À lire aussi ---------- */
+
+.guide-page__related {
+    padding-top: 64px;
+    padding-bottom: 80px;
+}
+
+.guide-page__related .guide-page__container > h2 {
+    margin-bottom: 24px;
+}
+
+.guide-page__related-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 760px;
+    padding: 16px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--radius-10);
+    transition: border-color var(--transition-fast);
+}
+
+.guide-page__related-card:hover {
+    border-color: var(--color-primary);
+}
+
+.guide-page__related-img {
+    flex-shrink: 0;
+    width: 160px;
+    height: 100px;
+    border-radius: var(--radius-6);
+    object-fit: cover;
+}
+
+.guide-page__related-body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.guide-page__related-icon {
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 991.98px) {
+    .guide-page__opening {
+        padding-top: 32px;
+        padding-bottom: 48px;
+    }
+
+    .guide-page__header,
+    .guide-page__article-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .guide-page__hero-img {
+        height: 260px;
+    }
+
+    .guide-page__aside {
+        position: static;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .guide-page__related-card {
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .guide-page__related-img {
+        width: 96px;
+        height: 72px;
+    }
+
+    .guide-page__related-icon {
+        display: none;
+    }
+}

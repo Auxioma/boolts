@@ -1,0 +1,12 @@
+{#
+ Template: templates/public/navbar_pages/invest/abroad.html.twig
+ Role: Page « Investir à l’étranger » (navbar › sous-menu).
+ Context: InvestController::abroad(), route app_invest_abroad.
+ Maintenance: Mise en page commune public/navbar_pages/_layout.html.twig ;
+              ajouter ici les blocs guide_intro, guide_hero_image et guide_content de la page.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% block guide_label %}{{ 'navbar.invest'|trans }}{% endblock %}
+{% block guide_title %}{{ 'navbar.invest.abroad'|trans }}{% endblock %}

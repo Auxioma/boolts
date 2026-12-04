@@ -66,7 +66,8 @@
 
     transition: color var(--transition-fast),background var(--transition-fast);}
 .topbar-menu__item:hover,
-.topbar-menu__item:focus {color: #5d00ff;
+.topbar-menu__item:focus,
+.topbar-menu__item.active {color: #5d00ff;
 
     background: #dfcbff;}
 .topbar-btn {display: inline-flex;

@@ -1,0 +1,12 @@
+{#
+ Template: templates/public/navbar_pages/professionals/independent_agents.html.twig
+ Role: Page « Agents immo indépendants » (navbar › sous-menu).
+ Context: ProfessionalsController::independentAgents(), route app_professionals_independent_agents.
+ Maintenance: Mise en page commune public/navbar_pages/_layout.html.twig ;
+              ajouter ici les blocs guide_intro, guide_hero_image et guide_content de la page.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% block guide_label %}{{ 'navbar.find_professional'|trans }}{% endblock %}
+{% block guide_title %}{{ 'navbar.pro.independent_agents'|trans }}{% endblock %}
