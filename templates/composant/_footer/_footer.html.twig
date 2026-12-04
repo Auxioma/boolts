@@ -49,10 +49,11 @@
                     <div class="boolts-footer__tab-panel active" data-tab-panel="localite" data-home--property-tabs-target="panel">
                         {# 18 plus grandes villes du pays du visiteur (IP → OpenStreetMap), par colonnes de 3 #}
                         <div class="boolts-footer__grid">
+                            {% set footer_cities_country = footer_cities_country_slug() %}
                             {% for column in footer_cities()|batch(3) %}
                                 <ul class="boolts-footer__links">
                                     {% for city in column %}
-                                        <li><a href="#">{{ city }}</a></li>
+                                        <li><a href="{{ path('app_public_search_city', {countrySlug: footer_cities_country, citySlug: city|slug|lower}) }}">{{ city }}</a></li>
                                     {% endfor %}
                                 </ul>
                             {% endfor %}

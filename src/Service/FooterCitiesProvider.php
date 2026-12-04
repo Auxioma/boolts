@@ -15,6 +15,7 @@ namespace App\Service;
 use App\Service\Intl\UrlCountryResolver;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\String\Slugger\AsciiSlugger;
 
 /**
  * Les 18 plus grandes villes du pays du site (pays de l'URL, ex. /it-it/ → Italie ;
@@ -62,9 +63,7 @@ final class FooterCitiesProvider
     public function getCities(): array
     {
         $data = $this->data ??= $this->readFile();
-        // Pays du site (URL /{pays}-{langue}/, sinon pays du visiteur).
-        // Pays sans ville connue (ex. Vatican) ou absent du fichier → France.
-        $cities = ($data[$this->urlCountryResolver->currentIso()] ?? []) ?: ($data[self::DEFAULT_COUNTRY] ?? []);
+        $cities = $data[$this->getCitiesCountryCode()] ?? [];
 
         if ([] === $cities) {
             return self::FALLBACK_CITIES;
@@ -77,6 +76,50 @@ final class FooterCitiesProvider
             static fn (array $names): string => $names[$locale] ?? $names[self::FALLBACK_LOCALE] ?? $names['default'],
             $cities,
         );
+    }
+
+    /**
+     * Pays dont les villes sont affichées : pays du site (URL /{pays}-{langue}/,
+     * sinon pays du visiteur). Pays sans ville connue (ex. Vatican) ou absent
+     * du fichier → France.
+     */
+    public function getCitiesCountryCode(): string
+    {
+        $data = $this->data ??= $this->readFile();
+        $countryCode = $this->urlCountryResolver->currentIso();
+
+        return [] !== ($data[$countryCode] ?? []) ? $countryCode : self::DEFAULT_COUNTRY;
+    }
+
+    /**
+     * Noms d'une ville du footer (une entrée par langue, ex. ['fr' => 'Gênes', 'it' => 'Genova', …])
+     * dont l'un des noms, slugifié, vaut $slug. Null si la ville n'est pas dans la liste du pays.
+     *
+     * @return array<string, string>|null
+     */
+    public function findCityNames(string $countryCode, string $slug): ?array
+    {
+        $data = $this->data ??= $this->readFile();
+        $slugger = new AsciiSlugger();
+
+        foreach ($data[strtoupper($countryCode)] ?? [] as $names) {
+            foreach ($names as $name) {
+                if ($slugger->slug((string) $name)->lower()->toString() === $slug) {
+                    return $names;
+                }
+            }
+        }
+
+        // Fichier absent : liste d'origine (France).
+        if ([] === $data && self::DEFAULT_COUNTRY === strtoupper($countryCode)) {
+            foreach (self::FALLBACK_CITIES as $name) {
+                if ($slugger->slug($name)->lower()->toString() === $slug) {
+                    return ['default' => $name];
+                }
+            }
+        }
+
+        return null;
     }
 
     public function getFilePath(): string

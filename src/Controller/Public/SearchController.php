@@ -12,6 +12,7 @@
 
 namespace App\Controller\Public;
 
+use App\Entity\CategoryBien;
 use App\Entity\CategoryBienTransaction;
 use App\Entity\Filter\ModalFilter;
 use App\Entity\Search\PropertySearchSession;
@@ -20,6 +21,7 @@ use App\Form\Filter\ModalFilterType;
 use App\Form\SearchBar\FilterCityCountryType;
 use App\Repository\PropertyRepository;
 use App\Routing\PublicRoute;
+use App\Service\Intl\UrlCountryResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -28,6 +30,7 @@ use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Intl\Countries;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Uid\Uuid;
 use App\Controller\Traits\TranslatesMessages;
@@ -243,6 +246,8 @@ final class SearchController extends AbstractController
             throw $this->createNotFoundException('Cette recherche est introuvable ou expirée.');
         }
 
+        $criteria = $this->localizeSessionModalFilterCountry($request, $searchToken, $criteria);
+
         /*
          * Tri (mêmes options que la page agence) : liste blanche.
          */
@@ -280,6 +285,21 @@ final class SearchController extends AbstractController
         $filtreModal->setNatureDeLaPropriete(
             $filter->getTransactionType()
         );
+
+        /*
+         * Filtres enregistrés avec la recherche (liens du footer) :
+         * types de bien pré-cochés dans la modale tant que l'URL ne contient pas
+         * modal_filter.
+         */
+        $sessionModalFilter = $this->getSessionModalFilter($criteria);
+
+        if ([] !== $sessionModalFilter && !$request->query->has('modal_filter')) {
+            $filtreModal->setTypeDePropriete(
+                $this->entityManager
+                    ->getRepository(CategoryBien::class)
+                    ->findBy(['id' => array_map('intval', (array) ($sessionModalFilter['typeDePropriete'] ?? []))])
+            );
+        }
 
         /*
          * Préremplissage de la localisation de la modale
@@ -329,11 +349,14 @@ final class SearchController extends AbstractController
             : [];
 
         /*
-         * Recherche avec les filtres de la modale.
+         * Recherche avec les filtres de la modale : ceux de l'URL,
+         * sinon ceux enregistrés avec la recherche.
          */
-        if ($request->query->has('modal_filter')) {
-            $filters = $this->extractFormFilters($request);
+        $filters = $request->query->has('modal_filter')
+            ? $this->extractFormFilters($request)
+            : $sessionModalFilter;
 
+        if ([] !== $filters) {
             $properties = $this
                 ->propertyRepository
                 ->findForPublicSearch(
@@ -605,6 +628,8 @@ final class SearchController extends AbstractController
             );
         }
 
+        $criteria = $this->localizeSessionModalFilterCountry($request, $searchToken, $criteria);
+
         $mapBounds = $this->getValidMapBoundsFromRequest(
             $request
         );
@@ -641,11 +666,14 @@ final class SearchController extends AbstractController
             : [];
 
         /*
-         * Recherche filtrée depuis la modale.
+         * Recherche filtrée depuis la modale (URL), sinon avec les
+         * filtres enregistrés avec la recherche.
          */
-        if ($request->query->has('modal_filter')) {
-            $filters = $this->extractFormFilters($request);
+        $filters = $request->query->has('modal_filter')
+            ? $this->extractFormFilters($request)
+            : $this->getSessionModalFilter($criteria);
 
+        if ([] !== $filters) {
             $properties = $this
                 ->propertyRepository
                 ->findForPublicSearch(
@@ -1295,6 +1323,77 @@ final class SearchController extends AbstractController
         }
 
         return $value;
+    }
+
+    /**
+     * Filtres de la modale enregistrés avec la recherche en session
+     * (ex. liens « type de bien » du footer), au format de modal_filter.
+     *
+     * @return array<string, mixed>
+     */
+    private function getSessionModalFilter(array $criteria): array
+    {
+        $modalFilter = $criteria['modalFilter'] ?? [];
+
+        return \is_array($modalFilter) ? $modalFilter : [];
+    }
+
+    /**
+     * Recherche lancée depuis un lien du footer (type de bien ou ville, filtres en session) :
+     * le pays suit celui de l'URL (/ma-fr → Maroc). Si l'utilisateur change de pays
+     * avec le sélecteur, le même searchToken est réutilisé sous un autre préfixe ;
+     * les critères, le filtre pays de la modale et donc la requête SQL sont alors
+     * re-localisés sur ce pays, puis enregistrés en session (pagination, carte).
+     *
+     * @param array<string, mixed> $criteria
+     *
+     * @return array<string, mixed>
+     */
+    private function localizeSessionModalFilterCountry(Request $request, string $searchToken, array $criteria): array
+    {
+        $modalFilter = $this->getSessionModalFilter($criteria);
+        $countryCode = mb_strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, ''));
+
+        if (
+            [] === $modalFilter
+            || !Countries::exists($countryCode)
+            || $countryCode === mb_strtoupper((string) ($criteria['selectedCountryCode'] ?? ''))
+        ) {
+            return $criteria;
+        }
+
+        $countryName = Countries::getName($countryCode, $request->getLocale());
+
+        $criteria['pays'] = $countryName;
+        $criteria['selectedCountryCode'] = $countryCode;
+        $criteria['selectedCountryName'] = $countryName;
+
+        /* Noms stockés sur les annonces : langue du site, français et anglais. */
+        $modalFilter['pays'] = array_values(array_unique([
+            $countryName,
+            Countries::getName($countryCode, 'fr'),
+            Countries::getName($countryCode, 'en'),
+        ]));
+
+        /*
+         * Lien « Par localité » : la ville appartient à l'ancien pays,
+         * la recherche porte alors sur tout le nouveau pays.
+         */
+        if (isset($modalFilter['ville'])) {
+            unset($modalFilter['ville']);
+
+            $criteria['filter'] = $countryName;
+            $criteria['selectedValue'] = null;
+            $criteria['ville'] = null;
+            $criteria['selectedCityName'] = null;
+            $criteria['selectedFeatureType'] = 'country';
+        }
+
+        $criteria['modalFilter'] = $modalFilter;
+
+        $request->getSession()->set('property_search_'.$searchToken, $criteria);
+
+        return $criteria;
     }
 
     /**

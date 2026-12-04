@@ -16,7 +16,7 @@ use App\Entity\CategoryBien;
 use App\Entity\CategoryBienTransaction;
 use App\Repository\CategoryBienRepository;
 use App\Repository\CategoryBienTransactionRepository;
-use App\Service\FooterCitiesProvider;
+use App\Service\Intl\UrlCountryResolver;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\String\Slugger\AsciiSlugger;
@@ -27,14 +27,14 @@ use Twig\TwigFunction;
  * {{ footer_property_types() }} → toutes les combinaisons CategoryBien × CategoryBienTransaction.
  * Les libellés viennent des traductions des entités (name selon la locale courante).
  *
- * {{ footer_country_slug() }} → slug du pays du visiteur (IP) dans la langue du site (ex. « allemagne », « germany »).
+ * {{ footer_country_slug() }} → slug du pays de l'URL (ex. /ma-fr → « maroc ») dans la langue du site.
  */
 final class FooterPropertyTypesExtension extends AbstractExtension
 {
     public function __construct(
         private readonly CategoryBienRepository $categoryBienRepository,
         private readonly CategoryBienTransactionRepository $categoryBienTransactionRepository,
-        private readonly FooterCitiesProvider $footerCitiesProvider,
+        private readonly UrlCountryResolver $urlCountryResolver,
         private readonly RequestStack $requestStack,
     ) {
     }
@@ -50,7 +50,7 @@ final class FooterPropertyTypesExtension extends AbstractExtension
     public function getCountrySlug(): string
     {
         $locale = $this->requestStack->getCurrentRequest()?->getLocale() ?? 'en';
-        $countryCode = $this->footerCitiesProvider->getCountryCode();
+        $countryCode = $this->urlCountryResolver->currentIso();
 
         try {
             $countryName = Countries::getName($countryCode, $locale);

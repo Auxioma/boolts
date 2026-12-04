@@ -16,44 +16,35 @@ use App\Entity\CategoryBien;
 use App\Entity\CategoryBienTransaction;
 use App\Entity\CategoryBienTransactionTranslation;
 use App\Entity\CategoryBienTranslation;
-use App\Entity\Filter\ModalFilter;
-use App\Entity\SearchBar\FilterCityCountry;
-use App\Form\Filter\ModalFilterType;
-use App\Form\SearchBar\FilterCityCountryType;
-use App\Repository\PropertyRepository;
 use App\Routing\PublicRoute;
+use App\Service\FooterCitiesProvider;
 use Doctrine\ORM\EntityManagerInterface;
-use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\String\Slugger\AsciiSlugger;
 
 /**
- * Page de résultats « type de bien × transaction » (liens du footer).
+ * Liens « type de bien × transaction » du footer.
  *
- * Exemple : /fr/biens/france/louer/appartement ou /properties/germany/rent/apartment.
- * Le pays est celui du visiteur (IP), nommé dans la langue du site.
- * Réutilise le design de la recherche publique (public/search/index.html.twig) :
- * les critères sont stockés en session sous un searchToken afin que la pagination,
- * la vue carte, le changement de vue et la modale de filtres fonctionnent comme
- * sur app_public_search_results.
+ * Exemple : /fr-fr/properties/france/louer/appartement.
+ * Le pays est celui du footer, nommé dans la langue du site.
+ *
+ * Les critères et les filtres de la modale (transaction, type de bien, pays)
+ * sont enregistrés en session sous un searchToken, puis l'utilisateur est
+ * redirigé vers la recherche publique au format habituel :
+ * /fr-fr/search/{searchToken}?view=list
+ *
+ * SearchController::results() applique ces filtres et pré-remplit la modale,
+ * comme pour une recherche lancée depuis la modale.
  */
 final class ResultFilterController extends AbstractController
 {
     public function __construct(
-        #[Autowire('%env(MAPBOX_PUBLIC_TOKEN)%')]
-        private readonly string $mapboxPublicToken,
-
-        #[Autowire('%env(MAPBOX_PUBLIC_TOKEN_CARD)%')]
-        private readonly string $mapboxPublicTokenCard,
-
-        private readonly PropertyRepository $propertyRepository,
-        private readonly PaginatorInterface $paginator,
         private readonly EntityManagerInterface $entityManager,
+        private readonly FooterCitiesProvider $footerCitiesProvider,
     ) {
     }
 
@@ -68,7 +59,7 @@ final class ResultFilterController extends AbstractController
         ],
         methods: ['GET']
     )]
-    public function index(Request $request, string $countrySlug, string $transactionSlug, string $categorySlug): Response
+    public function index(Request $request, string $countrySlug, string $transactionSlug, string $categorySlug): RedirectResponse
     {
         $locale = $request->getLocale();
 
@@ -80,18 +71,12 @@ final class ResultFilterController extends AbstractController
             throw $this->createNotFoundException('Ce type de bien est introuvable.');
         }
 
-        $view = $request->query->get('view', 'list');
-
-        if (!\in_array($view, ['list', 'map'], true)) {
-            $view = 'list';
-        }
+        $countryName = Countries::getName($countryCode, $locale);
 
         /*
          * Critères de recherche au même format que SearchController::buildCriteriaFromFilter(),
-         * localisés sur le pays de l'URL.
+         * localisés sur le pays de l'URL, complétés par les filtres de la modale.
          */
-        $countryName = Countries::getName($countryCode, $locale);
-
         $criteria = [
             'transactionTypeId' => $transaction->getId(),
             'filter' => null,
@@ -111,78 +96,108 @@ final class ResultFilterController extends AbstractController
             'selectedCountryName' => $countryName,
             'selectedLocale' => null,
             'selectedLocationJson' => null,
+
+            /*
+             * Filtres de la modale correspondant au lien : transaction + type de bien + pays.
+             * Le pays est passé en français et en anglais (noms stockés sur les annonces).
+             */
+            'modalFilter' => [
+                'natureDeLaPropriete' => (string) $transaction->getId(),
+                'typeDePropriete' => [(string) $category->getId()],
+                'pays' => array_values(array_unique([
+                    $countryName,
+                    Countries::getName($countryCode, 'fr'),
+                    Countries::getName($countryCode, 'en'),
+                ])),
+            ],
         ];
 
-        /*
-         * Token de session : utilisé par la pagination, la carte (map-bounds),
-         * le switch liste/carte et l'action de la modale (app_public_search_results).
-         */
         $searchToken = bin2hex(random_bytes(16));
 
         $request->getSession()->set('property_search_'.$searchToken, $criteria);
 
-        /*
-         * Filtres de la modale correspondant au lien : pays + transaction + type de bien.
-         * Le pays est passé en français et en anglais (noms stockés sur les annonces).
-         * Ils sont propagés par les liens de pagination / changement de vue.
-         */
-        $modalFilter = [
-            'natureDeLaPropriete' => (string) $transaction->getId(),
-            'typeDePropriete' => [(string) $category->getId()],
-            'pays' => array_values(array_unique([
-                $countryName,
-                Countries::getName($countryCode, 'fr'),
-                Countries::getName($countryCode, 'en'),
-            ])),
+        return $this->redirectToRoute('app_public_search_results', [
+            'searchToken' => $searchToken,
+            'view' => 'list',
+        ]);
+    }
+
+    /**
+     * Liens « Par localité » du footer : ville + pays.
+     *
+     * Exemple : /it-fr/properties/italie/genes → /it-fr/search/{searchToken}?view=list,
+     * avec la ville et le pays pré-remplis dans la barre de recherche et la modale.
+     */
+    #[Route(
+        path: PublicRoute::PREFIX.'/properties/{countrySlug}/{citySlug}',
+        name: 'app_public_search_city',
+        requirements: [
+            ...PublicRoute::REQUIREMENTS,
+            'countrySlug' => '[a-z0-9-]+',
+            'citySlug' => '[a-z0-9-]+',
+        ],
+        methods: ['GET']
+    )]
+    public function city(Request $request, string $countrySlug, string $citySlug): RedirectResponse
+    {
+        $locale = $request->getLocale();
+
+        $countryCode = $this->findCountryCodeBySlug($countrySlug, $locale);
+        $cityNames = null !== $countryCode
+            ? $this->footerCitiesProvider->findCityNames($countryCode, $citySlug)
+            : null;
+
+        if (null === $countryCode || null === $cityNames) {
+            throw $this->createNotFoundException('Cette ville est introuvable.');
+        }
+
+        $countryName = Countries::getName($countryCode, $locale);
+
+        // Nom affiché : langue de la page → anglais → nom local.
+        $cityName = $cityNames[$locale] ?? $cityNames['en'] ?? $cityNames['default'];
+
+        $criteria = [
+            'transactionTypeId' => null,
+            'filter' => $cityName.', '.$countryName,
+            'selectedValue' => $cityName,
+            'ville' => $cityName,
+            'cp' => null,
+            'pays' => $countryName,
+            'selectedCountryCode' => $countryCode,
+            'selectedRegionName' => null,
+            'selectedLatitude' => null,
+            'selectedLongitude' => null,
+            'selectedFullAddress' => null,
+            'selectedMapboxId' => null,
+            'selectedFeatureType' => 'place',
+            'selectedCityName' => $cityName,
+            'selectedPostalCode' => null,
+            'selectedCountryName' => $countryName,
+            'selectedLocale' => null,
+            'selectedLocationJson' => null,
+
+            /*
+             * Filtres de la modale : pays + ville, sous tous leurs noms connus
+             * (la ville d'une annonce peut être saisie dans une autre langue :
+             * Marrakech / Marrakesh / Marrakesch…).
+             */
+            'modalFilter' => [
+                'pays' => array_values(array_unique([
+                    $countryName,
+                    Countries::getName($countryCode, 'fr'),
+                    Countries::getName($countryCode, 'en'),
+                ])),
+                'ville' => array_values(array_unique(array_map('strval', $cityNames))),
+            ],
         ];
 
-        /*
-         * Barre de recherche principale : transaction présélectionnée.
-         */
-        $filter = new FilterCityCountry();
-        $filter->setTransactionType($transaction);
+        $searchToken = bin2hex(random_bytes(16));
 
-        $form = $this->createForm(FilterCityCountryType::class, $filter, [
-            'action' => $this->generateUrl('app_public_search'),
-            'method' => 'POST',
-        ]);
+        $request->getSession()->set('property_search_'.$searchToken, $criteria);
 
-        /*
-         * Modale de filtres : transaction et type de bien précochés.
-         */
-        $filtreModal = new ModalFilter();
-        $filtreModal->setNatureDeLaPropriete($transaction);
-        $filtreModal->setTypeDePropriete([$category]);
-
-        $formModal = $this->createForm(ModalFilterType::class, $filtreModal, [
-            'action' => $this->generateUrl('app_public_search_results', [
-                'searchToken' => $searchToken,
-                'view' => $view,
-            ]),
-            'method' => 'GET',
-        ]);
-
-        $properties = $this->propertyRepository->findForPublicSearch($modalFilter, $locale);
-
-        $search = $this->paginator->paginate(
-            $properties,
-            max(1, $request->query->getInt('page', 1)),
-            9
-        );
-
-        return $this->render('public/search/index.html.twig', [
-            'form' => $form->createView(),
-            'formModal' => $formModal->createView(),
-            'search' => $search,
-            'criteria' => $criteria,
+        return $this->redirectToRoute('app_public_search_results', [
             'searchToken' => $searchToken,
-            'view' => $view,
-            'mapBounds' => null,
-            'mapboxPublicToken' => $this->mapboxPublicToken,
-            'mapboxPublicTokenCard' => $this->mapboxPublicTokenCard,
-            'totalResults' => $search->getTotalItemCount(),
-            'favoritePropertyIds' => [],
-            'modal_filter' => $modalFilter,
+            'view' => 'list',
         ]);
     }
 
