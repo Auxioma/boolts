@@ -291,15 +291,17 @@
                                     {% set routeName = app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) %}
                                     {% set baseParams = app.request.query.all|merge({page: 1}) %}
 
-                                    {% set currentSort = sortValue|default('p.updatedAt') %}
+                                    {% set currentSort = sortValue|default('p.createdAt') %}
                                     {% set currentDirection = directionValue|default('DESC')|lower %}
 
                                     {% set sortOptions = [
-                                    {sort: 'p.updatedAt', direction: 'desc', label: 'agency_listings.sort.updated_desc', short: 'agency_listings.sort.updated_desc'},
-                                    {sort: 'p.updatedAt', direction: 'asc', label: 'agency_listings.sort.updated_asc', short: 'agency_listings.sort.updated_asc'},
+                                    {sort: 'p.createdAt', direction: 'desc', label: 'agency_listings.sort.created_desc', short: 'agency_listings.sort.created_desc'},
+                                    {sort: 'p.createdAt', direction: 'asc', label: 'agency_listings.sort.created_asc', short: 'agency_listings.sort.created_asc'},
+                                    {sort: 'p.views', direction: 'desc', label: 'agency_listings.sort.views_desc', short: 'agency_listings.sort.views_desc'},
+                                    {sort: 'p.views', direction: 'asc', label: 'agency_listings.sort.views_asc', short: 'agency_listings.sort.views_asc'},
                                 ] %}
 
-                                    {% set currentLabel = 'agency_listings.sort.updated_desc' %}
+                                    {% set currentLabel = 'agency_listings.sort.created_desc' %}
                                     {% for option in sortOptions %}
                                         {% if option.sort == currentSort and option.direction == currentDirection %}
                                             {% set currentLabel = option.short %}

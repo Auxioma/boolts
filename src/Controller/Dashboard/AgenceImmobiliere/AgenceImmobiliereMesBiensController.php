@@ -81,11 +81,11 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
 
         $sort = $request->query->getString(
             'sort',
-            'p.updatedAt'
+            'p.createdAt'
         );
 
         if (!\in_array($sort, PropertyRepository::MES_BIENS_SORTS, true)) {
-            $sort = 'p.updatedAt';
+            $sort = 'p.createdAt';
         }
 
         $direction = mb_strtoupper(
