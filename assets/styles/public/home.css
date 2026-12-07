@@ -1931,7 +1931,9 @@ input {
     pointer-events: none;
 }
 
-.home-bt-hero video {
+/* .home-bt-hero-video-fallback : MP4 affiché en <img> sur Apple en mode économie d'énergie (home/hero_video_controller.js) */
+.home-bt-hero video,
+.home-bt-hero .home-bt-hero-video-fallback {
     position: absolute;
 
     top: 0;
@@ -1956,7 +1958,8 @@ input {
 }
 
 @media (max-width: 767px) {
-    .home-bt-hero video {
+    .home-bt-hero video,
+    .home-bt-hero .home-bt-hero-video-fallback {
         clip-path: inset(0 0 0 0 round 0px);
     }
 
