@@ -1,0 +1,33 @@
+{#
+ Template: templates/public/footer_pages/group/press.html.twig
+ Role: Page « Espace presse » (footer › Entreprise) — gabarit des pages navbar (« Immobilier neuf »).
+ Context: GroupController::press(), route app_group_press.
+ Maintenance: Textes dans FooterPagesTranslationFixtures (clés footer_pages.press.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% set p = 'footer_pages.press.' %}
+
+{% block guide_label %}{{ 'footer.company.title'|trans }}{% endblock %}
+{% block guide_title %}{{ 'footer.company.press'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/professionnels/illustration-professionnels.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/immobilier-neuf/residence-neuve.jpg',
+        related_src: 'images/pages/professionnels/accueil-agence-immobiliere.jpg',
+        related_title: 'footer.company.about'|trans,
+        related_href: path('app_group_about_us'),
+    } only %}
+{% endblock %}

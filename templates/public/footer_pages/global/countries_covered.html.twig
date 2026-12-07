@@ -1,0 +1,33 @@
+{#
+ Template: templates/public/footer_pages/global/countries_covered.html.twig
+ Role: Page « Pays couverts » (footer › Boolts dans le monde) — gabarit des pages navbar (« Immobilier neuf »).
+ Context: WorldController::countriesCovered(), route app_global_countries_covered.
+ Maintenance: Textes dans FooterPagesTranslationFixtures (clés footer_pages.countries_covered.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% set p = 'footer_pages.countries_covered.' %}
+
+{% block guide_label %}{{ 'footer.world.title'|trans }}{% endblock %}
+{% block guide_title %}{{ 'footer.world.countries'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/investir/quartier-residentiel-etranger.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/investir/quartier-historique-sud-europe.jpg',
+        related_src: 'images/pages/investir/illustration-investissement.jpg',
+        related_title: 'footer.world.expansion'|trans,
+        related_href: path('app_global_our_expansion'),
+    } only %}
+{% endblock %}

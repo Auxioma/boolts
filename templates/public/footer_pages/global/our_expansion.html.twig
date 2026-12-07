@@ -1,0 +1,33 @@
+{#
+ Template: templates/public/footer_pages/global/our_expansion.html.twig
+ Role: Page « Notre expansion » (footer › Boolts dans le monde) — gabarit des pages navbar (« Immobilier neuf »).
+ Context: WorldController::ourExpansion(), route app_global_our_expansion.
+ Maintenance: Textes dans FooterPagesTranslationFixtures (clés footer_pages.our_expansion.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% set p = 'footer_pages.our_expansion.' %}
+
+{% block guide_label %}{{ 'footer.world.title'|trans }}{% endblock %}
+{% block guide_title %}{{ 'footer.world.expansion'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/investir/quartier-historique-sud-europe.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/professionnels/programme-immobilier-recent.jpg',
+        related_src: 'images/pages/professionnels/agent-independant-rendez-vous.jpg',
+        related_title: 'footer.world.pioneer'|trans,
+        related_href: path('app_global_become_a_pioneer'),
+    } only %}
+{% endblock %}

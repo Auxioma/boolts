@@ -1,0 +1,33 @@
+{#
+ Template: templates/public/footer_pages/support/help_center.html.twig
+ Role: Page « Centre d’aide » (footer › Assistance) — gabarit des pages navbar (« Immobilier neuf »).
+ Context: SupportController::helpCenter(), route app_support_help_center.
+ Maintenance: Textes dans FooterPagesTranslationFixtures (clés footer_pages.help_center.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% set p = 'footer_pages.help_center.' %}
+
+{% block guide_label %}{{ 'footer.support.title'|trans }}{% endblock %}
+{% block guide_title %}{{ 'footer.support.help'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/vendre/rendez-vous-agence.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/location-longue-duree/sejour-appartement-location.jpg',
+        related_src: 'images/pages/professionnels/rendez-vous-clients-professionnels.jpg',
+        related_title: 'footer.support.contact'|trans,
+        related_href: path('app_support_contact_us'),
+    } only %}
+{% endblock %}

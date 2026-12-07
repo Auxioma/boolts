@@ -1,0 +1,33 @@
+{#
+ Template: templates/public/footer_pages/global/become_a_partner.html.twig
+ Role: Page « Devenir partenaire » (footer › Boolts dans le monde) — gabarit des pages navbar (« Immobilier neuf »).
+ Context: WorldController::becomeAPartner(), route app_global_become_a_partner.
+ Maintenance: Textes dans FooterPagesTranslationFixtures (clés footer_pages.become_a_partner.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% set p = 'footer_pages.become_a_partner.' %}
+
+{% block guide_label %}{{ 'footer.world.title'|trans }}{% endblock %}
+{% block guide_title %}{{ 'footer.world.partner'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/professionnels/illustration-promoteurs.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/professionnels/rendez-vous-financement-immobilier.jpg',
+        related_src: 'images/pages/investir/quartier-residentiel-etranger.jpg',
+        related_title: 'footer.world.countries'|trans,
+        related_href: path('app_global_countries_covered'),
+    } only %}
+{% endblock %}

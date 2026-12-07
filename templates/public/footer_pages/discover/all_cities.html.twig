@@ -1,0 +1,33 @@
+{#
+ Template: templates/public/footer_pages/discover/all_cities.html.twig
+ Role: Page « Toutes les villes » (footer › Découvrir) — gabarit des pages navbar (« Immobilier neuf »).
+ Context: DiscoverController::allCities(), route app_discover_all_cities.
+ Maintenance: Textes dans FooterPagesTranslationFixtures (clés footer_pages.all_cities.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% set p = 'footer_pages.all_cities.' %}
+
+{% block guide_label %}{{ 'footer.discover.title'|trans }}{% endblock %}
+{% block guide_title %}{{ 'footer.discover.cities'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/investir/quartier-historique-sud-europe.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/investir/quartier-a-etudier.jpg',
+        related_src: 'images/pages/location-longue-duree/facades-quartier-residentiel.jpg',
+        related_title: 'footer.discover.regions'|trans,
+        related_href: path('app_discover_all_regions'),
+    } only %}
+{% endblock %}
