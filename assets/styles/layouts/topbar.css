@@ -8,6 +8,9 @@
 .topbar {
     /* Marge latérale (40px en desktop) et début du menu, utilisé pour aligner le panneau des sous-menus */
     --topbar-pad: clamp(10px,calc(6.71vw - 56.63px),40px);
+    /* Animation d'ouverture / fermeture du panneau des sous-menus */
+    --topbar-panel-duration: .24s;
+    --topbar-panel-ease: cubic-bezier(.2,.8,.2,1);
     --topbar-menu-start: calc(var(--topbar-pad) + 112px + 42px + 16px);
 
     padding: 0;
@@ -171,9 +174,8 @@
     background: #fff;
 
     box-shadow: 0 4px 10px 0 rgba(0,0,0,.07);
-}
 
-.topbar .topbar-menu .topbar-menu__dropdown.show {
+    /* Toujours en grille (display:none ne s'anime pas) : fermé = replié sous la barre et masqué */
     display: grid;
 
     grid-template-rows: repeat(2,auto);
@@ -185,6 +187,53 @@
     justify-content: start;
 
     gap: 10px 24px;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    clip-path: inset(0 0 100% 0);
+
+    transition:
+        clip-path var(--topbar-panel-duration) var(--topbar-panel-ease),
+        visibility 0s linear var(--topbar-panel-duration);
+}
+
+/* Ouvert : le panneau se déploie vers le bas (l'ombre reste visible sous le panneau) */
+.topbar .topbar-menu .topbar-menu__dropdown.show {
+    visibility: visible;
+
+    pointer-events: auto;
+
+    clip-path: inset(0 0 -24px 0);
+
+    transition:
+        clip-path var(--topbar-panel-duration) var(--topbar-panel-ease),
+        visibility 0s;
+}
+
+/* Liens : léger mouvement vers le bas et fondu, joué en sens inverse à la fermeture */
+.topbar .topbar-menu__dropdown > li {
+    opacity: 0;
+
+    transform: translateY(-8px);
+
+    transition:
+        opacity var(--topbar-panel-duration) var(--topbar-panel-ease),
+        transform var(--topbar-panel-duration) var(--topbar-panel-ease);
+}
+
+.topbar .topbar-menu__dropdown.show > li {
+    opacity: 1;
+
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar .topbar-menu .topbar-menu__dropdown,
+    .topbar .topbar-menu__dropdown > li {
+        transition: none;
+    }
 }
 
 /* Liens des sous-menus : typo des classes globales p-accent / paragraphe, sans effet au survol */
@@ -335,6 +384,49 @@
    /* width: 40px;
 
     height: 40px;*/
+}
+
+/* Pro connecté : tag « Pro » centré sous l'avatar (Figma 7449:13487) */
+.topbar--pro:not(.topbar--admin) .topbar-avatar-link {
+    position: relative;
+}
+
+.topbar--pro:not(.topbar--admin) .topbar-avatar-link::after {
+    content: "Pro";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: -5px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 24px;
+
+    height: 10px;
+
+    padding: 0 5px;
+
+    border-radius: 40px;
+
+    background: #5d00ff;
+
+    color: #fff;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    line-height: normal;
+
+    white-space: nowrap;
 }
 
 .topbar .avatar-letter {

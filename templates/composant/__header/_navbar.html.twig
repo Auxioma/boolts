@@ -9,7 +9,7 @@
 {% set isParticulier = app.user and not is_granted('ROLE_ADMIN') and not is_granted('ROLE_AGENCE') %}
 
 <header
-    class="topbar position-relative {{ not app.user ? 'topbar--guest' : (isParticulier ? 'topbar--particulier' : 'topbar--pro') }}"
+    class="topbar position-relative {{ not app.user ? 'topbar--guest' : (isParticulier ? 'topbar--particulier' : (is_granted('ROLE_ADMIN') ? 'topbar--pro topbar--admin' : 'topbar--pro')) }}"
     data-dashboard-layout-target="header"
     data-controller="mobile-menu"
 >
