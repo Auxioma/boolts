@@ -5,8 +5,11 @@
  Maintenance: Preserve blocks, includes, macros, and data attributes used by this view.
 #}
 
+{# Variante selon le compte : visiteur (défaut), particulier connecté, professionnel connecté (Figma 531:2936 / 2524:9099 / 555:2998) #}
+{% set isParticulier = app.user and not is_granted('ROLE_ADMIN') and not is_granted('ROLE_AGENCE') %}
+
 <header
-    class="topbar position-relative"
+    class="topbar position-relative {{ not app.user ? 'topbar--guest' : (isParticulier ? 'topbar--particulier' : 'topbar--pro') }}"
     data-dashboard-layout-target="header"
     data-controller="mobile-menu"
 >
@@ -94,9 +97,11 @@
 
                 <ul class="navbar-nav align-items-center topbar-menu">
                     {% for menu in topbarMenus %}
+                        {# Onglet de la rubrique courante (une de ses pages est affichée) #}
+                        {% set isCurrentMenu = menu.items|filter(link => link and (link.route ?? link) == currentRoute)|length > 0 %}
                         <li class="nav-item dropdown">
                             <a
-                                class="nav-link dropdown-toggle topbar-menu__toggle"
+                                class="nav-link dropdown-toggle topbar-menu__toggle {{ isCurrentMenu ? 'is-current' }} paragraphe"
                                 href="#"
                                 role="button"
                                 data-bs-toggle="dropdown"
@@ -110,7 +115,7 @@
                                     {% set route = link.route ?? link %}
                                     <li>
                                         <a
-                                            class="dropdown-item topbar-menu__item p-accent {{ route and route == currentRoute ? 'active' : '' }}"
+                                            class="dropdown-item topbar-menu__item {{ loop.first ? 'p-accent' : 'paragraphe' }} {{ route and route == currentRoute ? 'active' : '' }}"
                                             href="{{ route ? path(route, link.params ?? {}) : '#' }}"
                                             {% if route and route == currentRoute %}aria-current="page"{% endif %}
                                         >{{ item|trans }}</a>
@@ -120,12 +125,37 @@
                         </li>
                     {% endfor %}
 
-                    <li class="nav-item ms-3">
-                        <a href="{{ path('agence_immobiliere_mes_biens') }}" class="btn-full-white">
-                            <i class="icon-plus" aria-hidden="true"></i>
-                            {{ 'navbar.submit_listing'|trans }}
-                        </a>
-                    </li>
+                    {# Particulier connecté : notifications, messages, favoris à la place de « Déposer une annonce » #}
+                    {% if isParticulier %}
+                        <li class="nav-item ms-3">
+                            <a href="{{ path('app_dashboard_visiteur_notifications') }}" class="topbar-action" aria-label="{{ 'agency_dashboard.notifications'|trans }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <path d="M13.6897 27.9998C13.9238 28.4052 14.2604 28.7418 14.6658 28.9758C15.0711 29.2099 15.531 29.3331 15.999 29.3331C16.4671 29.3331 16.9269 29.2099 17.3323 28.9758C17.7377 28.7418 18.0743 28.4052 18.3084 27.9998M4.34836 20.4345C4.17418 20.6254 4.05923 20.8628 4.0175 21.1179C3.97577 21.3729 4.00905 21.6346 4.1133 21.871C4.21755 22.1075 4.38827 22.3086 4.6047 22.4498C4.82113 22.591 5.07393 22.6663 5.33236 22.6665H26.6657C26.9241 22.6666 27.1769 22.5916 27.3935 22.4506C27.6101 22.3097 27.781 22.1088 27.8855 21.8725C27.9901 21.6362 28.0237 21.3746 27.9823 21.1196C27.9409 20.8645 27.8263 20.627 27.6524 20.4358C25.879 18.6078 23.999 16.6652 23.999 10.6665C23.999 8.54477 23.1562 6.50994 21.6559 5.00965C20.1556 3.50936 18.1208 2.6665 15.999 2.6665C13.8773 2.6665 11.8425 3.50936 10.3422 5.00965C8.84188 6.50994 7.99903 8.54477 7.99903 10.6665C7.99903 16.6652 6.11769 18.6078 4.34836 20.4345Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#0B0F14"/>
+</svg>
+                            </a>
+                        </li>
+                        <li class="nav-item ms-3">
+                            <a href="{{ path('app_dashboard_visiteur_messagerie') }}" class="topbar-action" aria-label="{{ 'agency_dashboard.sidebar.messaging'|trans }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <path d="M15.9993 14.6667H16.0127M21.3327 14.6667H21.346M10.666 14.6667H10.6793M29.3327 22.6667C29.3327 23.3739 29.0517 24.0522 28.5516 24.5523C28.0515 25.0524 27.3733 25.3333 26.666 25.3333H9.10335C8.39616 25.3335 7.718 25.6145 7.21802 26.1147L4.28202 29.0507C4.14962 29.183 3.98095 29.2732 3.79733 29.3097C3.61372 29.3462 3.42339 29.3275 3.25042 29.2558C3.07746 29.1842 2.92962 29.0629 2.8256 28.9072C2.72157 28.7516 2.66604 28.5685 2.66602 28.3813V6.66667C2.66602 5.95942 2.94697 5.28115 3.44706 4.78105C3.94716 4.28095 4.62544 4 5.33268 4H26.666C27.3733 4 28.0515 4.28095 28.5516 4.78105C29.0517 5.28115 29.3327 5.95942 29.3327 6.66667V22.6667Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#0B0F14"/>
+</svg>
+                            </a>
+                        </li>
+                        <li class="nav-item ms-3">
+                            <a href="{{ path('app_dashboard_visiteur_favoris_bien') }}" class="topbar-action" aria-label="{{ 'navbar.mobile.favorites'|trans }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <path d="M2.66602 12.6669C2.66604 11.1832 3.11614 9.73433 3.95686 8.51177C4.79758 7.28921 5.98937 6.35043 7.37483 5.81942C8.76028 5.2884 10.2742 5.19014 11.7167 5.53761C13.1592 5.88507 14.4623 6.66192 15.454 7.76555C15.5239 7.84023 15.6083 7.89978 15.7021 7.94048C15.7959 7.98119 15.8971 8.00219 15.9993 8.00219C16.1016 8.00219 16.2028 7.98119 16.2966 7.94048C16.3904 7.89978 16.4748 7.84023 16.5447 7.76555C17.5333 6.65475 18.8367 5.87137 20.2815 5.51969C21.7263 5.168 23.244 5.26468 24.6325 5.79686C26.021 6.32904 27.2145 7.27149 28.0542 8.49875C28.8938 9.72602 29.3398 11.1799 29.3327 12.6669C29.3327 15.7202 27.3327 18.0002 25.3327 20.0002L18.01 27.0842C17.7616 27.3696 17.4553 27.5988 17.1114 27.7566C16.7676 27.9145 16.3941 27.9973 16.0157 27.9997C15.6374 28.0021 15.2629 27.924 14.9171 27.7705C14.5712 27.617 14.2621 27.3917 14.01 27.1095L6.66602 20.0002C4.66602 18.0002 2.66602 15.7335 2.66602 12.6669Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#0B0F14"/>
+</svg>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item ms-3">
+                            <a href="{{ path('agence_immobiliere_mes_biens') }}" class="btn-full-white p-accent">
+                                <i class="icon-plus" aria-hidden="true"></i>
+                                {{ 'navbar.submit_listing'|trans }}
+                            </a>
+                        </li>
+                    {% endif %}
 
                     <li class="nav-item ms-3">
                         {% if not app.user %}
@@ -134,7 +164,9 @@
                                 class="topbar-avatar-link me-0"
                                 aria-label="{{ 'navbar.login.aria_label'|trans }}"
                             >
-                                <i data-lucide="circle-user" class="icon-user"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <path d="M9.33268 27.5497V25.3337C9.33268 24.6264 9.61363 23.9481 10.1137 23.448C10.6138 22.9479 11.2921 22.667 11.9993 22.667H19.9993C20.7066 22.667 21.3849 22.9479 21.885 23.448C22.3851 23.9481 22.666 24.6264 22.666 25.3337V27.5497M29.3327 16.0003C29.3327 23.3641 23.3631 29.3337 15.9993 29.3337C8.63555 29.3337 2.66602 23.3641 2.66602 16.0003C2.66602 8.63653 8.63555 2.66699 15.9993 2.66699C23.3631 2.66699 29.3327 8.63653 29.3327 16.0003ZM19.9993 13.3337C19.9993 15.5428 18.2085 17.3337 15.9993 17.3337C13.7902 17.3337 11.9993 15.5428 11.9993 13.3337C11.9993 11.1245 13.7902 9.33366 15.9993 9.33366C18.2085 9.33366 19.9993 11.1245 19.9993 13.3337Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#0B0F14"/>
+</svg>
                             </a>
                         {% else %}
                             {% set avatar = app.user.imageName
