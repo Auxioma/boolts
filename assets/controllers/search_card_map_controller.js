@@ -1411,6 +1411,6 @@ export default class extends Controller {
 
         paginationElement.outerHTML =
             html ||
-            '<nav id="search-card-pagination" class="search-card-pagination" aria-label="Pagination"></nav>';
+            '<div id="search-card-pagination"></div>';
     }
 }

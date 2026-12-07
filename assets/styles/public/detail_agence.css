@@ -320,7 +320,7 @@
 .agence-properties .property-card__title {
     margin: 0;
 
-    overflow: hidden;
+    /*overflow: hidden;*/
 
     color: var(--color-text);
 

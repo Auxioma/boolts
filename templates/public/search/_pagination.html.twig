@@ -1,6 +1,6 @@
 {#
  Template: templates/public/search/_pagination.html.twig
- Role: Renders the public/search Twig view.
+ Role: Pagination de la recherche (liste et carte), même design que « Mes biens » (.agence-pagination).
  Context: Provided by the rendering controller, parent template, or including template.
  Maintenance: Preserve blocks, includes, macros, and data attributes used by this view.
 #}
@@ -27,11 +27,9 @@ On récupère modal_filter :
 
         {% set paginationData = search.paginationData %}
 
-        <nav
-            id="search-card-pagination"
-            class="search-card-pagination"
-            aria-label="{{ 'search.pagination.map_aria_label'|trans }}"
-        >
+        {# Même pagination que « Mes biens » (pagination/agence_pagination.html.twig) ;
+           l'id est conservé pour le remplacement AJAX et le CSS de la carte. #}
+        <div id="search-card-pagination">
 
             {% if paginationData.pageCount is defined and paginationData.pageCount > 1 %}
 
@@ -51,94 +49,72 @@ On récupère modal_filter :
                     }) %}
                 {% endif %}
 
-                <ul class="pagination justify-content-center flex-wrap gap-2 mb-0">
+                <nav class="agence-pagination" aria-label="{{ 'search.pagination.map_aria_label'|trans }}">
 
+                    {# Flèche gauche #}
                     {% if paginationData.previous is defined %}
-                        {% set previousParams = commonParams|merge({page: paginationData.previous}) %}
-
-                        <li class="page-item">
-                            <a class="page-link" href="{{ path('app_public_search_results', previousParams) }}" rel="prev">
-                                {{ 'search.pagination.previous'|trans }}
-                            </a>
-                        </li>
+                        <a href="{{ path('app_public_search_results', commonParams|merge({page: paginationData.previous})) }}" rel="prev" aria-label="{{ 'search.pagination.previous'|trans }}">
+                            <i class="icon-chevron-left"></i>
+                        </a>
                     {% else %}
-                        <li class="page-item disabled" aria-disabled="true">
-                            <span class="page-link">{{ 'search.pagination.previous'|trans }}</span>
-                        </li>
+                        <a href="#" class="disabled" aria-disabled="true">
+                            <i class="icon-chevron-left"></i>
+                        </a>
                     {% endif %}
 
+                    {# Première page si elle est hors de la plage #}
                     {% if paginationData.startPage is defined and paginationData.startPage > 1 %}
-                        {% set firstParams = commonParams|merge({page: 1}) %}
-
-                        <li class="page-item">
-                            <a class="page-link" href="{{ path('app_public_search_results', firstParams) }}">1</a>
-                        </li>
+                        <a href="{{ path('app_public_search_results', commonParams|merge({page: 1})) }}">1</a>
 
                         {% if paginationData.startPage > 2 %}
-                            <li class="page-item disabled" aria-disabled="true">
-                                <span class="page-link">…</span>
-                            </li>
+                            <span>...</span>
                         {% endif %}
                     {% endif %}
 
+                    {# Pages visibles #}
                     {% for page in paginationData.pagesInRange %}
-                        {% set pageParams = commonParams|merge({page: page}) %}
-
-                        <li class="page-item {{ page == paginationData.current ? 'active' : '' }}">
-                            {% if page == paginationData.current %}
-                                <span class="page-link">{{ page }}</span>
-                            {% else %}
-                                <a class="page-link" href="{{ path('app_public_search_results', pageParams) }}">{{ page }}</a>
-                            {% endif %}
-                        </li>
+                        {% if page == paginationData.current %}
+                            <a href="#" class="active">{{ page }}</a>
+                        {% else %}
+                            <a href="{{ path('app_public_search_results', commonParams|merge({page: page})) }}">{{ page }}</a>
+                        {% endif %}
                     {% endfor %}
 
+                    {# Dernière page si elle est hors de la plage #}
                     {% if paginationData.endPage is defined and paginationData.pageCount is defined and paginationData.endPage < paginationData.pageCount %}
                         {% if paginationData.endPage < paginationData.pageCount - 1 %}
-                            <li class="page-item disabled" aria-disabled="true">
-                                <span class="page-link">…</span>
-                            </li>
+                            <span>...</span>
                         {% endif %}
 
-                        {% set lastParams = commonParams|merge({page: paginationData.pageCount}) %}
-
-                        <li class="page-item">
-                            <a class="page-link" href="{{ path('app_public_search_results', lastParams) }}">{{ paginationData.pageCount }}</a>
-                        </li>
+                        <a href="{{ path('app_public_search_results', commonParams|merge({page: paginationData.pageCount})) }}">{{ paginationData.pageCount }}</a>
                     {% endif %}
 
+                    {# Flèche droite #}
                     {% if paginationData.next is defined %}
-                        {% set nextParams = commonParams|merge({page: paginationData.next}) %}
-
-                        <li class="page-item">
-                            <a class="page-link" href="{{ path('app_public_search_results', nextParams) }}" rel="next">
-                                {{ 'search.pagination.next'|trans }}
-                            </a>
-                        </li>
+                        <a href="{{ path('app_public_search_results', commonParams|merge({page: paginationData.next})) }}" rel="next" aria-label="{{ 'search.pagination.next'|trans }}">
+                            <i class="icon-chevron-right"></i>
+                        </a>
                     {% else %}
-                        <li class="page-item disabled" aria-disabled="true">
-                            <span class="page-link">{{ 'search.pagination.next'|trans }}</span>
-                        </li>
+                        <a href="#" class="disabled" aria-disabled="true">
+                            <i class="icon-chevron-right"></i>
+                        </a>
                     {% endif %}
 
-                </ul>
+                </nav>
 
             {% endif %}
 
-        </nav>
+        </div>
 
     {% else %}
 
-        <nav
-            id="bt-research-pagination"
-            class="bt-research-pagination"
-            aria-label="{{ 'search.pagination.aria_label'|trans }}"
-        >
-            {{ knp_pagination_render(search, null, {
+        {# Même pagination que « Mes biens » (pagination/agence_pagination.html.twig) #}
+        <div id="bt-research-pagination">
+            {{ knp_pagination_render(search, 'pagination/agence_pagination.html.twig', {
                 modal_filter: modalFilter,
                 view: currentView,
             }) }}
-        </nav>
+        </div>
 
     {% endif %}
 
