@@ -48,7 +48,7 @@
                     aria-controls="mobile-menu"
                     aria-expanded="false"
                     data-mobile-menu-target="button"
-                    data-action="mobile-menu#open"
+                    data-action="mobile-menu#toggle"
                 >
                     <span class="icon-menu" aria-hidden="true"></span>
                 </button>
@@ -210,29 +210,50 @@
         </nav>
     </div>
 
-    {# Menu mobile : déplacé dans le tiroir mmenu-light sous 1200px (voir mobile_menu_controller.js) #}
-    <div class="topbar-mmenu-source" data-mobile-menu-target="source" hidden>
-        <nav id="mobile-menu" class="topbar-mmenu" data-mobile-menu-target="menu">
-            <ul>
-                <li><a href="#">{{ 'navbar.buy'|trans }}</a></li>
-                <li><a href="#">{{ 'navbar.rent'|trans }}</a></li>
-                <li><a href="#">{{ 'navbar.sell'|trans }}</a></li>
-                <li><a href="#">{{ 'navbar.find_professional'|trans }}</a></li>
-                <li><a href="#">{{ 'navbar.exclusives'|trans }}</a></li>
-                <li class="topbar-mmenu__cta">
-                    <a href="{{ path('agence_immobiliere_mes_biens') }}">
-                        <i class="icon-plus" aria-hidden="true"></i>
-                        {{ 'navbar.submit_listing'|trans }}
-                    </a>
-                </li>
-                <li class="topbar-mmenu__account">
-                    {% if app.user %}
-                        <a href="{{ dashboardPath }}">{{ 'navbar.account.aria_label'|trans }}</a>
-                    {% else %}
-                        <a href="{{ path('app_login') }}">{{ 'navbar.mobile.login'|trans }}</a>
-                    {% endif %}
-                </li>
+    {# Menu mobile (< 1200px), Figma 3732:16973 / 7449:18482 / 7449:18460 :
+       panneau plein écran sous le logo, liens principaux puis sous-menu avec retour (voir mobile_menu_controller.js) #}
+    <div id="mobile-menu" class="topbar-mobile-menu" data-mobile-menu-target="menu">
+        <nav class="topbar-mobile-menu__panels" aria-label="{{ 'navbar.mobile.aria_label'|trans }}">
+            <ul class="topbar-mobile-menu__list topbar-mobile-menu__main">
+                {% for menu in topbarMenus %}
+                    <li>
+                        <button
+                            type="button"
+                            class="topbar-mobile-menu__link h-03"
+                            aria-controls="mobile-menu-sub-{{ loop.index }}"
+                            data-action="mobile-menu#showSub"
+                            data-mobile-menu-index-param="{{ loop.index0 }}"
+                        >{{ menu.label|trans }}</button>
+                    </li>
+                {% endfor %}
             </ul>
+
+            {% for menu in topbarMenus %}
+                <div id="mobile-menu-sub-{{ loop.index }}" class="topbar-mobile-menu__sub" data-mobile-menu-target="sub">
+                    <button
+                        type="button"
+                        class="topbar-mobile-menu__back"
+                        aria-label="{{ 'detail_bien.topbar.back'|trans }}"
+                        data-action="mobile-menu#back"
+                    >
+                        <i class="icon-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                    <ul class="topbar-mobile-menu__list">
+                        {% for item, link in menu.items %}
+                            {% set route = link.route ?? link %}
+                            <li>
+                                <a
+                                    class="topbar-mobile-menu__link h-03 {{ route and route == currentRoute ? 'active' : '' }}"
+                                    href="{{ route ? path(route, link.params ?? {}) : '#' }}"
+                                    {% if route and route == currentRoute %}aria-current="page"{% endif %}
+                                    data-action="mobile-menu#close"
+                                >{{ item|trans }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
         </nav>
     </div>
 </header>

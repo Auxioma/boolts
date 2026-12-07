@@ -1,117 +1,96 @@
 import { Controller } from '@hotwired/stimulus';
 
 /*
- * Menu mobile basé sur mmenu-light.
+ * Menu mobile de la navbar (< 1200px), Figma 3732:16973 / 7449:18482 / 7449:18460.
  *
- * mmenu-light n'enveloppe pas le <body> (contrairement à mmenu.js) : il ajoute
- * seulement un tiroir .mm-ocd en fin de body. Les modals en position: fixed
- * (Bootstrap .modal, .bt-media-modal, .payment-modal…) ne sont donc pas impactées.
+ * - Burger : ouvre le panneau plein écran (100vh) sous le logo ; l'icône devient une croix.
+ * - Lien principal : affiche son sous-menu ; la flèche de retour ramène à la liste principale.
+ * - Échap, un lien du menu ou le passage en desktop (>= 1200px) referment le menu.
  *
- * Installation : php bin/console importmap:require mmenu-light mmenu-light/dist/mmenu-light.css
+ * États (CSS : assets/styles/layouts/topbar.css) :
+ *   header.topbar--menu-open          menu ouvert
+ *   .topbar-mobile-menu.is-sub        un sous-menu est affiché
+ *   .topbar-mobile-menu__sub.is-active sous-menu affiché
  */
 export default class extends Controller {
-    static targets = ['menu', 'source', 'button'];
+    static targets = ['button', 'menu', 'sub'];
     static values = {
         mediaQuery: { type: String, default: '(max-width: 1199.98px)' },
-        title: { type: String, default: 'Menu' },
     };
 
-    async connect() {
-        this.handleBeforeCache = () => this.teardown();
+    connect() {
         this.handleKeydown = (event) => {
-            if (event.key === 'Escape') {
+            if (event.key === 'Escape' && this.isOpen) {
                 this.close();
             }
         };
-        this.handleMenuClick = (event) => {
-            const link = event.target.closest('a[href]');
-
-            // Les liens qui ouvrent un sous-menu sont gérés par mmenu-light.
-            if (link && !link.nextElementSibling?.matches('ul')) {
+        this.handleMediaChange = (event) => {
+            if (!event.matches) {
                 this.close();
             }
         };
+        this.handleBeforeCache = () => this.close({ immediate: true });
 
-        document.addEventListener('turbo:before-cache', this.handleBeforeCache);
+        this.mediaQuery = window.matchMedia(this.mediaQueryValue);
+        this.mediaQuery.addEventListener('change', this.handleMediaChange);
         document.addEventListener('keydown', this.handleKeydown);
-
-        let MmenuLight;
-
-        try {
-            await import('mmenu-light/dist/mmenu-light.css');
-            const module = await import('mmenu-light');
-            MmenuLight = module.default ?? module.MmenuLight ?? window.MmenuLight;
-        } catch (error) {
-            console.warn('[mobile-menu] mmenu-light indisponible :', error);
-            return;
-        }
-
-        // Le contrôleur a pu être déconnecté pendant le chargement (navigation Turbo).
-        if (!this.element.isConnected || !MmenuLight || !this.hasMenuTarget) {
-            return;
-        }
-
-        this.menuElement = this.menuTarget;
-        this.sourceElement = this.sourceTarget;
-        this.pristineMenu = this.menuElement.cloneNode(true);
-
-        const menu = new MmenuLight(this.menuElement, this.mediaQueryValue);
-        menu.navigation({ title: this.titleValue, theme: 'light', selected: 'is-active' });
-        this.drawer = menu.offcanvas({ position: 'right' });
-
-        // Le tiroir est hors du contrôleur : on écoute directement ses clics.
-        this.menuElement.addEventListener('click', this.handleMenuClick);
-        this.observeDrawer();
+        document.addEventListener('turbo:before-cache', this.handleBeforeCache);
     }
 
     disconnect() {
-        document.removeEventListener('turbo:before-cache', this.handleBeforeCache);
+        this.mediaQuery?.removeEventListener('change', this.handleMediaChange);
         document.removeEventListener('keydown', this.handleKeydown);
-        this.teardown();
+        document.removeEventListener('turbo:before-cache', this.handleBeforeCache);
+        this.close({ immediate: true });
     }
 
-    open(event) {
+    get isOpen() {
+        return this.element.classList.contains('topbar--menu-open');
+    }
+
+    toggle(event) {
         event?.preventDefault();
-        this.drawer?.open();
+        this.isOpen ? this.close() : this.open();
     }
 
-    close() {
-        this.drawer?.close();
+    open() {
+        window.clearTimeout(this.resetTimer);
+        this.back();
+        this.element.classList.add('topbar--menu-open');
+        document.documentElement.classList.add('topbar-menu-locked');
+        this.setExpanded(true);
     }
 
-    observeDrawer() {
-        this.drawerObserver = new MutationObserver(() => {
-            const isOpen = this.drawer.wrapper.classList.contains('mm-ocd--open');
-
-            if (this.hasButtonTarget) {
-                this.buttonTarget.setAttribute('aria-expanded', String(isOpen));
-            }
-        });
-
-        this.drawerObserver.observe(this.drawer.wrapper, { attributes: true, attributeFilter: ['class'] });
-    }
-
-    // Remet le menu dans le header et supprime le tiroir : snapshot Turbo propre, aucun résidu sur <body>.
-    teardown() {
-        if (!this.drawer) {
+    close(options = {}) {
+        if (!this.isOpen) {
             return;
         }
 
-        this.drawer.close();
-        this.drawerObserver?.disconnect();
-        this.menuElement.removeEventListener('click', this.handleMenuClick);
+        this.element.classList.remove('topbar--menu-open');
+        document.documentElement.classList.remove('topbar-menu-locked');
+        this.setExpanded(false);
 
-        // Version d'origine (sans les classes mm-spn) pour une réinitialisation propre.
-        this.sourceElement.replaceChildren(this.pristineMenu);
-        this.menuElement.remove();
-
-        this.drawer.wrapper.remove();
-        document.body.classList.remove('mm-ocd-opened');
-
-        if (this.hasButtonTarget) {
-            this.buttonTarget.setAttribute('aria-expanded', 'false');
+        // Retour à la liste principale une fois le panneau refermé (pas de saut pendant l'animation).
+        if (options.immediate) {
+            this.back();
+        } else {
+            window.clearTimeout(this.resetTimer);
+            this.resetTimer = window.setTimeout(() => this.back(), 300);
         }
+    }
 
-        this.drawer = null;
+    showSub({ params: { index } }) {
+        this.subTargets.forEach((sub, i) => sub.classList.toggle('is-active', i === index));
+        this.menuTarget.classList.add('is-sub');
+    }
+
+    back() {
+        this.menuTarget.classList.remove('is-sub');
+    }
+
+    setExpanded(isOpen) {
+        if (this.hasButtonTarget) {
+            this.buttonTarget.setAttribute('aria-expanded', String(isOpen));
+        }
     }
 }

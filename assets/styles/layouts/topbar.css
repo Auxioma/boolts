@@ -536,3 +536,252 @@
         padding: 0 16px;
     }
 }
+
+/* ==========================================================================
+   Menu mobile (< 1200px) — Figma 3732:16973 (fermé), 7449:18482 (ouvert), 7449:18460 (sous-menu)
+   Panneau plein écran (100vh) sous la barre ; états posés par mobile_menu_controller.js.
+   ========================================================================== */
+
+.topbar-mobile-menu {
+    display: none;
+}
+
+@media (max-width: 1199.98px) {
+    /* Menu ouvert : la barre passe au-dessus de la tabbar mobile (z-index 1100) */
+    .topbar.topbar--menu-open {
+        z-index: 1110;
+    }
+
+    html.topbar-menu-locked,
+    html.topbar-menu-locked body {
+        overflow: hidden;
+    }
+
+    /* Burger → croix */
+    .topbar--menu-open .topbar-toggler .icon-menu::before {
+        content: "\e1b2";
+    }
+
+    /* Panneau : recouvre la page, sous le logo et la croix (z-index négatif dans le contexte du header) */
+    .topbar-mobile-menu {
+        display: block;
+
+        position: fixed;
+
+        inset: 0;
+
+        z-index: -1;
+
+        height: 100vh;
+
+        padding: 86px 16px 24px;
+
+        overflow-x: hidden;
+
+        overflow-y: auto;
+
+        background: #fff;
+
+        visibility: hidden;
+
+        clip-path: inset(0 0 100% 0);
+
+        transition:
+            clip-path var(--topbar-panel-duration) var(--topbar-panel-ease),
+            visibility 0s linear var(--topbar-panel-duration);
+    }
+
+    .topbar--menu-open .topbar-mobile-menu {
+        visibility: visible;
+
+        clip-path: inset(0);
+
+        transition:
+            clip-path var(--topbar-panel-duration) var(--topbar-panel-ease),
+            visibility 0s;
+    }
+
+    .topbar-mobile-menu__panels {
+        position: relative;
+    }
+
+    .topbar-mobile-menu__list {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 24px;
+
+        margin: 0;
+
+        padding: 0;
+
+        list-style: none;
+    }
+
+    .topbar-mobile-menu__link {
+        display: block;
+
+        width: 100%;
+
+        padding: 0;
+
+        border: 0;
+
+        background: none;
+
+        color: #000;
+
+        text-align: left;
+
+        text-decoration: none;
+    }
+
+    .topbar-mobile-menu__link.active {
+        color: #5d00ff;
+    }
+
+    /* Liste principale : descend légèrement à l'ouverture, glisse à gauche vers un sous-menu */
+    .topbar-mobile-menu__main {
+        opacity: 0;
+
+        transform: translateY(-8px);
+
+        transition:
+            opacity var(--topbar-panel-duration) var(--topbar-panel-ease),
+            transform var(--topbar-panel-duration) var(--topbar-panel-ease),
+            visibility 0s;
+    }
+
+    .topbar--menu-open .topbar-mobile-menu__main {
+        opacity: 1;
+
+        transform: none;
+    }
+
+    .topbar--menu-open .topbar-mobile-menu.is-sub .topbar-mobile-menu__main {
+        visibility: hidden;
+
+        opacity: 0;
+
+        transform: translateX(-24px);
+
+        transition:
+            opacity var(--topbar-panel-duration) var(--topbar-panel-ease),
+            transform var(--topbar-panel-duration) var(--topbar-panel-ease),
+            visibility 0s linear var(--topbar-panel-duration);
+    }
+
+    /* Sous-menu : flèche de retour puis liens, arrive depuis la droite */
+    .topbar-mobile-menu__sub {
+        position: absolute;
+
+        top: 0;
+
+        left: 0;
+
+        right: 0;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 24px;
+
+        visibility: hidden;
+
+        opacity: 0;
+
+        transform: translateX(24px);
+
+        transition:
+            opacity var(--topbar-panel-duration) var(--topbar-panel-ease),
+            transform var(--topbar-panel-duration) var(--topbar-panel-ease),
+            visibility 0s linear var(--topbar-panel-duration);
+    }
+
+    .topbar--menu-open .topbar-mobile-menu.is-sub .topbar-mobile-menu__sub.is-active {
+        visibility: visible;
+
+        opacity: 1;
+
+        transform: none;
+
+        transition:
+            opacity var(--topbar-panel-duration) var(--topbar-panel-ease),
+            transform var(--topbar-panel-duration) var(--topbar-panel-ease),
+            visibility 0s;
+    }
+
+    .topbar-mobile-menu__back {
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        width: 24px;
+
+        height: 24px;
+
+        padding: 0;
+
+        border: 0;
+
+        background: none;
+
+        color: #000;
+
+        font-size: 24px;
+
+        line-height: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar-mobile-menu,
+    .topbar-mobile-menu__main,
+    .topbar-mobile-menu__sub {
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   767px – 1199px : icône de profil identique au desktop (visiteur, particulier, pro),
+   affichée à gauche du burger. On réutilise le bloc desktop en n'y gardant que le profil.
+   ========================================================================== */
+@media (min-width: 767px) and (max-width: 1199.98px) {
+    .topbar .topbar-nav > .d-none.d-xl-flex {
+        display: flex !important;
+
+        flex: 0 0 auto;
+
+        order: 1;
+    }
+
+    .topbar .topbar-mobile-actions {
+        order: 2;
+
+        margin-left: 24px !important;
+    }
+
+    .topbar .topbar-menu {
+        flex-direction: row;
+
+        align-items: center !important;
+
+        width: auto;
+
+        padding-top: 0;
+    }
+
+    .topbar .topbar-menu > li:not(:last-child) {
+        display: none !important;
+    }
+
+    .topbar .topbar-menu > li:last-child {
+        margin-left: 0 !important;
+    }
+}
