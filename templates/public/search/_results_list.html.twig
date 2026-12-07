@@ -11,7 +11,7 @@
         {# Nombre de résultats à gauche, tri (même composant que la page agence) à droite #}
         <div class="d-flex align-items-center justify-content-between gap-3 bt-results-header">
             <h1 class="bt-results-title mb-0">
-                {{ (totalResults > 1 ? 'search.results.count.other' : 'search.results.count.one')|trans({'%count%': totalResults}) }}
+                {{ (totalResults == 0 ? 'search.results.count.zero' : (totalResults > 1 ? 'search.results.count.other' : 'search.results.count.one'))|trans({'%count%': totalResults}) }}
             </h1>
 
             {{ include('public/detail_agence/_partials/tri.html.twig') }}
@@ -42,7 +42,7 @@
                 %}
 
                 {% set propertyTitle = bienImmobilier.typeBien and bienImmobilier.typeTransaction
-                    ? 'search.card.title'|trans({'%type%': bienImmobilier.typeBien.name, '%transaction%': bienImmobilier.typeTransaction.name})
+                    ? 'search.card.title'|trans({'%type%': bienImmobilier.typeBien.name, '%transaction%': bienImmobilier.typeTransaction.name|lower})
                     : 'search.card.available_title'|trans
                 %}
 

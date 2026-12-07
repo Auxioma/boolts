@@ -856,6 +856,10 @@ export default class extends Controller {
         const count =
             Number.parseInt(total, 10) || 0;
 
+        if (count === 0) {
+            return this.label('resultsZero', { count }, '0 bien trouvé');
+        }
+
         return this.label(
             count > 1 ? 'resultsOther' : 'resultsOne',
             { count },

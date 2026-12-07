@@ -53,7 +53,7 @@
         %}
 
         {% set propertyTitle = typeBienName is not empty and transactionName is not empty
-            ? 'search.card.title'|trans({'%type%': typeBienName, '%transaction%': transactionName})
+            ? 'search.card.title'|trans({'%type%': typeBienName, '%transaction%': transactionName|lower})
             : (typeBienName is not empty ? typeBienName : 'search.card.default_title'|trans)
         %}
 
@@ -75,7 +75,7 @@
             {% set propertyPriceNumber = null %}
             {% set propertyPrice = 'search.card.price_on_request'|trans %}
             {% set propertyPeriod = '' %}
-            {% set propertyBadge = isLocation and transactionName is not empty ? transactionName|capitalize : '' %}
+            {% set propertyBadge = isLocation and transactionName is not empty ? transactionName|lower : '' %}
         {% endif %}
 
         {% set details = [] %}

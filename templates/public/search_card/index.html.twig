@@ -215,7 +215,7 @@
                                     %}
 
                                     {% set propertyTitle = bienImmobilier.typeBien and bienImmobilier.typeTransaction
-                                        ? bienImmobilier.typeBien.name ~ ' à ' ~ bienImmobilier.typeTransaction.name
+                                        ? bienImmobilier.typeBien.name ~ ' à ' ~ bienImmobilier.typeTransaction.name|lower
                                         : 'Appartement à louer'
                                     %}
 

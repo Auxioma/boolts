@@ -25,6 +25,7 @@
     data-search-card-map-token-value="{{ mapboxPublicTokenCard|default(mapboxPublicToken|default(''))|e('html_attr') }}"
     data-search-card-map-bounds-url-value="{{ mapBoundsUrl|e('html_attr') }}"
     data-search-card-map-labels-value="{{ {
+        resultsZero: 'search.results.count.zero'|trans,
         resultsOne: 'search.results.count.one'|trans,
         resultsOther: 'search.results.count.other'|trans,
         bedroomsOne: 'search.card.bedrooms.one'|trans,
@@ -60,7 +61,7 @@
             id="search-card-total-results"
             data-search-card-map-target="title totalResults"
         >
-            {{ (resultsCount > 1 ? 'search.results.count.other' : 'search.results.count.one')|trans({'%count%': resultsCount}) }}
+            {{ (resultsCount == 0 ? 'search.results.count.zero' : (resultsCount > 1 ? 'search.results.count.other' : 'search.results.count.one'))|trans({'%count%': resultsCount}) }}
         </h3>
                 <div
                     class="row g-4 agence-properties"

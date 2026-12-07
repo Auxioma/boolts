@@ -40,7 +40,7 @@
 
                                     {% set isLocation = transactionSlug|lower in ['location', 'louer', 'rent'] or transactionName|lower in ['location', 'louer', 'rent'] %}
 
-                                    {% set propertyTitle = 'detail_agence.card.title'|trans({'%type%': bienImmobilier.typeBien.name, '%transaction%': bienImmobilier.typeTransaction.name}) %}
+                                    {% set propertyTitle = 'detail_agence.card.title'|trans({'%type%': bienImmobilier.typeBien.name, '%transaction%': bienImmobilier.typeTransaction.name|lower}) %}
                                     {% set devise = bienImmobilier.user and bienImmobilier.user.devise ? bienImmobilier.user.devise.signe|default('€') : '€' %}
                                     {% set chargesNumber = bienImmobilier.montantDesCharges is not empty ? bienImmobilier.montantDesCharges + 0 : 0 %}
 
@@ -55,7 +55,7 @@
                                     {% else %}
                                         {% set propertyPrice = 'detail_agence.card.price_on_request'|trans %}
                                         {% set propertyPeriod = '' %}
-                                        {% set propertyBadge = isLocation ? transactionName|capitalize : '' %}
+                                        {% set propertyBadge = isLocation ? transactionName|lower : '' %}
                                     {% endif %}
 
                                     {% set details = [] %}

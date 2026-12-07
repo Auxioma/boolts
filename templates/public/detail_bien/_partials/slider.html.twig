@@ -63,7 +63,7 @@
                                             or transactionName|lower == 'location'
                                             or (bienImmobilier.prix is empty and bienImmobilier.montantLoyerHorsCharge is not empty) %}
 
-                                        {% set propertyTitle = 'detail_bien.similar.card.title'|trans({'%type%': bienImmobilier.typeBien.name, '%transaction%': bienImmobilier.typeTransaction.name}) %}
+                                        {% set propertyTitle = 'detail_bien.similar.card.title'|trans({'%type%': bienImmobilier.typeBien.name, '%transaction%': bienImmobilier.typeTransaction.name|lower}) %}
                                         {# Vente : prix ; location : loyer charges comprises (comme composant/loyer.html.twig). #}
                                         {# Montants dans la devise locale du visiteur (IP). #}
                                         {% set similarAmounts = property_price(bienImmobilier) %}
