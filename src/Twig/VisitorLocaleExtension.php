@@ -15,6 +15,7 @@ namespace App\Twig;
 use App\Repository\DeviseRepository;
 use App\Repository\LanguesRepository;
 use App\Repository\PaysRepository;
+use App\Repository\PropertyRepository;
 use App\Service\Intl\UrlCountryResolver;
 use App\Service\Intl\VisitorCurrencyResolver;
 use App\Service\Intl\VisitorLocaleResolver;
@@ -33,6 +34,12 @@ use Twig\TwigFunction;
  */
 final class VisitorLocaleExtension extends AbstractExtension
 {
+    /** Un pays n'est proposé qu'au-delà de ce nombre d'annonces publiées. */
+    public const MIN_LISTINGS = 10;
+
+    /** @var array<string, int>|null */
+    private ?array $listingCounts = null;
+
     /** @var array<string, mixed>|null */
     private ?array $modalData = null;
 
@@ -44,6 +51,7 @@ final class VisitorLocaleExtension extends AbstractExtension
         private readonly PaysRepository $paysRepository,
         private readonly LanguesRepository $languesRepository,
         private readonly DeviseRepository $deviseRepository,
+        private readonly PropertyRepository $propertyRepository,
         /** @var list<string> Pays proposés au lancement (codes ISO, cf. app.launch_countries). */
         #[Autowire('%app.launch_countries%')]
         private readonly array $launchCountries,
@@ -56,7 +64,31 @@ final class VisitorLocaleExtension extends AbstractExtension
             new TwigFunction('visitor_country_iso', $this->urlCountryResolver->currentIso(...)),
             new TwigFunction('visitor_currency_code', $this->currencyCode(...)),
             new TwigFunction('locale_modal_data', $this->modalData(...)),
+            new TwigFunction('country_has_listings', $this->countryHasListings(...)),
+            new TwigFunction('country_in_modal', $this->countryInModal(...)),
         ];
+    }
+
+    /**
+     * Le pays compte-t-il plus de MIN_LISTINGS annonces publiées ?
+     * Sinon il n'est pas proposé dans la modale « Pays » et le bandeau
+     * de la homepage affiche sa variante « pas encore dans votre pays ».
+     */
+    public function countryHasListings(string $iso): bool
+    {
+        $this->listingCounts ??= $this->propertyRepository->countPublishedByCountry();
+
+        return ($this->listingCounts[strtoupper($iso)] ?? 0) > self::MIN_LISTINGS;
+    }
+
+    /**
+     * Le pays est-il proposé dans la modale « Pays » ?
+     * Exception : les pays du lancement (app.launch_countries) y figurent toujours,
+     * quel que soit leur nombre d'annonces ; les autres seulement au-delà de MIN_LISTINGS.
+     */
+    public function countryInModal(string $iso): bool
+    {
+        return \in_array(strtoupper($iso), $this->launchCountries, true) || $this->countryHasListings($iso);
     }
 
     /**
@@ -108,7 +140,7 @@ final class VisitorLocaleExtension extends AbstractExtension
     }
 
     /**
-     * Pays du lancement présents en base, nommés dans la langue de la page et triés alphabétiquement.
+     * Pays présents en base et proposés dans la modale (cf. countryInModal()), nommés dans la langue de la page et triés alphabétiquement.
      *
      * @return list<array{iso: string, name: string}>
      */
@@ -118,6 +150,10 @@ final class VisitorLocaleExtension extends AbstractExtension
 
         foreach ($this->paysRepository->findBy(['iso' => $this->launchCountries]) as $pays) {
             $iso = strtoupper((string) $pays->getIso());
+
+            if (!$this->countryInModal($iso)) {
+                continue;
+            }
 
             $countries[] = [
                 'iso' => $iso,

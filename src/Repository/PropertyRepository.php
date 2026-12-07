@@ -1033,6 +1033,30 @@ class PropertyRepository extends ServiceEntityRepository
     private const float EARTH_RADIUS_KM = 6371.0;
 
     /**
+     * Nombre d'annonces publiées par pays (code ISO 3166-1 en majuscules).
+     *
+     * @return array<string, int>
+     */
+    public function countPublishedByCountry(): array
+    {
+        $rows = $this->createQueryBuilder('p')
+            ->select('UPPER(p.codeIsoPays) AS iso', 'COUNT(p.id) AS total')
+            ->andWhere('p.statut = :statut')
+            ->andWhere('p.codeIsoPays IS NOT NULL')
+            ->setParameter('statut', StatutAnnonceImmobiliere::PUBLIEE)
+            ->groupBy('iso')
+            ->getQuery()
+            ->getArrayResult();
+
+        $counts = [];
+        foreach ($rows as $row) {
+            $counts[(string) $row['iso']] = (int) $row['total'];
+        }
+
+        return $counts;
+    }
+
+    /**
      * Retourne les logements les plus populaires.
      *
      * Sélection : tirage aléatoire pondéré (sans remise) parmi les biens

@@ -14,7 +14,7 @@
 {% set suggestedLocale = localeModal.suggestedLocale %}
 {% set suggestedCurrencyCode = localeModal.suggestedCurrency %}
 
-{# Modal de choix du pays (Figma 7264:6432) : pays suggéré + tous les pays en base. #}
+{# Modal de choix du pays (Figma 7264:6432) : pays suggéré + pays du lancement + autres pays comptant plus de 10 annonces. #}
 <div class="modal fade locale-modal" id="localeCountryModal" tabindex="-1" aria-labelledby="localeCountryModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable locale-modal__dialog">
         <div class="modal-content locale-modal__content">
@@ -26,12 +26,15 @@
             </div>
 
             <div class="modal-body locale-modal__body">
-                <section class="locale-modal__section">
-                    <h3 class="locale-modal__heading">{{ 'home.locale_banner.modal.suggested'|trans }}</h3>
-                    <a class="locale-modal__link locale-modal__link--suggested p-accent" href="{{ country_switch_url(suggestedCountryIsoCode) }}">
-                        {{ suggestedCountryIsoCode|country_name(currentLocale) }}
-                    </a>
-                </section>
+                {# Pays suggéré masqué s'il n'est pas proposé dans la modale (cf. country_in_modal) #}
+                {% if country_in_modal(suggestedCountryIsoCode) %}
+                    <section class="locale-modal__section">
+                        <h3 class="locale-modal__heading">{{ 'home.locale_banner.modal.suggested'|trans }}</h3>
+                        <a class="locale-modal__link locale-modal__link--suggested p-accent" href="{{ country_switch_url(suggestedCountryIsoCode) }}">
+                            {{ suggestedCountryIsoCode|country_name(currentLocale) }}
+                        </a>
+                    </section>
+                {% endif %}
 
                 <section class="locale-modal__section">
                     <h3 class="locale-modal__heading">{{ 'home.locale_banner.modal.choose'|trans }}</h3>

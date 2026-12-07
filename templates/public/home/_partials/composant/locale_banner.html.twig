@@ -1,12 +1,15 @@
 {#
  Template: templates/public/home/_partials/composant/locale_banner.html.twig
  Role: Bandeau de choix du pays / de la langue / de la devise sous la navbar de la homepage (Figma 7260:25781).
+       Pays absent de la modale « Pays » (hors pays du lancement, 10 annonces ou moins) :
+       variante « pas encore dans votre pays » (Figma 7431:10682).
 #}
 
 {% set currentLocale = app.request.locale %}
 {% set siteIsoCode = countryIsoCode|default('FR')|upper %}
 
 {% set titleKey = siteIsoCode in ['FR', 'MA'] ? 'home.locale_banner.title_' ~ siteIsoCode|lower : 'home.locale_banner.title' %}
+{% set countryHasListings = country_in_modal(siteIsoCode) %}
 
 <section class="home-locale-banner" aria-label="{{ 'home.locale_banner.aria_label'|trans }}" data-controller="locale-banner">
     <div class="home-locale-banner__container">
@@ -21,8 +24,14 @@
             </button>
 
             <div class="home-locale-banner__text">
-                <p class="home-locale-banner__title">{{ titleKey|trans({'%country%': siteIsoCode|country_name(currentLocale)}) }}</p>
-                <p class="home-locale-banner__subtitle">{{ 'home.locale_banner.text'|trans }}</p>
+                {% if countryHasListings %}
+                    <p class="home-locale-banner__title">{{ titleKey|trans({'%country%': siteIsoCode|country_name(currentLocale)}) }}</p>
+                    <p class="home-locale-banner__subtitle">{{ 'home.locale_banner.text'|trans }}</p>
+                {% else %}
+                    {% set firstListingLink = '<a class="home-locale-banner__link" href="' ~ path('agence_immobiliere_mes_biens')|e('html_attr') ~ '">' ~ 'home.locale_banner.unavailable.link'|trans|e ~ '</a>' %}
+                    <p class="home-locale-banner__title">{{ 'home.locale_banner.unavailable.title'|trans({'%country%': siteIsoCode|country_name(currentLocale)}) }}</p>
+                    <p class="home-locale-banner__subtitle">{{ 'home.locale_banner.unavailable.text'|trans({'%link%': firstListingLink})|raw }}</p>
+                {% endif %}
             </div>
         </div>
 
@@ -153,6 +162,13 @@
 
     .home-locale-banner__subtitle {
         font-weight: 400;
+    }
+
+    /* Lien « ici » de la variante « pas encore dans votre pays » (Figma 7431:10682) */
+    .home-locale-banner__link {
+        color: var(--color-bg-brand, #5d00ff);
+        font-weight: 700;
+        text-decoration: none;
     }
 
     .home-locale-banner__actions {
