@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/investir/quartier-residentiel-etranger.jpg') }}"
+        src="{{ asset('images/pages/decouvrir/toutes-les-regions.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,9 +25,9 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/immobilier-neuf/residence-neuve.jpg',
-        related_src: 'images/pages/investir/quartier-historique-sud-europe.jpg',
-        related_title: 'footer.discover.countries'|trans,
-        related_href: path('app_discover_all_countries'),
+        figure_src: 'images/pages/decouvrir/toutes-les-regions-article.jpg',
+        related_src: 'images/pages/decouvrir/toutes-les-villes.jpg',
+        related_title: 'footer.discover.cities'|trans,
+        related_href: path('app_discover_all_cities'),
     } only %}
 {% endblock %}

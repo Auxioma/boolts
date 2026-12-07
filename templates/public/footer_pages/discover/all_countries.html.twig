@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/investir/illustration-investissement.jpg') }}"
+        src="{{ asset('images/pages/decouvrir/tous-les-pays.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,9 +25,9 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/investir/quartier-residentiel-etranger.jpg',
-        related_src: 'images/pages/investir/quartier-a-etudier.jpg',
-        related_title: 'footer.discover.cities'|trans,
-        related_href: path('app_discover_all_cities'),
+        figure_src: 'images/pages/decouvrir/tous-les-pays-article.jpg',
+        related_src: 'images/pages/decouvrir/pays-couverts.jpg',
+        related_title: 'footer.world.countries'|trans,
+        related_href: path('app_global_countries_covered'),
     } only %}
 {% endblock %}

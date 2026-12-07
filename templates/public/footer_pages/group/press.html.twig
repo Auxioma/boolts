@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/professionnels/illustration-professionnels.jpg') }}"
+        src="{{ asset('images/pages/entreprise/espace-presse-ouverture.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,9 +25,9 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/immobilier-neuf/residence-neuve.jpg',
-        related_src: 'images/pages/professionnels/accueil-agence-immobiliere.jpg',
-        related_title: 'footer.company.about'|trans,
-        related_href: path('app_group_about_us'),
+        figure_src: 'images/pages/entreprise/espace-presse-entretien.jpg',
+        related_src: 'images/pages/entreprise/nous-contacter.jpg',
+        related_title: 'footer.support.contact'|trans,
+        related_href: path('app_support_contact_us'),
     } only %}
 {% endblock %}

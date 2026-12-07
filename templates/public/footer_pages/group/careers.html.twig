@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/professionnels/agent-independant-rendez-vous.jpg') }}"
+        src="{{ asset('images/pages/entreprise/recrutement.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,9 +25,9 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/professionnels/rendez-vous-clients-professionnels.jpg',
-        related_src: 'images/pages/professionnels/illustration-professionnels.jpg',
-        related_title: 'footer.company.press'|trans,
-        related_href: path('app_group_press'),
+        figure_src: 'images/pages/entreprise/recrutement-atelier.jpg',
+        related_src: 'images/pages/entreprise/qui-sommes-nous.jpg',
+        related_title: 'footer.company.about'|trans,
+        related_href: path('app_group_about_us'),
     } only %}
 {% endblock %}

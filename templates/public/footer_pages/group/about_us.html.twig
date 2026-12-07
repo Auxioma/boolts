@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/professionnels/rendez-vous-clients-professionnels.jpg') }}"
+        src="{{ asset('images/pages/entreprise/qui-sommes-nous-ouverture.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,8 +25,8 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/professionnels/accueil-agence-immobiliere.jpg',
-        related_src: 'images/pages/professionnels/agent-independant-rendez-vous.jpg',
+        figure_src: 'images/pages/entreprise/qui-sommes-nous-visite.jpg',
+        related_src: 'images/pages/entreprise/recrutement.jpg',
         related_title: 'footer.company.careers'|trans,
         related_href: path('app_group_careers'),
     } only %}

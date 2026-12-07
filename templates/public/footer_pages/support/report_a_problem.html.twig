@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/vendre/photographier-salon-annonce.jpg') }}"
+        src="{{ asset('images/pages/assistance/signaler-probleme.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,8 +25,8 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/vendre/salon-appartement-a-vendre.jpg',
-        related_src: 'images/pages/location-longue-duree/facades-quartier-residentiel.jpg',
+        figure_src: 'images/pages/assistance/signaler-probleme-article.jpg',
+        related_src: 'images/pages/assistance/securite-confiance.jpg',
         related_title: 'footer.support.safety'|trans,
         related_href: path('app_support_safety_and_trust'),
     } only %}

@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/vendre/rendez-vous-agence.jpg') }}"
+        src="{{ asset('images/pages/assistance/centre-aide.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,8 +25,8 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/location-longue-duree/sejour-appartement-location.jpg',
-        related_src: 'images/pages/professionnels/rendez-vous-clients-professionnels.jpg',
+        figure_src: 'images/pages/assistance/centre-aide-article.jpg',
+        related_src: 'images/pages/entreprise/nous-contacter.jpg',
         related_title: 'footer.support.contact'|trans,
         related_href: path('app_support_contact_us'),
     } only %}

@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/investir/quartier-historique-sud-europe.jpg') }}"
+        src="{{ asset('images/pages/decouvrir/toutes-les-villes.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,8 +25,8 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/investir/quartier-a-etudier.jpg',
-        related_src: 'images/pages/location-longue-duree/facades-quartier-residentiel.jpg',
+        figure_src: 'images/pages/decouvrir/toutes-les-villes-article.jpg',
+        related_src: 'images/pages/decouvrir/toutes-les-regions.jpg',
         related_title: 'footer.discover.regions'|trans,
         related_href: path('app_discover_all_regions'),
     } only %}

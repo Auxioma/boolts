@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/investir/quartier-residentiel-etranger.jpg') }}"
+        src="{{ asset('images/pages/decouvrir/pays-couverts.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,8 +25,8 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/investir/quartier-historique-sud-europe.jpg',
-        related_src: 'images/pages/investir/illustration-investissement.jpg',
+        figure_src: 'images/pages/monde/pays-couverts-article.jpg',
+        related_src: 'images/pages/monde/notre-expansion.jpg',
         related_title: 'footer.world.expansion'|trans,
         related_href: path('app_global_our_expansion'),
     } only %}

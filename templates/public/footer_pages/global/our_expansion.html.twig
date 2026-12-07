@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/investir/quartier-historique-sud-europe.jpg') }}"
+        src="{{ asset('images/pages/monde/notre-expansion.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,8 +25,8 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/professionnels/programme-immobilier-recent.jpg',
-        related_src: 'images/pages/professionnels/agent-independant-rendez-vous.jpg',
+        figure_src: 'images/pages/monde/notre-expansion-article.jpg',
+        related_src: 'images/pages/monde/devenez-pionnier.jpg',
         related_title: 'footer.world.pioneer'|trans,
         related_href: path('app_global_become_a_pioneer'),
     } only %}

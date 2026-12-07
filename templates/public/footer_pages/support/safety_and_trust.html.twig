@@ -16,7 +16,7 @@
 
 {% block guide_hero_image %}
     <img
-        src="{{ asset('images/pages/location-longue-duree/facades-quartier-residentiel.jpg') }}"
+        src="{{ asset('images/pages/assistance/securite-confiance.jpg') }}"
         alt="{{ (p ~ 'hero_alt')|trans }}"
         class="guide-page__hero-img"
     >
@@ -25,8 +25,8 @@
 {% block guide_content %}
     {% include 'public/navbar_pages/_guide_content.html.twig' with {
         p: p,
-        figure_src: 'images/pages/professionnels/suivi-logement-en-location.jpg',
-        related_src: 'images/pages/vendre/maison-preparee-visites.jpg',
+        figure_src: 'images/pages/assistance/securite-confiance-article.jpg',
+        related_src: 'images/pages/assistance/conseils-anti-fraude.jpg',
         related_title: 'footer.support.anti_fraud'|trans,
         related_href: path('app_support_anti_fraud_tips'),
     } only %}
