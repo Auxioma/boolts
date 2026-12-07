@@ -319,6 +319,10 @@
             <div class="boolts-footer__bottom">
                 <div class="boolts-footer__copyright">
                     {{ 'footer.copyright'|trans }}
+                    <a href="{{ path('app_legal_privacy') }}">{{ 'footer.legal.privacy'|trans }}</a>
+                    - <a href="{{ path('app_legal_terms') }}">{{ 'footer.legal.terms'|trans }}</a>
+                    - <a href="{{ path('app_legal_how_it_works') }}">{{ 'footer.legal.how_it_works'|trans }}</a>
+                    - {{ 'footer.legal.company_info'|trans }}
                 </div>
 
                 <div class="boolts-footer__meta">
@@ -605,6 +609,15 @@
         font-weight: 500;
         line-height: 20px;
         font-family: "Eudoxus Sans", sans-serif;
+    }
+
+    .boolts-footer__copyright a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .boolts-footer__copyright a:hover {
+        color: #0b0f14;
     }
 
     .boolts-footer__meta {

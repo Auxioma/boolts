@@ -1,0 +1,33 @@
+{#
+ Template: templates/public/footer_pages/legal/terms.html.twig
+ Role: Page « Conditions générales » (footer › ligne de copyright) — gabarit des pages navbar (« Immobilier neuf »).
+ Context: LegalController::terms(), route app_legal_terms.
+ Maintenance: Textes dans FooterPagesTranslationFixtures (clés footer_pages.terms.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% set p = 'footer_pages.terms.' %}
+
+{% block guide_label %}{{ 'footer.legal.title'|trans }}{% endblock %}
+{% block guide_title %}{{ 'footer.legal.terms'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/professionnels/rendez-vous-clients-professionnels.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/vendre/photographier-salon-annonce.jpg',
+        related_src: 'images/pages/immobilier-neuf/guide-tous-les-biens.jpg',
+        related_title: 'footer.legal.how_it_works'|trans,
+        related_href: path('app_legal_how_it_works'),
+    } only %}
+{% endblock %}

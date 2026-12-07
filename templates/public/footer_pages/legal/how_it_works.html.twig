@@ -1,0 +1,33 @@
+{#
+ Template: templates/public/footer_pages/legal/how_it_works.html.twig
+ Role: Page « Fonctionnement du site » (footer › ligne de copyright) — gabarit des pages navbar (« Immobilier neuf »).
+ Context: LegalController::howItWorks(), route app_legal_how_it_works.
+ Maintenance: Textes dans FooterPagesTranslationFixtures (clés footer_pages.how_it_works.*) ;
+              contenu commun dans public/navbar_pages/_guide_content.html.twig.
+#}
+
+{% extends 'public/navbar_pages/_layout.html.twig' %}
+
+{% set p = 'footer_pages.how_it_works.' %}
+
+{% block guide_label %}{{ 'footer.legal.title'|trans }}{% endblock %}
+{% block guide_title %}{{ 'footer.legal.how_it_works'|trans }}{% endblock %}
+{% block guide_intro %}{{ (p ~ 'intro')|trans }}{% endblock %}
+
+{% block guide_hero_image %}
+    <img
+        src="{{ asset('images/pages/immobilier-neuf/guide-tous-les-biens.jpg') }}"
+        alt="{{ (p ~ 'hero_alt')|trans }}"
+        class="guide-page__hero-img"
+    >
+{% endblock %}
+
+{% block guide_content %}
+    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+        p: p,
+        figure_src: 'images/pages/assistance/securite-confiance.jpg',
+        related_src: 'images/pages/assistance/conseils-anti-fraude-article.jpg',
+        related_title: 'footer.legal.privacy'|trans,
+        related_href: path('app_legal_privacy'),
+    } only %}
+{% endblock %}
