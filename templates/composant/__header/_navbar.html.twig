@@ -53,19 +53,19 @@
 
             {# Menu desktop uniquement #}
             <div class="d-none d-xl-flex ms-auto">
-                {# Onglets principaux et leurs sous-menus : clé de traduction => route (null = pas encore de page) #}
+                {# Onglets principaux et leurs sous-menus : clé de traduction => route, {route, params} (recherche filtrée) ou null (pas encore de page) #}
                 {% set topbarMenus = [
                     {label: 'navbar.buy', items: {
-                        'navbar.buy.all': null,
-                        'navbar.buy.apartment_house': null,
-                        'navbar.buy.land': null,
-                        'navbar.buy.office_commerce': null,
+                        'navbar.buy.all': {route: 'app_public_search_navbar', params: {transaction: 'acheter'}},
+                        'navbar.buy.apartment_house': {route: 'app_public_search_navbar', params: {types: 'appartement,maison'}},
+                        'navbar.buy.land': {route: 'app_public_search_navbar', params: {types: 'terrain'}},
+                        'navbar.buy.office_commerce': {route: 'app_public_search_navbar', params: {types: 'bureaux,local-commercial,fond-de-commerce'}},
                         'navbar.buy.new_build': 'app_buy_new_developments',
                     }},
                     {label: 'navbar.rent', items: {
-                        'navbar.rent.all': null,
-                        'navbar.rent.apartment_house': null,
-                        'navbar.rent.office_commerce': null,
+                        'navbar.rent.all': {route: 'app_public_search_navbar', params: {transaction: 'louer'}},
+                        'navbar.rent.apartment_house': {route: 'app_public_search_navbar', params: {types: 'appartement,maison'}},
+                        'navbar.rent.office_commerce': {route: 'app_public_search_navbar', params: {types: 'bureaux,local-commercial,fond-de-commerce'}},
                         'navbar.rent.long_term': 'app_rent_long_term_rentals',
                     }},
                     {label: 'navbar.sell', items: {
@@ -106,11 +106,12 @@
                             </a>
 
                             <ul class="dropdown-menu topbar-menu__dropdown">
-                                {% for item, route in menu.items %}
+                                {% for item, link in menu.items %}
+                                    {% set route = link.route ?? link %}
                                     <li>
                                         <a
                                             class="dropdown-item topbar-menu__item p-accent {{ route and route == currentRoute ? 'active' : '' }}"
-                                            href="{{ route ? path(route) : '#' }}"
+                                            href="{{ route ? path(route, link.params ?? {}) : '#' }}"
                                             {% if route and route == currentRoute %}aria-current="page"{% endif %}
                                         >{{ item|trans }}</a>
                                     </li>

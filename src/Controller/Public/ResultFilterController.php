@@ -127,6 +127,105 @@ final class ResultFilterController extends AbstractController
     }
 
     /**
+     * Liens de recherche de la navbar (Acheter / Louer) : pays de l'URL
+     * + transaction et/ou types de bien optionnels.
+     *
+     * Exemple : /fr-fr/properties?transaction=acheter&types=appartement,maison
+     * → /fr-fr/search/{searchToken}?view=list, pays France pré-sélectionné.
+     * Transaction et types sont désignés par leur slug (français de préférence).
+     */
+    #[Route(
+        path: PublicRoute::PREFIX.'/properties',
+        name: 'app_public_search_navbar',
+        requirements: PublicRoute::REQUIREMENTS,
+        methods: ['GET']
+    )]
+    public function navbar(Request $request): RedirectResponse
+    {
+        $locale = $request->getLocale();
+        $countryCode = strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, ''));
+
+        if (!Countries::exists($countryCode)) {
+            throw $this->createNotFoundException('Ce pays est introuvable.');
+        }
+
+        $transaction = null;
+        $transactionSlug = trim((string) $request->query->get('transaction', ''));
+
+        if ('' !== $transactionSlug) {
+            $transaction = $this->findTransactionBySlug($transactionSlug, 'fr');
+
+            if (null === $transaction) {
+                throw $this->createNotFoundException('Cette transaction est introuvable.');
+            }
+        }
+
+        $categoryIds = [];
+        $typeSlugs = array_filter(array_map('trim', explode(',', (string) $request->query->get('types', ''))));
+
+        foreach ($typeSlugs as $typeSlug) {
+            $category = $this->findCategoryBySlug($typeSlug, 'fr');
+
+            if (null === $category) {
+                throw $this->createNotFoundException('Ce type de bien est introuvable.');
+            }
+
+            $categoryIds[] = (string) $category->getId();
+        }
+
+        $countryName = Countries::getName($countryCode, $locale);
+
+        $modalFilter = [
+            'pays' => array_values(array_unique([
+                $countryName,
+                Countries::getName($countryCode, 'fr'),
+                Countries::getName($countryCode, 'en'),
+            ])),
+        ];
+
+        if (null !== $transaction) {
+            $modalFilter['natureDeLaPropriete'] = (string) $transaction->getId();
+        }
+
+        if ([] !== $categoryIds) {
+            $modalFilter['typeDePropriete'] = array_values(array_unique($categoryIds));
+        }
+
+        // Même format que index() (liens « type de bien × transaction » du footer).
+        $criteria = [
+            'transactionTypeId' => $transaction?->getId(),
+            'filter' => null,
+            'selectedValue' => null,
+            'ville' => null,
+            'cp' => null,
+            'pays' => $countryName,
+            'selectedCountryCode' => $countryCode,
+            'selectedRegionName' => null,
+            'selectedLatitude' => null,
+            'selectedLongitude' => null,
+            'selectedFullAddress' => null,
+            'selectedMapboxId' => null,
+            'selectedFeatureType' => null,
+            'selectedCityName' => null,
+            'selectedPostalCode' => null,
+            'selectedCountryName' => $countryName,
+            'selectedLocale' => null,
+            'selectedLocationJson' => null,
+            'urlCountry' => $countryCode,
+            'modalFilter' => $modalFilter,
+        ];
+
+        $searchToken = bin2hex(random_bytes(16));
+
+        $request->getSession()->set('property_search_'.$searchToken, $criteria);
+
+        return $this->redirectToRoute('app_public_search_results', [
+            'searchToken' => $searchToken,
+            'view' => 'list',
+        ]);
+    }
+
+    /**
      * Liens « Par localité » du footer : ville + pays.
      *
      * Exemple : /it-fr/properties/italie/genes → /it-fr/search/{searchToken}?view=list,
