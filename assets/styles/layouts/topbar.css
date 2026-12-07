@@ -632,7 +632,7 @@
 
         color: #000;
 
-        text-align: left;
+        text-align: center;
 
         text-decoration: none;
     }
@@ -713,6 +713,11 @@
             opacity var(--topbar-panel-duration) var(--topbar-panel-ease),
             transform var(--topbar-panel-duration) var(--topbar-panel-ease),
             visibility 0s;
+    }
+
+    /* Liens du sous-menu sur toute la largeur, texte centré */
+    .topbar-mobile-menu__sub .topbar-mobile-menu__list {
+        align-self: stretch;
     }
 
     .topbar-mobile-menu__back {
