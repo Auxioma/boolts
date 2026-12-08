@@ -14,7 +14,7 @@
                 {{ (totalResults == 0 ? 'search.results.count.zero' : (totalResults > 1 ? 'search.results.count.other' : 'search.results.count.one'))|trans({'%count%': totalResults}) }}
             </h1>
 
-            {{ include('public/detail_agence/_partials/tri.html.twig') }}
+            {{ include('public/detail_agence/_partials/tri.html.twig', {sort_icon_only: true}) }}
         </div>
 
         <div class="row bt-results-grid agence-properties">

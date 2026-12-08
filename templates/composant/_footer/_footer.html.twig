@@ -372,13 +372,13 @@
                     </div>
 
                     <div class="boolts-footer__socials">
-                        <a href="#" aria-label="Facebook" class="boolts-footer__social-link">
+                        <a href="https://web.facebook.com/profile.php?id=61566740244594" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="boolts-footer__social-link">
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M13.5 22V13.8H16.3L16.7 10.6H13.5V8.55C13.5 7.62 13.76 6.98 15.1 6.98H16.8V4.12C16.01 4.03 15.22 3.99 14.43 4C12.08 4 10.47 5.43 10.47 8.07V10.6H7.7V13.8H10.47V22H13.5Z"/>
                             </svg>
                         </a>
 
-                        <a href="#" aria-label="Instagram" class="boolts-footer__social-link">
+                        <a href="https://www.instagram.com/boolts.co" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="boolts-footer__social-link">
                             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                 <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.8"/>
                                 <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
@@ -399,7 +399,7 @@
     .boolts-footer {
         background: #f8f8f8;
         margin-top: clamp( 48px, calc(48px + (32 * (100vw - 375px) / 1065)), 80px );
-}
+        padding-bottom: 32px;
     }
 
     .boolts-footer__box {
@@ -603,7 +603,10 @@
         gap: 24px;
     }
 
+    /* Liens secondaires : passent à la ligne si le pays / langue / devise + réseaux manquent de place */
     .boolts-footer__copyright {
+        flex: 1 1 auto;
+        min-width: 0;
         color: #858789;
         font-size: 14px;
         font-weight: 500;
@@ -620,11 +623,11 @@
         color: #0b0f14;
     }
 
+    /* Pays / langue / devise et réseaux sociaux sur une même ligne */
     .boolts-footer__meta {
         display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 12px;
+        align-items: center;
+        gap: 16px;
         flex-shrink: 0;
     }
 
@@ -638,8 +641,8 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        padding: 6px 7px;
-        border-radius: 3px;
+        padding: 6px 12px;
+        border-radius: 999px;
         background: #fff;
         color: #0b0f14;
         font-size: 12px;
@@ -764,6 +767,16 @@
         .boolts-footer {
             padding: 32px 0;
         }
+    }
+
+    /* Tabbar mobile flottante (64px, à 18px du bas) : le bas du footer reste visible au-dessus */
+    @media (max-width: 766.98px) {
+        .boolts-footer:has(~ .boolts-mobile-tabbar) {
+            padding-bottom: calc(32px + 64px + 18px + env(safe-area-inset-bottom, 0px));
+        }
+    }
+
+    @media (max-width: 767.98px) {
 
         .boolts-footer .container {
             padding-inline: 16px;

@@ -122,11 +122,15 @@
     display: none;
 }
 
-/* Rubrique de la page courante : pastille violette (pas d'effet au survol) */
-.navbar-expand-xl .navbar-nav.topbar-menu .nav-link.is-current {
-    color: #5d00ff;
+/* Pas de cadre de focus sur les liens de navigation (survol / clic) */
+.navbar-expand-xl .navbar-nav.topbar-menu .nav-link:focus,
+.navbar-expand-xl .navbar-nav.topbar-menu .nav-link:focus-visible,
+.topbar .topbar-menu__item:focus-visible,
+.topbar-mobile-menu__link:focus,
+.topbar-mobile-menu__link:focus-visible {
+    outline: none;
 
-    background: #ceb2ff;
+    box-shadow: none;
 }
 
 /* Onglet dont le sous-menu est ouvert */
@@ -250,13 +254,6 @@
     color: #000;
 
     white-space: nowrap;
-}
-
-/* Page courante */
-.topbar .topbar-menu__item.active {
-    background: transparent;
-
-    color: #5d00ff;
 }
 
 .topbar-btn {
@@ -635,10 +632,6 @@
         text-align: center;
 
         text-decoration: none;
-    }
-
-    .topbar-mobile-menu__link.active {
-        color: #5d00ff;
     }
 
     /* Liste principale : descend légèrement à l'ouverture, glisse à gauche vers un sous-menu */

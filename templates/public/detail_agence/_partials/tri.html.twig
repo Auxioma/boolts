@@ -22,16 +22,24 @@
                                     {% elseif currentSort == 'p.views' and currentDirection == 'asc' %}
                                         {% set currentLabel = 'detail_agence.sort.current.views_asc'|trans %}
                                     {% endif %}
+{# sort_icon_only (page de recherche) : même rendu que le bouton Filtres de la toolbar (icône seule sous 992px) #}
+{% set sortIconOnly = sort_icon_only|default(false) %}
 <div class="agence-filter-sort" data-controller="agence-sort">
     <button
         type="button"
-        class="agence-filter-btn rounded-pill p-accent"
+        class="{{ sortIconOnly ? 'search-card-filter' : 'agence-filter-btn rounded-pill p-accent' }}"
         data-action="click->agence-sort#toggle"
         data-agence-sort-target="button"
         aria-expanded="false"
+        {% if sortIconOnly %}aria-label="{{ 'detail_agence.sort.button'|trans({'%label%': currentLabel}) }}"{% endif %}
     >
-        <i class="icon-arrow-down-up"></i>
-        {{ 'detail_agence.sort.button'|trans({'%label%': currentLabel}) }}
+        <i class="icon-arrow-down-up" aria-hidden="true"></i>
+        {% if sortIconOnly %}
+            {# Comme le bouton Filtres : libellé du tri courant à partir de 992px, icône seule en dessous #}
+            <span class="p-accent d-none d-lg-inline">{{ currentLabel }}</span>
+        {% else %}
+            {{ 'detail_agence.sort.button'|trans({'%label%': currentLabel}) }}
+        {% endif %}
     </button>
 
     <div

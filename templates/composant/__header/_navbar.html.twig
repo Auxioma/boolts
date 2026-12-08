@@ -97,11 +97,9 @@
 
                 <ul class="navbar-nav align-items-center topbar-menu">
                     {% for menu in topbarMenus %}
-                        {# Onglet de la rubrique courante (une de ses pages est affichée) #}
-                        {% set isCurrentMenu = menu.items|filter(link => link and (link.route ?? link) == currentRoute)|length > 0 %}
                         <li class="nav-item dropdown">
                             <a
-                                class="nav-link dropdown-toggle topbar-menu__toggle {{ isCurrentMenu ? 'is-current' }} paragraphe"
+                                class="nav-link dropdown-toggle topbar-menu__toggle paragraphe"
                                 href="#"
                                 role="button"
                                 data-bs-toggle="dropdown"
@@ -115,7 +113,7 @@
                                     {% set route = link.route ?? link %}
                                     <li>
                                         <a
-                                            class="dropdown-item topbar-menu__item {{ loop.first ? 'p-accent' : 'paragraphe' }} {{ route and route == currentRoute ? 'active' : '' }}"
+                                            class="dropdown-item topbar-menu__item {{ loop.first ? 'p-accent' : 'paragraphe' }}"
                                             href="{{ route ? path(route, link.params ?? {}) : '#' }}"
                                             {% if route and route == currentRoute %}aria-current="page"{% endif %}
                                         >{{ item|trans }}</a>
@@ -244,7 +242,7 @@
                             {% set route = link.route ?? link %}
                             <li>
                                 <a
-                                    class="topbar-mobile-menu__link h-03 {{ route and route == currentRoute ? 'active' : '' }}"
+                                    class="topbar-mobile-menu__link h-03"
                                     href="{{ route ? path(route, link.params ?? {}) : '#' }}"
                                     {% if route and route == currentRoute %}aria-current="page"{% endif %}
                                     data-action="mobile-menu#close"
