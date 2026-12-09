@@ -67,3 +67,15 @@
 
     font-style: normal;
 }
+
+
+
+
+@font-face {
+    font-family: "EudoxusGX";
+
+    src: url("../../fonts/eudoxus/eudoxus/Variable/EudoxusSansGX.woff2") format("woff2"), 
+         url("../../fonts/eudoxus/eudoxus/Variable/EudoxusSansGX.woff") format("woff"),
+         url("../../fonts/eudoxus/eudoxus/Variable/EudoxusSansGX.ttf") format("truetype");
+    font-style: normal;
+}

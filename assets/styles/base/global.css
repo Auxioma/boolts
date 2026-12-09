@@ -283,6 +283,8 @@ input.form-control.input.p-accent-placeholder::placeholder {
 
 .p-accent,
 .p-accent-placeholder.input[placeholder] {
+    font-family: "EudoxusGX";
+
     font-size: 16px /*clamp(14px, calc(14px + (2 * (100vw - 375px) / 1065)), 16px)*/;
 
     font-style: normal;
