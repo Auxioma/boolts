@@ -1,14 +1,27 @@
 import { Controller } from '@hotwired/stimulus';
 import Splide from '@splidejs/splide';
-import { bindTrackpadSwipe, splideSwipe } from '../../lib/trackpad_swipe.js';
+import { bindTrackpadSwipe } from '../../lib/trackpad_swipe.js';
 
 /**
  * Slider « Achetez. Louez. Partout. » de la page d'accueil.
  *
- * Deux rangées Splide (grandes cartes en haut, petites en bas) déplaçables
- * chacune indépendamment à la souris (glisser) ou au trackpad ; les points de
- * pagination font défiler les deux rangées ensemble.
+ * Deux rangées Splide en boucle (grandes cartes en haut, petites en bas),
+ * synchronisées : glisser l'une (souris, doigt), balayer au trackpad ou cliquer
+ * un point de pagination fait avancer ou reculer les deux ensemble.
+ *
+ * Le glisser se comporte exactement comme les points de pagination : au
+ * relâcher, les deux rangées avancent ou reculent d'une carte avec la même
+ * animation (le glisser natif de Splide est désactivé).
+ *
+ * Le décalage visuel entre les rangées (cartes de tailles et d'alignements
+ * différents) est conservé : seuls leurs déplacements sont synchronisés.
  */
+const SPEED = 450;
+const EASING = 'cubic-bezier(.25, 1, .5, 1)';
+
+// Distance minimale (px) à glisser pour changer de carte ; en deçà, rien.
+const SWIPE_THRESHOLD = 40;
+
 const isBusy = (splide) => splide.state.is([Splide.STATES.MOVING, Splide.STATES.SCROLLING]);
 
 export default class extends Controller {
@@ -26,9 +39,9 @@ export default class extends Controller {
             gap: '16px',
             arrows: false,
             pagination: false,
-            drag: true,
-            speed: 1000,
-            easing: 'cubic-bezier(.22, .61, .36, 1)',
+            drag: false,
+            speed: SPEED,
+            easing: EASING,
             breakpoints: {
                 767: {
                     gap: '12px',
@@ -57,59 +70,126 @@ export default class extends Controller {
             },
         });
         this.bottom = new Splide(this.bottomTarget, options);
+        this.rows = [this.top, this.bottom];
 
-        // Glisser / trackpad : chaque rangée défile seule. Seuls les points de
-        // pagination déplacent les deux rangées (voir goTo()).
-        this.pending = 0;
         this.top.on('move', (index) => this.updatePagination(index));
-        this.bottom.on('moved', () => this.flushPending());
 
         this.top.mount();
         this.bottom.mount();
 
-        this.unbindTrackpad = [
-            bindTrackpadSwipe(this.topTarget, splideSwipe(this.top)),
-            bindTrackpadSwipe(this.bottomTarget, splideSwipe(this.bottom)),
-        ];
+        this.unbind = [this.topTarget, this.bottomTarget].flatMap((element) => [
+            bindTrackpadSwipe(element, (direction) => this.step(direction)),
+            this.bindPointerSwipe(element),
+        ]);
 
         this.buildPagination();
     }
 
     /**
-     * Point de pagination : le haut va à la carte choisie et le bas avance
-     * d'autant de cartes (il défile toujours vers la droite). Splide ignore go()
-     * pendant une transition : les cartes à parcourir par le bas sont alors
-     * cumulées et appliquées à la fin de son déplacement en cours.
+     * Fait avancer (1) ou reculer (-1) les deux rangées d'une carte.
+     * Retourne false si une transition est en cours (le trackpad réessaie).
+     */
+    step(direction) {
+        if (this.rows.some(isBusy)) {
+            return false;
+        }
+
+        this.rows.forEach((row) => row.go(direction > 0 ? '>' : '<'));
+
+        return true;
+    }
+
+    /**
+     * Point de pagination : le haut va à la carte choisie, le bas se déplace
+     * d'autant de cartes dans le même sens.
      */
     goTo(index) {
-        if (isBusy(this.top)) {
+        if (this.rows.some(isBusy)) {
             return;
         }
 
-        const steps = Math.abs(index - this.top.index);
-        this.top.go(index);
+        const steps = index - this.top.index;
 
         if (!steps) {
             return;
         }
 
-        if (isBusy(this.bottom)) {
-            this.pending += steps;
-            return;
-        }
-
-        this.bottom.go(`+${steps}`);
+        this.top.go(index);
+        this.bottom.go(`${steps > 0 ? '+' : '-'}${Math.abs(steps)}`);
     }
 
-    flushPending() {
-        if (!this.pending) {
-            return;
-        }
+    // ---------- Glisser (souris, doigt) ----------
 
-        const steps = this.pending;
-        this.pending = 0;
-        this.bottom.go(`+${steps}`);
+    /**
+     * Un glisser horizontal fait un seul pas, comme un point de pagination :
+     * rien ne bouge pendant le geste, les deux rangées s'animent au relâcher.
+     * Le défilement vertical de la page reste libre (touch-action: pan-y).
+     */
+    bindPointerSwipe(element) {
+        let start = null;
+        let swiped = false;
+
+        element.style.touchAction = 'pan-y';
+
+        const onDown = (event) => {
+            if (event.button !== 0) {
+                return;
+            }
+
+            start = { x: event.clientX, y: event.clientY };
+            swiped = false;
+        };
+
+        const onUp = (event) => {
+            if (!start) {
+                return;
+            }
+
+            const dx = event.clientX - start.x;
+            const dy = event.clientY - start.y;
+            start = null;
+
+            if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) <= Math.abs(dy)) {
+                return;
+            }
+
+            swiped = true;
+            // Glisser vers la gauche montre la carte suivante.
+            this.step(dx < 0 ? 1 : -1);
+        };
+
+        const onCancel = () => {
+            start = null;
+        };
+
+        // Un glisser ne doit pas ouvrir le lien « Voir plus » relâché dessous.
+        const onClick = (event) => {
+            if (swiped) {
+                event.preventDefault();
+                event.stopPropagation();
+                swiped = false;
+            }
+        };
+
+        // Empêche le glisser natif des images / liens à la souris.
+        const onDragStart = (event) => event.preventDefault();
+
+        element.addEventListener('pointerdown', onDown);
+        element.addEventListener('pointerup', onUp);
+        element.addEventListener('pointercancel', onCancel);
+        element.addEventListener('click', onClick, true);
+        element.addEventListener('dragstart', onDragStart);
+
+        return () => {
+            element.removeEventListener('pointerdown', onDown);
+            element.removeEventListener('pointerup', onUp);
+            element.removeEventListener('pointercancel', onCancel);
+            element.removeEventListener('click', onClick, true);
+            element.removeEventListener('dragstart', onDragStart);
+        };
     }
+
+    // ---------- Pagination ----------
 
     buildPagination() {
         if (!this.hasPaginationTarget) {
@@ -143,10 +223,11 @@ export default class extends Controller {
     }
 
     disconnect() {
-        this.unbindTrackpad?.forEach((unbind) => unbind());
+        this.unbind?.forEach((unbind) => unbind());
         this.top?.destroy();
         this.bottom?.destroy();
         this.top = null;
         this.bottom = null;
+        this.rows = [];
     }
 }
