@@ -54,7 +54,7 @@
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -100,7 +100,7 @@
 
     /*font-size: 16px;*/
 
-    /*font-weight: 700;*/
+    /*font-weight: 600;*/
 
     text-decoration: none;
 }
@@ -196,7 +196,7 @@
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -408,7 +408,6 @@
 }
 
 .agence-properties .property-card__description,
-.agence-properties .property-card__details,
 .agence-properties .property-card__footer {
     overflow: hidden;
 
@@ -430,9 +429,19 @@
 }
 
 .agence-properties .property-card__details {
+    overflow: hidden;
+
     margin: 12px 0 0;
 
     color: var(--color-text);
+
+    font-size: 14px;
+
+    line-height: 20px;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
 }
 
 .agence-properties .property-card__footer {
@@ -473,7 +482,7 @@
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -652,7 +661,7 @@
 .agence-availability__hours strong {
     display: block;
 
-    font-weight: 700;
+    font-weight: 600;
 
     white-space: nowrap;
 }
@@ -812,7 +821,7 @@
 
     font-size: 12px;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .agence-footer hr {
@@ -874,7 +883,7 @@
 
     font-size: 10px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 16px;
 

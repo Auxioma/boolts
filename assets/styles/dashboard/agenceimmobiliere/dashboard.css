@@ -35,7 +35,7 @@
 
     font-size: 30px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 34px;
 }
@@ -159,7 +159,7 @@
 
     font-size: 14px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -226,10 +226,6 @@
     border: 2px solid #ebecec;
 
     border-radius: 50px;
-
-    font-size: 14px;
-
-    font-weight: 500;
 
     line-height: 20px;
 
@@ -384,7 +380,7 @@
 
     font-size: 20px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 24px;
 }
@@ -761,7 +757,7 @@ a.notification-text--link:hover {
 
     font-size: 12px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 1;
 }
@@ -873,7 +869,7 @@ a.notification-card__link:hover {
 
     font-size: 30px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 34px;
 }
@@ -899,7 +895,7 @@ width: 100%;
 .invoices-search__input::placeholder {
     color: #919191;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .invoices-search__input:focus {
@@ -999,7 +995,7 @@ width: 100%;
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -1202,7 +1198,7 @@ width: 100%;
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .messagerie-conv__date {
@@ -1222,7 +1218,7 @@ width: 100%;
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     text-overflow: ellipsis;
 
@@ -1296,7 +1292,7 @@ width: 100%;
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -1330,7 +1326,7 @@ width: 100%;
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -1460,7 +1456,7 @@ width: 100%;
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -1470,7 +1466,7 @@ width: 100%;
 .messagerie-composer__input::placeholder {
     color: #858789;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .messagerie-composer__send {
@@ -2169,10 +2165,6 @@ width: 100%;
 
     color: #0b0f14;
 
-    font-size: 16px;
-
-    font-weight: 700;
-
     line-height: 20px;
 }
 
@@ -2182,10 +2174,6 @@ width: 100%;
 
 .property-price {
     color: #0b0f14;
-
-    font-size: 16px;
-
-    font-weight: 700;
 
     line-height: 20px;
 }
@@ -2231,25 +2219,17 @@ width: 100%;
 
     color: #858789;
 
-    font-size: 14px;
-
-    font-weight: 500;
-
     line-height: 20px;
 }
 
 .property-location strong {
     color: #858789;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .property-reference {
     color: #0b0f14;
-
-    font-size: 14px;
-
-    font-weight: 500;
 
     line-height: 20px;
 }
@@ -2280,8 +2260,6 @@ width: 100%;
     color: #858789;
 
     font-size: 14px;
-
-    font-weight: 700;
 
     line-height: 20px;
 }
@@ -2377,7 +2355,7 @@ width: 100%;
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 22px;
 }
@@ -2442,7 +2420,7 @@ width: 100%;
 
     font-size: 14px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -2479,7 +2457,7 @@ width: 100%;
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -2578,7 +2556,7 @@ width: 100%;
 
     font-style: normal;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 34px;
 
@@ -2684,7 +2662,7 @@ width: 100%;
 
     font-style: normal;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -2828,7 +2806,7 @@ width: 100%;
 
     font-style: normal;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -2945,7 +2923,7 @@ width: 100%;
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -3084,7 +3062,7 @@ width: 100%;
     color: #0b0f14;
     background: transparent;
     font-family: "Eudoxus Sans", Arial, sans-serif;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 20px;
     gap: 12px;
 }

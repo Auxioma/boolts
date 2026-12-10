@@ -357,7 +357,7 @@
                                                         data-action="change->mes-biens--property-bulk-actions#toggleAll"
                                                     >
 
-                                                    <span>{{ 'agency_listings.bulk.select_all'|trans }}</span>
+                                                    <span class="p-accent">{{ 'agency_listings.bulk.select_all'|trans }}</span>
 
                                                     <span
                                                         class="property-selection-count"
@@ -492,7 +492,7 @@
                                                                     href="{{ path('app_public_detail_bien', {
                                                                     slug: property.slug,
                                                                 }) }}"
-                                                                    class="property-listing-title"
+                                                                    class="property-listing-title p-accent"
                                                                 >
                                                                     {{ property.titreDuLogement ?: 'agency_listings.listing.untitled'|trans }}
                                                                 </a>
@@ -500,7 +500,7 @@
                                                                 <div class="property-listing-price-row">
 
                                                                     {% if price %}
-                                                                        <span class="property-listing-price">
+                                                                        <span class="property-listing-price p-accent">
                                                                             {{ price|number_format(0, ',', ' ') }}
                                                                             {{ property.user.devise.signe|default('€') }}
                                                                         </span>
@@ -518,7 +518,7 @@
 
                                                                 </div>
 
-                                                                <p class="property-listing-location">
+                                                                <p class="property-listing-location paragraphe">
                                                                     <strong>
                                                                         {{ property.ville ?: 'agency_listings.listing.no_location'|trans }}{% if property.pays %}, {{ property.pays }}{% endif %}
                                                                     </strong>

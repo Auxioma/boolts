@@ -19,7 +19,7 @@
                     </div>
 
                     <div class="property-information">
-                        <h3 class="property-title">
+                        <h3 class="property-title p-accent">
                             {% if property.slug %}
                                 <a
                                     href="{{ path('app_public_detail_bien', {slug: property.slug}) }}"
@@ -35,7 +35,7 @@
                         </h3>
                         <div class="d-flex align-items-center property-price-line">
                             {% set price = property.prix ?? property.montantLoyerHorsCharge %}
-                            <span class="property-price">
+                            <span class="property-price p-accent">
                                 {{ price|number_format(0, ',', ' ') }}
                                 {{ property.user.devise.signe|default('') }}
                             </span>
@@ -44,20 +44,20 @@
                                 <div class="property-status property-status-boosted">{{ 'agency_dashboard.boost'|trans }}</div>
                             {% endif %}
                         </div>
-                        <p class="property-location">
+                        <p class="property-location paragraphe">
                             <strong>{{ property.ville }}, {{ property.pays }}</strong>
                             <span>- {{ 'agency_dashboard.performance.created_at'|trans }} {{ property.createdAt|date('d/m/Y') }}</span>
                         </p>
-                        <span class="property-reference">{{ property.referenceInterne }}</span>
+                        <span class="property-reference paragraphe">{{ property.referenceInterne }}</span>
                     </div>
                 </div>
 
                 <div class="property-statistics">
-                    <span class="property-statistic">
+                    <span class="property-statistic p-accent">
                         <i class="icon-eye"></i>
                         {{ view_counts[property.id]|default(0) }}
                     </span>
-                    <span class="property-statistic">
+                    <span class="property-statistic p-accent">
                         <i class="icon-heart"></i>
                         {{ favorite_counts[property.id]|default(0) }}
                     </span>

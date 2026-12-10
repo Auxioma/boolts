@@ -75,7 +75,12 @@ p, .paragraphe, .input[placeholder], textarea[placeholder] {
     line-height: 22px;
     font-weight: 500;
     font-style: normal;
-    color:yellow!important;
+}
+
+/* Pas de 700 sur le site : <strong> / <b> en semi-bold (remplace le « bolder » de Bootstrap) */
+b,
+strong {
+    font-weight: 600;
 }
 
 input, textarea,
@@ -293,7 +298,6 @@ input.form-control.input.p-accent-placeholder::placeholder {
     font-weight: 600;
 
     line-height: 22px /*clamp(16px, calc(16px + (4 * (100vw - 375px) / 1065)), 20px)*/;
-    color:#fd0000!important;
 }
 
 .accordion-button:not(.collapsed)::after {

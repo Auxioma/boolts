@@ -25,7 +25,7 @@
                     <div class="boolts-footer__tabs">
                         <button
                             type="button"
-                            class="boolts-footer__tab active"
+                            class="boolts-footer__tab p-accent active"
                             data-tab-button="localite"
                             data-home--property-tabs-target="button"
                             data-action="click->home--property-tabs#select"
@@ -36,7 +36,7 @@
 
                         <button
                             type="button"
-                            class="boolts-footer__tab"
+                            class="boolts-footer__tab p-accent"
                             data-tab-button="type"
                             data-home--property-tabs-target="button"
                             data-action="click->home--property-tabs#select"
@@ -53,7 +53,7 @@
                             {% for column in footer_cities()|batch(3) %}
                                 <ul class="boolts-footer__links">
                                     {% for city in column %}
-                                        <li><a href="{{ path('app_public_search_city', {countrySlug: footer_cities_country, citySlug: city|slug|lower}) }}">{{ city }}</a></li>
+                                        <li><a class="paragraphe" href="{{ path('app_public_search_city', {countrySlug: footer_cities_country, citySlug: city|slug|lower}) }}">{{ city }}</a></li>
                                     {% endfor %}
                                 </ul>
                             {% endfor %}
@@ -68,7 +68,7 @@
                                 <ul class="boolts-footer__links">
                                     {% for item in column %}
                                         <li>
-                                            <a href="{{ path('app_public_search_type', {countrySlug: footer_country, transactionSlug: item.transaction.slug, categorySlug: item.category.slug}) }}">
+                                            <a class="paragraphe" href="{{ path('app_public_search_type', {countrySlug: footer_country, transactionSlug: item.transaction.slug, categorySlug: item.category.slug}) }}">
                                                 {{ item.category.name }} - {{ item.transaction.name|lower }}
                                             </a>
                                         </li>
@@ -86,47 +86,47 @@
                 <div class="row g-4 boolts-footer__top">
                     <div class="col-md-3">
                         <div class="boolts-footer__column">
-                            <h4 class="boolts-footer__title">{{ 'footer.company.title'|trans }}</h4>
+                            <h4 class="boolts-footer__title p-accent">{{ 'footer.company.title'|trans }}</h4>
                             <ul class="boolts-footer__links">
-                                <li><a href="{{ path('app_group_about_us') }}">{{ 'footer.company.about'|trans }}</a></li>
-                                <li><a href="{{ path('app_group_careers') }}">{{ 'footer.company.careers'|trans }}</a></li>
-                                <li><a href="{{ path('app_group_press') }}">{{ 'footer.company.press'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_group_about_us') }}">{{ 'footer.company.about'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_group_careers') }}">{{ 'footer.company.careers'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_group_press') }}">{{ 'footer.company.press'|trans }}</a></li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="col-md-3">
                         <div class="boolts-footer__column">
-                            <h4 class="boolts-footer__title">{{ 'footer.support.title'|trans }}</h4>
+                            <h4 class="boolts-footer__title p-accent">{{ 'footer.support.title'|trans }}</h4>
                             <ul class="boolts-footer__links">
-                                <li><a href="{{ path('app_support_help_center') }}">{{ 'footer.support.help'|trans }}</a></li>
-                                <li><a href="{{ path('app_support_contact_us') }}">{{ 'footer.support.contact'|trans }}</a></li>
-                                <li><a href="{{ path('app_support_safety_and_trust') }}">{{ 'footer.support.safety'|trans }}</a></li>
-                                <li><a href="{{ path('app_support_report_a_problem') }}">{{ 'footer.support.report'|trans }}</a></li>
-                                <li><a href="{{ path('app_support_anti_fraud_tips') }}">{{ 'footer.support.anti_fraud'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_support_help_center') }}">{{ 'footer.support.help'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_support_contact_us') }}">{{ 'footer.support.contact'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_support_safety_and_trust') }}">{{ 'footer.support.safety'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_support_report_a_problem') }}">{{ 'footer.support.report'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_support_anti_fraud_tips') }}">{{ 'footer.support.anti_fraud'|trans }}</a></li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="col-md-3">
                         <div class="boolts-footer__column">
-                            <h4 class="boolts-footer__title">{{ 'footer.discover.title'|trans }}</h4>
+                            <h4 class="boolts-footer__title p-accent">{{ 'footer.discover.title'|trans }}</h4>
                             <ul class="boolts-footer__links">
-                                <li><a href="{{ path('app_discover_all_cities') }}">{{ 'footer.discover.cities'|trans }}</a></li>
-                                <li><a href="{{ path('app_discover_all_regions') }}">{{ 'footer.discover.regions'|trans }}</a></li>
-                                <li><a href="{{ path('app_discover_all_countries') }}">{{ 'footer.discover.countries'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_discover_all_cities') }}">{{ 'footer.discover.cities'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_discover_all_regions') }}">{{ 'footer.discover.regions'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_discover_all_countries') }}">{{ 'footer.discover.countries'|trans }}</a></li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="col-md-3">
                         <div class="boolts-footer__column">
-                            <h4 class="boolts-footer__title">{{ 'footer.world.title'|trans }}</h4>
+                            <h4 class="boolts-footer__title p-accent">{{ 'footer.world.title'|trans }}</h4>
                             <ul class="boolts-footer__links">
-                                <li><a href="{{ path('app_global_countries_covered') }}">{{ 'footer.world.countries'|trans }}</a></li>
-                                <li><a href="{{ path('app_global_our_expansion') }}">{{ 'footer.world.expansion'|trans }}</a></li>
-                                <li><a href="{{ path('app_global_become_a_pioneer') }}">{{ 'footer.world.pioneer'|trans }}</a></li>
-                                <li><a href="{{ path('app_global_become_a_partner') }}">{{ 'footer.world.partner'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_global_countries_covered') }}">{{ 'footer.world.countries'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_global_our_expansion') }}">{{ 'footer.world.expansion'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_global_become_a_pioneer') }}">{{ 'footer.world.pioneer'|trans }}</a></li>
+                                <li><a class="paragraphe" href="{{ path('app_global_become_a_partner') }}">{{ 'footer.world.partner'|trans }}</a></li>
                             </ul>
                         </div>
                     </div>
@@ -169,7 +169,7 @@
                     <div class="accordion-item boolts-footer__accordion-item">
                         <h2 class="accordion-header" id="footerHeadingFour">
                             <button
-                                class="accordion-button collapsed boolts-footer__accordion-button"
+                                class="accordion-button collapsed boolts-footer__accordion-button p-accent"
                                 type="button"
                                 data-bs-toggle="collapse"
                                 data-bs-target="#footerCollapseFour"
@@ -187,9 +187,9 @@
                         >
                             <div class="accordion-body boolts-footer__accordion-body">
                                 <ul class="boolts-footer__links">
-                                    <li><a href="{{ path('app_group_about_us') }}">{{ 'footer.company.about'|trans }}</a></li>
-                                    <li><a href="{{ path('app_group_careers') }}">{{ 'footer.company.careers'|trans }}</a></li>
-                                    <li><a href="{{ path('app_group_press') }}">{{ 'footer.company.press'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_group_about_us') }}">{{ 'footer.company.about'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_group_careers') }}">{{ 'footer.company.careers'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_group_press') }}">{{ 'footer.company.press'|trans }}</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -198,7 +198,7 @@
                     <div class="accordion-item boolts-footer__accordion-item">
                         <h2 class="accordion-header" id="footerHeadingFive">
                             <button
-                                class="accordion-button collapsed boolts-footer__accordion-button"
+                                class="accordion-button collapsed boolts-footer__accordion-button p-accent"
                                 type="button"
                                 data-bs-toggle="collapse"
                                 data-bs-target="#footerCollapseFive"
@@ -216,11 +216,11 @@
                         >
                             <div class="accordion-body boolts-footer__accordion-body">
                                 <ul class="boolts-footer__links">
-                                    <li><a href="{{ path('app_support_help_center') }}">{{ 'footer.support.help'|trans }}</a></li>
-                                    <li><a href="{{ path('app_support_contact_us') }}">{{ 'footer.support.contact'|trans }}</a></li>
-                                    <li><a href="{{ path('app_support_safety_and_trust') }}">{{ 'footer.support.safety'|trans }}</a></li>
-                                    <li><a href="{{ path('app_support_report_a_problem') }}">{{ 'footer.support.report'|trans }}</a></li>
-                                    <li><a href="{{ path('app_support_anti_fraud_tips') }}">{{ 'footer.support.anti_fraud'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_support_help_center') }}">{{ 'footer.support.help'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_support_contact_us') }}">{{ 'footer.support.contact'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_support_safety_and_trust') }}">{{ 'footer.support.safety'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_support_report_a_problem') }}">{{ 'footer.support.report'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_support_anti_fraud_tips') }}">{{ 'footer.support.anti_fraud'|trans }}</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -229,7 +229,7 @@
                     <div class="accordion-item boolts-footer__accordion-item">
                         <h2 class="accordion-header" id="footerHeadingSix">
                             <button
-                                class="accordion-button collapsed boolts-footer__accordion-button"
+                                class="accordion-button collapsed boolts-footer__accordion-button p-accent"
                                 type="button"
                                 data-bs-toggle="collapse"
                                 data-bs-target="#footerCollapseSix"
@@ -247,9 +247,9 @@
                         >
                             <div class="accordion-body boolts-footer__accordion-body">
                                 <ul class="boolts-footer__links">
-                                    <li><a href="{{ path('app_discover_all_cities') }}">{{ 'footer.discover.cities'|trans }}</a></li>
-                                    <li><a href="{{ path('app_discover_all_regions') }}">{{ 'footer.discover.regions'|trans }}</a></li>
-                                    <li><a href="{{ path('app_discover_all_countries') }}">{{ 'footer.discover.countries'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_discover_all_cities') }}">{{ 'footer.discover.cities'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_discover_all_regions') }}">{{ 'footer.discover.regions'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_discover_all_countries') }}">{{ 'footer.discover.countries'|trans }}</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -257,7 +257,7 @@
                     <div class="accordion-item boolts-footer__accordion-item">
                         <h2 class="accordion-header" id="footerHeadingSeven">
                             <button
-                                class="accordion-button collapsed boolts-footer__accordion-button"
+                                class="accordion-button collapsed boolts-footer__accordion-button p-accent"
                                 type="button"
                                 data-bs-toggle="collapse"
                                 data-bs-target="#footerCollapseSeven"
@@ -275,10 +275,10 @@
                         >
                             <div class="accordion-body boolts-footer__accordion-body">
                                 <ul class="boolts-footer__links">
-                                    <li><a href="{{ path('app_global_countries_covered') }}">{{ 'footer.world.countries'|trans }}</a></li>
-                                    <li><a href="{{ path('app_global_our_expansion') }}">{{ 'footer.world.expansion'|trans }}</a></li>
-                                    <li><a href="{{ path('app_global_become_a_pioneer') }}">{{ 'footer.world.pioneer'|trans }}</a></li>
-                                    <li><a href="{{ path('app_global_become_a_partner') }}">{{ 'footer.world.partner'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_global_countries_covered') }}">{{ 'footer.world.countries'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_global_our_expansion') }}">{{ 'footer.world.expansion'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_global_become_a_pioneer') }}">{{ 'footer.world.pioneer'|trans }}</a></li>
+                                    <li><a class="paragraphe" href="{{ path('app_global_become_a_partner') }}">{{ 'footer.world.partner'|trans }}</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -317,11 +317,11 @@
             <div class="boolts-footer__divider"></div>
 
             <div class="boolts-footer__bottom">
-                <div class="boolts-footer__copyright">
+                <div class="boolts-footer__copyright paragraphe">
                     {{ 'footer.copyright'|trans }}
-                    <a href="{{ path('app_legal_privacy') }}">{{ 'footer.legal.privacy'|trans }}</a>
-                    - <a href="{{ path('app_legal_terms') }}">{{ 'footer.legal.terms'|trans }}</a>
-                    - <a href="{{ path('app_legal_how_it_works') }}">{{ 'footer.legal.how_it_works'|trans }}</a>
+                    <a class="paragraphe" href="{{ path('app_legal_privacy') }}">{{ 'footer.legal.privacy'|trans }}</a>
+                    - <a class="paragraphe" href="{{ path('app_legal_terms') }}">{{ 'footer.legal.terms'|trans }}</a>
+                    - <a class="paragraphe" href="{{ path('app_legal_how_it_works') }}">{{ 'footer.legal.how_it_works'|trans }}</a>
                     - {{ 'footer.legal.company_info'|trans }}
                 </div>
 
@@ -414,7 +414,7 @@
         margin: 0 0 24px;
         color: #0b0f14;
         font-size: 20px;
-        font-weight: 700;
+        font-weight: 600;
         line-height: 24px;
         font-family: "Eudoxus Sans", sans-serif;
     }
@@ -435,10 +435,7 @@
         padding: 0 0 12px;
         margin-bottom: -2px;
         color: #858789;
-        font-size: 16px;
-        font-weight: 700;
         line-height: 20px;
-        font-family: "Eudoxus Sans", sans-serif;
         white-space: nowrap;
         cursor: pointer;
         transition: color 0.2s ease, border-color 0.2s ease;
@@ -486,10 +483,7 @@
     .boolts-footer__title {
         margin: 0;
         color: #0b0f14;
-        font-size: 16px;
-        font-weight: 700;
         line-height: 20px;
-        font-family: "Eudoxus Sans", sans-serif;
     }
 
     .boolts-footer__subtitle {
@@ -514,8 +508,6 @@
     .boolts-footer__links a {
         color: #858789;
         text-decoration: none;
-        font-size: 14px;
-        font-weight: 500;
         line-height: 20px;
         font-family: "Eudoxus Sans", sans-serif;
         transition: color 0.2s ease;
@@ -608,8 +600,6 @@
         flex: 1 1 auto;
         min-width: 0;
         color: #858789;
-        font-size: 14px;
-        font-weight: 500;
         line-height: 20px;
         font-family: "Eudoxus Sans", sans-serif;
     }
@@ -705,10 +695,7 @@
     .boolts-footer__accordion-button {
         padding: 0;
         color: #0b0f14;
-        font-size: 16px;
-        font-weight: 700;
         line-height: 20px;
-        font-family: "Eudoxus Sans", sans-serif;
         box-shadow: none;
     }
 

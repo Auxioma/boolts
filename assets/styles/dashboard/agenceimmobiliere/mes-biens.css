@@ -264,7 +264,7 @@
 
     font-style: normal;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -277,7 +277,7 @@
 
     font-style: normal;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -323,7 +323,7 @@
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     position: relative;
 
@@ -447,7 +447,7 @@
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -522,7 +522,7 @@
 .dpe-bien-row.active .dpe-bien-letter {
     color: #0b0f14;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .kwhep-m-an {
@@ -765,7 +765,7 @@ a.mes-bien-stepper-item {
 
     font-style: normal;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -974,7 +974,7 @@ a.mes-bien-stepper-item {
 
     font-style: normal;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -1024,7 +1024,7 @@ a.mes-bien-stepper-item {
 
     font-style: normal;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -1135,7 +1135,7 @@ a.mes-bien-stepper-item {
 
     font-size: 14px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 1;
 
@@ -1225,7 +1225,7 @@ a.mes-bien-stepper-item {
 
     font-size: 14px;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .property-row-actions form {
@@ -1363,7 +1363,7 @@ a.mes-bien-stepper-item {
 
     font-size: 12px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 16px;
 }
@@ -1377,7 +1377,7 @@ a.mes-bien-stepper-item {
 
     font-size: 12px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     padding: 6px 14px;
 
@@ -1451,7 +1451,7 @@ a.mes-bien-stepper-item {
 
     font-size: 24px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 28px;
 }
@@ -1482,7 +1482,7 @@ a.mes-bien-stepper-item {
     color: #fff;
     font-family: "Eudoxus Sans", sans-serif;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 20px;
     cursor: pointer;
 }

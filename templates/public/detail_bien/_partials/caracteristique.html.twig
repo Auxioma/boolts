@@ -12,7 +12,7 @@
         <div class="row mt-16">
             {% for item in property.caracteristique %}
                 <div class="col-4">
-                    <div class="bt-feature d-flex align-items-center gap-2{% if loop.revindex <= 3 %} pb-0{% endif %}">
+                    <div class="bt-feature paragraphe d-flex align-items-center gap-2{% if loop.revindex <= 3 %} pb-0{% endif %}">
                         {% if item.icone %}
                             <i class="{{ item.icone }}"></i>
                         {% endif %}

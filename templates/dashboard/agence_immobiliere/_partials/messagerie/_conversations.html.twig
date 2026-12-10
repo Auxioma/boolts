@@ -25,7 +25,7 @@
                 </button>
 
                 <div class="d-flex flex-column gap-1">
-                    <p class="messagerie-annonces__clamp p-accent fw-bold text-dark mb-0">Appartement très spacieux et lumineux avec terrasse aménagée - Appartement très spacieux et lumineux avec terrasse aménagée</p>
+                    <p class="messagerie-annonces__clamp p-accent fw-semibold text-dark mb-0">Appartement très spacieux et lumineux avec terrasse aménagée - Appartement très spacieux et lumineux avec terrasse aménagée</p>
                     <p class="fw-normal text-secondary mb-0">Appartement à louer · 765 €/mois · Saint-Nicolas-d’Aliermont</p>
                 </div>
             </div>
@@ -34,7 +34,7 @@
         {# Recherche et filtres #}
         <div class="messagerie-annonces__tools d-flex flex-column flex-shrink-0{{ show_annonce_context|default(false) ? ' border-bottom border-1' }} pt-20 pb-12 px-3">
             <div class="d-flex align-items-center justify-content-between text-nowrap">
-                <span class="p-accent fw-bold text-dark">{{ 'messaging.conversations'|trans }}</span>
+                <span class="p-accent fw-semibold text-dark">{{ 'messaging.conversations'|trans }}</span>
                 <span class="messagerie-annonces__mini text-secondary">{{ 'messaging.total'|trans({'%count%': conversations|default([])|length}) }}</span>
             </div>
 
@@ -52,11 +52,11 @@
 
             <div class="d-flex flex-wrap align-items-center gap-2">
                 <div class="messagerie-annonces__filter d-flex align-items-center gap-2 flex-shrink-0 border rounded-pill bg-white px-2">
-                    <button type="button" class="messagerie-annonces__filter-button w-50 border-0 rounded-pill bg-primary text-white p-accent fw-bold p-0 text-nowrap">{{ 'messaging.filter.all'|trans }}</button>
-                    <button type="button" class="messagerie-annonces__filter-button w-50 border-0 rounded-pill bg-transparent text-body-secondary p-accent fw-bold p-0 text-nowrap">{{ 'messaging.filter.unread'|trans }}</button>
+                    <button type="button" class="messagerie-annonces__filter-button w-50 border-0 rounded-pill bg-primary text-white p-accent fw-semibold p-0 text-nowrap">{{ 'messaging.filter.all'|trans }}</button>
+                    <button type="button" class="messagerie-annonces__filter-button w-50 border-0 rounded-pill bg-transparent text-body-secondary p-accent fw-semibold p-0 text-nowrap">{{ 'messaging.filter.unread'|trans }}</button>
                 </div>
 
-                <button type="button" class="messagerie-annonces__sort d-inline-flex align-items-center border rounded-pill bg-white px-3 p-accent fw-bold">
+                <button type="button" class="messagerie-annonces__sort d-inline-flex align-items-center border rounded-pill bg-white px-3 p-accent fw-semibold">
                     <i class="icon-arrow-down-up" aria-hidden="true"></i>
                     {{ 'messaging.sort'|trans }}
                 </button>
@@ -75,7 +75,7 @@
                     {% elseif conversation.initials is defined %}
                         <span class="messagerie-annonces__avatar messagerie-annonces__avatar--initials messagerie-annonces__mini d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle bg-light text-secondary">{{ conversation.initials }}</span>
                     {% else %}
-                        <span class="messagerie-annonces__avatar messagerie-annonces__avatar--letter d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-primary fw-bold">{{ conversation.letter }}</span>
+                        <span class="messagerie-annonces__avatar messagerie-annonces__avatar--letter d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-primary fw-semibold">{{ conversation.letter }}</span>
                     {% endif %}
 
                     <div class="messagerie-annonces__summary d-flex flex-column flex-grow-1">
@@ -103,10 +103,10 @@
 
         {# Contact sélectionné #}
         <div class="messagerie-annonces__contact d-flex align-items-center flex-shrink-0 border-bottom border-1 px-24">
-            <span class="messagerie-annonces__avatar messagerie-annonces__avatar--letter messagerie-annonces__avatar--large d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-primary fw-bold">{{ thread.letter }}</span>
+            <span class="messagerie-annonces__avatar messagerie-annonces__avatar--letter messagerie-annonces__avatar--large d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-primary fw-semibold">{{ thread.letter }}</span>
 
             <div class="messagerie-annonces__summary d-flex flex-column flex-grow-1 gap-1">
-                <span class="p-accent fw-bold text-dark">{{ thread.name }}</span>
+                <span class="p-accent fw-semibold text-dark">{{ thread.name }}</span>
                 <span class="messagerie-annonces__mini text-secondary">{{ thread.subtitle }}</span>
             </div>
 

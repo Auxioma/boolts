@@ -355,13 +355,13 @@
                                 margin-bottom: 7px !important;
                                 color: #198754;
                                 font-size: 16px;
-                                font-weight: 700;
+                                font-weight: 600;
                             }
 
                             .document-confirmation__status {
                                 color: #858789;
                                 font-size: 15px;
-                                font-weight: 700;
+                                font-weight: 600;
                             }
 
                             .document-confirmation__text {
@@ -372,7 +372,7 @@
 
                             .document-confirmation__link {
                                 color: #4900c9;
-                                font-weight: 700;
+                                font-weight: 600;
                                 text-decoration: underline;
                             }
 
@@ -394,7 +394,7 @@
                                 margin: 0 0 14px;
                                 color: #ea334b;
                                 font-size: 32px;
-                                font-weight: 700;
+                                font-weight: 600;
                                 line-height: 1.2;
                             }
 
@@ -402,13 +402,13 @@
                                 margin: 0;
                                 color: #858789;
                                 font-size: 28px;
-                                font-weight: 700;
+                                font-weight: 600;
                                 line-height: 1.3;
                             }
 
                             .document-limit-link {
                                 color: #5d00ff;
-                                font-weight: 700;
+                                font-weight: 600;
                                 text-decoration: underline;
                                 text-decoration-thickness: 2px;
                                 text-underline-offset: 3px;
@@ -447,7 +447,7 @@
 
                                 color: #000000;
                                 font-size: 20px;
-                                font-weight: 700;
+                                font-weight: 600;
                                 line-height: 24px;
                                 letter-spacing: 0;
                             }
@@ -573,7 +573,7 @@
                                 border-radius: 50px;
 
                                 font-size: 16px;
-                                font-weight: 700;
+                                font-weight: 600;
                                 line-height: 20px;
                                 letter-spacing: 0;
 
@@ -586,7 +586,7 @@
 
                                 color: #dc3545;
                                 font-size: 16px;
-                                font-weight: 700;
+                                font-weight: 600;
                                 line-height: 20px;
                                 cursor: pointer;
                             }
@@ -615,7 +615,7 @@
 
                                 color: #198754;
                                 font-size: 16px;
-                                font-weight: 700;
+                                font-weight: 600;
                                 line-height: 20px;
                             }
 
@@ -629,7 +629,7 @@
 
                                 color: #dc3545;
                                 font-size: 16px;
-                                font-weight: 700;
+                                font-weight: 600;
                                 line-height: 20px;
                             }
 
@@ -675,7 +675,7 @@
 
                                 font-family: inherit;
                                 font-size: 16px;
-                                font-weight: 700;
+                                font-weight: 600;
                                 line-height: 20px;
                                 letter-spacing: 0;
                                 white-space: nowrap;
@@ -724,25 +724,25 @@
                                 </h3>
 
                                 <div class="d-flex align-items-center statistics-periods d-none d-lg-block">
-                                    <button type="button" class="statistics-period-button {{ statistics.period == '7d' ? 'active' }}" data-period="7d" data-action="dashboard-statistics#selectPeriod">
+                                    <button type="button" class="statistics-period-button paragraphe {{ statistics.period == '7d' ? 'active' }}" data-period="7d" data-action="dashboard-statistics#selectPeriod">
                                         {{ 'agency_dashboard.period.7_days'|trans }}
                                     </button>
 
-                                    <button type="button" class="statistics-period-button {{ statistics.period == '30d' ? 'active' }}" data-period="30d" data-action="dashboard-statistics#selectPeriod">
+                                    <button type="button" class="statistics-period-button paragraphe {{ statistics.period == '30d' ? 'active' }}" data-period="30d" data-action="dashboard-statistics#selectPeriod">
                                         {{ 'agency_dashboard.period.30_days'|trans }}
                                     </button>
 
-                                    <button type="button" class="statistics-period-button {{ statistics.period == '12m' ? 'active' }}" data-period="12m" data-action="dashboard-statistics#selectPeriod">
+                                    <button type="button" class="statistics-period-button paragraphe {{ statistics.period == '12m' ? 'active' }}" data-period="12m" data-action="dashboard-statistics#selectPeriod">
                                         {{ 'agency_dashboard.period.12_months'|trans }}
                                     </button>
 
-                                    <button type="button" class="statistics-period-button {{ statistics.period == 'max' ? 'active' }}" data-period="max" data-action="dashboard-statistics#selectPeriod">
+                                    <button type="button" class="statistics-period-button paragraphe {{ statistics.period == 'max' ? 'active' }}" data-period="max" data-action="dashboard-statistics#selectPeriod">
                                         {{ 'agency_dashboard.period.maximum'|trans }}
                                     </button>
 
                                     <button
                                         type="button"
-                                        class="statistics-period-button {{ statistics.period == 'custom' ? 'active' }}"
+                                        class="statistics-period-button paragraphe {{ statistics.period == 'custom' ? 'active' }}"
                                         data-period="custom"
                                         data-action="dashboard-statistics#selectPeriod"
                                         data-bs-toggle="modal"
@@ -770,7 +770,7 @@
                                         <div class="stat-card-label">
                                             <i class="icon-user-round stat-card-icon"></i>
 
-                                            <span>{{ 'agency_dashboard.statistics.profile_views'|trans }}</span>
+                                            <span class="paragraphe">{{ 'agency_dashboard.statistics.profile_views'|trans }}</span>
                                         </div>
 
                                         <span class="stat-card-value" data-dashboard-statistics-target="profileViews">{{ statistics.totals.profileViews }}</span>
@@ -789,7 +789,7 @@
                                         <div class="stat-card-label">
                                             <i class="icon-building-2 stat-card-icon"></i>
 
-                                            <span>{{ 'agency_dashboard.statistics.published_listings'|trans }}</span>
+                                            <span class="paragraphe">{{ 'agency_dashboard.statistics.published_listings'|trans }}</span>
                                         </div>
 
                                         <span class="stat-card-value" data-dashboard-statistics-target="published">{{ statistics.totals.published }}</span>
@@ -808,7 +808,7 @@
                                         <div class="stat-card-label">
                                             <i class="icon-eye stat-card-icon"></i>
 
-                                            <span>{{ 'agency_dashboard.statistics.listing_views'|trans }}</span>
+                                            <span class="paragraphe">{{ 'agency_dashboard.statistics.listing_views'|trans }}</span>
                                         </div>
 
                                         <span class="stat-card-value" data-dashboard-statistics-target="views">{{ statistics.totals.views }}</span>
@@ -827,7 +827,7 @@
                                         <div class="stat-card-label">
                                             <i class="icon-heart stat-card-icon"></i>
 
-                                            <span>{{ 'agency_dashboard.statistics.favorites'|trans }}</span>
+                                            <span class="paragraphe">{{ 'agency_dashboard.statistics.favorites'|trans }}</span>
                                         </div>
 
                                         <span class="stat-card-value" data-dashboard-statistics-target="favorites">{{ statistics.totals.favorites }}</span>
@@ -940,30 +940,30 @@
                                     </h3>
 
                                     <div class="align-items-center statistics-periods d-none d-lg-flex ms-auto">
-                                        <button type="button" class="statistics-period-button {{ statistics.period == '7d' ? 'active' }}" data-period="7d" data-action="dashboard-property-performance#selectPeriod">
+                                        <button type="button" class="statistics-period-button paragraphe {{ statistics.period == '7d' ? 'active' }}" data-period="7d" data-action="dashboard-property-performance#selectPeriod">
                                             {{ 'agency_dashboard.period.7_days'|trans }}
                                         </button>
 
                                         <button
                                             type="button"
-                                            class="statistics-period-button {{ statistics.period == '30d' ? 'active' }}"
+                                            class="statistics-period-button paragraphe {{ statistics.period == '30d' ? 'active' }}"
                                             data-period="30d"
                                             data-action="dashboard-property-performance#selectPeriod"
                                         >
                                             {{ 'agency_dashboard.period.30_days'|trans }}
                                         </button>
 
-                                        <button type="button" class="statistics-period-button {{ statistics.period == '12m' ? 'active' }}" data-period="12m" data-action="dashboard-property-performance#selectPeriod">
+                                        <button type="button" class="statistics-period-button paragraphe {{ statistics.period == '12m' ? 'active' }}" data-period="12m" data-action="dashboard-property-performance#selectPeriod">
                                             {{ 'agency_dashboard.period.12_months'|trans }}
                                         </button>
 
-                                        <button type="button" class="statistics-period-button {{ statistics.period == 'max' ? 'active' }}" data-period="max" data-action="dashboard-property-performance#selectPeriod">
+                                        <button type="button" class="statistics-period-button paragraphe {{ statistics.period == 'max' ? 'active' }}" data-period="max" data-action="dashboard-property-performance#selectPeriod">
                                             {{ 'agency_dashboard.period.maximum'|trans }}
                                         </button>
 
                                         <button
                                             type="button"
-                                            class="statistics-period-button {{ statistics.period == 'custom' ? 'active' }}"
+                                            class="statistics-period-button paragraphe {{ statistics.period == 'custom' ? 'active' }}"
                                             data-period="custom"
                                             data-action="dashboard-property-performance#selectPeriod"
                                             data-bs-toggle="modal"

@@ -24,7 +24,7 @@
             <img src="{{ vich_uploader_asset(user, 'imageFile') }}" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
         </span>
     {% else %}
-        <span class="messagerie-annonces__avatar messagerie-annonces__avatar--letter {{ extra_class }} d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-primary fw-bold">{{ self.name(user)|trim|first|upper }}</span>
+        <span class="messagerie-annonces__avatar messagerie-annonces__avatar--letter {{ extra_class }} d-flex align-items-center justify-content-center flex-shrink-0 rounded-circle text-primary fw-semibold">{{ self.name(user)|trim|first|upper }}</span>
     {% endif %}
 {% endmacro %}
 

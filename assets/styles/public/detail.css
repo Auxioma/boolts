@@ -551,8 +551,6 @@ body.bt-modal-open {
 
 .bt-feature {
     color: var(--bt-muted);
-    font-size: 14px;
-    font-weight: 500;
     line-height: 20px;
     white-space: nowrap;
     padding-bottom: clamp(16px,
@@ -675,7 +673,7 @@ body.bt-modal-open {
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -944,7 +942,7 @@ body.bt-modal-open {
 
     font-size: 11px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 13px;
 
@@ -1906,7 +1904,7 @@ body.bt-modal-open {
     color: #FFFFFF;
     font-family: "Eudoxus Sans", sans-serif;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 20px;
     white-space: nowrap;
     cursor: pointer;

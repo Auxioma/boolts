@@ -133,7 +133,7 @@ input {
 
     font-size: 30px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 34px;
 
@@ -161,7 +161,7 @@ input {
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -197,7 +197,7 @@ input {
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -279,7 +279,7 @@ input {
 
     font-size: 64px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 60px;
 }
@@ -333,7 +333,7 @@ input {
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -436,7 +436,7 @@ input {
 
     font-size: 20px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 24px;
 }
@@ -554,7 +554,7 @@ input {
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 }
@@ -615,7 +615,7 @@ input {
 
     font-size: 20px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 24px;
 }
@@ -750,7 +750,7 @@ input {
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -788,7 +788,7 @@ input {
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -1145,7 +1145,7 @@ input {
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -1272,7 +1272,7 @@ input {
 
     font-size: 10px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 16px;
 
@@ -1667,7 +1667,7 @@ input {
 
     font-size: clamp(16px, calc(14px + (2 * (100vw - 375px) / 1065)), 14px);
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 
@@ -1881,7 +1881,7 @@ input {
 .home-bt-search-bar__result-title {
     display: block;
 
-    font-weight: 700;
+    font-weight: 600;
 
     color: #0b0f14;
 }
@@ -2068,7 +2068,7 @@ input {
 
     zoom: var(--partout-zoom);
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .home-bt-partout-card.is-large {
@@ -2087,11 +2087,16 @@ input {
     border-radius: 4.649px;
 }
 
-.home-bt-partout-card h3,
-.home-bt-partout-card p {
+.home-bt-partout-card h3 {
     margin: 0;
 
     font-weight: 700;
+}
+
+.home-bt-partout-card p {
+    margin: 0;
+
+    font-weight: 600;
 }
 
 .home-bt-partout-card img {
@@ -2157,7 +2162,7 @@ input {
 
     font-size: 16px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     line-height: 20px;
 

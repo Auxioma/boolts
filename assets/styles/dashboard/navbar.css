@@ -205,7 +205,7 @@
     
 }
 
-.dashboard-bottom-bar__item span {font-weight: 700;}
+.dashboard-bottom-bar__item span {font-weight: 600;}
 
 .dashboard-bottom-bar__item i {
     font-size: 24px;
@@ -300,7 +300,7 @@
     border-radius: 12px;
     color: #3d3f43;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 16px;
     text-decoration: none;
 }

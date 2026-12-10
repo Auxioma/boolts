@@ -949,7 +949,7 @@ export default class extends Controller {
 
             .boolts-location-suggestion strong {
                 font-size: 14px;
-                font-weight: 700;
+                font-weight: 600;
                 color: #111827;
             }
 

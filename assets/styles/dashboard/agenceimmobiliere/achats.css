@@ -45,7 +45,7 @@
     
     font-size: 16px;
     
-    font-weight: 700;
+    font-weight: 600;
     
     line-height: 20px;
     
@@ -152,7 +152,6 @@
     
     font-size: 30px;
     
-    font-weight: 700;
     
     line-height: 34px;}
 .achat-price-value {color: #0b0f14;}
@@ -175,7 +174,7 @@
 
 
 .achat-feature-list p {margin-bottom: 0;}
-.achat-feature-list strong {font-weight: 700;}
+.achat-feature-list strong {font-weight: 600;}
 .achat-current-plan {width: 100%;
     
     border: 0;
@@ -324,7 +323,7 @@
 .achat-forfait-features li {display: flex;
     
     flex-direction: column;}
-.achat-forfait-features strong {font-weight: 700;}
+.achat-forfait-features strong {font-weight: 600;}
 .achat-forfait-features span {font-weight: 500;}
 .achat-forfait-current-card {display: flex;
     
@@ -402,7 +401,7 @@
     
     font-size: 16px;
     
-    font-weight: 700;
+    font-weight: 600;
     
     line-height: 20px;
     
@@ -468,7 +467,7 @@
     
     font-size: 16px;
     
-    font-weight: 700;
+    font-weight: 600;
     
     line-height: 20px;
     
@@ -531,7 +530,7 @@
     
     font-size: 20px;
     
-    font-weight: 700;
+    font-weight: 600;
     
     line-height: 24px;}
 .achat-forfait-total strong:last-child {text-align: right;
@@ -614,7 +613,7 @@
     
     font-size: 20px;
     
-    font-weight: 700;
+    font-weight: 600;
     
     line-height: 24px;}
 .achat-forfait-plan-compare-name {margin: 0;
@@ -625,7 +624,7 @@
     
     font-size: 30px;
     
-    font-weight: 700;
+    font-weight: 600;
     
     line-height: 34px;}
 .achat-forfait-plan-compare-price {margin: 0;
@@ -636,7 +635,7 @@
     
     font-size: 20px;
     
-    font-weight: 700;
+    font-weight: 600;
     
     line-height: 24px;}
 .achat-forfait-plan-compare-arrow {display: flex;

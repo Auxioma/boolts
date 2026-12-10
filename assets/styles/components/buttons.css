@@ -8,7 +8,7 @@
     
     color: var(--color-white);
     
-    font-weight: 700;
+    font-weight: 600;
     
     cursor: pointer;}
 .btn-bg-noir:hover {background: #1a2027;}
@@ -28,7 +28,7 @@
     
     color: var(--color-gray);
     
-    font-weight: 700;
+    font-weight: 600;
     
     cursor: pointer;
     
@@ -70,7 +70,7 @@
     
     font-style: normal;
     
-    font-weight: 700;
+    font-weight: 600;
     
     line-height: 20px;
     
