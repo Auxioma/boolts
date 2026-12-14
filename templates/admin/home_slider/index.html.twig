@@ -1,0 +1,96 @@
+{#
+ Template: templates/admin/home_slider/index.html.twig
+ Role: Liste des cartes du slider de l'accueil, par pays et par rangée (ordre, activation, duplication, suppression).
+ Context: Rendue par App\Controller\Admin\HomeSliderController::index().
+ Maintenance: Les aperçus utilisent la même carte que le site (public/home/_partials/_partout_card.html.twig).
+#}
+{% extends '@EasyAdmin/layout.html.twig' %}
+
+{% block content_title %}Slider d’accueil{% endblock %}
+
+{% block head_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/base/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-home-slider.css') }}">
+{% endblock %}
+
+{% block configured_javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/admin-home-slider-list.js') }}" defer></script>
+{% endblock %}
+
+{% block main %}
+    {% set token = csrf_token('home_slider') %}
+
+    <ul class="nav nav-tabs mb-4">
+        {% for code, name in countries %}
+            <li class="nav-item">
+                <a class="nav-link {{ code == country ? 'active' }}" href="{{ path('admin_home_slider_index', {country: code}) }}">{{ name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    {% for row, title in {top: 'Rangée du haut : grandes cartes', bottom: 'Rangée du bas : petites cartes'} %}
+        {% set size = canvas[row].desktop %}
+        <section class="mb-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="h5 mb-0">{{ title }}</h2>
+                <form method="post" action="{{ path('admin_home_slider_new') }}">
+                    <input type="hidden" name="_token" value="{{ token }}">
+                    <input type="hidden" name="country" value="{{ country }}">
+                    <input type="hidden" name="row" value="{{ row }}">
+                    <button class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> Ajouter une carte</button>
+                </form>
+            </div>
+
+            {% if rows[row]|filter(slide => slide.active) is empty %}
+                <div class="alert alert-warning">
+                    Aucune carte active dans cette rangée : tout le slider est masqué sur l’accueil {{ countries[country] }}.
+                </div>
+            {% endif %}
+
+            <div class="hs-list" data-reorder-url="{{ path('admin_home_slider_reorder') }}" data-token="{{ token }}">
+                {% for slide in rows[row] %}
+                    <article class="hs-item {{ not slide.active ? 'is-inactive' }}" draggable="true" data-id="{{ slide.id }}">
+                        {# La carte contient déjà un lien : celui du builder est posé par-dessus, pas autour. #}
+                        <div class="hs-preview" style="aspect-ratio:{{ size[0] }}/{{ size[1] }};">
+                            <div class="hs-preview-card" style="width:{{ size[0] }}px;height:{{ size[1] }}px;zoom:{{ (300 / size[0])|round(4) }};" inert>
+                                {{ include('public/home/_partials/_partout_card.html.twig', {slide: slide, locale: 'fr', devices: ['desktop']}, with_context: false) }}
+                            </div>
+                            <a class="hs-preview-link" href="{{ path('admin_home_slider_edit', {id: slide.id}) }}" draggable="false" aria-label="Modifier {{ slide.name }}"></a>
+                        </div>
+                        <div class="hs-item-body">
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <strong class="text-truncate"><i class="fa fa-grip-vertical text-body-secondary me-1" title="Glisser pour réordonner"></i>{{ slide.name }}</strong>
+                                <span class="badge {{ slide.active ? 'text-bg-success' : 'text-bg-secondary' }}">{{ slide.active ? 'En ligne' : 'Masquée' }}</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-1 mt-2">
+                                <a class="btn btn-primary btn-sm" href="{{ path('admin_home_slider_edit', {id: slide.id}) }}">Modifier</a>
+                                <form method="post" action="{{ path('admin_home_slider_toggle', {id: slide.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ token }}">
+                                    <button class="btn btn-secondary btn-sm">{{ slide.active ? 'Masquer' : 'Mettre en ligne' }}</button>
+                                </form>
+                                <div class="dropdown">
+                                    <button type="button" class="btn btn-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-label="Autres actions"></button>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        {% for code, name in countries %}
+                                            <form method="post" action="{{ path('admin_home_slider_duplicate', {id: slide.id}) }}">
+                                                <input type="hidden" name="_token" value="{{ token }}">
+                                                <input type="hidden" name="country" value="{{ code }}">
+                                                <button class="dropdown-item">Dupliquer vers {{ name }}</button>
+                                            </form>
+                                        {% endfor %}
+                                        <form method="post" action="{{ path('admin_home_slider_delete', {id: slide.id}) }}" data-confirm="Supprimer définitivement la carte « {{ slide.name }} » ?">
+                                            <input type="hidden" name="_token" value="{{ token }}">
+                                            <button class="dropdown-item text-danger">Supprimer</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% endfor %}
+{% endblock %}

@@ -114,6 +114,10 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(BoosterPurchaseCrudController::class, 'Boosts achetés', 'fas fa-rocket')
             ->setAction(Action::INDEX);
 
+        yield MenuItem::section('Page d’accueil', 'fas fa-house');
+
+        yield MenuItem::linkToRoute('Slider d’accueil', 'fas fa-images', 'admin_home_slider_index');
+
         yield MenuItem::section('Traductions', 'fas fa-language');
 
         yield MenuItem::linkTo(TranslationCrudController::class, 'Traductions', 'fas fa-language')

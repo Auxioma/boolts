@@ -1,0 +1,36 @@
+{#
+ Template: templates/public/home/_partials/_partout_card.html.twig
+ Role: Une carte du slider « Achetez. Louez. Partout. », composée dans le builder du back-office.
+ Context: Inclus par _partout_slider.html.twig (accueil) et admin/home_slider/index.html.twig (aperçus) ;
+          reçoit slide (App\Entity\HomeSlide), locale et, en option, devices (['desktop', 'mobile'] par défaut).
+ Maintenance: Une composition par format, affichée selon la largeur d'écran par home.css (is-desktop / is-mobile).
+              Tout le style visible est inline et vient de App\Service\HomeSlider\SlideStyler.
+#}
+{% set content = slide.content %}
+<article class="home-bt-partout-card {{ slide.row == 'top' ? 'is-large' : 'is-small' }}">
+    {% for device in devices|default(['desktop', 'mobile']) %}
+        {% set background = content.background[device] %}
+        <div class="home-bt-partout-composition is-{{ device }}" style="background:{{ background.css|default('#fff') }};">
+            {% if background.image %}
+                <img src="{{ home_slide_image(background.image) }}" alt="" loading="lazy" decoding="async" style="{{ home_slide_background_style(background) }}">
+            {% endif %}
+            {% for layer in content.layers|filter(layer => not layer[device].hidden) %}
+                {% set style = home_slide_content_style(layer.type, layer[device]) %}
+                <div style="{{ home_slide_box_style(layer[device]) }}">
+                    {%- if layer.type == 'text' -%}
+                        <div style="{{ style }}">{{ home_slide_text(layer.text, locale)|nl2br }}</div>
+                    {%- elseif layer.type == 'image' and layer.src -%}
+                        <img src="{{ home_slide_image(layer.src) }}" alt="" loading="lazy" decoding="async" style="{{ style }}">
+                    {%- elseif layer.type == 'shape' -%}
+                        <div style="{{ style }}"></div>
+                    {%- elseif layer.type == 'button' -%}
+                        <a href="{{ home_slide_url(slide, locale) }}" class="home-bt-partout-btn" style="{{ style }}">
+                            <span>{{ home_slide_text(layer.text, locale) ?: 'home.partout.more'|trans({}, null, locale) }}</span>
+                            {%- if layer.icon %}<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18L15 12L9 6"/></svg>{% endif -%}
+                        </a>
+                    {%- endif -%}
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+</article>

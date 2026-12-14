@@ -2087,228 +2087,24 @@ input {
     border-radius: 4.649px;
 }
 
-.home-bt-partout-card h3 {
-    margin: 0;
-
-    font-weight: 700;
-}
-
-.home-bt-partout-card p {
-    margin: 0;
-
-    font-weight: 600;
-}
-
 .home-bt-partout-card img {
-    display: block;
-
     max-width: none;
 }
 
-.home-bt-partout-shader {
+/* Une composition par format d'écran, construite dans le back-office : tout le
+   style visible des calques est inline (App\Service\HomeSlider\SlideStyler). */
+.home-bt-partout-composition {
     position: absolute;
 
     inset: 0;
-
-    display: block;
-
-    width: 100%;
-
-    height: 100%;
-
-    pointer-events: none;
 }
 
-.home-bt-partout-cover {
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    object-fit: cover;
-}
-
-/* ---------- Bouton « Voir plus » ---------- */
-
-.home-bt-partout-btn {
-    position: absolute;
-
-    right: 16px;
-
-    bottom: 16px;
-
-    z-index: 2;
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 6px;
-
-    height: 44px;
-
-    padding: 10px 16px;
-
-    border-radius: 50px;
-
-    background: #fff;
-
-    filter: drop-shadow(0 0 6.65px rgba(0, 0, 0, 0.25));
-
-    color: var(--color-primary);
-
-    font-size: 16px;
-
-    font-weight: 600;
-
-    line-height: 20px;
-
-    white-space: nowrap;
-
-    text-decoration: none;
+.home-bt-partout-composition.is-mobile {
+    display: none;
 }
 
 .home-bt-partout-btn:hover {
-    color: var(--color-primary);
-
-    background: #f8f8f8;
-}
-
-@media (max-width: 991px) {
-    .home-bt-partout-card.is-small .home-bt-partout-btn {
-        right: auto;
-
-        left: 50%;
-
-        transform: translateX(-50%);
-    }
-}
-
-/* ---------- Crush immobilier ---------- */
-
-/* Fond de repli si l'image de fond ne charge pas. */
-.home-bt-partout-card.is-crush {
-    background: linear-gradient(135deg, #c29eff, #6c0000 50%, #cc00ff);
-}
-
-/* ---------- Photos plein cadre (Portugal / Budapest) ---------- */
-
-.home-bt-partout-card.is-portugal,
-.home-bt-partout-card.is-budapest {
-    background: #fff;
-}
-
-.home-bt-partout-photo {
-    position: absolute;
-
-    top: -33.76px;
-
-    width: 687.35px;
-
-    height: 400.872px;
-
-    overflow: hidden;
-}
-
-.home-bt-partout-photo::after {
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-}
-
-.home-bt-partout-photo.is-portugal-photo {
-    inset: 0;
-
-    box-sizing: border-box;
-
-    width: 100%;
-
-    height: 100%;
-}
-
-.home-bt-partout-photo.is-portugal-photo img {
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    object-fit: contain;
-}
-
-.home-bt-partout-photo.is-budapest-photo {
-    inset: 0;
-
-    box-sizing: border-box;
-
-    width: 100%;
-
-    height: 100%;
-}
-
-.home-bt-partout-photo.is-budapest-photo img {
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    object-fit: contain;
-}
-
-/* ---------- Vivre à la mer ---------- */
-
-.home-bt-partout-card.is-mer {
-    background: #d9d9d9;
-}
-
-/* ---------- Propriétaire en Europe ---------- */
-
-/* ---------- Top 5 Italie ---------- */
-
-.home-bt-partout-card.is-italie {
-    background: #038dcb;
-}
-
-.home-bt-partout-italie-image {
-    position: absolute;
-
-    inset: 0;
-}
-
-.home-bt-partout-italie-image img {
-    width: 100%;
-
-    height: 100%;
-
-    object-fit: contain;
-}
-
-/* ---------- Maisons à la campagne ---------- */
-
-.home-bt-partout-card.is-campagne {
-    background: #bde7c5;
-}
-
-.home-bt-partout-campagne-image {
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-
-    height: 100%;
-
-    object-fit: cover;
+    filter: brightness(0.97);
 }
 
 /* ---------- Pagination ---------- */
@@ -2363,8 +2159,15 @@ input {
         --partout-zoom: 0.75;
     }
 
-    /* Les visuels mobiles (*-m.jpg, 278 x 500) sont en portrait : les cartes
-       prennent leur format pour les afficher en entier. */
+    .home-bt-partout-composition.is-desktop {
+        display: none;
+    }
+
+    .home-bt-partout-composition.is-mobile {
+        display: block;
+    }
+
+    /* Les cartes mobiles sont en portrait. */
     .home-bt-partout-card.is-large {
     width: clamp(250px, calc(250px + (28 * (100vw - 375px) / 616)), 250px);
     height: clamp(450px, calc(450px + (50 * (100vw - 375px) / 616)), 450px);

@@ -1,0 +1,101 @@
+{#
+ Template: templates/admin/home_slider/edit.html.twig
+ Role: Builder d'une carte du slider de l'accueil : fond PC / mobile, calques en glisser-déposer, textes par langue.
+ Context: Rendue par App\Controller\Admin\HomeSliderController::edit() ; interface pilotée par public/js/admin-home-slider-builder.js.
+#}
+{% extends '@EasyAdmin/layout.html.twig' %}
+
+{% block content_title %}{{ slide.name }}{% endblock %}
+
+{% block head_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/base/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-home-slider.css') }}">
+{% endblock %}
+
+{% block configured_javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/admin-home-slider-builder.js') }}" defer></script>
+{% endblock %}
+
+{% block main %}
+    <div
+        class="hsb"
+        data-save-url="{{ path('admin_home_slider_save', {id: slide.id}) }}"
+        data-upload-url="{{ path('admin_home_slider_upload') }}"
+        data-token="{{ csrf_token('home_slider') }}"
+    >
+        <script type="application/json" data-hsb="config">{{ builder|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>
+
+        <div class="hsb-toolbar">
+            <a href="{{ path('admin_home_slider_index', {country: slide.country}) }}" class="btn btn-link px-0"><i class="fa fa-arrow-left"></i> {{ countries[slide.country] }}</a>
+
+            <div class="btn-group" role="group" aria-label="Format">
+                <button type="button" class="btn btn-secondary btn-sm" data-device="desktop"><i class="fa fa-desktop"></i> PC</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-device="mobile"><i class="fa fa-mobile-screen"></i> Mobile</button>
+            </div>
+
+            <label class="hsb-inline">Langue
+                <select class="form-select form-select-sm" data-hsb="locale">
+                    {% for code, name in locales %}<option value="{{ code }}">{{ name }}</option>{% endfor %}
+                </select>
+            </label>
+
+            <div class="btn-group" role="group" aria-label="Historique">
+                <button type="button" class="btn btn-secondary btn-sm" data-hsb="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler"><i class="fa fa-rotate-left"></i></button>
+                <button type="button" class="btn btn-secondary btn-sm" data-hsb="redo" title="Rétablir (Ctrl+Y)" aria-label="Rétablir"><i class="fa fa-rotate-right"></i></button>
+            </div>
+
+            <span class="hsb-status" data-hsb="status" role="status"></span>
+            <button type="button" class="btn btn-primary" data-hsb="save">Enregistrer</button>
+        </div>
+
+        <div class="hsb-columns">
+            <aside class="hsb-panel">
+                <h3>Ajouter</h3>
+                <p class="hsb-help">Cliquez, ou glissez l’élément sur la carte.</p>
+                <div class="hsb-palette">
+                    <button type="button" draggable="true" data-add="text"><i class="fa fa-font"></i> Texte</button>
+                    <button type="button" draggable="true" data-add="image"><i class="fa fa-image"></i> Image</button>
+                    <button type="button" draggable="true" data-add="shape"><i class="fa fa-square"></i> Forme</button>
+                    <button type="button" draggable="true" data-add="button"><i class="fa fa-hand-pointer"></i> Bouton</button>
+                </div>
+
+                <h3>Calques</h3>
+                <p class="hsb-help">Le premier est au-dessus. Glissez pour changer l’ordre.</p>
+                <ol class="hsb-layers" data-hsb="layers"></ol>
+
+                <h3>Carte</h3>
+                <label>Nom (back-office)<input type="text" class="form-control form-control-sm" maxlength="120" value="{{ slide.name }}" data-card="name"></label>
+                <label>Page ouverte par le bouton
+                    <select class="form-select form-select-sm" data-card="linkPage">
+                        {% for page, name in link_pages %}<option value="{{ page }}" {{ page == slide.linkPage ? 'selected' }}>{{ name }}</option>{% endfor %}
+                        <option value="" {{ slide.linkPage is null ? 'selected' }}>Adresse libre…</option>
+                    </select>
+                </label>
+                <label data-hsb="link-url">Adresse<input type="text" class="form-control form-control-sm" maxlength="255" placeholder="https://…" value="{{ slide.linkUrl }}" data-card="linkUrl"></label>
+                <label class="hsb-check"><input type="checkbox" data-card="active" {{ slide.active ? 'checked' }}> En ligne sur l’accueil {{ countries[slide.country] }}</label>
+            </aside>
+
+            <div class="hsb-stage" data-hsb="stage">
+                <div class="hsb-sizer" data-hsb="sizer">
+                    <div class="hsb-canvas" data-hsb="canvas" tabindex="0" aria-label="Carte en cours de composition"></div>
+                </div>
+            </div>
+
+            <aside class="hsb-panel" data-hsb="properties"></aside>
+        </div>
+
+        <dialog class="hsb-library" data-hsb="library">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="mb-0">Choisir une image</h3>
+                <button type="button" class="btn-close" data-hsb="library-close" aria-label="Fermer"></button>
+            </div>
+            <label class="btn btn-primary btn-sm mb-2"><i class="fa fa-upload"></i> Téléverser une image
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-hsb="upload" hidden>
+            </label>
+            <p class="hsb-help" data-hsb="library-help"></p>
+            <div class="hsb-library-grid" data-hsb="library-grid"></div>
+        </dialog>
+    </div>
+{% endblock %}
