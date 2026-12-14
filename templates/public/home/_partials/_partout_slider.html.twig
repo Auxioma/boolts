@@ -1,20 +1,22 @@
 {#
  Template: templates/public/home/_partials/_partout_slider.html.twig
  Role: Slider éditorial « Achetez. Louez. Partout. » de la page d'accueil.
- Context: Inclus par templates/public/home/index.html.twig.
+ Context: Inclus par templates/public/home/index.html.twig, qui fournit country (« fr » ou « ma ») :
+          les pages Discover du journal n'existent que pour la France et le Maroc.
  Maintenance: Les cartes sont des compositions fixes (maquette Figma 6634:20037) ;
               les positions internes sont en px sur la taille desktop et mises à
               l'échelle par `zoom` dans home.css.
 #}
 
-{% macro more_button() %}
-    <a href="#" class="home-bt-partout-btn">
+{% macro more_button(href) %}
+    <a href="{{ href }}" class="home-bt-partout-btn">
         <span class="p-accent">{{ 'home.partout.more'|trans }}</span>
         <img src="{{ asset('images/home/partout/chevron-right.svg') }}" width="24" height="24" alt="" aria-hidden="true">
     </a>
 {% endmacro %}
 
 {% import _self as partout %}
+{% import 'public/journal/discover/_links.html.twig' as links %}
 
 {# Les images contiennent du texte : version anglaise préfixée par « en- », française par défaut. #}
 {% set slider_prefix = app.request.locale == 'en' ? 'en-' : '' %}
@@ -48,7 +50,7 @@
                                 <source media="(max-width: 991px)" srcset="{{ asset('images/slider/' ~ slider_prefix ~ '1-m.jpg') }}">
                                 <img class="home-bt-partout-cover" src="{{ asset('images/slider/' ~ slider_prefix ~ '1.jpg') }}" alt="" fetchpriority="high" decoding="async">
                             </picture>
-                            {{ partout.more_button() }}
+                            {{ partout.more_button(links.url('property_crush', country)) }}
                         </article>
                     </li>
 
@@ -61,7 +63,7 @@
                                     <img src="{{ asset('images/slider/' ~ slider_prefix ~ '2.jpg') }}" alt="" loading="lazy" decoding="async">
                                 </picture>
                             </div>
-                            {{ partout.more_button() }}
+                            {{ partout.more_button(links.url('editors_picks', country)) }}
                         </article>
                     </li>
 
@@ -74,7 +76,7 @@
                                     <img src="{{ asset('images/slider/' ~ slider_prefix ~ '3.jpg') }}" alt="" loading="lazy" decoding="async">
                                 </picture>
                             </div>
-                            {{ partout.more_button() }}
+                            {{ partout.more_button(links.url('living_in', country)) }}
                         </article>
                     </li>
 
@@ -85,7 +87,7 @@
                                 <source media="(max-width: 991px)" srcset="{{ asset('images/slider/' ~ slider_prefix ~ '4-m.jpg') }}">
                                 <img class="home-bt-partout-cover" src="{{ asset('images/slider/' ~ slider_prefix ~ '4.jpg') }}" alt="" loading="lazy" decoding="async">
                             </picture>
-                            {{ partout.more_button() }}
+                            {{ partout.more_button(links.url('properties_to_renovate', country)) }}
                         </article>
                     </li>
 
@@ -105,7 +107,7 @@
                                 <source media="(max-width: 991px)" srcset="{{ asset('images/slider/' ~ slider_prefix ~ '5-m.jpg') }}">
                                 <img class="home-bt-partout-cover" src="{{ asset('images/slider/' ~ slider_prefix ~ '5.jpg') }}" alt="" loading="lazy" decoding="async">
                             </picture>
-                            {{ partout.more_button() }}
+                            {{ partout.more_button(links.url('coastal_living', country)) }}
                         </article>
                     </li>
 
@@ -116,7 +118,7 @@
                                 <source media="(max-width: 991px)" srcset="{{ asset('images/slider/' ~ slider_prefix ~ '6-m.jpg') }}">
                                 <img class="home-bt-partout-cover" src="{{ asset('images/slider/' ~ slider_prefix ~ '6.jpg') }}" alt="" loading="lazy" decoding="async">
                             </picture>
-                            {{ partout.more_button() }}
+                            {{ partout.more_button(links.url('affordable_homes', country)) }}
                         </article>
                     </li>
 
@@ -129,7 +131,7 @@
                                     <img src="{{ asset('images/slider/' ~ slider_prefix ~ '7.jpg') }}" alt="" loading="lazy" decoding="async">
                                 </picture>
                             </div>
-                            {{ partout.more_button() }}
+                            {{ partout.more_button(links.url('where_to_invest', country)) }}
                         </article>
                     </li>
 
@@ -140,7 +142,7 @@
                                 <source media="(max-width: 991px)" srcset="{{ asset('images/slider/' ~ slider_prefix ~ '8-m.jpg') }}">
                                 <img class="home-bt-partout-cover" src="{{ asset('images/slider/' ~ slider_prefix ~ '8.jpg') }}" alt="" loading="lazy" decoding="async">
                             </picture>
-                            {{ partout.more_button() }}
+                            {{ partout.more_button(links.url('agency_spotlight', country)) }}
                         </article>
                     </li>
 
@@ -151,7 +153,7 @@
                                 <source media="(max-width: 991px)" srcset="{{ asset('images/slider/' ~ slider_prefix ~ '9-m.jpg') }}">
                                 <img class="home-bt-partout-campagne-image" src="{{ asset('images/slider/' ~ slider_prefix ~ '9.jpg') }}" alt="" loading="lazy" decoding="async">
                             </picture>
-                            {{ partout.more_button() }}
+                            {{ partout.more_button(links.url('country_living', country)) }}
                         </article>
                     </li>
 

@@ -1,0 +1,292 @@
+{#
+ Template: templates/public/journal/discover/_content/properties_to_renovate_ma.html.twig
+ Role: Corps de l'article « Des biens à rénover » — Maroc.
+ Context: Inclus par templates/public/journal/discover/properties_to_renovate.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous properties_to_renovate.ma ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's2.text1')|trans|nl2br }}</p>
+    {{ ui.levers(p ~ 's2.lever1', ['map', 'file-text', 'list']) }}
+    {{ ui.photos(p ~ 's2.photo1', [
+        {src: 'potentiel-inexploite', text: true},
+        {src: 'nouvelle-identite', text: true},
+    ]) }}
+    {{ ui.caption(p ~ 's2.caption1') }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's2.text2')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's3.text1')|trans|nl2br }}</p>
+    {{ ui.column_chart(p ~ 's3.chart1', {
+        max: 0.3,
+        min: -0.3,
+        ticks: ['0,3 %', '0,2 %', '0,1 %', '0 %', '−0,1 %', '−0,2 %', '−0,3 %'],
+        source: true,
+        rows: [
+            {label: (p ~ 's3.chart1.row1')|trans, values: [0.1], displays: ['0,1 %'], primary: true},
+            {label: (p ~ 's3.chart1.row2')|trans, values: [-0.2], displays: ['−0,2 %']},
+            {label: (p ~ 's3.chart1.row3')|trans, values: [0.2], displays: ['0,2 %'], primary: true},
+            {label: (p ~ 's3.chart1.row4')|trans, values: [0.2], displays: ['0,2 %'], primary: true},
+        ],
+    }) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's3.text2')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    <p class="p-accent mb-0">{{ (p ~ 's4.accent1')|trans }}</p>
+    {{ ui.table([
+        (p ~ 's4.table1.head1')|trans,
+        (p ~ 's4.table1.head2')|trans,
+        (p ~ 's4.table1.head3')|trans,
+        (p ~ 's4.table1.head4')|trans,
+    ], [
+        ['Rabat', '16 208 DH', '103 DH', '7,6 %'],
+        ['Casablanca', '16 000 DH', '96 DH', '7,2 %'],
+        ['Dar Bouazza', '14 500 DH', '86 DH', '7,1 %'],
+        ['Marrakech', '12 364 DH', '75 DH', '7,3 %'],
+        ['Mohammedia', '12 000 DH', '71 DH', '7,1 %'],
+        ['Bouskoura', '10 840 DH', '63 DH', '7,0 %'],
+        ['Agadir', '10 196 DH', '58 DH', '6,8 %'],
+        ['Tanger', '9 740 DH', '56 DH', '6,9 %'],
+        ['Meknès', '6 854 DH', '30 DH', '5,3 %'],
+        ['Kénitra', '6 525 DH', '43 DH', '7,9 %'],
+        ['Fès', '6 154 DH', '53 DH', '10,3 %'],
+    ]) }}
+    {{ ui.caption(p ~ 's4.caption1') }}
+    {{ ui.bar_chart(p ~ 's4.chart1', {
+        max: 12,
+        ticks: ['0 %', '2 %', '4 %', '6 %', '8 %', '10 %', '12 %'],
+        rows: [
+            {label: 'Fès', values: [10.3], displays: ['10,3 %'], primary: true},
+            {label: 'Kénitra', values: [7.9], displays: ['7,9 %']},
+            {label: 'Rabat', values: [7.6], displays: ['7,6 %']},
+            {label: 'Marrakech', values: [7.3], displays: ['7,3 %']},
+            {label: 'Casablanca', values: [7.2], displays: ['7,2 %']},
+            {label: 'Dar Bouazza', values: [7.1], displays: ['7,1 %']},
+            {label: 'Mohammedia', values: [7.1], displays: ['7,1 %']},
+            {label: 'Bouskoura', values: [7], displays: ['7 %']},
+            {label: 'Tanger', values: [6.9], displays: ['6,9 %']},
+            {label: 'Agadir', values: [6.8], displays: ['6,8 %']},
+            {label: 'Meknès', values: [5.3], displays: ['5,3 %']},
+        ],
+    }) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    {{ ui.city(p ~ 's5.city1', 'vignette-reno-casablanca') }}
+    {{ ui.table([
+        (p ~ 's5.table1.head1')|trans,
+        (p ~ 's5.table1.head2')|trans,
+        (p ~ 's5.table1.head3')|trans,
+    ], [
+        [(p ~ 's5.table1.row1')|trans, '13 000 DH', '9,9 %'],
+        ['Belvédère', '11 404 DH', '7,7 %'],
+        ['Maârif', '16 495 DH', '7,7 %'],
+        ['Mers Sultan', '15 186 DH', '7,3 %'],
+        ['Gauthier', '19 027 DH', '7,1 %'],
+        ['Racine', '19 194 DH', '6,3 %'],
+    ]) }}
+    {{ ui.caption(p ~ 's5.caption1') }}
+    {{ ui.city(p ~ 's5.city2', 'vignette-reno-marrakech') }}
+    {{ ui.table([
+        (p ~ 's5.table2.head1')|trans,
+        (p ~ 's5.table2.head2')|trans,
+        (p ~ 's5.table2.head3')|trans,
+    ], [
+        [(p ~ 's5.table2.row1')|trans, '8 159 DH', '7,2 %'],
+        ['Targa', '10 569 DH', '6,1 %'],
+        [(p ~ 's5.table2.row3')|trans, '11 480 DH', '7,8 %'],
+        ['Majorelle', '14 089 DH', '6,0 %'],
+        ['Guéliz', '18 010 DH', '5,8 %'],
+        ['Hivernage', '22 294 DH', '5,4 %'],
+    ]) }}
+    {{ ui.caption(p ~ 's5.caption2') }}
+    {{ ui.city(p ~ 's5.city3', 'vignette-reno-rabat') }}
+    {{ ui.city(p ~ 's5.city4', 'vignette-reno-tanger') }}
+    {{ ui.city(p ~ 's5.city5', 'vignette-reno-agadir') }}
+    {{ ui.city(p ~ 's5.city6', 'vignette-reno-fes') }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's6.text1')|trans|nl2br }}</p>
+    {{ ui.bar_chart(p ~ 's6.chart1', {
+        max: 4000,
+        ticks: ['0 DH', '1 000 DH', '2 000 DH', '3 000 DH', '4 000 DH'],
+        source: true,
+        rows: [
+            {label: 'Casablanca', values: [3888], displays: ['3 888 DH'], primary: true},
+            {label: 'Rabat', values: [3800], displays: ['3 800 DH']},
+            {label: 'Tanger', values: [3688], displays: ['3 688 DH']},
+            {label: 'Marrakech', values: [3638], displays: ['3 638 DH']},
+            {label: 'Agadir', values: [3475], displays: ['3 475 DH']},
+            {label: 'Fès', values: [3300], displays: ['3 300 DH']},
+        ],
+    }) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's6.text2')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s7">
+    <h2 class="mb-0">{{ (p ~ 's7.title')|trans }}</h2>
+    <p class="mb-0">{{ (p ~ 's7.text1')|trans|nl2br }}</p>
+    {{ ui.table([
+        (p ~ 's7.table1.head1')|trans,
+        (p ~ 's7.table1.head2')|trans,
+    ], [
+        [(p ~ 's7.table1.row1')|trans, '60 m²'],
+        [(p ~ 's7.table1.row2')|trans, '30 %'],
+        [(p ~ 's7.table1.row3')|trans, '2 000 DH/m²'],
+        [(p ~ 's7.table1.row4')|trans, '120 000 DH'],
+        [(p ~ 's7.table1.row5')|trans, '7 %'],
+        [(p ~ 's7.table1.row6')|trans, '3 %'],
+        [(p ~ 's7.table1.row7')|trans, (p ~ 's7.table1.row7_2')|trans],
+        [(p ~ 's7.table1.row8')|trans, (p ~ 's7.table1.row8_2')|trans],
+    ]) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's7.text2')|trans|nl2br }}</p>
+    <h3 class="mb-0">{{ (p ~ 's7.heading1')|trans }}</h3>
+    {{ ui.table([
+        (p ~ 's7.table2.head1')|trans,
+        (p ~ 's7.table2.head2')|trans,
+        (p ~ 's7.table2.head3')|trans,
+        (p ~ 's7.table2.head4')|trans,
+    ], [
+        ['Rabat', '848 388 DH', '972 480 DH', '+94 918 DH'],
+        ['Casablanca', '839 040 DH', '960 000 DH', '+92 160 DH'],
+        ['Marrakech', '675 638 DH', '741 840 DH', '+43 947 DH'],
+        ['Agadir', '578 208 DH', '611 760 DH', '+15 199 DH'],
+        ['Tanger', '557 716 DH', '584 400 DH', '+9 152 DH'],
+        ['Fès', '396 561 DH', '369 240 DH', '−38 398 DH'],
+    ]) }}
+    {{ ui.column_chart(p ~ 's7.chart1', {
+        max: 15,
+        min: -10,
+        ticks: ['15 %', '10 %', '5 %', '0 %', '−5 %', '−10 %'],
+        source: true,
+        rows: [
+            {label: 'Rabat', values: [11.2], displays: ['11,2 %'], primary: true},
+            {label: 'Casablanca', values: [11], displays: ['11 %'], primary: true},
+            {label: 'Marrakech', values: [6.5], displays: ['6,5 %'], primary: true},
+            {label: 'Agadir', values: [2.6], displays: ['2,6 %'], primary: true},
+            {label: 'Tanger', values: [1.6], displays: ['1,6 %'], primary: true},
+            {label: 'Fès', values: [-9.7], displays: ['−9,7 %']},
+        ],
+    }) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's7.text3')|trans|nl2br }}</p>
+    {{ ui.bar_chart(p ~ 's7.chart2', {
+        max: 40,
+        ticks: ['0 %', '10 %', '20 %', '30 %', '40 %'],
+        source: true,
+        rows: [
+            {label: 'Rabat', values: [20.9], displays: ['20,9 %'], primary: true},
+            {label: 'Casablanca', values: [21], displays: ['21 %']},
+            {label: 'Marrakech', values: [24.5], displays: ['24,5 %']},
+            {label: 'Agadir', values: [27.7], displays: ['27,7 %']},
+            {label: 'Tanger', values: [28.5], displays: ['28,5 %']},
+            {label: 'Fès', values: [39.7], displays: ['39,7 %']},
+        ],
+    }) }}
+</section>
+
+<section class="guide-page__section" id="s8">
+    <h2 class="mb-0">{{ (p ~ 's8.title')|trans }}</h2>
+    {{ ui.column_chart(p ~ 's8.chart1', {
+        max: 10,
+        ticks: ['10 %', '7,5 %', '5 %', '2,5 %', '0 %'],
+        legend: 2,
+        source: true,
+        rows: [
+            {label: 'Rabat', values: [7.1, 8.7], displays: ['7,1 %', '8,7 %']},
+            {label: 'Casablanca', values: [6.7, 8.2], displays: ['6,7 %', '8,2 %']},
+            {label: 'Marrakech', values: [6.8, 8], displays: ['6,8 %', '8 %']},
+            {label: 'Tanger', values: [6.4, 7.2], displays: ['6,4 %', '7,2 %']},
+            {label: 'Agadir', values: [6.4, 7.2], displays: ['6,4 %', '7,2 %']},
+            {label: 'Fès', values: [9.7, 9.6], displays: ['9,7 %', '9,6 %']},
+        ],
+    }) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's8.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s9">
+    <h2 class="mb-0">{{ (p ~ 's9.title')|trans }}</h2>
+    {{ ui.photos(p ~ 's9.photo1', [
+        {src: 'interieur-renove-casablanca'},
+    ], 'tall') }}
+    <h3 class="mb-0">{{ (p ~ 's9.heading1')|trans }}</h3>
+    {{ ui.caption(p ~ 's9.caption1') }}
+    {{ ui.table([
+        (p ~ 's9.table1.head1')|trans,
+        (p ~ 's9.table1.head2')|trans,
+    ], [
+        [(p ~ 's9.table1.row1')|trans, '672 000 DH'],
+        [(p ~ 's9.table1.row2')|trans, '47 040 DH'],
+        [(p ~ 's9.table1.row3')|trans, '120 000 DH'],
+        [(p ~ 's9.table1.row4')|trans, '839 040 DH'],
+        [(p ~ 's9.table1.row5')|trans, '960 000 DH'],
+        [(p ~ 's9.table1.row6')|trans, '5 760 DH'],
+    ]) }}
+    {{ ui.table([
+        (p ~ 's9.table2.head1')|trans,
+        (p ~ 's9.table2.head2')|trans,
+        (p ~ 's9.table2.head3')|trans,
+        (p ~ 's9.table2.head4')|trans,
+    ], [
+        ['92 160 DH', '8,2 %', '6,7 %', (p ~ 's9.table2.row1_4')|trans],
+    ]) }}
+    {{ ui.caption(p ~ 's9.caption2') }}
+</section>
+
+<section class="guide-page__section" id="s10">
+    <h2 class="mb-0">{{ (p ~ 's10.title')|trans }}</h2>
+    <p class="mb-0">{{ (p ~ 's10.text1')|trans|nl2br }}</p>
+    <h3 class="mb-0">{{ (p ~ 's10.heading1')|trans }}</h3>
+    {{ ui.table([
+        (p ~ 's10.table1.head1')|trans,
+        (p ~ 's10.table1.head2')|trans,
+    ], [
+        [(p ~ 's10.table1.row1')|trans, '900 000 DH'],
+        [(p ~ 's10.table1.row2')|trans, '650 DH'],
+        [(p ~ 's10.table1.row3')|trans, '55 %'],
+        [(p ~ 's10.table1.row4')|trans, '35 %'],
+    ]) }}
+    {{ ui.table([
+        (p ~ 's10.table2.head1')|trans,
+        (p ~ 's10.table2.head2')|trans,
+        (p ~ 's10.table2.head3')|trans,
+        (p ~ 's10.table2.head4')|trans,
+    ], [
+        ['130 488 DH', '84 817 DH', '14,5 %', '9,4 %'],
+    ]) }}
+    {{ ui.caption(p ~ 's10.caption1') }}
+</section>
+
+<section class="guide-page__section" id="s11">
+    <h2 class="mb-0">{{ (p ~ 's11.title')|trans }}</h2>
+    <p class="mb-0">{{ (p ~ 's11.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s12">
+    <h2 class="mb-0">{{ (p ~ 's12.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's12.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's12.note1') }}
+    {{ ui.cta(p ~ 's12.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'casablanca'})) }}
+</section>
+
+<section class="guide-page__section" id="s13">
+    <h2 class="mb-0">{{ (p ~ 's13.title')|trans }}</h2>
+    <p class="mb-0">{{ (p ~ 's13.text1')|trans|nl2br }}</p>
+</section>

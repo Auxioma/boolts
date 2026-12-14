@@ -1,0 +1,68 @@
+{#
+ Template: templates/public/journal/discover/_content/where_to_invest_ma.html.twig
+ Role: Corps de l'article « Top 4 des villes où investir au Maroc » — Maroc.
+ Context: Inclus par templates/public/journal/discover/where_to_invest.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous where_to_invest.ma ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    {{ ui.cards(p ~ 's2.card1', 4) }}
+    {{ ui.caption(p ~ 's2.caption1') }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's3.text1')|trans|nl2br }}</p>
+    {{ ui.bar_chart(p ~ 's3.chart1', {
+        max: 12,
+        ticks: ['0 %', '2 %', '4 %', '6 %', '8 %', '10 %', '12 %'],
+        source: true,
+        rows: [
+            {label: 'Fès', values: [10.3], displays: ['10,3 %'], primary: true},
+            {label: 'Kénitra', values: [7.9], displays: ['7,9 %'], primary: true},
+            {label: 'Rabat', values: [7.6], displays: ['7,6 %'], primary: true},
+            {label: 'Marrakech', values: [7.3], displays: ['7,3 %'], primary: true},
+            {label: 'Casablanca', values: [7.2], displays: ['7,2 %']},
+            {label: 'Dar Bouazza', values: [7.1], displays: ['7,1 %']},
+            {label: 'Mohammedia', values: [7.1], displays: ['7,1 %']},
+            {label: 'Bouskoura', values: [7], displays: ['7,0 %']},
+            {label: 'Tanger', values: [6.9], displays: ['6,9 %']},
+            {label: 'Agadir', values: [6.8], displays: ['6,8 %']},
+            {label: 'Meknès', values: [5.3], displays: ['5,3 %']},
+        ],
+    }) }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+    {{ ui.levers(p ~ 's4.lever1', ['map', 'file-text', 'list']) }}
+    <div class="journal-page__group">
+        <h3 class="mb-0">{{ (p ~ 's4.heading1')|trans }}</h3>
+        <p class="guide-page__text mb-0">{{ (p ~ 's4.text2')|trans|nl2br }}</p>
+    </div>
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'rabat'})) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    {{ ui.credits([
+        {subject: p ~ 's6.credit1', author: 'C messier', href: 'https://commons.wikimedia.org/wiki/File:Small_Riad_Bahia_Palace_1208.jpg', license: 'CC BY-SA 4.0', license_href: 'https://creativecommons.org/licenses/by-sa/4.0/'},
+    ]) }}
+</section>

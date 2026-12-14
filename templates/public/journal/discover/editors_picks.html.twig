@@ -1,0 +1,26 @@
+{#
+ Template: templates/public/journal/discover/editors_picks.html.twig
+ Role: Page « Nos coups de cœur du moment » du journal.
+ Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_editors_picks
+          (/{fr|ma}-{langue}/journal/discover/editors-picks/).
+ Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
+              textes dans translations/journal.{langue}.yaml, sous editors_picks.
+#}
+
+{% extends 'public/journal/discover/_layout.html.twig' %}
+
+{% set page = 'editors_picks' %}
+
+{# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
+{% set article = {
+        fr: {
+            cover: ['paris-decor-historique', 'longere-normandie', 'villa-ephrussi'],
+            summary: {s1: 's1.title', s2: 's2.title', s3: 's3.title', s4: 's4.title', s5: 's5.title', s6: 's6.title'},
+        },
+        ma: {
+            cover: ['marrakech-palais-bahia', 'casablanca-art-deco', 'essaouira-remparts'],
+            summary: {s1: 's1.title', s2: 's2.title', s3: 's3.title', s4: 's4.nav', s5: 's5.title', s6: 's6.title'},
+        },
+    }[country] %}
+
+{% set related = ['properties_to_renovate', 'living_in', 'property_crush'] %}

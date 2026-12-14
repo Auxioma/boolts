@@ -1,0 +1,101 @@
+{#
+ Template: templates/public/journal/discover/_layout.html.twig
+ Role: Mise en page commune aux pages Discover du journal — Figma « Pages Journal (Carousel) » 7542:26935.
+ Context: Étendu par un template par page (public/journal/discover/{page}.html.twig) ; réservé à la France et au Maroc.
+          Le contrôleur fournit country (« fr » ou « ma »).
+ Maintenance: Chaque page définit page, article (cover, summary) et related (pages suggérées) ;
+              le corps vient de _content/{page}_{pays}.html.twig.
+              Textes : domaine « journal » (translations/journal.{langue}.yaml).
+#}
+
+{% extends 'base.html.twig' %}
+
+{% trans_default_domain 'journal' %}
+
+{% block title %}{{ (page ~ '.' ~ country ~ '.title')|trans }} | Boolts{% endblock %}
+
+{% block body %}
+    {% import 'public/journal/discover/_links.html.twig' as links %}
+    {% set p = page ~ '.' ~ country ~ '.' %}
+
+    <main class="guide-page journal-page">
+
+        {# Ouverture : surtitre, H1, chapô et photos #}
+        <section class="journal-page__opening">
+            <div class="container guide-page__container">
+                <div class="guide-page__intro">
+                    <p class="guide-page__eyebrow mb-0">{{ 'ui.eyebrow'|trans }}</p>
+                    <h1 class="mb-0">{{ (p ~ 'title')|trans }}</h1>
+                    <p class="p-accent guide-page__text mb-0">{{ (p ~ 'intro')|trans }}</p>
+                </div>
+
+                <div class="journal-page__cover journal-page__cover--{{ article.cover_layout ?? 'mosaic' }}">
+                    {% for image in article.cover %}
+                        <img
+                            src="{{ asset('images/pages/journal/' ~ image ~ '.jpg') }}"
+                            alt="{{ (p ~ 'cover' ~ loop.index)|trans }}"
+                        >
+                    {% endfor %}
+                </div>
+
+                {% if article.cover_credits is defined %}
+                    <p class="guide-page__caption mt-2 mb-0">
+                        {% for credit in article.cover_credits %}
+                            <a href="{{ credit.href }}" target="_blank" rel="noopener">{{ (p ~ 'cover' ~ loop.index)|trans }} · {{ credit.author }} · {{ credit.license }}</a>
+                            {{- not loop.last ? ' — ' }}
+                        {% endfor %}
+                    </p>
+                {% endif %}
+
+                <hr class="guide-page__separator">
+            </div>
+        </section>
+
+        {# Article + sommaire #}
+        <section class="guide-page__guide">
+            <div class="container guide-page__container">
+                <div class="guide-page__article-grid">
+                    <article class="guide-page__article">
+                        {{ include('public/journal/discover/_content/' ~ page ~ '_' ~ country ~ '.html.twig', {p: p}) }}
+                    </article>
+
+                    <aside class="guide-page__aside">
+                        <nav class="guide-page__summary" aria-label="{{ 'ui.summary'|trans }}">
+                            <p class="h-03 d-flex align-items-center gap-2 mb-0">
+                                <i class="icon-list" aria-hidden="true"></i>
+                                {{ 'ui.summary'|trans }}
+                            </p>
+                            {% for section, label in article.summary %}
+                                <a href="#{{ section }}" class="guide-page__summary-item">
+                                    <span class="guide-page__summary-number">{{ '%02d'|format(loop.index) }}</span>
+                                    <span>{{ (p ~ label)|trans }}</span>
+                                </a>
+                            {% endfor %}
+                        </nav>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        {# À lire aussi #}
+        <section class="journal-page__related">
+            <div class="container guide-page__container">
+                <h2 class="mb-4">{{ 'ui.related'|trans }}</h2>
+                <div class="row g-3">
+                    {% for item in related %}
+                        <div class="col-12 col-lg-4">
+                            <a href="{{ links.url(item, country) }}" class="journal-page__related-card">
+                                <span class="guide-page__eyebrow">{{ 'ui.journal'|trans }}</span>
+                                <span class="p-accent d-flex align-items-center justify-content-between gap-2">
+                                    {{ (item ~ '.' ~ country ~ '.title')|trans }}
+                                    <i class="icon-arrow-right" aria-hidden="true"></i>
+                                </span>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+    </main>
+{% endblock %}

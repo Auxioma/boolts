@@ -1,0 +1,26 @@
+{#
+ Template: templates/public/journal/discover/coastal_living.html.twig
+ Role: Page « Vivre à la mer » du journal.
+ Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_coastal_living
+          (/{fr|ma}-{langue}/journal/discover/coastal-living/).
+ Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
+              textes dans translations/journal.{langue}.yaml, sous coastal_living.
+#}
+
+{% extends 'public/journal/discover/_layout.html.twig' %}
+
+{% set page = 'coastal_living' %}
+
+{# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
+{% set article = {
+        fr: {
+            cover: ['biarritz-grande-plage', 'arcachon-plage', 'villa-ephrussi'],
+            summary: {s1: 's1.nav', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.nav', s6: 's6.title'},
+        },
+        ma: {
+            cover: ['agadir-baie', 'essaouira-remparts', 'dar-bouazza'],
+            summary: {s1: 's1.nav', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.nav', s6: 's6.title'},
+        },
+    }[country] %}
+
+{% set related = ['country_living', 'editors_picks', 'living_in'] %}

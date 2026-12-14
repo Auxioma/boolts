@@ -1,0 +1,26 @@
+{#
+ Template: templates/public/journal/discover/affordable_homes.html.twig
+ Role: Page « Devenez propriétaire pour moins de 50 000 € (France) / 500 000 DH (Maroc) » du journal.
+ Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_affordable_homes
+          (/{fr|ma}-{langue}/journal/discover/affordable-homes/).
+ Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
+              textes dans translations/journal.{langue}.yaml, sous affordable_homes.
+#}
+
+{% extends 'public/journal/discover/_layout.html.twig' %}
+
+{% set page = 'affordable_homes' %}
+
+{# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
+{% set article = {
+        fr: {
+            cover: ['longere-normandie', 'appartement-renove', 'vignette-reno-lille'],
+            summary: {s1: 's1.nav', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.title', s6: 's6.title'},
+        },
+        ma: {
+            cover: ['interieur-art-deco', 'casablanca-art-deco', 'vignette-reno-tanger'],
+            summary: {s1: 's1.nav', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.title', s6: 's6.title'},
+        },
+    }[country] %}
+
+{% set related = ['where_to_invest', 'properties_to_renovate', 'property_crush'] %}

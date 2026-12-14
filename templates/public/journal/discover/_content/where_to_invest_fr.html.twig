@@ -1,0 +1,68 @@
+{#
+ Template: templates/public/journal/discover/_content/where_to_invest_fr.html.twig
+ Role: Corps de l'article « Top 4 des villes où investir en France » — France.
+ Context: Inclus par templates/public/journal/discover/where_to_invest.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous where_to_invest.fr ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    {{ ui.cards(p ~ 's2.card1', 4) }}
+    {{ ui.caption(p ~ 's2.caption1') }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's3.text1')|trans|nl2br }}</p>
+    {{ ui.bar_chart(p ~ 's3.chart1', {
+        max: 14,
+        ticks: ['0 %', '2 %', '4 %', '6 %', '8 %', '10 %', '12 %', '14 %'],
+        source: true,
+        rows: [
+            {label: 'Saint-Étienne', values: [12.5], displays: ['12,5 %'], primary: true},
+            {label: 'Reims', values: [6.7], displays: ['6,7 %'], primary: true},
+            {label: 'Lille', values: [6.1], displays: ['6,1 %'], primary: true},
+            {label: 'Marseille', values: [5.7], displays: ['5,7 %'], primary: true},
+            {label: 'Montpellier', values: [5.7], displays: ['5,7 %']},
+            {label: 'Nantes', values: [5.4], displays: ['5,4 %']},
+            {label: 'Toulouse', values: [5.4], displays: ['5,4 %']},
+            {label: 'Nice', values: [4.9], displays: ['4,9 %']},
+            {label: 'Bordeaux', values: [4.8], displays: ['4,8 %']},
+            {label: 'Lyon', values: [4.6], displays: ['4,6 %']},
+            {label: 'Paris', values: [4.2], displays: ['4,2 %']},
+        ],
+    }) }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+    {{ ui.levers(p ~ 's4.lever1', ['map', 'file-text', 'list']) }}
+    <div class="journal-page__group">
+        <h3 class="mb-0">{{ (p ~ 's4.heading1')|trans }}</h3>
+        <p class="guide-page__text mb-0">{{ (p ~ 's4.text2')|trans|nl2br }}</p>
+    </div>
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'lille'})) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    {{ ui.credits([
+        {subject: p ~ 's6.credit1', author: 'Zairon', href: 'https://commons.wikimedia.org/wiki/File:Marseille_Basilique_Notre-Dame-de-la-Garde_Vue_sur_le_Vieux-Port_2.jpg', license: 'CC BY-SA 4.0', license_href: 'https://creativecommons.org/licenses/by-sa/4.0'},
+    ]) }}
+</section>

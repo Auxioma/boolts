@@ -1,0 +1,36 @@
+{#
+ Template: templates/public/journal/discover/living_in.html.twig
+ Role: Page « Vivre à Bordeaux (France) / Casablanca (Maroc) » du journal.
+ Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_living_in
+          (/{fr|ma}-{langue}/journal/discover/living-in/{bordeaux|casablanca}/).
+ Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
+              textes dans translations/journal.{langue}.yaml, sous living_in.
+#}
+
+{% extends 'public/journal/discover/_layout.html.twig' %}
+
+{% set page = 'living_in' %}
+
+{# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
+{% set article = {
+        fr: {
+            cover: ['bordeaux-place-parlement-cover'],
+            cover_layout: 'single',
+            cover_credits: [
+                {author: 'Thomas BRENAC', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Place_du_Parlement,_Bordeaux.jpg'},
+            ],
+            summary: {s2: 's2.title', s3: 's3.title', s4: 's4.title', s5: 's5.title', s6: 's6.title', s7: 's7.title', s8: 's8.title'},
+        },
+        ma: {
+            cover: ['casablanca-boulevard-mohammed-v', 'casablanca-hassan-ii', 'casablanca-immeuble-maret'],
+            cover_layout: 'columns',
+            cover_credits: [
+                {author: 'Reda benkhadra', license: 'CC0', href: 'https://commons.wikimedia.org/wiki/File:Boulevard_Mohammed_V,_Casablanca.jpg'},
+                {author: 'Walaadari', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Maroc,_Mosqu%C3%A9e_Hassan_2,_Grand_Casablanca_2.jpg'},
+                {author: 'Reda benkhadra', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Immeuble_Maret_2.jpg'},
+            ],
+            summary: {s1: 's1.title', s2: 's2.title', s3: 's3.title', s4: 's4.title', s5: 's5.title', s6: 's6.title', s7: 's7.title'},
+        },
+    }[country] %}
+
+{% set related = ['editors_picks', 'properties_to_renovate', 'property_crush'] %}

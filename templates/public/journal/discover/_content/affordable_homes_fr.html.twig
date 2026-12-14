@@ -1,0 +1,77 @@
+{#
+ Template: templates/public/journal/discover/_content/affordable_homes_fr.html.twig
+ Role: Corps de l'article « Devenez propriétaire pour moins de 50 000 € » — France.
+ Context: Inclus par templates/public/journal/discover/affordable_homes.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous affordable_homes.fr ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's2.text1')|trans|nl2br }}</p>
+    {{ ui.bar_chart(p ~ 's2.chart1', {
+        max: 50,
+        ticks: ['0 m²', '10 m²', '20 m²', '30 m²', '40 m²', '50 m²'],
+        source: true,
+        rows: [
+            {label: 'Saint-Étienne', values: [43], displays: ['43 m²'], primary: true},
+            {label: 'Reims', values: [20], displays: ['20 m²']},
+            {label: 'Lille', values: [15], displays: ['15 m²']},
+            {label: 'Nantes', values: [15], displays: ['15 m²']},
+            {label: 'Montpellier', values: [15], displays: ['15 m²']},
+            {label: 'Toulouse', values: [15], displays: ['15 m²']},
+            {label: 'Marseille', values: [14], displays: ['14 m²']},
+            {label: 'Bordeaux', values: [12], displays: ['12 m²']},
+            {label: 'Lyon', values: [11], displays: ['11 m²']},
+            {label: 'Nice', values: [10], displays: ['10 m²']},
+            {label: 'Paris', values: [5], displays: ['5 m²']},
+        ],
+    }) }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    {{ ui.levers(p ~ 's3.lever1', ['map', 'file-text', 'list']) }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+    {{ ui.table([
+        (p ~ 's4.table1.head1')|trans,
+        (p ~ 's4.table1.head2')|trans,
+    ], [
+        [(p ~ 's4.table1.row1')|trans, (p ~ 's4.table1.row1_2')|trans],
+        [(p ~ 's4.table1.row2')|trans, (p ~ 's4.table1.row2_2')|trans],
+        [(p ~ 's4.table1.row3')|trans, (p ~ 's4.table1.row3_2')|trans],
+        [(p ~ 's4.table1.row4')|trans, (p ~ 's4.table1.row4_2')|trans],
+        [(p ~ 's4.table1.row5')|trans, (p ~ 's4.table1.row5_2')|trans],
+    ]) }}
+    {{ ui.caption(p ~ 's4.caption1') }}
+    <div class="journal-page__group">
+        <h3 class="mb-0">{{ (p ~ 's4.heading1')|trans }}</h3>
+        <p class="guide-page__text mb-0">{{ (p ~ 's4.text2')|trans|nl2br }}</p>
+    </div>
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'saint-etienne'})) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    {{ ui.credits([
+        {subject: p ~ 's6.credit1', author: 'Ulamm', href: 'https://commons.wikimedia.org/wiki/File:Bauernhof_Normandie.jpg', license: 'ui.public_domain'|trans},
+    ]) }}
+</section>

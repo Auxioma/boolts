@@ -1,0 +1,60 @@
+{#
+ Template: templates/public/journal/discover/_content/country_living_fr.html.twig
+ Role: Corps de l'article « Le plaisir d’une maison à la campagne » — France.
+ Context: Inclus par templates/public/journal/discover/country_living.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous country_living.fr ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    {{ ui.city(p ~ 's2.city1', 'vignette-picks-normandie') }}
+    {{ ui.city(p ~ 's2.city2', 'vignette-picks-luberon') }}
+    {{ ui.city(p ~ 's2.city3', 'maison-campagne-pierre') }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    {{ ui.table([
+        (p ~ 's3.table1.head1')|trans,
+        (p ~ 's3.table1.head2')|trans,
+    ], [
+        [(p ~ 's3.table1.row1')|trans, (p ~ 's3.table1.row1_2')|trans],
+        [(p ~ 's3.table1.row2')|trans, (p ~ 's3.table1.row2_2')|trans],
+        [(p ~ 's3.table1.row3')|trans, (p ~ 's3.table1.row3_2')|trans],
+        [(p ~ 's3.table1.row4')|trans, (p ~ 's3.table1.row4_2')|trans],
+        [(p ~ 's3.table1.row5')|trans, (p ~ 's3.table1.row5_2')|trans],
+    ]) }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    {{ ui.levers(p ~ 's4.lever1', ['map', 'file-text', 'list']) }}
+    <div class="journal-page__group">
+        <h3 class="mb-0">{{ (p ~ 's4.heading1')|trans }}</h3>
+        <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+    </div>
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_navbar')) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    {{ ui.credits([
+        {subject: p ~ 's6.credit1', author: 'Ulamm', href: 'https://commons.wikimedia.org/wiki/File:Bauernhof_Normandie.jpg', license: 'ui.public_domain'|trans},
+        {subject: p ~ 's6.credit2', author: 'Jean-Marc Rosier (rosier.pro)', href: 'https://commons.wikimedia.org/wiki/File:Gordes_pano_by_JM_Rosier.JPG', license: 'CC BY-SA 3.0', license_href: 'https://creativecommons.org/licenses/by-sa/3.0/'},
+    ]) }}
+</section>

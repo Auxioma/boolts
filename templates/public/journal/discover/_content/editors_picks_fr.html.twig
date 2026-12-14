@@ -1,0 +1,74 @@
+{#
+ Template: templates/public/journal/discover/_content/editors_picks_fr.html.twig
+ Role: Corps de l'article « Nos coups de cœur du moment » — France.
+ Context: Inclus par templates/public/journal/discover/editors_picks.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous editors_picks.fr ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's2.text1')|trans|nl2br }}</p>
+    {{ ui.levers(p ~ 's2.lever1', ['map', 'file-text', 'list']) }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    {{ ui.city(p ~ 's3.city1', 'vignette-picks-paris') }}
+    {{ ui.city(p ~ 's3.city2', 'vignette-picks-normandie') }}
+    {{ ui.city(p ~ 's3.city3', 'vignette-picks-atelier') }}
+    {{ ui.city(p ~ 's3.city4', 'vignette-picks-luberon') }}
+    {{ ui.city(p ~ 's3.city5', 'vignette-picks-cote-azur') }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+    {{ ui.bar_chart(p ~ 's4.chart1', {
+        max: 100,
+        ticks: ['0 %', '20 %', '40 %', '60 %', '80 %', '100 %'],
+        source: true,
+        hrefs: ['https://www.insee.fr/fr/statistiques/9055697'],
+        rows: [
+            {label: (p ~ 's4.chart1.row1')|trans, values: [82.7], displays: ['82,7 %'], primary: true},
+            {label: (p ~ 's4.chart1.row2')|trans, values: [9.7], displays: ['9,7 %']},
+            {label: (p ~ 's4.chart1.row3')|trans, values: [7.6], displays: ['7,6 %']},
+        ],
+    }) }}
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'bordeaux'})) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    <div class="journal-page__group journal-page__group--tight">
+        <p class="p-accent mb-0">{{ (p ~ 's6.accent1')|trans }}</p>
+        {{ ui.caption(p ~ 's6.caption1', ['https://www.insee.fr/fr/statistiques/9055697']) }}
+        {{ ui.caption(p ~ 's6.caption2', ['https://carnavalet.paris.fr/visiter/offre-culturelle/transformations-et-agrandissement-de-paris-1852-1900']) }}
+        {{ ui.caption(p ~ 's6.caption3', ['https://www.caue76.fr/wp-content/uploads/2023/12/Guide-construction-maisons-individuelles-ABF.pdf#page=23']) }}
+        {{ ui.caption(p ~ 's6.caption4', ['https://www.centrepompidou.fr/fr/offre-aux-professionnels/enseignants/dossiers-ressources-sur-lart/constantin-brancusi/latelier-brancusi']) }}
+        {{ ui.caption(p ~ 's6.caption5', ['https://www.levillagedesbories.com/']) }}
+        {{ ui.caption(p ~ 's6.caption6', ['https://www.villa-ephrussi.com/fr/node/378']) }}
+    </div>
+    <div class="journal-page__group journal-page__group--tight">
+        <p class="p-accent mb-0">{{ (p ~ 's6.accent2')|trans }}</p>
+        {{ ui.caption(p ~ 's6.caption7', ['https://commons.wikimedia.org/wiki/File:Paris_8e_Mus%C3%A9e_Jacquemart-Andr%C3%A9_Int%C3%A9rieur_349.jpg']) }}
+        {{ ui.caption(p ~ 's6.caption8', ['https://commons.wikimedia.org/wiki/File:Bauernhof_Normandie.jpg']) }}
+        {{ ui.caption(p ~ 's6.caption9', ['https://commons.wikimedia.org/wiki/File:Atelier_Brancusi,_Paris_31_August_2009.jpg']) }}
+        {{ ui.caption(p ~ 's6.caption10', ['https://commons.wikimedia.org/wiki/File:Gordes_pano_by_JM_Rosier.JPG']) }}
+        {{ ui.caption(p ~ 's6.caption11', ['https://commons.wikimedia.org/wiki/File:Villa_Ephrussi_de_Rothschild,_Saint-Jean-Cap-Ferrat.jpg']) }}
+    </div>
+</section>

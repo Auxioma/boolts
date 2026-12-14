@@ -1,0 +1,61 @@
+{#
+ Template: templates/public/journal/discover/_content/coastal_living_ma.html.twig
+ Role: Corps de l'article « Vivre à la mer » — Maroc.
+ Context: Inclus par templates/public/journal/discover/coastal_living.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous coastal_living.ma ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    {{ ui.city(p ~ 's2.city1', 'vignette-reno-agadir') }}
+    {{ ui.city(p ~ 's2.city2', 'vignette-picks-essaouira', false) }}
+    {{ ui.city(p ~ 's2.city3', 'vignette-reno-tanger') }}
+    {{ ui.city(p ~ 's2.city4', 'dar-bouazza') }}
+    {{ ui.caption(p ~ 's2.caption1') }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    {{ ui.levers(p ~ 's3.lever1', ['map', 'file-text', 'list']) }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    <div class="journal-page__group">
+        <h3 class="mb-0">{{ (p ~ 's4.heading1')|trans }}</h3>
+        <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+    </div>
+    <div class="journal-page__group">
+        <h3 class="mb-0">{{ (p ~ 's4.heading2')|trans }}</h3>
+        <p class="guide-page__text mb-0">{{ (p ~ 's4.text2')|trans|nl2br }}</p>
+    </div>
+    <div class="journal-page__group">
+        <h3 class="mb-0">{{ (p ~ 's4.heading3')|trans }}</h3>
+        <p class="guide-page__text mb-0">{{ (p ~ 's4.text3')|trans|nl2br }}</p>
+    </div>
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'agadir'})) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    {{ ui.credits([
+        {subject: p ~ 's6.credit1', author: 'AJSPARK4444', href: 'https://commons.wikimedia.org/wiki/File:Agadir_bay.jpg', license: 'CC BY-SA 4.0', license_href: 'https://creativecommons.org/licenses/by-sa/4.0'},
+        {subject: p ~ 's6.credit2', author: 'Kayaky', href: 'https://commons.wikimedia.org/wiki/File:Ramparts_of_Essaouira.JPG', license: 'CC BY 3.0', license_href: 'https://creativecommons.org/licenses/by/3.0/'},
+        {subject: p ~ 's6.credit3', author: 'fabien Barbier', href: 'https://commons.wikimedia.org/wiki/File:Tamaris_beach,_Dar_bouazza.JPG', license: 'CC BY-SA 3.0', license_href: 'https://creativecommons.org/licenses/by-sa/3.0'},
+    ]) }}
+</section>

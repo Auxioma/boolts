@@ -1,0 +1,74 @@
+{#
+ Template: templates/public/journal/discover/_content/editors_picks_ma.html.twig
+ Role: Corps de l'article « Nos coups de cœur du moment » — Maroc.
+ Context: Inclus par templates/public/journal/discover/editors_picks.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous editors_picks.ma ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's2.text1')|trans|nl2br }}</p>
+    {{ ui.levers(p ~ 's2.lever1', ['map', 'file-text', 'list']) }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    {{ ui.city(p ~ 's3.city1', 'vignette-picks-casablanca', false) }}
+    {{ ui.city(p ~ 's3.city2', 'vignette-picks-marrakech', false) }}
+    {{ ui.city(p ~ 's3.city3', 'vignette-picks-rabat', false) }}
+    {{ ui.city(p ~ 's3.city4', 'vignette-picks-essaouira', false) }}
+    {{ ui.city(p ~ 's3.city5', 'vignette-picks-ait-ben-haddou', false) }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+    {{ ui.bar_chart(p ~ 's4.chart1', {
+        max: 100,
+        ticks: ['0 %', '20 %', '40 %', '60 %', '80 %', '100 %'],
+        source: true,
+        hrefs: ['https://www.hcp.ma/Parc-logement-urbain-au-Maroc-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024_a4227.html'],
+        rows: [
+            {label: (p ~ 's4.chart1.row1')|trans, values: [71.1], displays: ['71,1 %'], primary: true},
+            {label: (p ~ 's4.chart1.row2')|trans, values: [15.5], displays: ['15,5 %']},
+            {label: (p ~ 's4.chart1.row3')|trans, values: [13.4], displays: ['13,4 %']},
+        ],
+    }) }}
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'casablanca'})) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    <div class="journal-page__group journal-page__group--tight">
+        <p class="p-accent mb-0">{{ (p ~ 's6.accent1')|trans }}</p>
+        {{ ui.caption(p ~ 's6.caption1', ['https://www.hcp.ma/Parc-logement-urbain-au-Maroc-selon-les-resultats-du-recensement-general-de-la-population-et-de-l-habitat-de-2024_a4227.html']) }}
+        {{ ui.caption(p ~ 's6.caption2', ['https://whc.unesco.org/fr/listesindicatives/5848/']) }}
+        {{ ui.caption(p ~ 's6.caption3', ['https://whc.unesco.org/fr/list/331/']) }}
+        {{ ui.caption(p ~ 's6.caption4', ['https://whc.unesco.org/fr/list/1401/']) }}
+        {{ ui.caption(p ~ 's6.caption5', ['https://whc.unesco.org/fr/list/753/']) }}
+        {{ ui.caption(p ~ 's6.caption6', ['https://whc.unesco.org/fr/list/444/']) }}
+    </div>
+    <div class="journal-page__group journal-page__group--tight">
+        <p class="p-accent mb-0">{{ (p ~ 's6.accent2')|trans }}</p>
+        {{ ui.caption(p ~ 's6.caption7', ['https://commons.wikimedia.org/wiki/File:Art_deco_building_in_Casablanca_2.jpg', 'https://creativecommons.org/licenses/by/4.0/']) }}
+        {{ ui.caption(p ~ 's6.caption8', ['https://commons.wikimedia.org/wiki/File:Small_Riad_Bahia_Palace_1208.jpg', 'https://creativecommons.org/licenses/by-sa/4.0/']) }}
+        {{ ui.caption(p ~ 's6.caption9', ['https://commons.wikimedia.org/wiki/File:Hay_Riad_%28335665610%29.jpg', 'https://creativecommons.org/licenses/by/2.0/']) }}
+        {{ ui.caption(p ~ 's6.caption10', ['https://commons.wikimedia.org/wiki/File:Ramparts_of_Essaouira.JPG', 'https://creativecommons.org/licenses/by/3.0/']) }}
+        {{ ui.caption(p ~ 's6.caption11', ['https://commons.wikimedia.org/wiki/File:Ait_Ben_Haddou.jpg', 'https://creativecommons.org/licenses/by/2.0/']) }}
+    </div>
+</section>

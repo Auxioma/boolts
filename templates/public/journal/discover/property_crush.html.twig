@@ -1,0 +1,26 @@
+{#
+ Template: templates/public/journal/discover/property_crush.html.twig
+ Role: Page « Votre prochain cruuuuuuush immobilier » du journal.
+ Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_property_crush
+          (/{fr|ma}-{langue}/journal/discover/property-crush/).
+ Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
+              textes dans translations/journal.{langue}.yaml, sous property_crush.
+#}
+
+{% extends 'public/journal/discover/_layout.html.twig' %}
+
+{% set page = 'property_crush' %}
+
+{# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
+{% set article = {
+        fr: {
+            cover: ['paris-avenue-opera', 'bordeaux-place-parlement', 'marseille-vallon-auffes'],
+            summary: {s1: 's1.title', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.nav', s6: 's6.title'},
+        },
+        ma: {
+            cover: ['casablanca-facade', 'rabat-villa', 'marrakech-petit-riad'],
+            summary: {s1: 's1.nav', s2: 's2.title', s3: 's3.nav', s4: 's4.title', s5: 's5.nav', s6: 's6.title'},
+        },
+    }[country] %}
+
+{% set related = ['properties_to_renovate', 'living_in', 'editors_picks'] %}

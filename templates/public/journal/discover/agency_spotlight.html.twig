@@ -1,0 +1,26 @@
+{#
+ Template: templates/public/journal/discover/agency_spotlight.html.twig
+ Role: Page « Les agences qui ont la cote — Marseille (France) / Marrakech (Maroc) » du journal.
+ Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_agency_spotlight
+          (/{fr|ma}-{langue}/journal/discover/agency-spotlight/{marseille|marrakech}/).
+ Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
+              textes dans translations/journal.{langue}.yaml, sous agency_spotlight.
+#}
+
+{% extends 'public/journal/discover/_layout.html.twig' %}
+
+{% set page = 'agency_spotlight' %}
+
+{# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
+{% set article = {
+        fr: {
+            cover: ['marseille-vieux-port', 'marseille-vallon-auffes', 'vignette-reno-marseille'],
+            summary: {s1: 's1.nav', s2: 's2.title', s3: 's3.nav', s4: 's4.nav', s5: 's5.title', s6: 's6.title'},
+        },
+        ma: {
+            cover: ['marrakech-palais-bahia', 'patio-restaure', 'vignette-reno-marrakech'],
+            summary: {s1: 's1.nav', s2: 's2.title', s3: 's3.nav', s4: 's4.nav', s5: 's5.title', s6: 's6.title'},
+        },
+    }[country] %}
+
+{% set related = ['where_to_invest', 'property_crush', 'living_in'] %}

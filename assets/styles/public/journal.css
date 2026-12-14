@@ -1,0 +1,489 @@
+/*
+ * Pages Discover du journal (/{fr|ma}-{langue}/journal/discover/…).
+ * Figma « Pages Journal (Carousel) » 7542:26935.
+ * Complète guide.css (conteneur, colonnes, sommaire, encarts, textes) : uniquement ce qui n'y existe pas.
+ */
+
+.journal-page {
+    --journal-neutral: #f8f8f8;
+    --journal-bar: #ceb2ff;
+    --journal-axis: #b6b7b8;
+}
+
+/* ---------- Ouverture ---------- */
+
+.journal-page__opening {
+    padding: 48px 0 32px;
+}
+
+.journal-page .guide-page__eyebrow {
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.journal-page__cover {
+    display: grid;
+    gap: 4px;
+    height: 660px;
+    margin-top: 32px;
+    overflow: hidden;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--radius-8);
+}
+
+.journal-page__cover img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.journal-page__cover--mosaic {
+    grid-template-columns: 716fr 480fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.journal-page__cover--mosaic img:first-child {
+    grid-row: span 2;
+}
+
+.journal-page__cover--columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    height: 596px;
+    border: 0;
+    border-radius: 0;
+}
+
+.journal-page__cover--columns img {
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--radius-8);
+}
+
+/* ---------- Article ---------- */
+
+.journal-page .guide-page__article {
+    gap: 80px;
+    min-width: 0;
+}
+
+.journal-page .guide-page__section {
+    min-width: 0;
+}
+
+.journal-page .guide-page__summary,
+.journal-page .guide-page__tip {
+    border-radius: var(--radius-6);
+}
+
+.journal-page .guide-page__summary {
+    border: 0;
+    background: var(--journal-neutral);
+}
+
+.journal-page .guide-page__summary-item {
+    gap: 8px;
+}
+
+.journal-page .guide-page__summary-number {
+    font-size: 12px;
+}
+
+.journal-page .guide-page__caption a {
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.journal-page__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.journal-page__group--tight {
+    gap: 4px;
+}
+
+.journal-page__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 16px;
+    border-radius: var(--radius-6);
+    background: var(--journal-neutral);
+}
+
+.journal-page__card--tinted {
+    align-items: flex-start;
+    background: var(--color-une-bg);
+}
+
+.journal-page__card--lever {
+    gap: 16px;
+}
+
+.journal-page__card--lever > i,
+.journal-page__related-card i {
+    flex-shrink: 0;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.journal-page__card--figure {
+    gap: 4px;
+}
+
+.journal-page__figure-value {
+    font-size: 30px;
+    line-height: 34px;
+    font-weight: 700;
+}
+
+.journal-page__city {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    height: auto;
+    padding: 24px;
+}
+
+.journal-page__city-img {
+    flex-shrink: 0;
+    width: 136px;
+    height: 184px;
+    border-radius: var(--radius-5);
+    object-fit: cover;
+}
+
+.journal-page__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 416 / 328;
+    border-radius: var(--radius-8);
+    object-fit: cover;
+}
+
+.journal-page__photo--wide {
+    aspect-ratio: 848 / 328;
+}
+
+.journal-page__photo--tall {
+    aspect-ratio: 848 / 370;
+    border-radius: var(--radius-11);
+}
+
+/* ---------- Tableaux ---------- */
+
+.journal-page__table {
+    border-radius: var(--radius-6);
+}
+
+.journal-page__table table {
+    width: 100%;
+    min-width: 480px;
+    table-layout: fixed;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+.journal-page__table th,
+.journal-page__table td {
+    padding: 8px 16px;
+}
+
+.journal-page__table th {
+    background: var(--color-une-bg);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.journal-page__table tbody tr:nth-child(even) {
+    background: var(--journal-neutral);
+}
+
+/* ---------- Graphiques ---------- */
+
+.journal-page__chart {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+}
+
+.journal-page__bar {
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: var(--journal-bar);
+}
+
+.journal-page__bar.is-primary {
+    background: var(--color-primary);
+}
+
+.journal-page__bars {
+    display: grid;
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    column-gap: 16px;
+    padding-right: 46px;
+}
+
+.journal-page__bars-label {
+    align-self: center;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 500;
+    text-align: right;
+}
+
+/* Les repères verticaux sont dessinés sur chaque ligne : ils suivent la hauteur des libellés. */
+.journal-page__bars-track {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    border-left: 1px solid var(--journal-axis);
+    background: repeating-linear-gradient(
+        to left,
+        var(--color-gray-light) 0 1px,
+        transparent 1px calc(100% / var(--steps))
+    );
+    white-space: nowrap;
+}
+
+.journal-page__bars-track .journal-page__bar {
+    height: 20px;
+}
+
+.journal-page__bars-ticks {
+    display: flex;
+    grid-column: 2;
+    justify-content: space-between;
+    padding-top: 8px;
+}
+
+/* Chaque graduation est centrée sur son repère. */
+.journal-page__bars-ticks span {
+    display: flex;
+    justify-content: center;
+    width: 0;
+    white-space: nowrap;
+}
+
+.journal-page__legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 48px;
+}
+
+.journal-page__legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.journal-page__legend .journal-page__bar {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.journal-page__columns {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 24px 12px;
+    min-width: 460px;
+    padding-top: 24px;
+}
+
+.journal-page__columns-ticks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.journal-page__columns-ticks span {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 0;
+    white-space: nowrap;
+}
+
+.journal-page__columns-plot {
+    position: relative;
+    display: flex;
+    height: 190px;
+    border-bottom: 1px solid var(--color-gray-light);
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--color-gray-light) 0 1px,
+        transparent 1px calc(100% / var(--steps))
+    );
+}
+
+/* Axe du zéro */
+.journal-page__columns-plot::after {
+    position: absolute;
+    top: var(--zero);
+    right: 0;
+    left: 0;
+    border-top: 1px solid var(--journal-axis);
+    content: "";
+}
+
+.journal-page__columns-group {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    justify-content: center;
+    gap: 6px;
+}
+
+.journal-page__columns-group .journal-page__bar {
+    position: relative;
+    align-self: flex-end;
+    width: min(50%, 72px);
+}
+
+.journal-page__columns-group .journal-page__bar:not(:only-child) {
+    width: min(35%, 42px);
+}
+
+.journal-page__columns-group .journal-page__bar.is-negative {
+    align-self: flex-start;
+}
+
+.journal-page__columns-group .guide-page__caption {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.journal-page__columns-group .is-negative .guide-page__caption {
+    top: 100%;
+    bottom: auto;
+}
+
+.journal-page__columns-labels {
+    display: flex;
+    grid-column: 2;
+}
+
+.journal-page__columns-labels span {
+    flex: 1 1 0;
+    padding: 0 4px;
+    text-align: center;
+}
+
+.journal-page__tag {
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: var(--color-une-bg);
+    color: var(--color-primary);
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+.journal-page__tag.is-primary {
+    padding: 4px 8px;
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* ---------- À lire aussi ---------- */
+
+.journal-page__related {
+    padding: 48px 0 64px;
+    background: var(--journal-neutral);
+}
+
+.journal-page__related-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+    padding: 24px;
+    border-radius: var(--radius-6);
+    background: var(--color-white);
+    transition: color var(--transition-fast);
+}
+
+.journal-page__related-card:hover {
+    color: var(--color-primary);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 992px) {
+    .journal-page .guide-page__article-grid {
+        grid-template-columns: minmax(0, 848px) 288px;
+        gap: 64px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .journal-page__opening {
+        padding-top: 32px;
+    }
+
+    .journal-page__cover {
+        height: 420px;
+    }
+
+    .journal-page .guide-page__article {
+        gap: 56px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .journal-page__cover {
+        height: 340px;
+    }
+
+    .journal-page__cover--columns {
+        gap: 8px;
+        height: 260px;
+    }
+
+    .journal-page__city {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .journal-page__city-img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .journal-page__photo--wide {
+        aspect-ratio: 4 / 3;
+    }
+
+    .journal-page__chart {
+        padding: 16px 0;
+    }
+
+    .journal-page__bars {
+        grid-template-columns: minmax(0, 96px) minmax(0, 1fr);
+        column-gap: 8px;
+    }
+
+    .journal-page__bars-label {
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    /* Une graduation sur deux, faute de place */
+    .journal-page__bars-ticks span:nth-child(even) {
+        visibility: hidden;
+    }
+}

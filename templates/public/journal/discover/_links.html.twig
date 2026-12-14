@@ -1,0 +1,11 @@
+{#
+ Template: templates/public/journal/discover/_links.html.twig
+ Role: URL des pages Discover du journal (macro url), selon le pays : certaines pages portent une ville.
+ Context: Importé par _layout.html.twig et par le slider de la page d'accueil (_partout_slider.html.twig).
+ Maintenance: Villes identiques à App\Controller\Public\Journal\DiscoverController::CITIES.
+#}
+
+{% macro url(page, country) %}
+    {%- set cities = constant('App\\Controller\\Public\\Journal\\DiscoverController::CITIES') -%}
+    {{- path('app_journal_discover_' ~ page, cities[page] is defined ? {city: cities[page][country]} : {}) -}}
+{% endmacro %}

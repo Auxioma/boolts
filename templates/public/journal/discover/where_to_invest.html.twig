@@ -1,0 +1,26 @@
+{#
+ Template: templates/public/journal/discover/where_to_invest.html.twig
+ Role: Page « Top 4 des villes où investir » du journal.
+ Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_where_to_invest
+          (/{fr|ma}-{langue}/journal/discover/where-to-invest/).
+ Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
+              textes dans translations/journal.{langue}.yaml, sous where_to_invest.
+#}
+
+{% extends 'public/journal/discover/_layout.html.twig' %}
+
+{% set page = 'where_to_invest' %}
+
+{# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
+{% set article = {
+        fr: {
+            cover: ['marseille-vieux-port', 'appartement-renove', 'vignette-reno-lille'],
+            summary: {s1: 's1.title', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.nav', s6: 's6.title'},
+        },
+        ma: {
+            cover: ['marrakech-palais-bahia', 'interieur-art-deco', 'vignette-reno-rabat'],
+            summary: {s1: 's1.title', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.nav', s6: 's6.title'},
+        },
+    }[country] %}
+
+{% set related = ['affordable_homes', 'properties_to_renovate', 'agency_spotlight'] %}

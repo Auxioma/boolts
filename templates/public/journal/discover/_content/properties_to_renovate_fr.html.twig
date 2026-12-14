@@ -1,0 +1,194 @@
+{#
+ Template: templates/public/journal/discover/_content/properties_to_renovate_fr.html.twig
+ Role: Corps de l'article « Des biens à rénover » — France.
+ Context: Inclus par templates/public/journal/discover/properties_to_renovate.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous properties_to_renovate.fr ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's2.text1')|trans|nl2br }}</p>
+    {{ ui.levers(p ~ 's2.lever1', ['map', 'file-text', 'list']) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's2.text2')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's3.text1')|trans|nl2br }}</p>
+    {{ ui.column_chart(p ~ 's3.chart1', {
+        max: 0,
+        min: -1,
+        ticks: ['0 %', '−0,25 %', '−0,5 %', '−0,75 %', '−1 %'],
+        source: true,
+        rows: [
+            {label: (p ~ 's3.chart1.row1')|trans, values: [-1], displays: ['−1 %'], primary: true},
+            {label: (p ~ 's3.chart1.row2')|trans, values: [-0.3], displays: ['−0,3 %'], primary: true},
+        ],
+    }) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's3.text2')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    <p class="p-accent mb-0">{{ (p ~ 's4.accent1')|trans }}</p>
+    {{ ui.table([
+        (p ~ 's4.table1.head1')|trans,
+        (p ~ 's4.table1.head2')|trans,
+        (p ~ 's4.table1.head3')|trans,
+        (p ~ 's4.table1.head4')|trans,
+    ], [
+        ['Paris', '9 467 €', '33,20 €', '4,2 %'],
+        ['Nice', '5 090 €', '20,90 €', '4,9 %'],
+        ['Lyon', '4 576 €', '17,70 €', '4,6 %'],
+        ['Bordeaux', '4 270 €', '17,20 €', '4,8 %'],
+        ['Marseille', '3 536 €', '16,90 €', '5,7 %'],
+        ['Toulouse', '3 433 €', '15,40 €', '5,4 %'],
+        ['Montpellier', '3 363 €', '16,10 €', '5,7 %'],
+        ['Nantes', '3 280 €', '14,80 €', '5,4 %'],
+        ['Lille', '3 256 €', '16,60 €', '6,1 %'],
+        ['Reims', '2 476 €', '13,80 €', '6,7 %'],
+        ['Saint-Étienne', '1 166 €', '12,10 €', '12,5 %'],
+    ]) }}
+    {{ ui.caption(p ~ 's4.caption1') }}
+    {{ ui.bar_chart(p ~ 's4.chart1', {
+        max: 14,
+        ticks: ['0 %', '2 %', '4 %', '6 %', '8 %', '10 %', '12 %', '14 %'],
+        rows: [
+            {label: 'Saint-Étienne', values: [12.5], displays: ['12,5 %'], primary: true},
+            {label: 'Reims', values: [6.7], displays: ['6,7 %']},
+            {label: 'Lille', values: [6.1], displays: ['6,1 %']},
+            {label: 'Marseille', values: [5.7], displays: ['5,7 %']},
+            {label: 'Montpellier', values: [5.7], displays: ['5,7 %']},
+            {label: 'Nantes', values: [5.4], displays: ['5,4 %']},
+            {label: 'Toulouse', values: [5.4], displays: ['5,4 %']},
+            {label: 'Nice', values: [4.9], displays: ['4,9 %']},
+            {label: 'Bordeaux', values: [4.8], displays: ['4,8 %']},
+            {label: 'Lyon', values: [4.6], displays: ['4,6 %']},
+            {label: 'Paris', values: [4.2], displays: ['4,2 %']},
+        ],
+    }) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    {{ ui.city(p ~ 's5.city1', 'vignette-reno-paris') }}
+    {{ ui.city(p ~ 's5.city2', 'vignette-reno-bordeaux') }}
+    {{ ui.city(p ~ 's5.city3', 'vignette-reno-marseille') }}
+    {{ ui.city(p ~ 's5.city4', 'vignette-reno-lyon') }}
+    {{ ui.city(p ~ 's5.city5', 'vignette-reno-lille') }}
+    {{ ui.city(p ~ 's5.city6', 'vignette-reno-nantes') }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's6.text1')|trans|nl2br }}</p>
+    {{ ui.energy_timeline(p ~ 's6.chart1', ['A', 'B', 'C', 'D'], ['2025', '2028', '2034']) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's6.text2')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s7">
+    <h2 class="mb-0">{{ (p ~ 's7.title')|trans }}</h2>
+    <p class="mb-0">{{ (p ~ 's7.text1')|trans|nl2br }}</p>
+    {{ ui.table([
+        (p ~ 's7.table1.head1')|trans,
+        (p ~ 's7.table1.head2')|trans,
+    ], [
+        [(p ~ 's7.table1.row1')|trans, '60 m²'],
+        [(p ~ 's7.table1.row2')|trans, '30 %'],
+        [(p ~ 's7.table1.row3')|trans, '750 €/m²'],
+        [(p ~ 's7.table1.row4')|trans, '45 000 €'],
+        [(p ~ 's7.table1.row5')|trans, '8 %'],
+        [(p ~ 's7.table1.row6')|trans, '5 %'],
+        [(p ~ 's7.table1.row7')|trans, (p ~ 's7.table1.row7_2')|trans],
+        [(p ~ 's7.table1.row8')|trans, (p ~ 's7.table1.row8_2')|trans],
+    ]) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's7.text2')|trans|nl2br }}</p>
+    <h3 class="mb-0">{{ (p ~ 's7.heading1')|trans }}</h3>
+    {{ ui.table([
+        (p ~ 's7.table2.head1')|trans,
+        (p ~ 's7.table2.head2')|trans,
+        (p ~ 's7.table2.head3')|trans,
+        (p ~ 's7.table2.head4')|trans,
+    ], [
+        ['Paris', '474 423 €', '568 020 €', '+65 196 €'],
+        ['Lyon', '252 567 €', '274 560 €', '+8 265 €'],
+        ['Bordeaux', '238 687 €', '256 200 €', '+4 703 €'],
+        ['Marseille', '205 393 €', '212 160 €', '−3 841 €'],
+        ['Nantes', '193 781 €', '196 800 €', '−6 821 €'],
+        ['Lille', '192 692 €', '195 360 €', '−7 100 €'],
+    ]) }}
+    {{ ui.column_chart(p ~ 's7.chart1', {
+        max: 15,
+        min: -5,
+        ticks: ['15 %', '10 %', '5 %', '0 %', '−5 %'],
+        source: true,
+        rows: [
+            {label: 'Paris', values: [13.7], displays: ['13,7 %'], primary: true},
+            {label: 'Lyon', values: [3.3], displays: ['3,3 %'], primary: true},
+            {label: 'Bordeaux', values: [2], displays: ['2 %'], primary: true},
+            {label: 'Marseille', values: [-1.9], displays: ['−1,9 %']},
+            {label: 'Nantes', values: [-3.5], displays: ['−3,5 %']},
+            {label: 'Lille', values: [-3.7], displays: ['−3,7 %']},
+        ],
+    }) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's7.text3')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s8">
+    <h2 class="mb-0">{{ (p ~ 's8.title')|trans }}</h2>
+    {{ ui.column_chart(p ~ 's8.chart1', {
+        max: 6,
+        ticks: ['6 %', '4 %', '2 %', '0 %'],
+        legend: 2,
+        source: true,
+        rows: [
+            {label: 'Paris', values: [3.9, 5], displays: ['3,9 %', '5 %']},
+            {label: 'Lyon', values: [4.3, 5], displays: ['4,3 %', '5 %']},
+            {label: 'Bordeaux', values: [4.5, 5.2], displays: ['4,5 %', '5,2 %']},
+            {label: 'Marseille', values: [5.3, 5.9], displays: ['5,3 %', '5,9 %']},
+            {label: 'Nantes', values: [5, 5.5], displays: ['5 %', '5,5 %']},
+            {label: 'Lille', values: [5.7, 6.2], displays: ['5,7 %', '6,2 %']},
+        ],
+    }) }}
+    <p class="guide-page__text mb-0">{{ (p ~ 's8.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s9">
+    <h2 class="mb-0">{{ (p ~ 's9.title')|trans }}</h2>
+    {{ ui.table([
+        (p ~ 's9.table1.head1')|trans,
+        (p ~ 's9.table1.head2')|trans,
+    ], [
+        [(p ~ 's9.table1.row1')|trans, '60'],
+        [(p ~ 's9.table1.row2')|trans, '180 000'],
+        [(p ~ 's9.table1.row3')|trans, '45 000'],
+        [(p ~ 's9.table1.row4')|trans, '270 000'],
+        [(p ~ 's9.table1.row5')|trans, '1 100'],
+    ]) }}
+    {{ ui.table([
+        (p ~ 's9.table2.head1')|trans,
+        (p ~ 's9.table2.head2')|trans,
+        (p ~ 's9.table2.head3')|trans,
+        (p ~ 's9.table2.head4')|trans,
+    ], [
+        ['239 400 €', '3 990 €', '17 100 €', '5,51 %'],
+    ]) }}
+    {{ ui.caption(p ~ 's9.caption1') }}
+</section>
+
+<section class="guide-page__section" id="s10">
+    <h2 class="mb-0">{{ (p ~ 's10.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's10.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's10.note1') }}
+    {{ ui.cta(p ~ 's10.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'bordeaux'})) }}
+</section>

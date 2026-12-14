@@ -1,0 +1,77 @@
+{#
+ Template: templates/public/journal/discover/_content/affordable_homes_ma.html.twig
+ Role: Corps de l'article « Devenez propriétaire pour moins de 500 000 DH » — Maroc.
+ Context: Inclus par templates/public/journal/discover/affordable_homes.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous affordable_homes.ma ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's2.text1')|trans|nl2br }}</p>
+    {{ ui.bar_chart(p ~ 's2.chart1', {
+        max: 100,
+        ticks: ['0 m²', '20 m²', '40 m²', '60 m²', '80 m²', '100 m²'],
+        source: true,
+        rows: [
+            {label: 'Fès', values: [81], displays: ['81 m²'], primary: true},
+            {label: 'Kénitra', values: [77], displays: ['77 m²']},
+            {label: 'Meknès', values: [73], displays: ['73 m²']},
+            {label: 'Tanger', values: [51], displays: ['51 m²']},
+            {label: 'Agadir', values: [49], displays: ['49 m²']},
+            {label: 'Bouskoura', values: [46], displays: ['46 m²']},
+            {label: 'Mohammedia', values: [42], displays: ['42 m²']},
+            {label: 'Marrakech', values: [40], displays: ['40 m²']},
+            {label: 'Dar Bouazza', values: [34], displays: ['34 m²']},
+            {label: 'Casablanca', values: [31], displays: ['31 m²']},
+            {label: 'Rabat', values: [31], displays: ['31 m²']},
+        ],
+    }) }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    {{ ui.levers(p ~ 's3.lever1', ['map', 'file-text', 'list']) }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+    {{ ui.table([
+        (p ~ 's4.table1.head1')|trans,
+        (p ~ 's4.table1.head2')|trans,
+    ], [
+        [(p ~ 's4.table1.row1')|trans, (p ~ 's4.table1.row1_2')|trans],
+        [(p ~ 's4.table1.row2')|trans, (p ~ 's4.table1.row2_2')|trans],
+        [(p ~ 's4.table1.row3')|trans, (p ~ 's4.table1.row3_2')|trans],
+        [(p ~ 's4.table1.row4')|trans, (p ~ 's4.table1.row4_2')|trans],
+        [(p ~ 's4.table1.row5')|trans, (p ~ 's4.table1.row5_2')|trans],
+    ]) }}
+    {{ ui.caption(p ~ 's4.caption1') }}
+    <div class="journal-page__group">
+        <h3 class="mb-0">{{ (p ~ 's4.heading1')|trans }}</h3>
+        <p class="guide-page__text mb-0">{{ (p ~ 's4.text2')|trans|nl2br }}</p>
+    </div>
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'fes'})) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    {{ ui.credits([
+        {subject: p ~ 's6.credit1', author: 'Oumaima Loudini', href: 'https://commons.wikimedia.org/wiki/File:Art_deco_building_in_Casablanca_2.jpg', license: 'CC BY 4.0', license_href: 'https://creativecommons.org/licenses/by/4.0/'},
+    ]) }}
+</section>

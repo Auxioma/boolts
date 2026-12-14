@@ -1,0 +1,74 @@
+{#
+ Template: templates/public/journal/discover/_content/property_crush_fr.html.twig
+ Role: Corps de l'article « Votre prochain cruuuuuuush immobilier » — France.
+ Context: Inclus par templates/public/journal/discover/property_crush.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous property_crush.fr ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's2.text1')|trans|nl2br }}</p>
+    {{ ui.levers(p ~ 's2.lever1', ['map', 'file-text', 'list']) }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's3.text1')|trans|nl2br }}</p>
+    {{ ui.bar_chart(p ~ 's3.chart1', {
+        max: 10000,
+        ticks: ['0 €/m²', '2 000 €/m²', '4 000 €/m²', '6 000 €/m²', '8 000 €/m²', '10 000 €/m²'],
+        source: true,
+        hrefs: ['https://www.vlt.notaires.fr/documents/note-de-conjoncture-immobiliere-73-octobre-2026.pdf#page=3'],
+        rows: [
+            {label: 'Paris', values: [9560], displays: ['9 560 €/m²'], primary: true},
+            {label: 'Lyon', values: [4350], displays: ['4 350 €/m²']},
+            {label: 'Bordeaux', values: [3990], displays: ['3 990 €/m²']},
+            {label: 'Marseille', values: [3210], displays: ['3 210 €/m²']},
+        ],
+    }) }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    {{ ui.caption(p ~ 's4.caption1') }}
+    {{ ui.city(p ~ 's4.city1', 'vignette-crush-paris', false) }}
+    {{ ui.city(p ~ 's4.city2', 'vignette-crush-bordeaux', false) }}
+    {{ ui.city(p ~ 's4.city3', 'vignette-crush-lyon', false) }}
+    {{ ui.city(p ~ 's4.city4', 'vignette-crush-marseille', false) }}
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text2')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'bordeaux'})) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    <div class="journal-page__group journal-page__group--tight">
+        <p class="p-accent mb-0">{{ (p ~ 's6.accent1')|trans }}</p>
+        {{ ui.caption(p ~ 's6.caption1', ['https://www.notaires.fr/fr/article/marche-de-limmobilier-indices-et-cartes-de-prix-au-m2-2e-trimestre-2026']) }}
+        {{ ui.caption(p ~ 's6.caption2', ['https://www.vlt.notaires.fr/documents/note-de-conjoncture-immobiliere-73-octobre-2026.pdf#page=3']) }}
+        {{ ui.caption(p ~ 's6.caption3', ['https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres']) }}
+        {{ ui.caption(p ~ 's6.caption4', ['https://www.service-public.gouv.fr/particuliers/vosdroits/F16096']) }}
+        {{ ui.caption(p ~ 's6.caption5') }}
+    </div>
+    <div class="journal-page__group journal-page__group--tight">
+        <p class="p-accent mb-0">{{ (p ~ 's6.accent2')|trans }}</p>
+        {{ ui.caption(p ~ 's6.caption6', ['https://commons.wikimedia.org/wiki/File:Paris-immeuble-avenue-opera.jpg', 'https://creativecommons.org/licenses/by-sa/3.0/']) }}
+        {{ ui.caption(p ~ 's6.caption7', ['https://commons.wikimedia.org/wiki/File:Place_du_Parlement%2C_Bordeaux.jpg', 'https://creativecommons.org/licenses/by-sa/3.0/']) }}
+        {{ ui.caption(p ~ 's6.caption8', ['https://commons.wikimedia.org/wiki/File:Lyon_croix_rousse_03.jpg', 'https://creativecommons.org/licenses/by-sa/2.0/fr/']) }}
+        {{ ui.caption(p ~ 's6.caption9', ['https://commons.wikimedia.org/wiki/File:Marseille_Vallon_des_Auffes_01.jpg', 'https://creativecommons.org/licenses/by-sa/4.0/']) }}
+    </div>
+</section>

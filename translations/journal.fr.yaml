@@ -1,0 +1,1603 @@
+# Journal — pages Discover (/{fr|ma}-{langue}/journal/discover/…). Langue de repli des autres fichiers.
+editors_picks:
+    fr:
+        cover1: "Salon parisien au décor historique"
+        cover2: "Longère en pierre en Normandie"
+        cover3: "Villa Ephrussi de Rothschild et ses jardins"
+        title: "Nos coups de cœur du moment"
+        intro: "Des biens de caractère, repérés par la rédaction Boolts à travers la France."
+        s1:
+            title: "Des propriétés qui méritent qu’on s’y arrête"
+            text1: "De la Bretagne à la Côte d’Azur, des grandes métropoles aux villages de campagne, la France offre une diversité immobilière exceptionnelle. À travers cette rubrique, la rédaction Boolts vous propose de découvrir les propriétés qui l’ont séduite au fil de ses explorations du marché français.\n\nUn appartement parisien aux moulures d’époque, une longère normande pleine de charme, un ancien atelier réhabilité en loft, une maison en pierre au cœur du Luberon ou encore une villa avec vue sur la Méditerranée : chaque bien sélectionné possède un attrait particulier qui mérite d’être partagé.\n\nNotre sélection ne se limite pas aux propriétés d’exception. Nous accordons également une attention particulière aux biens plus accessibles, aux rénovations remarquables, aux emplacements privilégiés et aux opportunités immobilières présentant un rapport qualité-prix intéressant. L’objectif est de vous faire découvrir des propriétés devant lesquelles vous seriez peut-être passé sans vous arrêter."
+        s2:
+            title: "Ce qui retient notre attention"
+            text1: "Le charme compte, mais il ne suffit pas. Voici trois repères pour regarder un bien au-delà de la première impression."
+            lever1:
+                '1':
+                    title: "Le caractère du lieu"
+                    text: "Un détail d’époque ou une rénovation qui respecte l’esprit du bien."
+                '2':
+                    title: "Le confort au quotidien"
+                    text: "Une lumière agréable, un plan qui fonctionne et un emplacement adapté à vos usages."
+                '3':
+                    title: "Le juste prix"
+                    text: "Un prix à comparer à celui de biens similaires, en tenant compte des travaux et des charges."
+        s3:
+            title: "Cinq styles de biens à explorer"
+            city1:
+                title: "Paris · L’appartement aux moulures d’époque"
+                text: "Un parquet ancien, de grandes fenêtres et des moulures donnent du relief à un intérieur. À la visite, regardez surtout comment la lumière circule et si la distribution des pièces répond à vos besoins."
+                note: "Repère culturel : Musée Carnavalet, les transformations de Paris sous Haussmann."
+            city2:
+                title: "Normandie · La longère de campagne"
+                text: "Son volume allongé et son toit à deux pans donnent à la longère une silhouette reconnaissable. En visite, regardez comment les pièces s’enchaînent et comment la maison s’ouvre sur le jardin."
+                note: "Repère architectural : CAUE de la Seine-Maritime, L’habitat rural."
+            city3:
+                title: "Paris · L’ancien atelier à réinventer"
+                text: "Une verrière ou une belle hauteur sous plafond peut transformer la façon d’habiter un espace ouvert. L’atelier Brancusi illustre le rôle de la lumière dans un atelier d’artiste ; ce n’est pas un exemple de loft rénové."
+                note: "Repère culturel : Centre Pompidou, L’atelier Brancusi."
+            city4:
+                title: "Luberon · La maison en pierre"
+                text: "À Gordes, les constructions en pierre sèche témoignent d’un savoir-faire local. Dans une maison à visiter, regardez comment les matériaux d’origine s’accordent avec les aménagements récents."
+                note: "Repère patrimonial : Village des Bories, Gordes."
+            city5:
+                title: "Côte d’Azur · La villa tournée vers la mer"
+                text: "L’attrait d’une villa du littoral tient autant à ses espaces extérieurs qu’à la vue. Terrasse, ombre et orientation changent la façon d’en profiter au quotidien."
+                note: "Repère patrimonial : Villa et Jardins Ephrussi de Rothschild, Saint-Jean-Cap-Ferrat."
+        s4:
+            title: "Le parc immobilier français en chiffres"
+            text1: "Au 1er janvier 2026, la France hors Mayotte compte 38,6 millions de logements. Parmi eux, 54,4 % sont des maisons. Ces chiffres décrivent l’ensemble du parc, pas les biens actuellement en vente."
+            chart1:
+                title: "Répartition du parc de logements par usage"
+                source: "Source : {1}Insee et SDES, Insee Focus n° 388{/1}, figure 1. France hors Mayotte, au 1er janvier 2026. Données provisoires."
+                row1: "Résidences principales"
+                row2: "Résidences secondaires et logements occasionnels"
+                row3: "Logements vacants"
+        s5:
+            title: "Une sélection qui s’étoffe"
+            text1: "L’aventure Boolts ne fait que commencer. À mesure que notre plateforme se développe et que de nouveaux propriétaires et professionnels de l’immobilier nous rejoignent, cette rubrique accueillera de nouvelles découvertes, couvrant progressivement davantage de régions et de styles architecturaux.\n\nQue vous ayez déjà un projet immobilier bien défini ou que vous soyez simplement en quête d’inspiration, nous vous invitons à revenir régulièrement pour découvrir les dernières propriétés sélectionnées par notre rédaction. Votre prochain coup de cœur se trouve peut-être parmi elles."
+            note1: "Retrouvez ici les prochaines découvertes de la rédaction Boolts."
+            cta1:
+                title: "Et si votre prochaine adresse était à Bordeaux ?"
+                text: "Découvrez les appartements, maisons et biens de caractère disponibles dans la métropole et explorez d’autres façons de vivre en Nouvelle-Aquitaine."
+                button: "Explorer les biens à Bordeaux"
+        s6:
+            title: "Sources et crédits"
+            accent1: "Sources documentaires"
+            caption1: "{1}Insee et SDES · Parc de logements au 1er janvier 2026 (Insee Focus n° 388){/1}"
+            caption2: "{1}Musée Carnavalet · Transformations et agrandissement de Paris, 1852–1900{/1}"
+            caption3: "{1}CAUE de la Seine-Maritime · L’habitat rural{/1}"
+            caption4: "{1}Centre Pompidou · L’atelier Brancusi{/1}"
+            caption5: "{1}Village des Bories · Gordes{/1}"
+            caption6: "{1}Villa et Jardins Ephrussi de Rothschild · Les salons d’apparat{/1}"
+            accent2: "Photographies · Wikimedia Commons (recadrées)"
+            caption7: "{1}Paris, musée Jacquemart-André · GFreihalter · CC BY-SA 4.0{/1}"
+            caption8: "{1}Longère normande · Ulamm · Domaine public{/1}"
+            caption9: "{1}Atelier Brancusi · Marko Kudjerski · CC BY 2.0{/1}"
+            caption10: "{1}Panorama de Gordes · Jean-Marc Rosier (rosier.pro) · CC BY-SA 3.0{/1}"
+            caption11: "{1}Villa Ephrussi de Rothschild · Fanpon · CC BY-SA 3.0{/1}"
+    ma:
+        cover1: "Patio du palais de la Bahia à Marrakech"
+        cover2: "Façade Art déco à Casablanca"
+        cover3: "Les remparts d’Essaouira"
+        title: "Nos coups de cœur du moment"
+        intro: "De l’Art déco de Casablanca aux riads de Marrakech, les découvertes de la rédaction Boolts."
+        s1:
+            title: "Des biens qui racontent le Maroc"
+            text1: "Retrouvez dans cette rubrique les coups de cœur de la rédaction Boolts à travers le Maroc. Des appartements Art déco de Casablanca aux riads traditionnels de Marrakech, en passant par les villas contemporaines, les résidences en bord de mer et les maisons nichées au cœur de paysages naturels, notre sélection met à l’honneur la diversité architecturale et immobilière du Royaume.\n\nNous réunissons ici les biens qui ont particulièrement retenu notre attention, qu’il s’agisse de leur architecture, de la qualité de leur rénovation, de leur emplacement, de leur singularité ou encore de leur rapport qualité-prix. Notre volonté est de mettre en lumière des propriétés qui se démarquent sur le marché, indépendamment de leur superficie ou de leur gamme de prix."
+        s2:
+            title: "Ce qui retient notre attention"
+            text1: "Au-delà du prix et de la surface, trois critères guident le regard de la rédaction."
+            lever1:
+                '1':
+                    title: "Une architecture singulière"
+                    text: "Une façade Art déco, un patio ou des matériaux qui donnent son caractère au lieu."
+                '2':
+                    title: "Une rénovation soignée"
+                    text: "Des interventions qui améliorent le confort sans effacer les détails d’origine."
+                '3':
+                    title: "Un emplacement qui a du sens"
+                    text: "Un quartier, un littoral ou un paysage qui correspond à la façon dont on souhaite vivre."
+        s3:
+            title: "Cinq façons d’habiter le Maroc"
+            city1:
+                title: "Casablanca · L’appartement Art déco"
+                text: "Balcons, lignes géométriques et ferronneries singularisent certaines façades du centre. Dans un appartement ancien, le plan, la lumière et l’état de l’immeuble comptent autant que les détails d’époque."
+            city2:
+                title: "Marrakech · Le riad tourné vers le patio"
+                text: "Autour d’une cour intérieure, le riad organise ses pièces à l’écart de la rue. La lumière, la ventilation et l’accès depuis la médina sont de bons repères pour apprécier ce type de lieu."
+            city3:
+                title: "Rabat · La villa ouverte sur le jardin"
+                text: "Pour une villa, regardez comment les espaces de vie s’ouvrent sur le jardin ou la terrasse. L’orientation et l’ombre changent la façon d’en profiter selon la saison."
+            city4:
+                title: "Essaouira · La résidence près du littoral"
+                text: "La proximité de la mer se vit autant à pied que depuis une fenêtre. Vérifiez l’accès aux commerces, l’exposition au vent et la façon dont les espaces extérieurs sont protégés."
+            city5:
+                title: "Aït-Ben-Haddou · L’habitat de terre dans le paysage"
+                text: "Le ksar montre comment un ensemble bâti en terre s’inscrit dans son environnement. Pour une maison à l’écart des grandes villes, renseignez-vous sur l’accès, les réseaux et l’entretien des matériaux."
+        s4:
+            title: "Le parc de logements urbains au Maroc"
+            nav: "Le parc de logements urbains"
+            text1: "Le Haut-Commissariat au Plan recense 8,34 millions de logements en milieu urbain en 2024. Ce graphique montre leur répartition selon l’occupation. Il ne mesure ni l’offre en vente ni les prix."
+            chart1:
+                title: "Répartition du parc urbain selon l’occupation"
+                source: "Source : {1}Haut-Commissariat au Plan, RGPH 2024.{/1} Publication de décembre 2025. Champ : logements en milieu urbain au Maroc."
+                row1: "Logements occupés"
+                row2: "Logements secondaires ou saisonniers"
+                row3: "Logements vacants"
+        s5:
+            title: "Une sélection qui s’enrichit"
+            text1: "Boolts étant encore aux premiers jours de son lancement, cette sélection s’enrichira progressivement au fil des nouvelles annonces publiées sur notre plateforme et des découvertes de notre rédaction. Nous avons à cœur de vous faire découvrir, au-delà des grandes métropoles, des destinations et des biens parfois méconnus qui méritent une attention particulière.\n\nQue vous soyez à la recherche d’une résidence principale, d’un pied-à-terre, d’une maison secondaire ou d’une opportunité d’investissement, nous vous invitons à consulter régulièrement cette rubrique pour découvrir nos dernières trouvailles et vous inspirer pour vos futurs projets immobiliers."
+            note1: "Retrouvez ici les prochaines découvertes de la rédaction Boolts au Maroc."
+            cta1:
+                title: "Et si votre prochaine adresse était à Casablanca ?"
+                text: "Découvrez les appartements, maisons et biens de caractère disponibles à Casablanca et explorez d’autres façons de vivre au Maroc."
+                button: "Explorer les biens à Casablanca"
+        s6:
+            title: "Sources et crédits"
+            accent1: "Sources documentaires"
+            caption1: "{1}Haut-Commissariat au Plan · Parc de logements urbains au Maroc, RGPH 2024{/1}"
+            caption2: "{1}UNESCO · Casablanca, ville du XXᵉ siècle, carrefour d’influences (liste indicative){/1}"
+            caption3: "{1}UNESCO · Médina de Marrakech{/1}"
+            caption4: "{1}UNESCO · Rabat, capitale moderne et ville historique{/1}"
+            caption5: "{1}UNESCO · Médina d’Essaouira{/1}"
+            caption6: "{1}UNESCO · Ksar d’Aït-Ben-Haddou{/1}"
+            accent2: "Photographies · Wikimedia Commons (recadrées)"
+            caption7: "{1}Casablanca, façade Art déco · Oumaima Loudini{/1} · {2}CC BY 4.0{/2}"
+            caption8: "{1}Marrakech, petit riad du palais de la Bahia · C messier{/1} · {2}CC BY-SA 4.0{/2}"
+            caption9: "{1}Rabat, villa Narjis · Ninara{/1} · {2}CC BY 2.0{/2}"
+            caption10: "{1}Essaouira, remparts · Kayaky{/1} · {2}CC BY 3.0{/2}"
+            caption11: "{1}Ksar d’Aït-Ben-Haddou · Wonker{/1} · {2}CC BY 2.0{/2}"
+living_in:
+    fr:
+        cover1: "Place du Parlement à Bordeaux"
+        title: "Vivre à Bordeaux"
+        intro: "Entre pierre blonde, Garonne et horizons atlantiques."
+        s1:
+            text1: "Il y a des villes que l’on découvre au détour d’une rue. Bordeaux en fait partie. Les façades de pierre blonde prennent une lumière différente au fil de la journée, les terrasses s’animent et les quais offrent un espace de promenade au cœur même de la métropole. Derrière cette douceur de vivre se dessine une ville de quartiers, chacun avec son propre rythme.\nQue vous cherchiez un appartement de caractère, une échoppe avec jardin ou une adresse plus contemporaine, Bordeaux conjugue patrimoine, vie urbaine et proximité de l’Atlantique."
+            figure1:
+                '1': "Habitants dans la commune (2023)"
+                '2': "Habitants dans la métropole (2023)"
+                '3': "Prix moyen estimé, appartements"
+                '4': "Rendement brut théorique, appartements"
+            caption1: "Prix et rendement : estimations au 1er décembre 2026 ; rendement calculé à partir du loyer moyen estimé de 17,2 €/m²/mois."
+        s2:
+            eyebrow: "01 / ARCHITECTURE & HÉRITAGE"
+            title: "La ville de pierre blonde"
+            subtitle: "Le Port de la Lune, un patrimoine encore habité."
+            photo1:
+                '1':
+                    alt: "Rue des Remparts, centre historique"
+                    credit: "Rue des Remparts, centre historique · Chabe01 · CC BY-SA 4.0 · {1}Photo source{/1}"
+            text1: "Inscrit au patrimoine mondial de l’UNESCO depuis 2007, Bordeaux, Port de la Lune, doit une grande part de son identité à l’urbanisme des Lumières. La place de la Bourse, le Grand-Théâtre et les perspectives classiques du centre racontent une ville dont l’histoire s’est construite autour du fleuve et des échanges commerciaux. [3]\nCet héritage doit aussi être lu à travers l’histoire du commerce colonial et de la traite esclavagiste, qui a participé à la prospérité du port. Comprendre Bordeaux, c’est reconnaître ensemble la beauté de ses ensembles urbains et les réalités historiques qui les ont façonnés. [4]"
+            heading1: "Des biens qui racontent une histoire"
+            text2: "Parquets anciens, cheminées, moulures et volumes généreux distinguent certains appartements du centre. L’échoppe, maison basse typique de Bordeaux, propose une autre forme de charme : une façade de pierre, une distribution en profondeur et parfois un jardin à l’arrière.\nDans l’ancien, l’état de la copropriété, les façades, la toiture, les réseaux, l’humidité et la performance énergétique peuvent modifier sensiblement le coût d’une acquisition. Dans les secteurs protégés, les contraintes de travaux doivent être vérifiées au préalable."
+        s3:
+            eyebrow: "02 / LES QUARTIERS"
+            title: "Le cœur bordelais"
+            subtitle: "Des rues historiques aux adresses les plus recherchées."
+            photo1:
+                '1':
+                    alt: "Rue Notre-Dame, les Chartrons"
+                    credit: "Rue Notre-Dame, les Chartrons · Parrad.adrien · CC BY-SA 4.0 · {1}Photo source{/1}"
+            heading1: "Les Chartrons — une vie de quartier à part"
+            text1: "Ancien quartier de négociants en vin, les Chartrons ont conservé une identité singulière. Antiquaires, boutiques indépendantes, cafés et anciens chais reconvertis composent un cadre prisé par ceux qui souhaitent vivre près du centre sans renoncer à une ambiance de village. [5]"
+            heading2: "Triangle d’Or, Quinconces et Saint-Pierre"
+            text2: "Le Triangle d’Or évoque les hôtels particuliers, les grandes adresses commerçantes et l’élégance classique. Saint-Pierre offre une atmosphère plus intime : petites places, ruelles anciennes et restaurants. Pour un achat, le confort acoustique et la luminosité comptent autant que l’adresse."
+            heading3: "Saint-Seurin et Fondaudège"
+            text3: "À proximité du Jardin public et du centre, ces secteurs mêlent immeubles bourgeois, maisons et commerces de proximité. Ils séduisent les ménages recherchant un quotidien urbain avec un environnement plus résidentiel."
+            caption1: "Repères Meilleurs Agents, tous biens confondus, 1er déc. 2026 : Chartrons/Grand-Parc 4 802 €/m² ; Hôtel de Ville/Quinconces 5 262 €/m² ; Saint-Seurin/Fondaudège 5 026 €/m². [2]"
+        s4:
+            eyebrow: "03 / LES QUARTIERS"
+            title: "À chaque quartier, son rythme"
+            subtitle: "Une métropole qui se transforme sans perdre son identité."
+            photo1:
+                '1':
+                    alt: "Jardin botanique, La Bastide"
+                    credit: "Jardin botanique, La Bastide · Franck-fnba · CC BY-SA 4.0 · {1}Photo source{/1}"
+                '2':
+                    alt: "Échoppe double, Villenave-d’Ornon"
+                    credit: "Échoppe double, Villenave-d’Ornon · Als33120 · CC BY-SA 4.0 · {1}Photo source{/1}"
+            heading1: "Saint-Michel, les Capucins et Nansouty"
+            text1: "Le marché des Capucins et les places de Saint-Michel donnent à cette partie de Bordeaux une énergie populaire et cosmopolite. Nansouty propose un cadre plus résidentiel, marqué par les échoppes et les rues de quartier. La Victoire, elle, reste associée à la vie étudiante."
+            heading2: "La Bastide, Bacalan et les Bassins à flot"
+            text2: "Sur la rive droite, La Bastide offre des perspectives sur le centre, des espaces de promenade et des programmes contemporains. Au nord, les Bassins à flot et Bacalan illustrent la reconversion de l’ancien paysage portuaire, autour de la culture, de l’habitat et de nouveaux usages. Vérifiez l’exposition au risque d’inondation selon l’adresse. [5]"
+            heading3: "Caudéran et Saint-Augustin"
+            text3: "Deux univers plus résidentiels : Caudéran pour ses maisons, ses jardins et le parc Bordelais ; Saint-Augustin pour son esprit de quartier et sa proximité avec les pôles de santé. Ils répondent davantage aux besoins de vie familiale et de confort quotidien."
+            heading4: "Gare Saint-Jean et Euratlantique"
+            text4: "Autour de la gare, les transformations urbaines attirent l’attention sur le sud de Bordeaux. La desserte ferroviaire et les nouveaux immeubles sont des atouts, à confronter à la qualité précise de chaque rue et aux projets encore en cours."
+        s5:
+            eyebrow: "04 / AU-DELÀ DE BORDEAUX"
+            title: "Envie de jardin ou d’océan ?"
+            subtitle: "Les autres manières d’habiter la région bordelaise."
+            heading1: "La première couronne : une autre qualité de vie"
+            text1: "Mérignac combine activités économiques et quartiers résidentiels. Pessac et Talence, proches des pôles universitaires, attirent étudiants, actifs et familles. Bègles se distingue par ses quartiers de maisons et son accès au sud de Bordeaux. Le Bouscat offre une ambiance résidentielle recherchée, tandis que Cenon et Lormont, sur la rive droite, permettent d’explorer des budgets plus accessibles."
+            photo1:
+                '1':
+                    alt: "Plage d’Arcachon"
+                    credit: "Plage d’Arcachon · Marc Ryckaert (MJJR) · CC BY 3.0 · {1}Photo source{/1}"
+            heading2: "Le bassin d’Arcachon : le plaisir d’une seconde adresse"
+            text2: "À Arcachon, La Teste-de-Buch, Gujan-Mestras ou sur la presqu’île du Cap Ferret, le rapport à l’eau, aux pins et à la lumière change le quotidien. Le bassin est un marché distinct de Bordeaux, particulièrement sensible à la proximité de l’eau, à la saisonnalité et aux risques littoraux.\nLa maison secondaire y relève autant d’un projet de vie que d’un investissement. Les prix de maisons estimés au 1er décembre 2026 atteignent 7 091 €/m² à La Teste-de-Buch et 4 607 €/m² à Gujan-Mestras. [6] Les restrictions locales de location touristique et les coûts d’entretien sont à examiner avant tout projet."
+        s6:
+            eyebrow: "05 / LES CHIFFRES DU MARCHÉ"
+            title: "Combien coûte une adresse ?"
+            subtitle: "Comparer les secteurs sur des bases cohérentes."
+            text1: "Les chiffres ci-dessous sont des estimations de marché, pas des prix effectivement signés. Le rendement brut théorique correspond au loyer mensuel estimé par m² multiplié par douze, divisé par le prix d’achat estimé par m²."
+            heading1: "Bordeaux intra-muros — secteurs agrégés"
+            table1:
+                head1: "Secteur"
+                head2: "Prix / m²"
+                head3: "Loyer / m²"
+                head4: "Brut théor."
+                row1: "Centre / Quinconces / Saint-Seurin"
+                row2: "Chartrons / Grand Parc"
+                row3: "Saint-Bruno / Saint-Augustin"
+                row5: "Capucins / Saint-Michel / Nansouty"
+                row6: "Caudéran / Barrière Judaïque"
+                row7: "Le Lac / Bacalan"
+            caption1: "Source [7] : Le Figaro Immobilier, déc. 2026 ; secteurs et périmètres agrégés du portail, loyers mensuels, données non homogènes avec le tableau suivant. Ne pas assimiler ces ratios à des rendements réalisables ou à des plafonds légaux."
+            heading2: "Périphérie — appartements"
+            table2:
+                head1: "Commune"
+                head2: "Prix / m²"
+                head3: "Loyer / m²"
+                head4: "Brut théor."
+                row1: "Bordeaux (référence)"
+            caption2: "Source [6] : Meilleurs Agents, estimations appartements au 1er décembre 2026. Les rendements sont des ratios calculés par Boolts : hors charges, vacance, travaux, frais d’achat, fiscalité et financement."
+        s7:
+            eyebrow: "06 / TENDANCES & INVESTISSEMENT"
+            title: "Un marché plus sélectif"
+            subtitle: "Après la hausse de long terme, une période de réajustement."
+            figure1:
+                '1': "Médiane notariale, appartements anciens [8]"
+                '2': "Évolution annuelle notariale [8]"
+                '3': "Appartements, évolution estimée sur 5 ans [2]"
+                '4': "Loyer médian constaté dans l’agglomération, 2025 [9]"
+            text1: "Les données notariales du 1er septembre 2025 au 31 août 2026 donnent un prix médian de 4 050 €/m² dans l’ancien. Les estimations au 1er décembre 2026 montrent sur un an un recul de 0,9 % pour les appartements et de 3,8 % pour les maisons. Ces deux méthodes ne mesurent pas exactement le même marché. [2, 8]\nLe loyer observé de 12,8 €/m²/mois hors charges dans l’agglomération en 2025 est inférieur à l’estimation de 17,2 €/m² pour les appartements de Bordeaux en décembre 2026 : dates, périmètres et populations de logements diffèrent. [2, 9]"
+            heading1: "Exemple : acheter un appartement de 50 m²"
+            table1:
+                head1: "Hypothèse"
+                head2: "Montant"
+                row1: "Achat à 4 270 €/m²"
+                row2: "Frais d’acquisition (hyp. 7,5 %)"
+                row3: "Travaux et équipement (hyp.)"
+                row4: "Coût total (arrondi)"
+                row5: "Loyer hors charges (hyp.)"
+                row5_2: "800 €/mois"
+                row6: "Loyers encaissés (11 mois)"
+                row6_2: "8 800 €/an"
+                row7: "Charges non récupérables, taxe et entretien (hyp.)"
+                row7_2: "1 500 €/an"
+                row8: "Revenu net d’exploitation (avant impôt et crédit)"
+                row8_2: "7 300 €/an"
+            accent1: "4,5 % brut sur le prix d’achat / 3,0 % net d’exploitation sur le coût total"
+            caption1: "Simulation illustrative, non prévisionnelle : loyer de 800 € à vérifier impérativement au regard du loyer de référence majoré applicable à l’adresse et au logement. Sans financement, fiscalité, ni gros travaux futurs."
+            heading2: "Les règles à connaître"
+            text2: "À Bordeaux, les baux concernés sont soumis à l’encadrement des loyers depuis juillet 2022 ; la Métropole publie un arrêté de prolongation daté du 24 novembre 2026. [10] Le DPE exclut déjà les logements classés G pour les nouveaux baux et renouvellements concernés ; les classes F en 2028 et E en 2034 suivent. [11]\nLa location touristique exige notamment de vérifier l’enregistrement, le changement d’usage et les éventuelles compensations. [12]"
+        s8:
+            eyebrow: "07 / PERSPECTIVES"
+            title: "Choisir Bordeaux pour les bonnes raisons"
+            text1: "La métropole a gagné en population entre 2017 et 2023, à un rythme annuel moyen de 1,3 %, contre 0,9 % dans la commune. [1] La demande résidentielle repose sur une diversité d’usages : vie étudiante, emplois métropolitains, ménages en quête de proximité, et projets patrimoniaux. Ce dynamisme ne garantit toutefois ni la progression des prix ni la rentabilité de chaque bien.\nD’ici 2030, la transformation de secteurs comme Euratlantique, la rive droite et les anciennes emprises portuaires, ainsi que les exigences de rénovation énergétique, resteront des sujets à suivre. La valeur d’un bien dépendra autant de son état, de son emplacement exact et du coût d’usage que de la réputation du quartier."
+            cta1:
+                title: "Et si votre prochaine adresse était à Bordeaux ?"
+                text: "Découvrez les appartements, maisons et biens de caractère disponibles dans la métropole et explorez d’autres façons de vivre en Nouvelle-Aquitaine."
+                button: "Explorer les biens à Bordeaux"
+    ma:
+        cover1: "Immeubles du boulevard Mohammed V à Casablanca"
+        cover2: "La mosquée Hassan II à Casablanca"
+        cover3: "L’immeuble Maret à Casablanca"
+        title: "Vivre à Casablanca"
+        intro: "Du patrimoine Art déco aux nouveaux horizons de l’Atlantique."
+        s1:
+            eyebrow: "01 / DÉCOUVRIR"
+            title: "Une ville, plusieurs façons de vivre."
+            text1: "Casablanca est une ville qui se découvre par contrastes. Le matin, les cafés du centre historique s’animent sous les arcades. À quelques kilomètres, les tours de Casa Finance City dessinent un autre horizon. Et le week-end, l’Atlantique rappelle que la capitale économique du Maroc est aussi une ville de bord de mer.\nVivre ici, c’est choisir entre l’énergie des quartiers centraux, la douceur des secteurs résidentiels et les grands espaces de la périphérie. Pour les futurs propriétaires, cette diversité se traduit par des marchés très différents, parfois à quelques rues de distance."
+            figure1:
+                '1': "Habitants, commune (2024)"
+                '2': "MAD/m² · prix affiché"
+                '3': "MAD/m² · loyer mensuel"
+                '4': "Rendement brut indicatif"
+            caption1: "Sources : HCP, RGPH 2024 ; mon-bien.ma, baromètre décembre 2026. Prix et loyers affichés, non transactions signées."
+        s2:
+            eyebrow: "02 / ARCHITECTURE & PATRIMOINE"
+            title: "L’âme Art déco de Casablanca."
+            subtitle: "Il suffit de lever les yeux pour découvrir une autre ville : celle des façades sculptées, des balcons arrondis et des mosaïques."
+            photo1:
+                '1':
+                    alt: "Immeuble Maret"
+                    credit: "{1}Voir la photographie · Reda benkhadra · CC BY-SA 4.0{/1}"
+                '2':
+                    alt: "Boulevard Mohammed V"
+                    credit: "{1}Voir la photographie · Reda benkhadra · CC BY-SA 4.0{/1}"
+            caption1: "Photographies liées à Wikimedia Commons."
+            heading1: "Un patrimoine à ciel ouvert"
+            text1: "Au début du XXe siècle, dans le contexte du protectorat français, Casablanca devient un terrain d’expérimentation urbanistique. L’Art déco, les influences néo-mauresques et le modernisme se côtoient, mêlant techniques nouvelles et savoir-faire marocains.\nLe boulevard Mohammed V et les rues autour de la place Mohammed V en conservent de nombreux témoignages. Des années 1920 aux années 1950, cette architecture accompagne la transformation rapide de la ville. Depuis 2013, Casablanca figure sur la liste indicative du patrimoine mondial de l’UNESCO, sans être inscrite au patrimoine mondial."
+            accent1: "Habiter le centre historique, c’est choisir un lieu qui raconte une histoire."
+            heading2: "Trois repères pour découvrir cet héritage"
+            text2: "Boulevard Mohammed V — Une promenade entre galeries, façades blanches et immeubles de caractère.\nImmeuble Maret — Ses balcons courbes et ses décors illustrent la personnalité du centre historique.\nPlace Mohammed V — Un ensemble civique où se rencontrent architecture monumentale et influences marocaines."
+            heading3: "Et si l’ancien était le véritable luxe ?"
+            text3: "Les appartements anciens peuvent offrir de beaux volumes, des plafonds élevés et des éléments de décoration difficiles à reproduire. Restaurer plutôt que remplacer permet de préserver ce caractère."
+            figure1:
+                '1': "Prix médian affiché au m²"
+                '2': "Rendement brut théorique"
+            caption2: "Repères du centre-ville, pas uniquement du parc Art déco. L’état de la copropriété, les réseaux, les travaux et les contraintes patrimoniales peuvent modifier fortement l’équation."
+        s3:
+            eyebrow: "03 / OÙ HABITER ?"
+            title: "À chaque quartier, son rythme."
+            subtitle: "Une terrasse à Racine, un appartement près des bureaux ou une maison avec jardin : le choix dépend d’abord de votre quotidien."
+            card1:
+                '1':
+                    label: "VIE DE QUARTIER"
+                    title: "Gauthier"
+                    text: "Cafés, restaurants et commerces à proximité. Une adresse citadine appréciée pour son animation."
+                    note: "19 097 MAD/m² · Gauthier · repère · 7,1 %"
+                '2':
+                    label: "PREMIUM"
+                    title: "Racine & Triangle d’Or"
+                    text: "Adresses recherchées, immeubles soignés et services haut de gamme. Le prix d’entrée est plus élevé."
+                    note: "19 194 MAD/m² · Racine · repère · 6,3 %"
+                '3':
+                    label: "VILLE ACTIVE"
+                    title: "Maârif & Palmier"
+                    text: "Commerces et déplacements urbains rythment ces quartiers aux typologies de logements variées."
+                    note: "16 495 MAD/m² · Maârif · repère · 7,7 %"
+                '4':
+                    label: "PRESTIGE & LITTORAL"
+                    title: "Anfa & Aïn Diab"
+                    text: "Villas, résidences et ouverture sur l’Atlantique. L’offre varie fortement selon la proximité de la mer."
+                    note: "21 778 MAD/m² · Aïn Diab · repère · 5,2 %"
+                '5':
+                    label: "RÉSIDENTIEL"
+                    title: "Oasis, CIL & Californie"
+                    text: "Des secteurs pour les familles à la recherche de calme et de surfaces plus généreuses."
+                    note: "21 029 MAD/m² · Oasis · repère · 7,2 %"
+                '6':
+                    label: "PATRIMOINE & ACCESSIBILITÉ"
+                    title: "Mers Sultan & Belvédère"
+                    text: "Une vie de quartier bien établie, un parc ancien et des budgets d’achat souvent plus accessibles."
+                    note: "11 404 MAD/m² · Belvédère · repère · 7,7 %"
+            photo1:
+                '1':
+                    alt: "Casa Finance City"
+                    credit: "{1}Voir la photographie · Turdyfirst · CC BY-SA 4.0{/1}"
+            heading1: "Casa Finance City, le nouveau visage de la ville"
+            text1: "Sur le secteur de l’ancien aéroport d’Anfa, les bureaux, résidences contemporaines et espaces publics composent un nouveau pôle économique. Les logements proches du travail intéressent notamment les cadres et les actifs mobiles."
+            accent1: "23 684 MAD/m² · 6,7 % de rendement brut indicatif"
+            caption1: "Le rendement doit être mis en regard des charges de résidence, des prestations et de l’offre concurrente. Source : mon-bien.ma, novembre 2026."
+        s4:
+            eyebrow: "04 / AU-DELÀ DE LA VILLE"
+            title: "Envie d’espace ou d’océan ?"
+            subtitle: "Bouskoura et Dar Bouazza proposent deux alternatives à la densité du centre, sans renoncer au bassin d’emploi casablancais."
+            photo1:
+                '1':
+                    alt: "Forêt de Bouskoura"
+                    credit: "{1}Voir la photographie · Saad Jadir · CC BY-SA 4.0{/1}"
+            eyebrow2: "NATURE & VIE FAMILIALE"
+            heading1: "Bouskoura"
+            text1: "La forêt et les ensembles résidentiels paysagers donnent à Bouskoura une autre cadence. Villas, appartements en résidence et jardins attirent les ménages en quête d’espace. Vérifiez le trajet quotidien et les services autour du bien, notamment si vous travaillez au centre."
+            figure1:
+                '1': "Prix médian affiché"
+                '2': "Brut indicatif"
+            photo2:
+                '1':
+                    alt: "Plage de Tamaris, Dar Bouazza"
+                    credit: "{1}Voir la photographie · fabien Barbier · CC BY-SA 3.0{/1}"
+            eyebrow3: "OCÉAN & VIE EN PLEIN AIR"
+            heading2: "Dar Bouazza"
+            text2: "À l’ouest de Casablanca, le littoral de Dar Bouazza et de Tamaris invite à une vie plus balnéaire. On y trouve des résidences principales, des pieds-à-terre et des maisons pour les week-ends. La proximité de la plage, l’entretien lié à l’air marin et les déplacements sont déterminants."
+            figure2:
+                '1': "Prix médian affiché"
+                '2': "Brut indicatif"
+            caption1: "Agrégats communaux : mon-bien.ma, décembre 2026. Les rendements ne correspondent pas spécifiquement à la location touristique."
+        s5:
+            eyebrow: "05 / LE MARCHÉ IMMOBILIER"
+            title: "Des prix stables, des ventes moins nombreuses."
+            subtitle: "Au troisième trimestre 2026, l’activité ralentit à Casablanca, alors que l’indice des prix évolue peu. Un contexte qui invite à comparer davantage les biens plutôt qu’à anticiper une hausse générale."
+            figure1:
+                '1': "Prix · T3 / T2 2026"
+                '2': "Transactions · T3 / T2 2026"
+            caption1: "Prix par type : appartements −0,1 % ; maisons +2,0 % ; villas −5,6 % ; terrains −1,3 %. Source : Bank Al-Maghrib / ANCFCC, IPAI n° 68, T3 2026."
+            heading1: "Combien coûte un logement selon le quartier ?"
+            table1:
+                head1: "Quartier"
+                head2: "Vente MAD/m²"
+                head3: "Loyer MAD/m²/mois"
+                head4: "Rendement brut"
+                row1: "Centre-ville"
+                row15: "Triangle d’Or"
+            caption2: "Source : mon-bien.ma, données de quartiers au 5 novembre 2026 ; * Bouskoura et Dar Bouazza : agrégats communaux de décembre 2026. Rendements théoriques avant charges, fiscalité, financement, vacance et travaux. Les biens comparés ne sont pas nécessairement identiques."
+        s6:
+            eyebrow: "06 / INVESTIR"
+            title: "Le rendement ne dit pas tout."
+            subtitle: "Un bien bien acheté ne se résume pas à son prix au mètre carré. Son état, sa facilité de location et sa liquidité à la revente comptent autant."
+            heading1: "Simulez un projet dans le centre historique"
+            text1: "Prenons un appartement de 80 m² à rénover, acheté au repère de 13 000 MAD/m². Le simulateur de la page web permet de modifier ces hypothèses."
+            table1:
+                head1: "Hypothèse"
+                head2: "Valeur"
+                row1: "Surface"
+                row2: "Prix d’achat"
+                row3: "Travaux"
+                row4: "Frais d’acquisition"
+                row5: "Loyer mensuel"
+                row6: "Mois loués par an"
+                row7: "Charges annuelles"
+            figure1:
+                '1': "Rendement net d’exploitation"
+                '2': "Brut à occupation pleine"
+            table2:
+                head1: "Résultat"
+                head2: "Montant"
+                row1: "Investissement total"
+                row2: "Revenus locatifs annuels"
+                row3: "Revenus après charges"
+            caption1: "Simulation illustrative, avant impôts et financement. Les hypothèses ne constituent ni un devis ni une garantie de performance."
+            heading2: "Trois réflexes avant d’acheter"
+            text2: "Inspecter — Faire contrôler structure, humidité, électricité, plomberie et parties communes, particulièrement dans l’ancien.\nVérifier — Consulter le titre foncier, les documents de copropriété, les autorisations et les règles d’usage du logement avec un professionnel local.\nComparer — Étudier des biens réellement comparables, le délai de location, les charges, et tester un scénario prudent de revente."
+            heading3: "Et demain ?"
+            text3: "À l’horizon 2030, les investissements dans les infrastructures, les transports et les équipements urbains peuvent soutenir l’attractivité de certains secteurs. Les effets seront inégaux : l’accessibilité réelle, la qualité de la construction et l’évolution de l’offre comptent davantage qu’une promesse de hausse uniforme."
+        s7:
+            eyebrow: "07 / LES QUESTIONS FRÉQUENTES"
+            title: "Avant de vous installer."
+            heading1: "Quel quartier choisir pour une vie à pied ?"
+            text1: "Gauthier, Maârif, Racine et certains secteurs du centre offrent des commerces et services de proximité. La qualité des trottoirs, le bruit et le stationnement varient selon la rue."
+            heading2: "Le centre Art déco est-il un bon investissement ?"
+            text2: "Il peut offrir un prix d’entrée et un caractère attractifs, mais l’état des immeubles et le budget de rénovation sont essentiels. Les données disponibles couvrent le centre-ville, pas un segment Art déco isolé."
+            heading3: "Bouskoura ou Dar Bouazza : quelle différence ?"
+            text3: "Bouskoura privilégie un cadre résidentiel verdoyant ; Dar Bouazza privilégie le littoral. Comparez les temps de trajet et la disponibilité des services toute l’année."
+            heading4: "Comment interpréter les rendements présentés ?"
+            text4: "Ce sont des rendements bruts indicatifs issus de données d’annonces. Ils ne tiennent pas compte des charges, de la fiscalité, du financement ni des périodes de vacance."
+            cta1:
+                title: "Et si votre prochaine adresse était à Casablanca ?"
+                text: "Boolts vous accompagne dans la découverte de nouvelles destinations et de leurs marchés immobiliers."
+                button: "Découvrir Boolts"
+properties_to_renovate:
+    fr:
+        cover1: "Appartement haussmannien à rénover"
+        cover2: "Cuisine d’un appartement rénové"
+        cover3: "Intérieur d’une maison de campagne en pierre"
+        title: "Des biens à rénover"
+        intro: "Et si la valeur de votre prochain bien immobilier restait encore à créer ?"
+        s1:
+            title: "Des propriétés à fort potentiel, sélectionnées par Boolts"
+            nav: "Des propriétés à fort potentiel"
+            text1: "Dans cette rubrique, nous réunirons une sélection de biens immobiliers à rénover à travers la France, ayant particulièrement retenu notre attention pour leur emplacement, leur architecture, leur prix d’acquisition ou leur potentiel de transformation et de valorisation.\n\nAppartements haussmanniens à Paris, échoppes bordelaises, maisons de campagne, anciens ateliers, corps de ferme ou appartements nécessitant une remise au goût du jour : ces propriétés représentent autant d’occasions de repenser un espace, de lui redonner une identité et, dans certains cas, d’en accroître significativement la valeur.\n\nBoolts étant encore aux premiers jours de son lancement, cette sélection s’enrichira progressivement au fil des nouvelles annonces publiées sur notre plateforme. Un filtre spécifiquement consacré aux biens à rénover sera prochainement intégré à notre moteur de recherche, afin de vous permettre de retrouver plus facilement ces opportunités dans les villes et régions qui vous intéressent."
+        s2:
+            title: "Pourquoi investir dans un bien à rénover ?"
+            text1: "L’achat d’un bien déjà rénové implique généralement de payer la valeur ajoutée créée par son précédent propriétaire. À l’inverse, acquérir un logement nécessitant des travaux permet, sous certaines conditions, de créer soi-même cette valeur.\nUn appartement dont la décoration est vieillissante, dont la distribution des pièces est peu optimisée ou dont les performances énergétiques sont insuffisantes peut se négocier à un prix sensiblement inférieur à celui d’un logement comparable, immédiatement habitable. L’intérêt d’une telle opération repose sur trois principaux leviers : le prix négocié à l’acquisition, la maîtrise du budget de rénovation et la valeur finale du bien sur son marché local."
+            lever1:
+                '1':
+                    title: "Acheter en dessous du marché"
+                    text: "Profiter d’une décote liée à l’état initial du logement."
+                '2':
+                    title: "Créer de la valeur"
+                    text: "Améliorer l’agencement, le confort et les performances du bien."
+                '3':
+                    title: "Valoriser son patrimoine"
+                    text: "Optimiser le potentiel de revente et de mise en location."
+            text2: "La réussite d’une opération ne dépend donc pas uniquement de l’évolution générale du marché immobilier. Elle repose également sur la capacité de l’acquéreur à identifier un potentiel que le marché n’a pas encore entièrement valorisé."
+        s3:
+            title: "Le contexte immobilier français : un marché propice à la négociation ?"
+            nav: "Le contexte immobilier français"
+            text1: "Selon les données Notaires-Insee, les prix des logements anciens en France ont reculé de 0,3 % au troisième trimestre 2026, après une baisse de 1 % au trimestre précédent. Dans ce contexte, certains vendeurs peuvent être davantage disposés à négocier, notamment lorsqu’un bien nécessite des travaux importants."
+            chart1:
+                title: "Évolution trimestrielle des prix de l’immobilier ancien en France"
+                source: "Source : Notaires-Insee, troisième trimestre 2026."
+                row1: "T2 2026"
+                row2: "T3 2026"
+            text2: "Dans les grandes villes françaises, le coût du foncier et la rareté de certains emplacements contribuent à rendre la rénovation particulièrement intéressante. Il est parfois plus pertinent d’acquérir un appartement ancien bien situé que de rechercher un logement neuf dans un secteur moins central."
+        s4:
+            title: "Dans quelles villes françaises investir dans un bien à rénover ?"
+            nav: "Dans quelles villes investir ?"
+            accent1: "Comparatif du marché des appartements — décembre 2026"
+            table1:
+                head1: "Ville"
+                head2: "Prix moyen au m²"
+                head3: "Loyer mensuel au m²"
+                head4: "Rendement brut théorique"
+            caption1: "Source : Meilleurs Agents, estimations au 1er décembre 2026. Rendements calculés par Boolts à partir des prix et loyers moyens, avant frais, charges, vacance et fiscalité. Ces données ne concernent pas exclusivement les biens à rénover."
+            chart1:
+                title: "Les rendements locatifs théoriques selon les villes"
+            text1: "Un rendement élevé ne signifie pas nécessairement que l’investissement sera meilleur. La demande locative, la facilité de revente, les charges et les perspectives démographiques doivent également être prises en considération."
+        s5:
+            title: "Tour d’horizon des villes françaises"
+            city1:
+                title: "Paris — La création de valeur patrimoniale"
+                text: "La valeur élevée du mètre carré parisien permet potentiellement d’amortir plus facilement le coût des travaux. Les appartements haussmanniens, les anciennes chambres de service légalement habitables et les logements présentant un agencement perfectible constituent des pistes intéressantes."
+                note: "Secteurs à explorer : 10e, 11e, 12e, 18e, 19e et 20e arrondissements."
+            city2:
+                title: "Bordeaux — Réinventer le patrimoine ancien"
+                text: "Les échoppes bordelaises, les immeubles en pierre blonde et les appartements anciens offrent des possibilités de rénovation particulièrement séduisantes. La conservation des matériaux d’origine peut contribuer à différencier un bien sur le marché."
+                note: "Secteurs à explorer : Chartrons, Saint-Michel, Nansouty, Bastide et Bègles."
+            city3:
+                title: "Marseille — Des opportunités à des prix plus accessibles"
+                text: "Marseille présente une grande diversité de marchés immobiliers. Les appartements anciens et les immeubles de caractère peuvent offrir des opportunités intéressantes, notamment lorsque la rénovation améliore nettement le confort du logement.\nUne vigilance particulière doit toutefois être accordée à l’état structurel des immeubles."
+                note: "Secteurs à explorer : Vauban, Cinq-Avenues, Camas et certains secteurs de la Joliette."
+            city4:
+                title: "Lyon — Entre patrimoine et attractivité économique"
+                text: "Les anciens appartements de canuts, les immeubles bourgeois et les logements situés à proximité des pôles universitaires et professionnels constituent un parc intéressant pour les projets de rénovation."
+                note: "Secteurs à explorer : Croix-Rousse, Guillotière, Monplaisir et Villeurbanne."
+            city5:
+                title: "Lille — La rénovation au service du rendement locatif"
+                text: "La population étudiante et la présence de nombreux pôles économiques favorisent une demande diversifiée. Les maisons de ville et les appartements anciens peuvent être adaptés aux attentes des étudiants, des jeunes actifs ou des familles."
+                note: "Secteurs à explorer : Wazemmes, Vauban, Fives et les communes limitrophes desservies par les transports."
+            city6:
+                title: "Nantes — Le potentiel d’un marché résidentiel diversifié"
+                text: "Entre appartements anciens, maisons de ville et quartiers en transformation, Nantes offre plusieurs possibilités de repositionnement immobilier. La proximité des transports, des universités et des bassins d’emploi demeure un critère déterminant."
+                note: "Secteurs à explorer : Talensac, Hauts-Pavés, Saint-Félix et certains secteurs de l’île de Nantes."
+        s6:
+            title: "La rénovation énergétique : un levier de valorisation incontournable"
+            nav: "La rénovation énergétique"
+            text1: "En France, la performance énergétique d’un logement est devenue un élément déterminant de sa valeur marchande.\nDès 2017, les études notariales relevaient que les appartements anciens classés A ou B pouvaient se vendre de 6 % à 22 % plus cher que les appartements classés D, selon les zones étudiées. Les Notaires de France poursuivent leurs études sur cette « valeur verte » du logement.\nCette différence ne constitue pas une plus-value automatiquement réalisable par des travaux, mais elle illustre l’influence de la performance énergétique sur la valeur immobilière."
+            chart1:
+                '1':
+                    class: "Classe G"
+                    text: "Exclusion G"
+                '2':
+                    class: "Classe F"
+                    text: "Exclusion F"
+                '3':
+                    class: "Classe E"
+                    text: "Exclusion E"
+                title: "Calendrier des restrictions de location en France métropolitaine"
+                source: "Calendrier applicable aux baux d’habitation concernés, sous réserve des exceptions et évolutions réglementaires.\nSource : Service Public."
+            text2: "Un bien énergivore peut donc présenter un intérêt à l’acquisition si une rénovation techniquement réalisable et financièrement maîtrisée lui permet de retrouver une meilleure classification énergétique.\nAu-delà de la revente, ces travaux peuvent contribuer à améliorer le confort des occupants et à préserver la possibilité de louer le logement dans les années à venir."
+        s7:
+            title: "Étude comparative : acheter rénové ou rénover soi-même ?"
+            nav: "Étude comparative"
+            text1: "Pour mesurer l’intérêt économique de la rénovation, Boolts propose une simulation portant sur un appartement de 60 m² dans six grandes villes françaises.\nLes hypothèses retenues sont identiques pour chaque ville :"
+            table1:
+                head1: "Hypothèse"
+                head2: "Valeur"
+                row1: "Surface"
+                row2: "Décote négociée à l’achat"
+                row3: "Budget travaux"
+                row4: "Budget total des travaux"
+                row5: "Frais d’acquisition"
+                row6: "Frais de revente"
+                row7: "Valeur finale"
+                row7_2: "Prix moyen local"
+                row8: "Loyer après rénovation"
+                row8_2: "Loyer moyen local"
+            text2: "Il s’agit d’une hypothèse de rénovation ciblée, sans intervention structurelle majeure. À titre de comparaison, un relevé de prix d’entreprises publié en novembre 2026 situe le prix médian d’une rénovation complète autour de 1 200 €/m², hors certains équipements et avec une TVA à vérifier."
+            heading1: "Potentiel de plus-value à la revente"
+            table2:
+                head1: "Ville"
+                head2: "Coût total du projet"
+                head3: "Revente brute estimée"
+                head4: "Marge après frais de revente"
+            chart1:
+                title: "Marge théorique d’une opération de rénovation"
+                source: "Simulation Boolts, hors fiscalité, financement, coûts de détention et éventuels dépassements de travaux."
+            text3: "Cette simulation met en évidence un principe fondamental : plus la valeur immobilière du mètre carré est élevée par rapport au coût des travaux, plus une rénovation peut être financièrement intéressante.\nÀ l’inverse, dans une ville où le prix du mètre carré est relativement faible, les travaux peuvent représenter une proportion trop importante de la valeur finale du logement."
+        s8:
+            title: "Quel impact sur le rendement locatif ?"
+            chart1:
+                title: "Rendement brut sur le capital investi"
+                source: "Même loyer après travaux dans les deux scénarios. Les frais d’acquisition et le budget travaux sont inclus dans le capital investi. Hors charges, vacance et impôts."
+                legend1: "Achat déjà rénové"
+                legend2: "Achat avec rénovation"
+            text1: "L’intérêt de la rénovation locative ne repose donc pas nécessairement sur la possibilité de demander un loyer supérieur. Il peut simplement résulter d’un coût total d’acquisition inférieur pour un logement présentant, à terme, une qualité équivalente.\nIl convient toutefois de vérifier les règles d’évolution et d’encadrement des loyers applicables à l’adresse du bien et à la date de signature du bail. Une rénovation ne donne pas systématiquement le droit d’augmenter librement le loyer."
+        s9:
+            title: "Simulez votre propre projet de rénovation"
+            nav: "Simulez votre propre projet"
+            table1:
+                head1: "Paramètre"
+                head2: "Valeur initiale"
+                row1: "Surface (m²)"
+                row2: "Prix d’acquisition (€)"
+                row3: "Budget travaux (€)"
+                row4: "Prix de revente espéré (€)"
+                row5: "Loyer mensuel après rénovation (€)"
+            table2:
+                head1: "Investissement total"
+                head2: "Coût de revient au m²"
+                head3: "Marge de revente estimée"
+                head4: "Rendement locatif brut"
+            caption1: "Frais d’acquisition de 8 % et de revente de 5 %. Simulation avant fiscalité et financement."
+        s10:
+            title: "Redonner vie à l’immobilier existant"
+            text1: "Investir dans un bien à rénover, c’est aussi participer à la préservation du patrimoine immobilier français. Restaurer une façade, conserver un parquet ancien, remettre en valeur une cheminée ou améliorer les performances énergétiques d’un logement permet de prolonger la vie de bâtiments existants.\nÀ travers cette rubrique, Boolts souhaite mettre en lumière les propriétés qui possèdent ce potentiel de transformation."
+            note1: "Découvrez prochainement notre sélection de biens à rénover à travers la France."
+            cta1:
+                title: "Et si votre prochaine adresse était à Bordeaux ?"
+                text: "Découvrez les appartements, maisons et biens de caractère disponibles dans la métropole et explorez d’autres façons de vivre en Nouvelle-Aquitaine."
+                button: "Explorer les biens à Bordeaux"
+    ma:
+        cover1: "Riad à rénover"
+        cover2: "Intérieur d’un appartement Art déco"
+        cover3: "Patio restauré d’un riad"
+        title: "Des biens à rénover"
+        intro: "Réinventer le patrimoine immobilier marocain."
+        s1:
+            title: "Des biens dont le potentiel reste à révéler"
+            nav: "Des biens au potentiel à révéler"
+            text1: "Dans cette rubrique, nous réunirons une sélection de biens immobiliers à rénover à travers le Maroc, choisis pour leur emplacement, leur identité architecturale, leur prix d’acquisition ou les possibilités de transformation qu’ils présentent.\n\nDes appartements Art déco de Casablanca aux anciens riads de Marrakech et de Fès, en passant par les quartiers historiques de Rabat, les maisons traditionnelles de Tanger et les résidences du littoral atlantique, le patrimoine immobilier marocain offre de nombreuses possibilités de rénovation.\n\nLa sélection s’enrichira progressivement au fil des nouvelles annonces et des découvertes de la rédaction. Un filtre dédié aux biens à rénover est également prévu pour faciliter la recherche."
+        s2:
+            title: "Pourquoi la rénovation présente-t-elle un intérêt au Maroc ?"
+            nav: "Pourquoi rénover au Maroc ?"
+            text1: "Le marché immobilier marocain est souvent associé aux programmes neufs. Pourtant, certains biens anciens bénéficient d’emplacements particulièrement recherchés, au cœur de quartiers où le foncier est devenu rare.\n\nUn appartement ancien bien situé peut présenter un potentiel supérieur à celui d’un logement neuf plus éloigné, à condition que sa structure, sa copropriété et son environnement soient satisfaisants."
+            lever1:
+                '1':
+                    title: "Acheter en dessous du marché"
+                    text: "Profiter d’une décote liée à l’état initial du logement."
+                '2':
+                    title: "Créer de la valeur"
+                    text: "Améliorer l’agencement, le confort et les performances du bien."
+                '3':
+                    title: "Valoriser son patrimoine"
+                    text: "Optimiser le potentiel de revente et de mise en location."
+            photo1:
+                '1':
+                    alt: "Un potentiel inexploité"
+                    title: "Un potentiel inexploité"
+                    text: "Des espaces anciens dont l’agencement et les prestations peuvent être repensés."
+                '2':
+                    alt: "Une nouvelle identité"
+                    title: "Une nouvelle identité"
+                    text: "Un dialogue entre patrimoine architectural et confort contemporain."
+            caption1: "Deux états possibles d’un logement. Les photographies ne montrent pas le même bien."
+            text2: "La rénovation permet de moderniser les prestations, d’améliorer la distribution intérieure et de conserver des éléments architecturaux remarquables. La réussite du projet dépend toutefois du prix d’achat et de la maîtrise des travaux."
+        s3:
+            title: "L’évolution du marché immobilier marocain"
+            nav: "Le marché immobilier marocain"
+            text1: "Au troisième trimestre 2026, l’indice des prix des actifs immobiliers publié conjointement par Bank Al-Maghrib et l’ANCFCC fait apparaître une relative stabilité du marché national."
+            chart1:
+                title: "Évolution des prix des actifs immobiliers au Maroc"
+                source: "Source : Bank Al-Maghrib et ANCFCC, IPAI T3 2026."
+                row1: "Variation trimestrielle"
+                row2: "Variation annuelle"
+                row3: "Résidentiel · trimestre"
+                row4: "Terrains · trimestre"
+            text2: "Dans un marché relativement stable, l’acquéreur ne peut pas compter uniquement sur une hausse des prix pour valoriser son investissement. La rénovation peut créer de la valeur indépendamment d’une éventuelle appréciation du marché."
+        s4:
+            title: "Dans quelles villes marocaines investir dans un bien à rénover ?"
+            nav: "Dans quelles villes investir ?"
+            accent1: "Comparatif des prix et rendements immobiliers — décembre 2026"
+            table1:
+                head1: "Ville"
+                head2: "Prix médian au m²"
+                head3: "Loyer mensuel au m²"
+                head4: "Rendement brut"
+            caption1: "Source : mon-bien.ma, baromètre immobilier de décembre 2026. Prix affichés et rendements théoriques établis à partir d’annonces actives, et non de transactions définitives."
+            chart1:
+                title: "Les rendements locatifs bruts selon les villes"
+            text1: "Un rendement brut élevé ne suffit pas à évaluer un investissement. La demande locative, la facilité de revente, les charges et la qualité du bien doivent aussi entrer dans la décision."
+        s5:
+            title: "Tour d’horizon des villes marocaines"
+            city1:
+                title: "Casablanca — Le potentiel exceptionnel du patrimoine Art déco"
+                text: "Casablanca possède un patrimoine architectural singulier. Dans son centre historique, de nombreux immeubles construits entre les années 1920 et 1950 offrent de belles hauteurs sous plafond, de grandes ouvertures et des détails d’origine à préserver. Avant d’acheter, vérifiez l’état des parties communes, des planchers, des réseaux et des façades."
+                note: "Secteurs à explorer : centre-ville, Belvédère, Maârif, Mers Sultan, Gauthier et Racine."
+            table1:
+                head1: "Quartier"
+                head2: "Prix médian au m²"
+                head3: "Rendement brut indicatif"
+                row1: "Centre-ville"
+            caption1: "Source : mon-bien.ma, annonces de décembre 2026."
+            city2:
+                title: "Marrakech — Réinventer l’immobilier à travers l’art de vivre"
+                text: "La rénovation d’un riad, d’une villa ancienne ou d’un appartement bien situé peut créer un bien doté d’une forte identité. À Guéliz, les appartements anciens se prêtent à des projets mêlant architecture moderniste et décoration contemporaine. Dans la médina, examinez la structure, l’accessibilité et les autorisations avant de vous engager."
+                note: "Secteurs à explorer : médina, Guéliz, Majorelle, Targa, Palmeraie et Hivernage."
+            table2:
+                head1: "Quartier"
+                head2: "Prix médian au m²"
+                head3: "Rendement brut indicatif"
+                row1: "Route de Fès"
+                row3: "Palmeraie"
+            caption2: "Source : mon-bien.ma. Rendements résidentiels théoriques, non touristiques."
+            city3:
+                title: "Rabat — Valoriser un patrimoine résidentiel recherché"
+                text: "La capitale bénéficie d’une demande résidentielle diversifiée. Les appartements anciens de Hassan, d’Agdal et des quartiers centraux peuvent offrir un bon potentiel de rénovation. Le prix médian affiché de 16 208 DH/m² peut aider à amortir des travaux bien dimensionnés."
+                note: "Secteurs à explorer : Hassan, Agdal et les quartiers centraux."
+            city4:
+                title: "Tanger — Entre patrimoine international et modernité"
+                text: "Les appartements de l’ancien centre international, les maisons de la Kasbah et les biens avec vue sur le détroit se prêtent à des projets singuliers. Le potentiel de revente dépend toutefois de la micro-localisation et de la qualité du bien."
+                note: "Prix médian affiché : 9 740 DH/m²."
+            city5:
+                title: "Agadir — Moderniser l’immobilier résidentiel et balnéaire"
+                text: "Dans les quartiers résidentiels établis et à proximité du littoral, des appartements anciens peuvent gagner en confort thermique, en qualité d’équipement et en fonctionnalité. Ce potentiel concerne aussi bien la résidence principale que la résidence secondaire."
+                note: "Prix médian affiché : 10 196 DH/m²."
+            city6:
+                title: "Fès — Un patrimoine remarquable, des projets à étudier avec rigueur"
+                text: "Les anciennes demeures et les riads de Fès témoignent du savoir-faire artisanal marocain. Si les prix d’acquisition sont plus accessibles, la restauration traditionnelle peut représenter une part importante du budget. Anticipez les coûts, le choix des artisans et les conditions de revente."
+                note: "Prix médian affiché : 6 154 DH/m²."
+        s6:
+            title: "Combien coûte la rénovation d’un appartement au Maroc ?"
+            nav: "Le budget des travaux"
+            text1: "Le coût des travaux dépend de l’état initial du logement, des matériaux et du niveau de finition. Les repères ci-dessous sont des estimations commerciales pour un appartement de 80 m² avec des prestations standard."
+            chart1:
+                title: "Budget de rénovation estimé par ville"
+                source: "Source : Estima.ma, calculateur de rénovation d’appartement. Estimations commerciales, non devis contractuels."
+            text2: "Une rénovation ciblée peut coûter sensiblement moins cher qu’une remise à neuf intégrale. À l’inverse, intervenir sur la structure, l’étanchéité, les réseaux ou les éléments patrimoniaux peut augmenter considérablement le budget."
+        s7:
+            title: "Étude comparative : le potentiel de plus-value après rénovation"
+            nav: "Étude comparative"
+            text1: "Pour illustrer le mécanisme de création de valeur, Boolts compare l’acquisition d’un appartement de 60 m² dans six villes marocaines, avec les mêmes hypothèses de rénovation."
+            table1:
+                head1: "Hypothèse"
+                head2: "Valeur"
+                row1: "Surface"
+                row2: "Décote négociée à l’achat"
+                row3: "Budget de rénovation ciblée"
+                row4: "Budget total des travaux"
+                row5: "Frais d’acquisition estimés"
+                row6: "Frais de revente estimés"
+                row7: "Valeur après rénovation"
+                row7_2: "Prix médian local"
+                row8: "Loyer après rénovation"
+                row8_2: "Loyer médian local"
+            text2: "La décote de 30 % est une hypothèse de négociation sélective, non une moyenne observée sur le marché marocain."
+            heading1: "Résultats de la simulation"
+            table2:
+                head1: "Ville"
+                head2: "Investissement total"
+                head3: "Revente brute estimée"
+                head4: "Marge après frais de revente"
+            chart1:
+                title: "Marge potentielle sur le capital investi"
+                source: "Simulation Boolts, hors financement, fiscalité, coûts de détention et dépassements de travaux."
+            text3: "Les résultats illustrent l’avantage potentiel des villes où la valeur finale du bien est élevée par rapport au coût de rénovation. Dans les marchés plus accessibles, la négociation du prix initial ou le ciblage des travaux peut faire la différence."
+            chart2:
+                title: "Décote minimale nécessaire à l’équilibre au Maroc"
+                source: "Seuil d’équilibre selon les mêmes hypothèses, hors financement, fiscalité et coûts de détention."
+        s8:
+            title: "Acheter pour louer : quelle différence de rendement ?"
+            nav: "Acheter pour louer"
+            chart1:
+                title: "Achat classique contre achat avec rénovation"
+                source: "Rendements bruts calculés sur le capital total investi, à loyer identique. Hors charges, fiscalité et vacance locative."
+                legend1: "Achat déjà rénové"
+                legend2: "Achat avec rénovation"
+            text1: "À loyer identique, une rénovation peut améliorer le rendement en réduisant le capital initial nécessaire pour acquérir un logement aux prestations comparables. Cette approche ne garantit pas un meilleur rendement dans toutes les villes."
+        s9:
+            title: "Exemple concret : un appartement à Casablanca"
+            nav: "Exemple à Casablanca"
+            photo1:
+                '1':
+                    alt: "Intérieur rénové"
+            heading1: "Un appartement de 60 m² repensé"
+            caption1: "Cas pratique fictif · Casablanca"
+            table1:
+                head1: "Poste"
+                head2: "Montant"
+                row1: "Prix d’achat négocié"
+                row2: "Frais d’acquisition"
+                row3: "Travaux"
+                row4: "Investissement total"
+                row5: "Valeur brute après rénovation"
+                row6: "Loyer mensuel estimé"
+            table2:
+                head1: "Marge après frais"
+                head2: "Rendement locatif brut"
+                head3: "Sans rénovation"
+                head4: "Écart de rendement"
+                row1_4: "+1,5 point"
+            caption2: "Comparaison : achat d’un bien déjà rénové à 960 000 DH, avec 7 % de frais d’acquisition."
+        s10:
+            title: "Le potentiel de la location meublée et touristique"
+            nav: "Location meublée et touristique"
+            text1: "Dans les villes à forte attractivité touristique, la rénovation peut aider à repositionner un logement sur le marché du meublé. Il faut toutefois tenir compte du mobilier, de l’entretien, des commissions, de la gestion et des fluctuations saisonnières."
+            heading1: "Simulation de location touristique"
+            table1:
+                head1: "Paramètre"
+                head2: "Valeur initiale"
+                row1: "Investissement total, mobilier compris"
+                row2: "Prix moyen par nuit"
+                row3: "Taux d’occupation annuel"
+                row4: "Charges d’exploitation sur le chiffre d’affaires"
+            table2:
+                head1: "Chiffre d’affaires annuel"
+                head2: "Revenu après charges"
+                head3: "Rendement brut"
+                head4: "Rendement net d’exploitation"
+            caption1: "Hypothèses illustratives, non observées sur le marché. Hors impôts, emprunt et dépenses exceptionnelles. Sous réserve d’autorisation d’exploitation."
+        s11:
+            title: "Les éléments à vérifier avant d’acquérir"
+            nav: "Les vérifications avant l’achat"
+            text1: "Vérifiez le titre foncier, la conformité urbanistique, les autorisations de travaux, l’état des parties communes et la faisabilité technique du projet. Conservez les factures et justificatifs : certaines dépenses peuvent être retenues dans le calcul du profit foncier imposable, sous réserve des règles applicables."
+        s12:
+            title: "Préserver le patrimoine tout en créant de la valeur"
+            nav: "Préserver le patrimoine"
+            text1: "Le zellige, le tadelakt, la menuiserie en bois, les ferronneries artisanales et les mosaïques peuvent retrouver une place centrale dans des intérieurs adaptés aux usages contemporains. Boolts souhaite mettre en lumière ce potentiel, qu’il s’agisse d’un appartement Art déco, d’un riad historique ou d’une résidence du littoral."
+            note1: "Retrouvez prochainement notre sélection de biens à rénover à travers le Maroc."
+            cta1:
+                title: "Et si votre prochaine adresse était à Casablanca ?"
+                text: "Découvrez les appartements, maisons et biens de caractère disponibles à Casablanca et explorez d’autres façons de vivre au Maroc."
+                button: "Explorer les biens à Casablanca"
+        s13:
+            title: "Références et méthodologie"
+            text1: "Bank Al-Maghrib et ANCFCC — Indice des prix des actifs immobiliers (IPAI).\nmon-bien.ma — Baromètre des prix affichés et des loyers.\nEstima.ma — Estimations commerciales de budgets de rénovation.\n\nLes simulations sont pédagogiques : elles ne mesurent pas une plus-value moyenne observée et ne garantissent aucun résultat."
+property_crush:
+    fr:
+        cover1: "Avenue de l’Opéra à Paris"
+        cover2: "Place du Parlement à Bordeaux"
+        cover3: "Le vallon des Auffes à Marseille"
+        title: "Votre prochain cruuuuuuush immobilier"
+        intro: "Des biens qui se distinguent par leur rapport qualité-prix sur leur marché local."
+        s1:
+            title: "Ce qui fait une vraie opportunité"
+            text1: "Sur le marché immobilier français, certaines propriétés se distinguent immédiatement par leur positionnement. Un appartement proposé à un prix particulièrement compétitif, une maison bénéficiant de prestations supérieures à celles de biens comparables ou encore une propriété dont le potentiel semble sous-évalué : autant d’opportunités qui méritent une attention particulière.\n\nC’est précisément l’ambition de cette rubrique. En nous appuyant sur un réseau d’agences immobilières de confiance, nous souhaitons réunir les biens qui présentent un excellent rapport qualité-prix sur leurs marchés respectifs, partout en France.\n\nNous solliciterons des professionnels disposant d’une solide expertise de leur secteur géographique, afin qu’ils nous fassent découvrir les propriétés dont ils estiment que les conditions de commercialisation sont particulièrement favorables à une vente rapide. De Paris à Bordeaux, de Lyon à Marseille, mais également dans les villes moyennes et les territoires ruraux, notre ambition est de faire émerger les opportunités qui se démarquent réellement de l’offre existante.\n\nIl ne s’agira donc pas simplement d’une sélection de belles propriétés, mais de biens dont le prix, l’emplacement, les prestations ou le potentiel constituent de véritables arguments sur leur marché local.\n\nNotre plateforme venant tout juste d’être lancée en France, cette rubrique se construira progressivement, au rythme des relations de confiance que nous établirons avec les professionnels de l’immobilier et de l’enrichissement de notre offre."
+        s2:
+            title: "Trois façons d’évaluer le rapport qualité-prix"
+            nav: "Évaluer le rapport qualité-prix"
+            text1: "Un prix bas ne suffit pas : le bon point de comparaison est une vente récente d’un bien similaire, dans le même secteur."
+            lever1:
+                '1':
+                    title: "Comparer le prix signé"
+                    text: "Regardez plusieurs ventes récentes de même type et de surface proche dans DVF."
+                '2':
+                    title: "Évaluer les prestations"
+                    text: "À prix comparable, vérifiez le plan, la lumière, les charges et la performance énergétique."
+                '3':
+                    title: "Chiffrer le potentiel"
+                    text: "Ajoutez les travaux au prix demandé avant d’évaluer l’intérêt du projet."
+        s3:
+            title: "Les prix de l’ancien : quatre repères"
+            nav: "Les prix de l’ancien"
+            text1: "Ces chiffres situent les prix des appartements anciens au 2ᵉ trimestre 2026. Ils donnent un ordre de grandeur par ville, pas une estimation à l’adresse ni une mesure de la rapidité de vente."
+            chart1:
+                title: "Appartements anciens : prix au m² au 2ᵉ trimestre 2026"
+                source: "Source : {1}Notaires de France, note de conjoncture n° 73, octobre 2026, p. 3.{/1} Prix médians, sauf Paris : valorisation de l’indice Notaires–Insee."
+        s4:
+            title: "Quatre marchés, quatre points de comparaison"
+            nav: "Quatre marchés à comparer"
+            caption1: "Vues de quartier à titre d’illustration. Pour évaluer un bien, comparez des ventes de sa rue ou de son quartier."
+            city1:
+                title: "Paris · Comparer à l’échelle du quartier"
+                text: "Pour un appartement ancien, partez de ventes proches en surface et en localisation. À rue comparable, l’étage, l’ascenseur et l’état du logement peuvent changer la comparaison."
+            city2:
+                title: "Bordeaux · Regarder au-delà du prix affiché"
+                text: "Comparez le prix demandé aux ventes signées de biens similaires. Examinez l’état de l’immeuble et les travaux de copropriété avant de conclure à une décote."
+            city3:
+                title: "Lyon · Évaluer ce que le prix comprend"
+                text: "Pour départager deux appartements de prix voisins, regardez le plan, la luminosité, l’espace extérieur et les charges. Comparez des biens accessibles depuis les mêmes transports."
+            city4:
+                title: "Marseille · Comparer des emplacements proches"
+                text: "Une vue, une terrasse ou une exposition peuvent changer l’intérêt d’un bien. Pour ne pas comparer des situations trop différentes, commencez par des ventes dans le même secteur."
+        s5:
+            title: "Agences immobilières : proposez un mandat"
+            nav: "Proposer un mandat"
+            text1: "Vous représentez une agence immobilière en France ? Vous venez de rentrer un mandat dont le positionnement vous semble particulièrement attractif ? Vous êtes convaincu qu’un bien mérite davantage de visibilité et trouvera rapidement son acquéreur ? Nous vous invitons à nous le soumettre et à contribuer au développement de cette sélection."
+            text2: "Pour présenter un mandat, préparez le prix demandé, la surface, le secteur, les prestations, le DPE et quelques ventes comparables qui expliquent son positionnement."
+            note1: "Parce qu’une véritable opportunité immobilière est souvent une question de timing."
+            cta1:
+                title: "Et si votre prochaine adresse était à Bordeaux ?"
+                text: "Découvrez les appartements, maisons et biens de caractère disponibles dans la métropole et explorez d’autres façons de vivre en Nouvelle-Aquitaine."
+                button: "Explorer les biens à Bordeaux"
+        s6:
+            title: "Sources et crédits"
+            accent1: "Sources documentaires"
+            caption1: "{1}Notaires de France · Carte des prix au m² au 2ᵉ trimestre 2026{/1}"
+            caption2: "{1}Notaires de France · Note de conjoncture n° 73, page 3{/1}"
+            caption3: "{1}DGFiP · Demandes de valeurs foncières (DVF), prix des ventes signées{/1}"
+            caption4: "{1}Service Public · Diagnostic de performance énergétique (DPE){/1}"
+            caption5: "DVF ne couvre pas le Bas-Rhin, le Haut-Rhin, la Moselle ni Mayotte. La base ne décrit pas l’état du logement."
+            accent2: "Photographies · Wikimedia Commons (recadrées)"
+            caption6: "{1}Paris, avenue de l’Opéra · Thierry (Thbz){/1} · {2}CC BY-SA 3.0{/2}"
+            caption7: "{1}Bordeaux, place du Parlement · Thomas BRENAC{/1} · {2}CC BY-SA 3.0{/2}"
+            caption8: "{1}Lyon, boulevard de la Croix-Rousse · Olivier Aumage{/1} · {2}CC BY-SA 2.0 FR{/2}"
+            caption9: "{1}Marseille, vallon des Auffes · Zairon{/1} · {2}CC BY-SA 4.0{/2}"
+    ma:
+        cover1: "Façade Art déco à Casablanca"
+        cover2: "Villa à Rabat"
+        cover3: "Petit riad du palais de la Bahia à Marrakech"
+        title: "Votre prochain cruuuuuuush immobilier"
+        intro: "Des biens au prix bien placé, repérés avec des agences qui connaissent leur marché local."
+        s1:
+            title: "Les opportunités Boolts au Maroc"
+            nav: "Les opportunités Boolts"
+            text1: "Certaines opportunités immobilières ne restent que très peu de temps sur le marché. Un prix particulièrement attractif, un emplacement privilégié, des prestations remarquables ou encore un potentiel de valorisation important : autant de raisons pour lesquelles il faut parfois savoir se décider rapidement."
+            text2: "À travers cette rubrique, Boolts souhaite vous faire découvrir des biens présentant un excellent rapport qualité-prix à travers le Maroc, sélectionnés en collaboration avec des agences immobilières auxquelles nous accorderons notre confiance et dont nous apprécierons la connaissance de leur marché local."
+        s2:
+            title: "Comment les biens seront choisis"
+            text1: "De Casablanca à Marrakech, en passant par Rabat, Tanger, Agadir et les autres villes du Royaume, nous inviterons ces professionnels à nous soumettre les propriétés qu’ils considèrent comme de véritables opportunités. Nous insisterons particulièrement sur la pertinence du prix demandé au regard de l’emplacement, des prestations et des caractéristiques du bien."
+            text2: "Contrairement à nos coups de cœur éditoriaux, cette rubrique aura pour vocation de mettre en avant des propriétés dont les qualités et le positionnement tarifaire sont susceptibles de favoriser une vente rapide."
+            lever1:
+                '1':
+                    title: "Un prix cohérent"
+                    text: "Comparer le prix demandé à celui de biens comparables sur le marché local."
+                '2':
+                    title: "Un emplacement recherché"
+                    text: "Apprécier le quartier, ses accès et les services à proximité."
+                '3':
+                    title: "Des qualités qui se démarquent"
+                    text: "Examiner l’état, les prestations et le potentiel de valorisation du bien."
+        s3:
+            title: "Le marché marocain en chiffres"
+            nav: "Le marché en chiffres"
+            text1: "En 2025, le nombre de transactions immobilières au Maroc a progressé de 3,1 % par rapport à 2024, toutes catégories confondues. Cet indicateur ne mesure pas les délais de vente."
+            chart1:
+                title: "Évolution du nombre de transactions · 2025 par rapport à 2024"
+                source: "Source : Bank Al-Maghrib et ANCFCC, bulletin IPAI n° 65, bilan annuel 2025."
+                row1: "Résidentiel"
+                row2: "Terrains"
+                row3: "Usage professionnel"
+        s4:
+            title: "Une sélection qui se construit"
+            text1: "Boolts étant encore aux premiers jours de son lancement au Maroc, cette sélection s’enrichira progressivement à mesure que nous développerons notre réseau d’agences immobilières de confiance à travers le Royaume."
+            note1: "Les premières opportunités seront publiées ici au fur et à mesure des sélections."
+        s5:
+            title: "Professionnels : proposez un bien"
+            nav: "Proposer un bien"
+            text1: "Vous êtes un professionnel de l’immobilier au Maroc ? Vous disposez dans votre portefeuille d’un bien dont vous êtes convaincu qu’il ne restera pas longtemps sur le marché ? Faites-le-nous découvrir et participez à l’enrichissement de cette rubrique en nous soumettant vos meilleures opportunités."
+            note1: "Les belles opportunités n’attendent pas toujours. Votre prochain crush immobilier non plus."
+            cta1:
+                title: "Et si votre prochaine adresse était à Casablanca ?"
+                text: "Découvrez les appartements, maisons et biens de caractère disponibles à Casablanca et explorez d’autres façons de vivre au Maroc."
+                button: "Explorer les biens à Casablanca"
+        s6:
+            title: "Sources et crédits"
+            accent1: "Sources documentaires"
+            caption1: "{1}Bank Al-Maghrib et ANCFCC · Indice des prix des actifs immobiliers, bilan 2025{/1}"
+            accent2: "Photographies · Wikimedia Commons (recadrées)"
+            caption2: "{1}Casablanca, façade Art déco · Oumaima Loudini{/1} · {2}CC BY 4.0{/2}"
+            caption3: "{1}Marrakech, petit riad du palais de la Bahia · C messier{/1} · {2}CC BY-SA 4.0{/2}"
+            caption4: "{1}Rabat, villa Narjis · Ninara{/1} · {2}CC BY 2.0{/2}"
+agency_spotlight:
+    fr:
+        cover1: "Vue sur le Vieux-Port de Marseille"
+        cover2: "Le vallon des Auffes"
+        cover3: "Rue résidentielle de Marseille"
+        title: "Les agences qui ont la cote à Marseille"
+        intro: "À Marseille, une bonne agence connaît son quartier rue par rue. Voici comment la reconnaître."
+        s1:
+            title: "À Marseille, tout commence par le quartier"
+            nav: "Une affaire de proximité"
+            text1: "D’un arrondissement à l’autre, Marseille change de visage : immeubles anciens du centre, maisons de ville, résidences tournées vers la mer. Une agence bien implantée sait expliquer ces écarts, situer un prix et signaler ce qu’une annonce ne dit pas toujours.\n\nCette rubrique mettra en avant des agences marseillaises pour la qualité de leur accompagnement et leur connaissance du terrain. Boolts vérifie l’existence des agences avant la publication de leurs annonces."
+        s2:
+            title: "Ce que nous regardons"
+            text1: "Une agence qui a la cote ne se résume pas à une vitrine bien placée. Trois critères guident la rédaction."
+            lever1:
+                '1':
+                    title: "La connaissance du secteur"
+                    text: "Des biens suivis dans le quartier et des prix expliqués à partir de ventes comparables."
+                '2':
+                    title: "La qualité des annonces"
+                    text: "Des photos fidèles, une surface exacte, un DPE affiché et des charges détaillées."
+                '3':
+                    title: "La clarté des honoraires"
+                    text: "Un barème lisible et un mandat dont chaque ligne est expliquée avant signature."
+        s3:
+            title: "Quatre secteurs, quatre marchés"
+            nav: "Quatre secteurs à connaître"
+            text1: "Ces secteurs illustrent la diversité du parc marseillais. Ils donnent aussi un bon point de départ pour tester la connaissance locale d’une agence."
+            card1:
+                '1':
+                    label: "Sur les hauteurs"
+                    title: "Vauban"
+                    text: "Un secteur de collines où la vue, l’accès et le stationnement peuvent faire varier l’intérêt d’un bien."
+                '2':
+                    label: "Vie de quartier"
+                    title: "Cinq-Avenues"
+                    text: "Des immeubles anciens et des commerces de proximité. L’état de la copropriété est à regarder de près."
+                '3':
+                    label: "Centre-ville"
+                    title: "Camas"
+                    text: "Des appartements anciens à comparer selon leur étage, leur luminosité et l’état de l’immeuble."
+                '4':
+                    label: "En transformation"
+                    title: "La Joliette"
+                    text: "Bureaux, logements récents et immeubles plus anciens se côtoient à proximité du port."
+            figure1:
+                '1': "Prix moyen estimé, appartements"
+                '2': "Rendement brut théorique"
+            caption1: "Source : Meilleurs Agents, estimations au 1er décembre 2026. Rendements calculés par Boolts à partir des prix et loyers moyens, avant frais, charges, vacance et fiscalité."
+        s4:
+            title: "Quatre questions avant de confier un mandat"
+            nav: "Avant de confier un mandat"
+            heading1: "Quels biens comparables avez-vous suivis récemment ?"
+            text1: "La réponse doit s’appuyer sur des ventes proches en surface, en état et en localisation, pas sur un prix moyen à l’échelle de la ville."
+            heading2: "Comment justifiez-vous votre estimation ?"
+            text2: "Demandez une fourchette et les références utilisées. Un prix élevé sans comparable peut allonger les délais de vente."
+            heading3: "Qui suivra mon dossier ?"
+            text3: "Identifiez la personne qui organisera les visites, rendra compte des retours et présentera les offres."
+            heading4: "Que comprend le mandat ?"
+            text4: "Relisez la durée, les conditions de résiliation, le type de mandat et la répartition des honoraires avant de signer."
+        s5:
+            title: "Une sélection qui se construit"
+            text1: "Boolts étant encore aux premiers jours de son lancement, cette sélection s’enrichira au fil de l’arrivée de nouvelles agences partenaires à Marseille et dans sa région."
+            note1: "Les premières agences marseillaises seront présentées ici au fur et à mesure des sélections."
+            cta1:
+                title: "Vous recherchez un bien à Marseille ?"
+                text: "Parcourez les biens disponibles dans la ville et contactez directement les agences qui les proposent."
+                button: "Explorer les biens à Marseille"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Marseille, vue sur le Vieux-Port"
+            credit2: "Marseille, vallon des Auffes"
+    ma:
+        cover1: "Patio du palais de la Bahia à Marrakech"
+        cover2: "Patio restauré d’un riad"
+        cover3: "Galerie intérieure d’un riad"
+        title: "Les agences qui ont la cote à Marrakech"
+        intro: "À Marrakech, de la médina à la Palmeraie, une bonne agence fait toute la différence."
+        s1:
+            title: "À Marrakech, chaque quartier a ses codes"
+            nav: "Une affaire de proximité"
+            text1: "Riad dans la médina, appartement à Guéliz, villa à la Palmeraie : les biens, les démarches et les prix ne se comparent pas. Une agence bien implantée sait expliquer ces différences et orienter votre recherche vers le secteur qui correspond à votre projet.\n\nCette rubrique mettra en avant des agences de Marrakech pour la qualité de leur accompagnement et leur connaissance du terrain. Boolts vérifie l’existence des agences avant la publication de leurs annonces."
+        s2:
+            title: "Ce que nous regardons"
+            text1: "Une agence qui a la cote ne se résume pas à une belle adresse. Trois critères guident la rédaction."
+            lever1:
+                '1':
+                    title: "La connaissance du secteur"
+                    text: "Des biens suivis dans le quartier et des prix expliqués à partir d’exemples comparables."
+                '2':
+                    title: "Des dossiers complets"
+                    text: "Titre foncier, plans et autorisations présentés dès les premières visites."
+                '3':
+                    title: "La clarté des honoraires"
+                    text: "Des frais annoncés par écrit et un accompagnement détaillé avant tout engagement."
+        s3:
+            title: "Les repères de prix par quartier"
+            nav: "Les repères par quartier"
+            text1: "Avant de rencontrer une agence, gardez en tête ces ordres de grandeur. Ils vous aideront à comprendre l’estimation qui vous sera présentée."
+            table1:
+                head1: "Quartier"
+                head2: "Prix médian au m²"
+                head3: "Rendement brut indicatif"
+                row1: "Route de Fès"
+                row3: "Palmeraie"
+            caption1: "Source : mon-bien.ma. Rendements résidentiels théoriques, non touristiques."
+        s4:
+            title: "Quatre questions à poser à votre agence"
+            nav: "Avant de vous engager"
+            heading1: "Le bien dispose-t-il d’un titre foncier ?"
+            text1: "Demandez à consulter les documents de propriété et faites-les vérifier avant tout versement, en particulier pour une maison ancienne de la médina."
+            heading2: "Quels travaux ont été autorisés ?"
+            text2: "Pour un riad rénové, demandez les autorisations et les factures. L’état de la structure, des réseaux et de l’étanchéité mérite une visite technique."
+            heading3: "Comment justifiez-vous le prix demandé ?"
+            text3: "La réponse doit s’appuyer sur des biens proches en surface, en état et en emplacement, pas sur une moyenne à l’échelle de la ville."
+            heading4: "Qui m’accompagnera jusqu’à la signature ?"
+            text4: "Identifiez votre interlocuteur et les étapes qu’il prend en charge, surtout si vous préparez votre achat à distance."
+        s5:
+            title: "Une sélection qui se construit"
+            text1: "Boolts étant encore aux premiers jours de son lancement au Maroc, cette sélection s’enrichira au fil de l’arrivée de nouvelles agences partenaires à Marrakech et dans sa région."
+            note1: "Les premières agences de Marrakech seront présentées ici au fur et à mesure des sélections."
+            cta1:
+                title: "Vous recherchez un bien à Marrakech ?"
+                text: "Parcourez les biens disponibles dans la ville et contactez directement les agences qui les proposent."
+                button: "Explorer les biens à Marrakech"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Marrakech, petit riad du palais de la Bahia"
+where_to_invest:
+    fr:
+        cover1: "Vue sur le Vieux-Port de Marseille"
+        cover2: "Cuisine d’un appartement rénové"
+        cover3: "Rue de maisons en brique"
+        title: "Top 4 des villes où investir en France"
+        intro: "Saint-Étienne, Reims, Lille, Marseille : quatre villes où le rendement théorique se démarque."
+        s1:
+            title: "Comment lire ce classement"
+            text1: "Où investir lorsque l’on cherche d’abord un rendement locatif ? Nous avons comparé onze villes françaises à partir d’un même indicateur : le rendement brut théorique, soit douze mois de loyer moyen rapportés au prix d’achat moyen au mètre carré.\n\nCe classement donne un point de départ. Il ne dit rien de la qualité d’un immeuble, de la facilité à louer ni des perspectives de revente."
+        s2:
+            title: "Notre top 4"
+            nav: "Le top 4"
+            card1:
+                '1':
+                    label: "N° 1"
+                    title: "Saint-Étienne"
+                    text: "Le prix d’entrée le plus bas de notre comparatif. La sélection de l’immeuble et l’étude de la demande locative y sont déterminantes."
+                    note: "1 166 €/m² · 12,5 % brut théorique"
+                '2':
+                    label: "N° 2"
+                    title: "Reims"
+                    text: "Un prix au mètre carré encore contenu face aux grandes métropoles, avec un loyer moyen de 13,80 €/m²."
+                    note: "2 476 €/m² · 6,7 % brut théorique"
+                '3':
+                    label: "N° 3"
+                    title: "Lille"
+                    text: "La population étudiante et les pôles économiques favorisent une demande diversifiée."
+                    note: "3 256 €/m² · 6,1 % brut théorique"
+                '4':
+                    label: "N° 4"
+                    title: "Marseille"
+                    text: "Une grande diversité de marchés, à égalité de rendement arrondi avec Montpellier. L’état structurel des immeubles est à vérifier."
+                    note: "3 536 €/m² · 5,7 % brut théorique"
+            caption1: "Source : Meilleurs Agents, estimations au 1er décembre 2026. Rendements calculés par Boolts à partir des prix et loyers moyens, avant frais, charges, vacance et fiscalité."
+        s3:
+            title: "Les rendements des autres villes"
+            nav: "Le comparatif des villes"
+            text1: "Les villes où le mètre carré est le plus cher affichent souvent un rendement plus faible. Elles peuvent répondre à d’autres objectifs, comme la valorisation patrimoniale."
+            chart1:
+                title: "Rendement brut théorique par ville"
+                source: "Source : Meilleurs Agents, estimations au 1er décembre 2026. Rendements calculés par Boolts à partir des prix et loyers moyens, avant frais, charges, vacance et fiscalité."
+        s4:
+            title: "Au-delà du rendement brut"
+            nav: "Au-delà du rendement"
+            text1: "Deux biens au rendement identique peuvent donner des résultats très différents. Avant de choisir une ville, regardez aussi ces trois points."
+            lever1:
+                '1':
+                    title: "La demande locative"
+                    text: "Universités, bassins d’emploi et transports influencent la facilité à louer toute l’année."
+                '2':
+                    title: "Les charges réelles"
+                    text: "Taxe foncière, copropriété, entretien et vacance réduisent le rendement final."
+                '3':
+                    title: "La revente"
+                    text: "Un bien bien situé et bien entretenu reste plus simple à céder."
+            heading1: "Rénover pour améliorer l’équation"
+            text2: "Acheter un logement à rénover peut réduire le capital investi, à condition de maîtriser le budget des travaux et de vérifier la performance énergétique."
+        s5:
+            title: "Passer du classement au projet"
+            nav: "Passer à l’action"
+            text1: "Choisissez une ou deux villes, comparez des annonces proches en surface et en état, puis refaites le calcul avec le prix, le loyer et les charges du bien qui vous intéresse."
+            note1: "Un bon investissement se choisit à l’échelle d’une rue, pas seulement d’une ville."
+            cta1:
+                title: "Et si vous commenciez par Lille ?"
+                text: "Parcourez les appartements et maisons disponibles dans la ville et comparez les quartiers."
+                button: "Explorer les biens à Lille"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Marseille, vue sur le Vieux-Port"
+    ma:
+        cover1: "Patio du palais de la Bahia à Marrakech"
+        cover2: "Intérieur d’un appartement Art déco"
+        cover3: "Façade d’un immeuble de Rabat"
+        title: "Top 4 des villes où investir au Maroc"
+        intro: "Fès, Kénitra, Rabat, Marrakech : quatre villes où le rendement théorique se démarque."
+        s1:
+            title: "Comment lire ce classement"
+            text1: "Où investir lorsque l’on cherche d’abord un rendement locatif ? Nous avons comparé onze villes marocaines à partir d’un même indicateur : le rendement brut théorique, soit douze mois de loyer rapportés au prix d’achat au mètre carré.\n\nCe classement donne un point de départ. Il ne dit rien de la qualité d’un immeuble, de la facilité à louer ni des perspectives de revente."
+        s2:
+            title: "Notre top 4"
+            nav: "Le top 4"
+            card1:
+                '1':
+                    label: "N° 1"
+                    title: "Fès"
+                    text: "Le prix d’acquisition le plus accessible du comparatif. Pour une maison ancienne, la restauration peut représenter une part importante du budget."
+                    note: "6 154 DH/m² · 10,3 % brut"
+                '2':
+                    label: "N° 2"
+                    title: "Kénitra"
+                    text: "Un prix d’entrée modéré et un loyer mensuel de 43 DH/m² placent la ville en deuxième position."
+                    note: "6 525 DH/m² · 7,9 % brut"
+                '3':
+                    label: "N° 3"
+                    title: "Rabat"
+                    text: "La capitale bénéficie d’une demande résidentielle diversifiée, avec le prix au mètre carré le plus élevé du comparatif."
+                    note: "16 208 DH/m² · 7,6 % brut"
+                '4':
+                    label: "N° 4"
+                    title: "Marrakech"
+                    text: "Riads, villas et appartements composent des marchés distincts, à étudier séparément."
+                    note: "12 364 DH/m² · 7,3 % brut"
+            caption1: "Source : mon-bien.ma, baromètre immobilier de décembre 2026. Prix affichés et rendements théoriques établis à partir d’annonces actives, et non de transactions définitives."
+        s3:
+            title: "Les rendements des autres villes"
+            nav: "Le comparatif des villes"
+            text1: "L’écart entre les villes reste parfois faible : la qualité du bien et son emplacement comptent alors davantage que le classement."
+            chart1:
+                title: "Rendement brut théorique par ville"
+                source: "Source : mon-bien.ma, baromètre immobilier de décembre 2026. Prix affichés et rendements théoriques établis à partir d’annonces actives, et non de transactions définitives."
+        s4:
+            title: "Au-delà du rendement brut"
+            nav: "Au-delà du rendement"
+            text1: "Deux biens au rendement identique peuvent donner des résultats très différents. Avant de choisir une ville, regardez aussi ces trois points."
+            lever1:
+                '1':
+                    title: "La demande locative"
+                    text: "Universités, bassins d’emploi et transports influencent la facilité à louer toute l’année."
+                '2':
+                    title: "Les charges réelles"
+                    text: "Entretien, gestion, fiscalité et vacance réduisent le rendement final."
+                '3':
+                    title: "La revente"
+                    text: "Un bien titré, bien situé et bien entretenu reste plus simple à céder."
+            heading1: "Rénover pour améliorer l’équation"
+            text2: "Acheter un logement à rénover peut réduire le capital investi, à condition de maîtriser le budget des travaux et d’obtenir les autorisations nécessaires."
+        s5:
+            title: "Passer du classement au projet"
+            nav: "Passer à l’action"
+            text1: "Choisissez une ou deux villes, comparez des annonces proches en surface et en état, puis refaites le calcul avec le prix, le loyer et les charges du bien qui vous intéresse."
+            note1: "Un bon investissement se choisit à l’échelle d’une rue, pas seulement d’une ville."
+            cta1:
+                title: "Et si vous commenciez par Rabat ?"
+                text: "Parcourez les appartements et maisons disponibles dans la ville et comparez les quartiers."
+                button: "Explorer les biens à Rabat"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Marrakech, petit riad du palais de la Bahia"
+affordable_homes:
+    fr:
+        cover1: "Longère en pierre en Normandie"
+        cover2: "Cuisine d’un appartement rénové"
+        cover3: "Rue de maisons en brique"
+        title: "Devenez propriétaire pour moins de 50 000 €"
+        intro: "Petite surface, ville accessible ou bien à rafraîchir : ce que permet un budget de 50 000 € en France."
+        s1:
+            title: "50 000 €, est-ce encore possible ?"
+            nav: "Un budget, plusieurs projets"
+            text1: "Oui, mais pas partout ni pour n’importe quel bien. Selon la ville, le même budget peut correspondre à un appartement de deux pièces, à un studio ou à une très petite surface.\n\nCette rubrique réunira des biens dont le prix affiché reste sous la barre des 50 000 €, en France. L’objectif : vous aider à distinguer une vraie opportunité d’un bien dont le coût total dépassera largement le prix de départ."
+        s2:
+            title: "Combien de mètres carrés pour 50 000 € ?"
+            nav: "Combien de mètres carrés ?"
+            text1: "Nous avons divisé ce budget par le prix moyen au mètre carré d’un appartement dans onze villes. Le calcul ne comprend ni les frais d’acquisition ni les travaux."
+            chart1:
+                title: "Surface théorique pour un budget de 50 000 €"
+                source: "Calcul Boolts à partir des prix moyens estimés par Meilleurs Agents au 1er décembre 2026, hors frais et travaux. Surfaces arrondies au mètre carré."
+        s3:
+            title: "Trois pistes pour acheter à petit prix"
+            nav: "Trois pistes à explorer"
+            lever1:
+                '1':
+                    title: "Choisir une ville accessible"
+                    text: "À budget égal, changer de ville peut multiplier la surface disponible."
+                '2':
+                    title: "Accepter des travaux"
+                    text: "Un logement à rafraîchir se négocie mieux, si le budget des travaux est chiffré avant l’offre."
+                '3':
+                    title: "Regarder plus petit"
+                    text: "Une petite surface bien située peut être plus simple à louer ou à revendre."
+        s4:
+            title: "Du prix affiché au vrai budget"
+            nav: "Le vrai coût d’un achat"
+            text1: "Un prix bas attire l’œil. Avant de vous engager, additionnez toutes les dépenses."
+            table1:
+                head1: "Poste"
+                head2: "À vérifier"
+                row1: "Frais d’acquisition"
+                row1_2: "Environ 8 % du prix dans l’ancien"
+                row2: "Travaux"
+                row2_2: "Devis, réseaux, toiture et performance énergétique"
+                row3: "Copropriété"
+                row3_2: "Charges annuelles et travaux déjà votés"
+                row4: "Taxe foncière"
+                row4_2: "Montant du dernier avis"
+                row5: "Location éventuelle"
+                row5_2: "DPE et règles applicables au logement"
+            caption1: "Le taux de 8 % est l’hypothèse utilisée dans les simulations Boolts. Demandez une estimation précise à votre notaire."
+            heading1: "Un petit prix n’est pas toujours une bonne affaire"
+            text2: "Un bien durablement affiché sous le marché peut cacher un immeuble dégradé, une location impossible en l’état ou des charges élevées. Demandez les procès-verbaux d’assemblée générale et visitez à plusieurs moments de la journée."
+        s5:
+            title: "Une sélection qui se construit"
+            text1: "Cette sélection s’enrichira progressivement au fil des annonces publiées sur Boolts. Revenez régulièrement pour découvrir les nouveaux biens."
+            note1: "Retrouvez prochainement notre sélection de biens à moins de 50 000 €."
+            cta1:
+                title: "Et si vous commenciez par Saint-Étienne ?"
+                text: "C’est la ville la plus accessible de notre comparatif. Découvrez les biens disponibles et comparez les quartiers."
+                button: "Explorer les biens à Saint-Étienne"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Longère normande"
+    ma:
+        cover1: "Intérieur d’un appartement Art déco"
+        cover2: "Façade Art déco à Casablanca"
+        cover3: "Immeuble du centre de Tanger"
+        title: "Devenez propriétaire pour moins de 500 000 DH"
+        intro: "Appartement familial à Fès, premier achat à Kénitra ou petite surface à Agadir : ce que permet un budget de 500 000 DH."
+        s1:
+            title: "500 000 DH, que peut-on acheter ?"
+            nav: "Un budget, plusieurs projets"
+            text1: "La réponse dépend d’abord de la ville. Le même budget peut correspondre à un appartement familial à Fès ou à une petite surface à Casablanca.\n\nCette rubrique réunira des biens dont le prix affiché reste sous la barre des 500 000 DH, au Maroc. L’objectif : vous aider à distinguer une vraie opportunité d’un bien dont le coût total dépassera largement le prix de départ."
+        s2:
+            title: "Combien de mètres carrés pour 500 000 DH ?"
+            nav: "Combien de mètres carrés ?"
+            text1: "Nous avons divisé ce budget par le prix médian au mètre carré d’un appartement dans onze villes. Le calcul ne comprend ni les frais d’acquisition ni les travaux."
+            chart1:
+                title: "Surface théorique pour un budget de 500 000 DH"
+                source: "Calcul Boolts à partir des prix médians affichés par mon-bien.ma en décembre 2026, hors frais et travaux. Surfaces arrondies au mètre carré."
+        s3:
+            title: "Trois pistes pour acheter à petit prix"
+            nav: "Trois pistes à explorer"
+            lever1:
+                '1':
+                    title: "Choisir une ville accessible"
+                    text: "À budget égal, changer de ville peut doubler la surface disponible."
+                '2':
+                    title: "Accepter des travaux"
+                    text: "Un logement à rafraîchir se négocie mieux, si le budget des travaux est chiffré avant l’offre."
+                '3':
+                    title: "Changer de quartier"
+                    text: "Dans une même ville, le prix peut varier nettement d’un secteur à l’autre."
+        s4:
+            title: "Du prix affiché au vrai budget"
+            nav: "Le vrai coût d’un achat"
+            text1: "Un prix bas attire l’œil. Avant de vous engager, additionnez toutes les dépenses."
+            table1:
+                head1: "Poste"
+                head2: "À vérifier"
+                row1: "Frais d’acquisition"
+                row1_2: "Environ 7 % du prix"
+                row2: "Travaux"
+                row2_2: "Devis, réseaux, étanchéité et structure"
+                row3: "Copropriété"
+                row3_2: "Charges annuelles et état des parties communes"
+                row4: "Documents"
+                row4_2: "Titre foncier et autorisations"
+                row5: "Équipement"
+                row5_2: "Cuisine, climatisation et mobilier éventuel"
+            caption1: "Le taux de 7 % est l’hypothèse utilisée dans les simulations Boolts. Demandez une estimation précise à votre notaire."
+            heading1: "Un petit prix n’est pas toujours une bonne affaire"
+            text2: "Un bien affiché très en dessous du marché peut cacher un immeuble dégradé, une situation juridique à clarifier ou des travaux importants. Vérifiez les documents avant tout versement et visitez à plusieurs moments de la journée."
+        s5:
+            title: "Une sélection qui se construit"
+            text1: "Cette sélection s’enrichira progressivement au fil des annonces publiées sur Boolts. Revenez régulièrement pour découvrir les nouveaux biens."
+            note1: "Retrouvez prochainement notre sélection de biens à moins de 500 000 DH."
+            cta1:
+                title: "Et si vous commenciez par Fès ?"
+                text: "C’est la ville la plus accessible de notre comparatif. Découvrez les biens disponibles et comparez les quartiers."
+                button: "Explorer les biens à Fès"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Casablanca, façade Art déco"
+coastal_living:
+    fr:
+        cover1: "La Grande Plage de Biarritz"
+        cover2: "Plage d’Arcachon"
+        cover3: "Jardins de la villa Ephrussi de Rothschild"
+        title: "Vivre à la mer"
+        intro: "De la Côte d’Azur au bassin d’Arcachon, les questions à se poser avant de vivre face à la mer."
+        s1:
+            title: "À chaque littoral, son quotidien"
+            nav: "Choisir son littoral"
+            text1: "Vivre à la mer, ce n’est pas seulement une vue. C’est une lumière, un climat, des saisons très marquées et une autre façon d’organiser ses journées. L’animation de l’été peut laisser place, l’hiver, à un rythme beaucoup plus calme.\n\nRésidence principale, maison secondaire ou projet de location : commencez par définir l’usage du bien, puis choisissez le littoral qui lui correspond."
+        s2:
+            title: "Trois façons de vivre à la mer"
+            nav: "Trois adresses au bord de l’eau"
+            city1:
+                title: "Nice · La Méditerranée en ville"
+                text: "Plages, transports et commerces : la vie en bord de mer s’y conjugue avec les services d’une grande ville. Le prix moyen estimé d’un appartement y atteint 5 090 €/m²."
+                note: "Rendement brut théorique : 4,9 %."
+            city2:
+                title: "Marseille · Des villages dans la ville"
+                text: "Du vallon des Auffes à la Joliette, les ambiances changent d’un quartier à l’autre. Une vue, une terrasse ou une exposition peuvent modifier l’intérêt d’un bien."
+                note: "Prix moyen estimé : 3 536 €/m²."
+            city3:
+                title: "Bassin d’Arcachon · Entre pins et marées"
+                text: "Un marché distinct de Bordeaux, sensible à la proximité de l’eau et à la saisonnalité. Les appartements sont estimés à 4 482 €/m² à La Teste-de-Buch et à 3 999 €/m² à Gujan-Mestras."
+                note: "À vérifier : les risques littoraux, commune par commune."
+            caption1: "Source : Meilleurs Agents, estimations au 1er décembre 2026. Rendements calculés par Boolts à partir des prix et loyers moyens, avant frais, charges, vacance et fiscalité."
+        s3:
+            title: "Trois réflexes avant d’acheter"
+            nav: "Les réflexes avant d’acheter"
+            lever1:
+                '1':
+                    title: "Venir hors saison"
+                    text: "Visitez en hiver pour juger l’animation, l’exposition au vent et les services ouverts."
+                '2':
+                    title: "Consulter les risques"
+                    text: "Érosion, submersion et inondation sont à vérifier à l’adresse du bien."
+                '3':
+                    title: "Prévoir l’entretien"
+                    text: "L’air marin sollicite les façades, les menuiseries et les équipements extérieurs."
+        s4:
+            title: "Vos questions sur la vie à la mer"
+            nav: "Les questions fréquentes"
+            heading1: "Faut-il acheter en première ligne ?"
+            text1: "La vue se paie, et l’exposition aux embruns aussi. Une adresse à quelques rues de la plage peut offrir plus de calme, plus de surface et moins d’entretien."
+            heading2: "Peut-on louer pendant l’été ?"
+            text2: "Les règles varient selon la commune et la copropriété. Vérifiez l’enregistrement, le changement d’usage éventuel et le règlement de copropriété avant de bâtir votre budget."
+            heading3: "Comment comparer deux biens ?"
+            text3: "Regardez l’orientation, l’extérieur, le stationnement et le temps d’accès à pied. Comparez ensuite des ventes récentes dans la même commune."
+        s5:
+            title: "Trouver son adresse face à la mer"
+            nav: "Trouver son adresse"
+            text1: "Cette rubrique accueillera progressivement des biens repérés sur les littoraux français, de la Manche à la Méditerranée."
+            note1: "Retrouvez ici les prochaines découvertes de la rédaction Boolts au bord de l’eau."
+            cta1:
+                title: "Et si votre prochaine adresse était à Nice ?"
+                text: "Découvrez les appartements et maisons disponibles dans la ville et comparez les quartiers."
+                button: "Explorer les biens à Nice"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Biarritz, Grande Plage"
+            credit2: "Arcachon, plage"
+            credit3: "Villa Ephrussi de Rothschild"
+            credit4: "Marseille, vallon des Auffes"
+    ma:
+        cover1: "La baie d’Agadir"
+        cover2: "Les remparts d’Essaouira"
+        cover3: "Plage de Tamaris à Dar Bouazza"
+        title: "Vivre à la mer"
+        intro: "D’Agadir à Tanger, les questions à se poser avant de vivre face à l’océan."
+        s1:
+            title: "À chaque littoral, son quotidien"
+            nav: "Choisir son littoral"
+            text1: "Vivre à la mer, ce n’est pas seulement une vue. C’est une lumière, un climat et une autre façon d’organiser ses journées. Entre une grande ville balnéaire et une commune plus calme, le quotidien change nettement une fois l’été passé.\n\nRésidence principale, pied-à-terre ou projet de location : commencez par définir l’usage du bien, puis choisissez le littoral qui lui correspond."
+        s2:
+            title: "Quatre façons de vivre à la mer"
+            nav: "Quatre adresses face à l’eau"
+            city1:
+                title: "Agadir · La ville balnéaire"
+                text: "Les quartiers résidentiels et les résidences proches du littoral conviennent aussi bien à une vie à l’année qu’à une maison secondaire."
+                note: "Prix médian affiché : 10 196 DH/m²."
+            city2:
+                title: "Essaouira · À pied entre médina et océan"
+                text: "La proximité de la mer se vit autant à pied que depuis une fenêtre. Vérifiez l’exposition au vent et la protection des espaces extérieurs."
+            city3:
+                title: "Tanger · Face au détroit"
+                text: "Les biens avec vue sur le détroit se prêtent à des projets singuliers. Le potentiel de revente dépend de la micro-localisation."
+                note: "Prix médian affiché : 9 740 DH/m²."
+            city4:
+                title: "Dar Bouazza · L’océan près de Casablanca"
+                text: "Résidences principales et maisons de week-end se côtoient à l’ouest de Casablanca. Les déplacements quotidiens sont à étudier."
+                note: "Prix médian affiché : 14 500 DH/m²."
+            caption1: "Source : mon-bien.ma, baromètre immobilier de décembre 2026. Prix affichés et rendements théoriques établis à partir d’annonces actives, et non de transactions définitives."
+        s3:
+            title: "Trois réflexes avant d’acheter"
+            nav: "Les réflexes avant d’acheter"
+            lever1:
+                '1':
+                    title: "Venir hors saison"
+                    text: "Visitez en dehors de l’été pour juger l’animation, le vent et les services ouverts."
+                '2':
+                    title: "Vérifier les documents"
+                    text: "Titre foncier, autorisations et règles d’urbanisme du littoral sont à contrôler."
+                '3':
+                    title: "Prévoir l’entretien"
+                    text: "L’air marin sollicite les façades, les menuiseries et les équipements extérieurs."
+        s4:
+            title: "Vos questions sur la vie à la mer"
+            nav: "Les questions fréquentes"
+            heading1: "Faut-il acheter en première ligne ?"
+            text1: "La vue se paie, et l’exposition aux embruns aussi. Une adresse à quelques rues de la plage peut offrir plus de calme, plus de surface et moins d’entretien."
+            heading2: "Peut-on louer pendant l’été ?"
+            text2: "La location touristique demande de vérifier les autorisations d’exploitation, le règlement de la résidence et les frais de gestion avant de bâtir votre budget."
+            heading3: "Comment comparer deux biens ?"
+            text3: "Regardez l’orientation, l’extérieur, le stationnement et le temps d’accès à pied. Comparez ensuite des annonces dans le même secteur."
+        s5:
+            title: "Trouver son adresse face à l’océan"
+            nav: "Trouver son adresse"
+            text1: "Cette rubrique accueillera progressivement des biens repérés sur les littoraux marocains, de l’Atlantique à la Méditerranée."
+            note1: "Retrouvez ici les prochaines découvertes de la rédaction Boolts au bord de l’eau."
+            cta1:
+                title: "Et si votre prochaine adresse était à Agadir ?"
+                text: "Découvrez les appartements et maisons disponibles dans la ville et comparez les quartiers."
+                button: "Explorer les biens à Agadir"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Agadir, la baie"
+            credit2: "Essaouira, remparts"
+            credit3: "Dar Bouazza, plage de Tamaris"
+country_living:
+    fr:
+        cover1: "Longère en pierre en Normandie"
+        cover2: "Intérieur d’une maison de campagne en pierre"
+        cover3: "Paysage du Luberon"
+        title: "Le plaisir d’une maison à la campagne"
+        intro: "De la longère normande à la maison en pierre du Luberon, ce qu’il faut savoir avant de prendre le large."
+        s1:
+            title: "Changer de rythme, sans improviser"
+            nav: "Changer de rythme"
+            text1: "De l’espace, un jardin, le silence du matin : la maison à la campagne fait rêver pour de bonnes raisons. Elle demande aussi de penser autrement ses trajets, son chauffage, son entretien et ses services du quotidien.\n\nAvant de tomber sous le charme d’une façade, passez une journée ordinaire sur place : le trajet vers l’école ou le travail, les courses, la couverture mobile et le voisinage."
+        s2:
+            title: "Trois maisons, trois caractères"
+            nav: "Trois maisons de caractère"
+            city1:
+                title: "La longère normande"
+                text: "Son volume allongé et son toit à deux pans lui donnent une silhouette reconnaissable. Regardez comment les pièces s’enchaînent et comment la maison s’ouvre sur le jardin."
+                note: "À vérifier : l’état de la toiture et l’humidité des murs."
+            city2:
+                title: "La maison en pierre du Luberon"
+                text: "Les constructions en pierre témoignent d’un savoir-faire local. Observez la façon dont les matériaux d’origine s’accordent avec les aménagements récents."
+                note: "À vérifier : les règles locales avant toute transformation."
+            city3:
+                title: "Le corps de ferme à transformer"
+                text: "De grands volumes et des dépendances ouvrent de nombreuses possibilités. Le budget dépend surtout de la structure, des réseaux et de l’isolation."
+                note: "À vérifier : la possibilité de changer l’usage des dépendances."
+        s3:
+            title: "La liste à garder en visite"
+            nav: "La liste de visite"
+            table1:
+                head1: "Point à contrôler"
+                head2: "Pourquoi c’est important"
+                row1: "Assainissement"
+                row1_2: "Une installation individuelle peut demander une mise aux normes"
+                row2: "Chauffage et isolation"
+                row2_2: "Les grands volumes pèsent sur la facture d’énergie"
+                row3: "Internet et mobile"
+                row3_2: "Indispensables pour le télétravail"
+                row4: "Accès et servitudes"
+                row4_2: "Chemins, droits de passage et entretien à clarifier"
+                row5: "Terrain"
+                row5_2: "Limites, constructibilité et entretien annuel"
+        s4:
+            title: "Trois réflexes avant d’acheter"
+            nav: "Les réflexes avant d’acheter"
+            lever1:
+                '1':
+                    title: "Tester les trajets"
+                    text: "Faites la route aux heures où vous l’emprunterez réellement."
+                '2':
+                    title: "Faire chiffrer les travaux"
+                    text: "Toiture, réseaux et isolation se budgètent avant l’offre."
+                '3':
+                    title: "Rencontrer la mairie"
+                    text: "Urbanisme, projets voisins et services : les réponses sont souvent locales."
+            heading1: "Résidence principale ou maison de week-end ?"
+            text1: "Pour une vie à l’année, privilégiez les services et les trajets. Pour une maison secondaire, pensez à l’entretien en votre absence, à la sécurité et au temps de route."
+        s5:
+            title: "Trouver sa maison à la campagne"
+            nav: "Trouver sa maison"
+            text1: "Cette rubrique accueillera progressivement des maisons repérées dans les campagnes françaises, des plus simples aux plus singulières."
+            note1: "Retrouvez ici les prochaines découvertes de la rédaction Boolts loin des villes."
+            cta1:
+                title: "Prêt à prendre l’air ?"
+                text: "Parcourez les biens disponibles et affinez votre recherche selon vos envies."
+                button: "Explorer les biens"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Longère normande"
+            credit2: "Panorama de Gordes"
+    ma:
+        cover1: "Village de la vallée de l’Ourika"
+        cover2: "Patio restauré d’une maison traditionnelle"
+        cover3: "Forêt de Bouskoura"
+        title: "Le plaisir d’une maison à la campagne"
+        intro: "De la vallée de l’Ourika aux abords de Casablanca, ce qu’il faut savoir avant de prendre le large."
+        s1:
+            title: "Changer de rythme, sans improviser"
+            nav: "Changer de rythme"
+            text1: "De l’espace, un jardin, des paysages ouverts : la maison à la campagne fait rêver pour de bonnes raisons. Elle demande aussi de penser autrement ses trajets, son approvisionnement en eau, son entretien et ses services du quotidien.\n\nAvant de tomber sous le charme d’une vue, passez une journée ordinaire sur place : l’accès par la route, les courses, la couverture mobile et le voisinage."
+        s2:
+            title: "Trois paysages, trois façons d’habiter"
+            nav: "Trois paysages à explorer"
+            city1:
+                title: "La vallée de l’Ourika"
+                text: "Dans le Haut Atlas, à une trentaine de kilomètres de Marrakech, la vallée attire ceux qui cherchent la fraîcheur et le relief. L’accès et les abords de l’oued sont à étudier avec soin."
+                note: "À vérifier : l’exposition aux crues et l’accès en toute saison."
+            city2:
+                title: "L’habitat de terre du Sud"
+                text: "Le ksar d’Aït-Ben-Haddou montre comment un ensemble bâti en terre s’inscrit dans son environnement. Ces constructions demandent un entretien régulier et des artisans qualifiés."
+                note: "À vérifier : les réseaux et l’entretien des matériaux."
+            city3:
+                title: "Bouskoura, la nature près de la ville"
+                text: "La forêt et les ensembles résidentiels paysagers donnent une autre cadence au quotidien, sans renoncer au bassin d’emploi casablancais."
+                note: "Prix médian affiché : 10 840 DH/m²."
+            caption1: "Source : mon-bien.ma, baromètre immobilier de décembre 2026, pour Bouskoura."
+        s3:
+            title: "La liste à garder en visite"
+            nav: "La liste de visite"
+            table1:
+                head1: "Point à contrôler"
+                head2: "Pourquoi c’est important"
+                row1: "Titre foncier"
+                row1_2: "La situation juridique du terrain se vérifie avant tout versement"
+                row2: "Eau et électricité"
+                row2_2: "Raccordement, puits et autorisations à contrôler"
+                row3: "Accès"
+                row3_2: "État de la route et passage en toute saison"
+                row4: "Internet et mobile"
+                row4_2: "Indispensables pour le télétravail"
+                row5: "Constructibilité"
+                row5_2: "Surface autorisée et règles applicables au terrain"
+        s4:
+            title: "Trois réflexes avant d’acheter"
+            nav: "Les réflexes avant d’acheter"
+            lever1:
+                '1':
+                    title: "Tester les trajets"
+                    text: "Faites la route aux heures où vous l’emprunterez réellement."
+                '2':
+                    title: "Faire chiffrer les travaux"
+                    text: "Structure, étanchéité et réseaux se budgètent avant l’offre."
+                '3':
+                    title: "Se renseigner sur place"
+                    text: "Commune, voisins et artisans connaissent les contraintes du terrain."
+            heading1: "Résidence principale ou maison de week-end ?"
+            text1: "Pour une vie à l’année, privilégiez les services et les trajets. Pour une maison secondaire, pensez au gardiennage, à l’entretien du jardin et au temps de route."
+        s5:
+            title: "Trouver sa maison à la campagne"
+            nav: "Trouver sa maison"
+            text1: "Cette rubrique accueillera progressivement des maisons repérées dans les campagnes marocaines, des plus simples aux plus singulières."
+            note1: "Retrouvez ici les prochaines découvertes de la rédaction Boolts loin des villes."
+            cta1:
+                title: "Et si vous commenciez par Bouskoura ?"
+                text: "Découvrez les villas et appartements disponibles aux portes de Casablanca."
+                button: "Explorer les biens à Bouskoura"
+        s6:
+            title: "Sources et crédits"
+            credit1: "Vallée de l’Ourika, village"
+            credit2: "Forêt de Bouskoura"
+            credit3: "Ksar d’Aït-Ben-Haddou"
+ui:
+    eyebrow: "La rédaction Boolts"
+    journal: "Le journal"
+    summary: "Dans cet article"
+    related: "À lire aussi"
+    credits: "Photographies · Wikimedia Commons (recadrées)"
+    public_domain: "Domaine public"

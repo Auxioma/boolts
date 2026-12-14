@@ -1,0 +1,62 @@
+{#
+ Template: templates/public/journal/discover/_content/country_living_ma.html.twig
+ Role: Corps de l'article « Le plaisir d’une maison à la campagne » — Maroc.
+ Context: Inclus par templates/public/journal/discover/country_living.html.twig ; reçoit p (préfixe des clés de traduction).
+ Maintenance: Textes dans translations/journal.{langue}.yaml, sous country_living.ma ;
+              les chiffres des tableaux et graphiques sont dans ce fichier.
+#}
+
+{% trans_default_domain 'journal' %}
+{% import 'public/journal/discover/_macros.html.twig' as ui %}
+
+<section class="guide-page__section" id="s1">
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
+</section>
+
+<section class="guide-page__section" id="s2">
+    <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
+    {{ ui.city(p ~ 's2.city1', 'ourika-village') }}
+    {{ ui.city(p ~ 's2.city2', 'vignette-picks-ait-ben-haddou') }}
+    {{ ui.city(p ~ 's2.city3', 'bouskoura-foret') }}
+    {{ ui.caption(p ~ 's2.caption1') }}
+</section>
+
+<section class="guide-page__section" id="s3">
+    <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
+    {{ ui.table([
+        (p ~ 's3.table1.head1')|trans,
+        (p ~ 's3.table1.head2')|trans,
+    ], [
+        [(p ~ 's3.table1.row1')|trans, (p ~ 's3.table1.row1_2')|trans],
+        [(p ~ 's3.table1.row2')|trans, (p ~ 's3.table1.row2_2')|trans],
+        [(p ~ 's3.table1.row3')|trans, (p ~ 's3.table1.row3_2')|trans],
+        [(p ~ 's3.table1.row4')|trans, (p ~ 's3.table1.row4_2')|trans],
+        [(p ~ 's3.table1.row5')|trans, (p ~ 's3.table1.row5_2')|trans],
+    ]) }}
+</section>
+
+<section class="guide-page__section" id="s4">
+    <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
+    {{ ui.levers(p ~ 's4.lever1', ['map', 'file-text', 'list']) }}
+    <div class="journal-page__group">
+        <h3 class="mb-0">{{ (p ~ 's4.heading1')|trans }}</h3>
+        <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
+    </div>
+</section>
+
+<section class="guide-page__section" id="s5">
+    <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
+    <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
+    {{ ui.note(p ~ 's5.note1') }}
+    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'bouskoura'})) }}
+</section>
+
+<section class="guide-page__section" id="s6">
+    <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
+    {{ ui.credits([
+        {subject: p ~ 's6.credit1', author: 'Fathzer / Jean-Marc Astesana', href: 'https://commons.wikimedia.org/wiki/File:Ourika_berbere_village.jpg', license: 'CC BY-SA 2.0', license_href: 'https://creativecommons.org/licenses/by-sa/2.0'},
+        {subject: p ~ 's6.credit2', author: 'Saad Jadir', href: 'https://commons.wikimedia.org/wiki/File:Sunshine_inside_the_woods.jpg', license: 'CC BY-SA 4.0', license_href: 'https://creativecommons.org/licenses/by-sa/4.0'},
+        {subject: p ~ 's6.credit3', author: 'Wonker', href: 'https://commons.wikimedia.org/wiki/File:Ait_Ben_Haddou.jpg', license: 'CC BY 2.0', license_href: 'https://creativecommons.org/licenses/by/2.0/'},
+    ]) }}
+</section>

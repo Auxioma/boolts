@@ -1,0 +1,26 @@
+{#
+ Template: templates/public/journal/discover/country_living.html.twig
+ Role: Page « Le plaisir d’une maison à la campagne » du journal.
+ Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_country_living
+          (/{fr|ma}-{langue}/journal/discover/country-living/).
+ Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
+              textes dans translations/journal.{langue}.yaml, sous country_living.
+#}
+
+{% extends 'public/journal/discover/_layout.html.twig' %}
+
+{% set page = 'country_living' %}
+
+{# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
+{% set article = {
+        fr: {
+            cover: ['longere-normandie', 'maison-campagne-pierre', 'vignette-picks-luberon'],
+            summary: {s1: 's1.nav', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.nav', s6: 's6.title'},
+        },
+        ma: {
+            cover: ['ourika-village', 'patio-restaure', 'bouskoura-foret'],
+            summary: {s1: 's1.nav', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.nav', s6: 's6.title'},
+        },
+    }[country] %}
+
+{% set related = ['coastal_living', 'properties_to_renovate', 'editors_picks'] %}

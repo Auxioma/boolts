@@ -1,0 +1,26 @@
+{#
+ Template: templates/public/journal/discover/properties_to_renovate.html.twig
+ Role: Page « Des biens à rénover » du journal.
+ Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_properties_to_renovate
+          (/{fr|ma}-{langue}/journal/discover/properties-to-renovate/).
+ Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
+              textes dans translations/journal.{langue}.yaml, sous properties_to_renovate.
+#}
+
+{% extends 'public/journal/discover/_layout.html.twig' %}
+
+{% set page = 'properties_to_renovate' %}
+
+{# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
+{% set article = {
+        fr: {
+            cover: ['appartement-haussmannien', 'appartement-renove', 'maison-campagne-pierre'],
+            summary: {s1: 's1.nav', s2: 's2.title', s3: 's3.nav', s4: 's4.nav', s5: 's5.title', s6: 's6.nav', s7: 's7.nav', s8: 's8.title', s9: 's9.nav', s10: 's10.title'},
+        },
+        ma: {
+            cover: ['riad-a-renover', 'interieur-art-deco', 'patio-restaure'],
+            summary: {s1: 's1.nav', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.title', s6: 's6.nav', s7: 's7.nav', s8: 's8.nav', s9: 's9.nav', s10: 's10.nav', s11: 's11.nav', s12: 's12.nav', s13: 's13.title'},
+        },
+    }[country] %}
+
+{% set related = ['editors_picks', 'living_in', 'property_crush'] %}

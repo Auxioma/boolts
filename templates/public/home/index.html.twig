@@ -96,7 +96,11 @@
 
 
 
-            {{ include('public/home/_partials/_partout_slider.html.twig') }}
+            {# Pages Discover du journal : France et Maroc uniquement #}
+            {% set journal_country = visitor_country_iso()|lower %}
+            {% if journal_country in constant('App\\Controller\\Public\\Journal\\DiscoverController::COUNTRIES') %}
+                {{ include('public/home/_partials/_partout_slider.html.twig', {country: journal_country}) }}
+            {% endif %}
 
             <section class="home-bt-codes">
                 <div class="container-md">
