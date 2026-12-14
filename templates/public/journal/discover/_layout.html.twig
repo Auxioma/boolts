@@ -4,6 +4,7 @@
  Context: Étendu par un template par page (public/journal/discover/{page}.html.twig) ; réservé à la France et au Maroc.
           Le contrôleur fournit country (« fr » ou « ma »).
  Maintenance: Chaque page définit page, article (cover, summary) et related (pages suggérées) ;
+              options : main_class (variante CSS) et related_eyebrow (false : sans surtitre « Le journal ») ;
               le corps vient de _content/{page}_{pays}.html.twig.
               Textes : domaine « journal » (translations/journal.{langue}.yaml).
 #}
@@ -18,7 +19,7 @@
     {% import 'public/journal/discover/_links.html.twig' as links %}
     {% set p = page ~ '.' ~ country ~ '.' %}
 
-    <main class="guide-page journal-page">
+    <main class="guide-page journal-page{{ main_class ?? '' ? ' ' ~ main_class }}">
 
         {# Ouverture : surtitre, H1, chapô et photos #}
         <section class="journal-page__opening">
@@ -85,7 +86,9 @@
                     {% for item in related %}
                         <div class="col-12 col-lg-4">
                             <a href="{{ links.url(item, country) }}" class="journal-page__related-card">
-                                <span class="guide-page__eyebrow">{{ 'ui.journal'|trans }}</span>
+                                {% if related_eyebrow ?? true %}
+                                    <span class="guide-page__eyebrow">{{ 'ui.journal'|trans }}</span>
+                                {% endif %}
                                 <span class="p-accent d-flex align-items-center justify-content-between gap-2">
                                     {{ (item ~ '.' ~ country ~ '.title')|trans }}
                                     <i class="icon-arrow-right" aria-hidden="true"></i>

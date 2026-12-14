@@ -1,30 +1,437 @@
-# Journal — pages Discover : titres, chapôs et libellés. Le corps des articles n'est pas encore traduit :
-# les clés absentes reprennent journal.fr.yaml (langue de repli).
+# Journal — pages Discover. Les quatre articles France du slider (editors_picks, living_in,
+# properties_to_renovate, property_crush) sont traduits en entier ; pour les articles Maroc et les autres pages,
+# seuls titres et chapôs le sont : les clés absentes reprennent journal.fr.yaml (langue de repli).
 editors_picks:
     fr:
+        cover1: "Salón parisino de decoración histórica"
+        cover2: "Longère de piedra en Normandía"
+        cover3: "Villa Ephrussi de Rothschild y sus jardines"
         title: "Nuestros favoritos del momento"
         intro: "Viviendas con carácter, descubiertas por la redacción de Boolts en toda Francia."
+        s1:
+            title: "Propiedades en las que merece la pena detenerse"
+            text1: "De Bretaña a la Costa Azul, de las grandes metrópolis a los pueblos del campo, Francia ofrece una diversidad inmobiliaria excepcional. En esta sección, la redacción de Boolts le propone descubrir las propiedades que la han seducido en sus exploraciones del mercado francés.\n\nUn piso parisino con molduras de época, una longère normanda llena de encanto, un antiguo taller convertido en loft, una casa de piedra en pleno Luberon o una villa con vistas al Mediterráneo: cada inmueble seleccionado tiene un atractivo particular que merece ser compartido.\n\nNuestra selección no se limita a las propiedades excepcionales. También prestamos especial atención a los inmuebles más asequibles, a las reformas notables, a las ubicaciones privilegiadas y a las oportunidades con una relación calidad-precio interesante. El objetivo es mostrarle propiedades ante las que quizá habría pasado sin detenerse."
+        s2:
+            title: "Lo que llama nuestra atención"
+            text1: "El encanto cuenta, pero no basta. Estas son tres claves para mirar un inmueble más allá de la primera impresión."
+            lever1:
+                '1':
+                    title: "El carácter del lugar"
+                    text: "Un detalle de época o una reforma que respeta el espíritu del inmueble."
+                '2':
+                    title: "El confort del día a día"
+                    text: "Una luz agradable, una distribución que funciona y una ubicación adaptada a su forma de vida."
+                '3':
+                    title: "El precio justo"
+                    text: "Un precio que hay que comparar con el de inmuebles similares, teniendo en cuenta las obras y los gastos."
+        s3:
+            title: "Cinco estilos de vivienda por explorar"
+            city1:
+                title: "París · El piso con molduras de época"
+                text: "Un parqué antiguo, grandes ventanas y molduras dan relieve a un interior. Durante la visita, fíjese sobre todo en cómo circula la luz y en si la distribución de las estancias responde a sus necesidades."
+                note: "Referencia cultural: Musée Carnavalet, las transformaciones de París con Haussmann."
+            city2:
+                title: "Normandía · La longère de campo"
+                text: "Su volumen alargado y su tejado a dos aguas dan a la longère una silueta reconocible. Durante la visita, observe cómo se suceden las estancias y cómo se abre la casa al jardín."
+                note: "Referencia arquitectónica: CAUE de la Seine-Maritime, L’habitat rural."
+            city3:
+                title: "París · El antiguo taller por reinventar"
+                text: "Una cristalera o unos techos altos pueden transformar la manera de habitar un espacio abierto. El taller de Brancusi ilustra el papel de la luz en un taller de artista; no es un ejemplo de loft reformado."
+                note: "Referencia cultural: Centre Pompidou, taller Brancusi."
+            city4:
+                title: "Luberon · La casa de piedra"
+                text: "En Gordes, las construcciones de piedra seca dan testimonio de un saber hacer local. Al visitar una casa, observe cómo armonizan los materiales originales con las reformas recientes."
+                note: "Referencia patrimonial: Village des Bories, Gordes."
+            city5:
+                title: "Costa Azul · La villa abierta al mar"
+                text: "El atractivo de una villa en la costa reside tanto en sus espacios exteriores como en las vistas. La terraza, la sombra y la orientación cambian la forma de disfrutarla a diario."
+                note: "Referencia patrimonial: Villa y Jardines Ephrussi de Rothschild, Saint-Jean-Cap-Ferrat."
+        s4:
+            title: "El parque inmobiliario francés en cifras"
+            text1: "A 1 de enero de 2026, Francia sin Mayotte cuenta con 38,6 millones de viviendas. De ellas, el 54,4 % son casas. Estas cifras describen el conjunto del parque, no los inmuebles actualmente en venta."
+            chart1:
+                title: "Distribución del parque de viviendas por uso"
+                source: "Fuente: {1}Insee y SDES, Insee Focus n.º 388{/1}, figura 1. Francia sin Mayotte, a 1 de enero de 2026. Datos provisionales."
+                row1: "Residencias principales"
+                row2: "Segundas residencias y viviendas de uso ocasional"
+                row3: "Viviendas vacías"
+        s5:
+            title: "Una selección que crece"
+            text1: "La aventura de Boolts no ha hecho más que empezar. A medida que nuestra plataforma se desarrolle y se nos unan nuevos propietarios y profesionales inmobiliarios, esta sección acogerá nuevos descubrimientos y abarcará progresivamente más regiones y estilos arquitectónicos.\n\nTanto si ya tiene un proyecto inmobiliario bien definido como si simplemente busca inspiración, le invitamos a volver con regularidad para descubrir las últimas propiedades seleccionadas por nuestra redacción. Puede que su próximo flechazo esté entre ellas."
+            note1: "Encuentre aquí los próximos descubrimientos de la redacción de Boolts."
+            cta1:
+                title: "¿Y si su próxima vivienda estuviera en Boolts?"
+                button: "Explorar los inmuebles"
+        s6:
+            title: "Fuentes y créditos"
+            accent1: "Fuentes documentales"
+            caption1: "{1}Insee y SDES · Parque de viviendas a 1 de enero de 2026 (Insee Focus n.º 388){/1}"
+            caption2: "{1}Musée Carnavalet · Transformaciones y ampliación de París, 1852–1900{/1}"
+            caption3: "{1}CAUE de la Seine-Maritime · El hábitat rural{/1}"
+            caption4: "{1}Centre Pompidou · Taller Brancusi{/1}"
+            caption5: "{1}Village des Bories · Gordes{/1}"
+            caption6: "{1}Villa y Jardines Ephrussi de Rothschild · Los salones de gala{/1}"
+            accent2: "Fotografías · Wikimedia Commons (recortadas)"
+            caption7: "{1}París, musée Jacquemart-André · GFreihalter · CC BY-SA 4.0{/1}"
+            caption8: "{1}Longère normanda · Ulamm · Dominio público{/1}"
+            caption9: "{1}Taller Brancusi · Marko Kudjerski · CC BY 2.0{/1}"
+            caption10: "{1}Panorama de Gordes · Jean-Marc Rosier (rosier.pro) · CC BY-SA 3.0{/1}"
+            caption11: "{1}Villa Ephrussi de Rothschild · Fanpon · CC BY-SA 3.0{/1}"
     ma:
         title: "Nuestros favoritos del momento"
         intro: "Del art déco de Casablanca a los riads de Marrakech, los descubrimientos de la redacción de Boolts."
 living_in:
     fr:
+        cover1: "Place de la Bourse en Burdeos"
         title: "Vivir en Burdeos"
         intro: "Entre piedra clara, el Garona y horizontes atlánticos."
+        s1:
+            text1: "Hay ciudades que se descubren al doblar una esquina. Burdeos es una de ellas. Las fachadas de piedra clara adquieren una luz distinta a lo largo del día, las terrazas se animan y los muelles ofrecen un espacio de paseo en pleno corazón de la metrópoli. Tras este dulce modo de vida se dibuja una ciudad de barrios, cada uno con su propio ritmo.\nTanto si busca un piso con carácter, una échoppe con jardín o una dirección más contemporánea, Burdeos combina patrimonio, vida urbana y cercanía al Atlántico."
+            figure1:
+                '1': "Habitantes en el municipio (2023)"
+                '2': "Habitantes en la metrópoli (2023)"
+                '3': "Precio medio estimado, pisos"
+                '4': "Rentabilidad bruta teórica, pisos"
+            caption1: "Precio y rentabilidad: estimaciones a 1 de diciembre de 2026; rentabilidad calculada a partir del alquiler medio estimado de 17,2 €/m²/mes."
+        s2:
+            title: "La ciudad de piedra clara"
+            subtitle: "El Puerto de la Luna, un patrimonio aún habitado."
+            photo1:
+                '1':
+                    alt: "Rue des Remparts, centro histórico"
+                    credit: "Rue des Remparts, centro histórico · Chabe01 · CC BY-SA 4.0 · {1}Fuente de la foto{/1}"
+            text1: "Inscrito en el Patrimonio Mundial de la UNESCO desde 2007, Burdeos, Puerto de la Luna, debe gran parte de su identidad al urbanismo de la Ilustración. La Place de la Bourse, el Grand-Théâtre y las perspectivas clásicas del centro cuentan la historia de una ciudad construida en torno al río y al comercio. [3]\nEste legado también debe leerse a través de la historia del comercio colonial y de la trata de esclavos, que contribuyó a la prosperidad del puerto. Comprender Burdeos es reconocer a la vez la belleza de sus conjuntos urbanos y las realidades históricas que los moldearon. [4]"
+            heading1: "Inmuebles que cuentan una historia"
+            text2: "Parqués antiguos, chimeneas, molduras y volúmenes generosos distinguen algunos pisos del centro. La échoppe, casa baja típica de Burdeos, ofrece otro tipo de encanto: una fachada de piedra, una distribución en profundidad y, a veces, un jardín en la parte trasera.\nEn los edificios antiguos, el estado de la comunidad de propietarios, las fachadas, el tejado, las instalaciones, la humedad y la eficiencia energética pueden modificar sensiblemente el coste de una compra. En las zonas protegidas, conviene comprobar previamente las restricciones de obra."
+        s3:
+            title: "El corazón de Burdeos"
+            subtitle: "De las calles históricas a las direcciones más codiciadas."
+            photo1:
+                '1':
+                    alt: "Rue Notre-Dame, les Chartrons"
+                    credit: "Rue Notre-Dame, les Chartrons"
+            heading1: "Les Chartrons — una vida de barrio aparte"
+            text1: "Antiguo barrio de comerciantes de vino, Les Chartrons ha conservado una identidad singular. Anticuarios, tiendas independientes, cafés y antiguas bodegas reconvertidas componen un entorno apreciado por quienes desean vivir cerca del centro sin renunciar a un ambiente de pueblo. [5]"
+            heading2: "Triangle d’Or, Quinconces y Saint-Pierre"
+            text2: "El Triangle d’Or evoca los palacetes, las grandes direcciones comerciales y la elegancia clásica. Saint-Pierre ofrece un ambiente más íntimo: pequeñas plazas, callejuelas antiguas y restaurantes. Al comprar, el confort acústico y la luminosidad cuentan tanto como la dirección."
+            heading3: "Saint-Seurin y Fondaudège"
+            text3: "Cerca del Jardin public y del centro, estas zonas mezclan edificios burgueses, casas y comercios de proximidad. Seducen a los hogares que buscan una vida urbana en un entorno más residencial."
+            caption1: "Referencias de Meilleurs Agents, todos los tipos de inmueble, 1 dic. 2026: Chartrons/Grand-Parc 4 802 €/m²; Hôtel de Ville/Quinconces 5 262 €/m²; Saint-Seurin/Fondaudège 5 026 €/m². [2]"
+        s4:
+            title: "A cada barrio, su ritmo"
+            subtitle: "Una metrópoli que se transforma sin perder su identidad."
+            photo1:
+                '1':
+                    alt: "Jardín botánico, La Bastide"
+                    credit: "Jardín botánico, La Bastide"
+                '2':
+                    alt: "Échoppe doble, Villenave-d’Ornon"
+                    credit: "Échoppe doble, Villenave-d’Ornon · Als33120 · CC BY-SA 4.0 · {1}Fuente de la foto{/1}"
+            heading1: "Saint-Michel, Les Capucins y Nansouty"
+            text1: "El mercado de Les Capucins y las plazas de Saint-Michel dan a esta parte de Burdeos una energía popular y cosmopolita. Nansouty ofrece un entorno más residencial, marcado por las échoppes y las calles de barrio. La Victoire, por su parte, sigue asociada a la vida estudiantil."
+            heading2: "La Bastide, Bacalan y los Bassins à flot"
+            text2: "En la orilla derecha, La Bastide ofrece vistas al centro, zonas de paseo y promociones contemporáneas. Al norte, los Bassins à flot y Bacalan ilustran la reconversión del antiguo paisaje portuario en torno a la cultura, la vivienda y nuevos usos. Compruebe la exposición al riesgo de inundación según la dirección. [5]"
+            heading3: "Caudéran y Saint-Augustin"
+            text3: "Dos universos más residenciales: Caudéran por sus casas, sus jardines y el Parc Bordelais; Saint-Augustin por su espíritu de barrio y su cercanía a los centros sanitarios. Responden mejor a las necesidades de la vida familiar y al confort cotidiano."
+            heading4: "Estación Saint-Jean y Euratlantique"
+            text4: "Alrededor de la estación, las transformaciones urbanas atraen la atención hacia el sur de Burdeos. La conexión ferroviaria y los nuevos edificios son ventajas que hay que contrastar con la calidad concreta de cada calle y con los proyectos aún en curso."
+        s5:
+            title: "¿Le apetece jardín u océano?"
+            subtitle: "Las otras maneras de vivir en la región de Burdeos."
+            heading1: "La primera corona: otra calidad de vida"
+            text1: "Mérignac combina actividades económicas y barrios residenciales. Pessac y Talence, cerca de los polos universitarios, atraen a estudiantes, trabajadores y familias. Bègles se distingue por sus barrios de casas y su acceso al sur de Burdeos. Le Bouscat ofrece un ambiente residencial codiciado, mientras que Cenon y Lormont, en la orilla derecha, permiten explorar presupuestos más asequibles."
+            photo1:
+                '1':
+                    alt: "Muelle de Arcachon"
+                    credit: "Muelle de Arcachon"
+            heading2: "La bahía de Arcachon: el placer de una segunda dirección"
+            text2: "En Arcachon, La Teste-de-Buch, Gujan-Mestras o la península del Cap Ferret, la relación con el agua, los pinos y la luz cambia el día a día. La bahía es un mercado distinto al de Burdeos, especialmente sensible a la cercanía del agua, la estacionalidad y los riesgos costeros.\nAllí, la segunda residencia es tanto un proyecto de vida como una inversión. Los precios estimados de las casas a 1 de diciembre de 2026 alcanzan 7 091 €/m² en La Teste-de-Buch y 4 607 €/m² en Gujan-Mestras. [6] Las restricciones locales al alquiler turístico y los costes de mantenimiento deben examinarse antes de cualquier proyecto."
+        s6:
+            title: "¿Cuánto cuesta una dirección?"
+            subtitle: "Comparar las zonas sobre bases coherentes."
+            text1: "Las cifras siguientes son estimaciones de mercado, no precios efectivamente firmados. La rentabilidad bruta teórica corresponde al alquiler mensual estimado por m² multiplicado por doce y dividido por el precio de compra estimado por m²."
+            heading1: "Burdeos ciudad — zonas agregadas"
+            table1:
+                head1: "Zona"
+                head2: "Precio / m²"
+                head3: "Alquiler / m²"
+                head4: "Bruta teór."
+                row1: "Centro / Quinconces / Saint-Seurin"
+                row2: "Chartrons / Grand Parc"
+                row3: "Saint-Bruno / Saint-Augustin"
+                row5: "Capucins / Saint-Michel / Nansouty"
+                row6: "Caudéran / Barrière Judaïque"
+                row7: "Le Lac / Bacalan"
+            caption1: "Fuente [7]: Le Figaro Immobilier, dic. 2026; zonas y perímetros agregados por el portal, alquileres mensuales, datos no homogéneos con la tabla siguiente. Estas ratios no deben asimilarse a rentabilidades alcanzables ni a topes legales."
+            heading2: "Periferia — pisos"
+            table2:
+                head1: "Municipio"
+                head2: "Precio / m²"
+                head3: "Alquiler / m²"
+                head4: "Bruta teór."
+                row1: "Burdeos (referencia)"
+            caption2: "Fuente [6]: Meilleurs Agents, estimaciones de pisos a 1 de diciembre de 2026. Las rentabilidades son ratios calculadas por Boolts: sin gastos, periodos vacíos, obras, gastos de compra, impuestos ni financiación."
+        s7:
+            title: "Un mercado más selectivo"
+            subtitle: "Tras la subida a largo plazo, un periodo de reajuste."
+            figure1:
+                '1': "Mediana notarial, pisos de segunda mano [8]"
+                '2': "Evolución anual notarial [8]"
+                '3': "Pisos, evolución estimada a 5 años [2]"
+                '4': "Alquiler mediano observado en la aglomeración, 2025 [9]"
+            text1: "Los datos notariales del 1 de septiembre de 2025 al 31 de agosto de 2026 dan un precio mediano de 4 050 €/m² en vivienda de segunda mano. Las estimaciones a 1 de diciembre de 2026 muestran en un año un descenso del 0,9 % en los pisos y del 3,8 % en las casas. Estos dos métodos no miden exactamente el mismo mercado. [2, 8]\nEl alquiler observado de 12,8 €/m²/mes sin gastos en la aglomeración en 2025 es inferior a la estimación de 17,2 €/m² para los pisos de Burdeos en diciembre de 2026: las fechas, los perímetros y los conjuntos de viviendas son diferentes. [2, 9]"
+            heading1: "Ejemplo: comprar un piso de 50 m²"
+            table1:
+                head1: "Hipótesis"
+                head2: "Importe"
+                row1: "Compra a 4 270 €/m²"
+                row2: "Gastos de compra (hip. 7,5 %)"
+                row3: "Obras y equipamiento (hip.)"
+                row4: "Coste total (redondeado)"
+                row5: "Alquiler sin gastos (hip.)"
+                row5_2: "800 €/mes"
+                row6: "Alquileres cobrados (11 meses)"
+                row6_2: "8 800 €/año"
+                row7: "Gastos no repercutibles, impuesto y mantenimiento (hip.)"
+                row7_2: "1 500 €/año"
+                row8: "Ingreso neto de explotación (antes de impuestos y crédito)"
+                row8_2: "7 300 €/año"
+            accent1: "4,5 % bruto sobre el precio de compra / 3,0 % neto de explotación sobre el coste total"
+            caption1: "Simulación ilustrativa, no predictiva: el alquiler de 800 € debe comprobarse obligatoriamente con el alquiler de referencia incrementado aplicable a la dirección y a la vivienda. Sin financiación, impuestos ni grandes obras futuras."
+            heading2: "Las normas que hay que conocer"
+            text2: "En Burdeos, los contratos de alquiler afectados están sujetos al control de alquileres desde julio de 2022; la Métropole publica un decreto de prórroga con fecha de 24 de noviembre de 2026. [10] El certificado energético DPE ya excluye las viviendas de clase G de los nuevos contratos y renovaciones afectados; le siguen las clases F en 2028 y E en 2034. [11]\nEl alquiler turístico exige, en particular, comprobar el registro, el cambio de uso y las posibles compensaciones. [12]"
+        s8:
+            title: "Elegir Burdeos por las buenas razones"
+            text1: "La metrópoli ganó población entre 2017 y 2023 a un ritmo medio anual del 1,3 %, frente al 0,9 % del municipio. [1] La demanda residencial se apoya en una diversidad de usos: vida estudiantil, empleo metropolitano, hogares que buscan proximidad y proyectos patrimoniales. Sin embargo, este dinamismo no garantiza ni la subida de los precios ni la rentabilidad de cada inmueble.\nDe aquí a 2030, la transformación de zonas como Euratlantique, la orilla derecha y los antiguos terrenos portuarios, así como las exigencias de renovación energética, seguirán siendo temas que vigilar. El valor de un inmueble dependerá tanto de su estado, su ubicación exacta y su coste de uso como de la reputación del barrio."
+            cta1:
+                title: "¿Y si su próxima vivienda estuviera en Boolts?"
+                button: "Explorar los inmuebles"
     ma:
         title: "Vivir en Casablanca"
         intro: "Del patrimonio art déco a los nuevos horizontes del Atlántico."
 properties_to_renovate:
     fr:
+        cover1: "Piso haussmanniano para reformar"
+        cover2: "Cocina de un piso reformado"
+        cover3: "Interior de una casa de campo de piedra"
         title: "Inmuebles para reformar"
         intro: "¿Y si el valor de su próxima vivienda aún estuviera por crear?"
+        s1:
+            title: "Propiedades con gran potencial, seleccionadas por Boolts"
+            nav: "Propiedades con gran potencial"
+            text1: "En esta sección reuniremos una selección de inmuebles para reformar en toda Francia que han llamado especialmente nuestra atención por su ubicación, su arquitectura, su precio de compra o su potencial de transformación y revalorización.\n\nPisos haussmannianos en París, échoppes en Burdeos, casas de campo, antiguos talleres, caseríos o pisos que necesitan una puesta al día: todas estas propiedades son ocasiones para repensar un espacio, devolverle una identidad y, en algunos casos, aumentar significativamente su valor.\n\nComo Boolts acaba de dar sus primeros pasos, esta selección se enriquecerá progresivamente con los nuevos anuncios publicados en nuestra plataforma. Próximamente se incorporará a nuestro buscador un filtro dedicado a los inmuebles para reformar, para que pueda encontrar más fácilmente estas oportunidades en las ciudades y regiones que le interesan."
+        s2:
+            title: "¿Por qué invertir en un inmueble para reformar?"
+            text1: "Comprar un inmueble ya reformado suele implicar pagar el valor añadido creado por su anterior propietario. En cambio, adquirir una vivienda que necesita obras permite, en determinadas condiciones, crear ese valor uno mismo.\nUn piso con una decoración anticuada, una distribución poco optimizada o una eficiencia energética insuficiente puede negociarse a un precio sensiblemente inferior al de una vivienda comparable lista para habitar. El interés de una operación así se apoya en tres palancas principales: el precio negociado en la compra, el control del presupuesto de reforma y el valor final del inmueble en su mercado local."
+            lever1:
+                '1':
+                    title: "Comprar por debajo del mercado"
+                    text: "Aprovechar un descuento ligado al estado inicial de la vivienda."
+                '2':
+                    title: "Crear valor"
+                    text: "Mejorar la distribución, el confort y la eficiencia del inmueble."
+                '3':
+                    title: "Revalorizar su patrimonio"
+                    text: "Optimizar el potencial de reventa y de alquiler."
+            text2: "El éxito de una operación no depende, por tanto, únicamente de la evolución general del mercado inmobiliario. También se basa en la capacidad del comprador para identificar un potencial que el mercado aún no ha valorado por completo."
+        s3:
+            title: "El contexto inmobiliario francés: ¿un mercado propicio para negociar?"
+            nav: "El contexto inmobiliario francés"
+            text1: "Según los datos de Notaires-Insee, los precios de la vivienda de segunda mano en Francia bajaron un 0,3 % en el tercer trimestre de 2026, tras un descenso del 1 % en el trimestre anterior. En este contexto, algunos vendedores pueden estar más dispuestos a negociar, sobre todo cuando un inmueble requiere obras importantes."
+            chart1:
+                title: "Evolución trimestral de los precios de la vivienda de segunda mano en Francia"
+                source: "Fuente: Notaires-Insee, tercer trimestre de 2026."
+                row1: "T2 2026"
+                row2: "T3 2026"
+            text2: "En las grandes ciudades francesas, el coste del suelo y la escasez de ciertas ubicaciones hacen que la reforma resulte especialmente interesante. A veces es más pertinente adquirir un piso antiguo bien situado que buscar una vivienda nueva en una zona menos céntrica."
+        s4:
+            title: "¿En qué ciudades francesas invertir en un inmueble para reformar?"
+            nav: "¿En qué ciudades invertir?"
+            accent1: "Comparativa del mercado de pisos — diciembre de 2026"
+            table1:
+                head1: "Ciudad"
+                head2: "Precio medio por m²"
+                head3: "Alquiler mensual por m²"
+                head4: "Rentabilidad bruta teórica"
+            caption1: "Fuente: Meilleurs Agents, estimaciones a 1 de diciembre de 2026. Rentabilidades calculadas por Boolts a partir de los precios y alquileres medios, antes de honorarios, gastos, periodos vacíos e impuestos. Estos datos no se refieren exclusivamente a inmuebles para reformar."
+            chart1:
+                title: "Rentabilidades teóricas del alquiler por ciudad"
+            text1: "Una rentabilidad elevada no significa necesariamente que la inversión sea mejor. También deben tenerse en cuenta la demanda de alquiler, la facilidad de reventa, los gastos y las perspectivas demográficas."
+        s5:
+            title: "Panorama de las ciudades francesas"
+            city1:
+                title: "París — La creación de valor patrimonial"
+                text: "El elevado valor del metro cuadrado parisino permite, potencialmente, amortizar con más facilidad el coste de las obras. Los pisos haussmannianos, las antiguas habitaciones de servicio legalmente habitables y las viviendas con una distribución mejorable son pistas interesantes."
+                note: "Zonas que explorar: distritos 10, 11, 12, 18, 19 y 20."
+            city2:
+                title: "Burdeos — Reinventar el patrimonio antiguo"
+                text: "Las échoppes bordelesas, los edificios de piedra clara y los pisos antiguos ofrecen posibilidades de reforma especialmente atractivas. Conservar los materiales originales puede ayudar a que un inmueble destaque en el mercado."
+                note: "Zonas que explorar: Chartrons, Saint-Michel, Nansouty, Bastide y Bègles."
+            city3:
+                title: "Marsella — Oportunidades a precios más asequibles"
+                text: "Marsella presenta una gran diversidad de mercados inmobiliarios. Los pisos antiguos y los edificios con carácter pueden ofrecer oportunidades interesantes, sobre todo cuando la reforma mejora claramente el confort de la vivienda.\nNo obstante, debe prestarse especial atención al estado estructural de los edificios."
+                note: "Zonas que explorar: Vauban, Cinq-Avenues, Camas y algunos sectores de la Joliette."
+            city4:
+                title: "Lyon — Entre patrimonio y atractivo económico"
+                text: "Los antiguos pisos de los canuts (tejedores de seda), los edificios burgueses y las viviendas cercanas a los polos universitarios y profesionales forman un parque interesante para los proyectos de reforma."
+                note: "Zonas que explorar: Croix-Rousse, Guillotière, Monplaisir y Villeurbanne."
+            city5:
+                title: "Lille — La reforma al servicio de la rentabilidad del alquiler"
+                text: "La población estudiantil y la presencia de numerosos polos económicos favorecen una demanda diversificada. Las casas urbanas y los pisos antiguos pueden adaptarse a las expectativas de estudiantes, jóvenes trabajadores o familias."
+                note: "Zonas que explorar: Wazemmes, Vauban, Fives y los municipios limítrofes comunicados por transporte público."
+            city6:
+                title: "Nantes — El potencial de un mercado residencial diversificado"
+                text: "Entre pisos antiguos, casas urbanas y barrios en transformación, Nantes ofrece varias posibilidades de reposicionamiento inmobiliario. La cercanía del transporte, de las universidades y de los centros de empleo sigue siendo un criterio determinante."
+                note: "Zonas que explorar: Talensac, Hauts-Pavés, Saint-Félix y algunos sectores de la isla de Nantes."
+        s6:
+            title: "La renovación energética: una palanca de revalorización imprescindible"
+            nav: "La renovación energética"
+            text1: "En Francia, la eficiencia energética de una vivienda se ha convertido en un factor determinante de su valor de mercado.\nYa en 2017, los estudios notariales señalaban que los pisos de segunda mano de clase A o B podían venderse entre un 6 % y un 22 % más caros que los de clase D, según las zonas estudiadas. Los Notaires de France prosiguen sus estudios sobre este «valor verde» de la vivienda.\nEsta diferencia no constituye una plusvalía que las obras permitan obtener automáticamente, pero ilustra la influencia de la eficiencia energética en el valor inmobiliario."
+            chart1:
+                '1':
+                    class: "Clase G"
+                    text: "Exclusión G"
+                '2':
+                    class: "Clase F"
+                    text: "Exclusión F"
+                '3':
+                    class: "Clase E"
+                    text: "Exclusión E"
+                title: "Calendario de las restricciones de alquiler en la Francia metropolitana"
+                source: "Calendario aplicable a los contratos de alquiler de vivienda afectados, sin perjuicio de excepciones y cambios normativos.\nFuente: Service Public."
+            text2: "Un inmueble de alto consumo energético puede, por tanto, resultar interesante si una reforma técnicamente viable y económicamente controlada le permite recuperar una mejor clasificación energética.\nMás allá de la reventa, estas obras pueden contribuir a mejorar el confort de los ocupantes y a preservar la posibilidad de alquilar la vivienda en los próximos años."
+        s7:
+            title: "Estudio comparativo: ¿comprar reformado o reformar uno mismo?"
+            nav: "Estudio comparativo"
+            text1: "Para medir el interés económico de la reforma, Boolts propone una simulación sobre un piso de 60 m² en seis grandes ciudades francesas.\nLas hipótesis utilizadas son idénticas para cada ciudad:"
+            table1:
+                head1: "Hipótesis"
+                head2: "Valor"
+                row1: "Superficie"
+                row2: "Descuento negociado en la compra"
+                row3: "Presupuesto de obras"
+                row4: "Presupuesto total de obras"
+                row5: "Gastos de compra"
+                row6: "Gastos de reventa"
+                row7: "Valor final"
+                row7_2: "Precio medio local"
+                row8: "Alquiler tras la reforma"
+                row8_2: "Alquiler medio local"
+            text2: "Se trata de una hipótesis de reforma puntual, sin intervención estructural importante. A modo de comparación, un estudio de precios de empresas publicado en noviembre de 2026 sitúa el precio mediano de una reforma integral en torno a 1 200 €/m², sin incluir ciertos equipamientos y con un IVA por comprobar."
+            heading1: "Potencial de plusvalía en la reventa"
+            table2:
+                head1: "Ciudad"
+                head2: "Coste total del proyecto"
+                head3: "Reventa bruta estimada"
+                head4: "Margen tras gastos de reventa"
+            chart1:
+                title: "Margen teórico de una operación de reforma"
+                source: "Simulación de Boolts, sin impuestos, financiación, costes de tenencia ni posibles sobrecostes de las obras."
+            text3: "Esta simulación pone de manifiesto un principio fundamental: cuanto mayor es el valor del metro cuadrado con respecto al coste de las obras, más interesante puede ser económicamente una reforma.\nPor el contrario, en una ciudad donde el precio del metro cuadrado es relativamente bajo, las obras pueden representar una proporción excesiva del valor final de la vivienda."
+        s8:
+            title: "¿Qué impacto tiene en la rentabilidad del alquiler?"
+            chart1:
+                title: "Rentabilidad bruta sobre el capital invertido"
+                source: "Mismo alquiler tras las obras en ambos escenarios. Los gastos de compra y el presupuesto de obras están incluidos en el capital invertido. Sin gastos, periodos vacíos ni impuestos."
+                legend1: "Compra ya reformada"
+                legend2: "Compra con reforma"
+            text1: "El interés de reformar para alquilar no reside necesariamente, por tanto, en la posibilidad de pedir un alquiler más alto. Puede derivarse simplemente de un coste total de adquisición inferior para una vivienda que, al final, ofrece una calidad equivalente.\nNo obstante, conviene comprobar las normas de evolución y control de los alquileres aplicables a la dirección del inmueble y a la fecha de firma del contrato. Una reforma no da sistemáticamente derecho a aumentar libremente el alquiler."
+        s9:
+            title: "Simule su propio proyecto de reforma"
+            nav: "Simule su propio proyecto"
+            table1:
+                head1: "Parámetro"
+                head2: "Valor inicial"
+                row1: "Superficie (m²)"
+                row2: "Precio de compra (€)"
+                row3: "Presupuesto de obras (€)"
+                row4: "Precio de reventa esperado (€)"
+                row5: "Alquiler mensual tras la reforma (€)"
+            table2:
+                head1: "Inversión total"
+                head2: "Coste por m²"
+                head3: "Margen de reventa estimado"
+                head4: "Rentabilidad bruta del alquiler"
+            caption1: "Gastos de compra del 8 % y de reventa del 5 %. Simulación antes de impuestos y financiación."
+        s10:
+            title: "Dar nueva vida a los inmuebles existentes"
+            text1: "Invertir en un inmueble para reformar es también participar en la conservación del patrimonio inmobiliario francés. Restaurar una fachada, conservar un parqué antiguo, realzar una chimenea o mejorar la eficiencia energética de una vivienda permite prolongar la vida de los edificios existentes.\nCon esta sección, Boolts desea poner de relieve las propiedades que poseen este potencial de transformación."
+            cta1:
+                title: "¿Y si su próxima vivienda estuviera en Boolts?"
+                button: "Explorar los inmuebles"
     ma:
         title: "Inmuebles para reformar"
         intro: "Reinventar el patrimonio inmobiliario marroquí."
 property_crush:
     fr:
-        title: "Su próximo flechazooooo inmobiliario"
+        cover1: "Avenue de l’Opéra en París"
+        cover2: "Place du Parlement en Burdeos"
+        cover3: "El Vallon des Auffes en Marsella"
+        title: "Su próximo flechazo inmobiliario"
         intro: "Inmuebles que destacan por su relación calidad-precio en su mercado local."
+        s1:
+            title: "Qué hace que una oportunidad lo sea de verdad"
+            text1: "En el mercado inmobiliario francés, algunas propiedades destacan de inmediato por su posicionamiento. Un piso ofrecido a un precio especialmente competitivo, una casa con mejores prestaciones que las de inmuebles comparables o una propiedad cuyo potencial parece infravalorado: oportunidades que merecen una atención especial.\n\nEsa es precisamente la ambición de esta sección. Apoyándonos en una red de agencias inmobiliarias de confianza, queremos reunir los inmuebles que ofrecen una excelente relación calidad-precio en sus respectivos mercados, en toda Francia.\n\nRecurriremos a profesionales con un sólido conocimiento de su zona geográfica para que nos descubran las propiedades cuyas condiciones de comercialización consideran especialmente favorables a una venta rápida. De París a Burdeos, de Lyon a Marsella, pero también en las ciudades medianas y las zonas rurales, nuestra ambición es sacar a la luz las oportunidades que se distinguen realmente de la oferta existente.\n\nNo se tratará, pues, de una simple selección de propiedades bonitas, sino de inmuebles cuyo precio, ubicación, prestaciones o potencial constituyen verdaderos argumentos en su mercado local.\n\nComo nuestra plataforma acaba de lanzarse en Francia, esta sección se construirá progresivamente, al ritmo de las relaciones de confianza que establezcamos con los profesionales inmobiliarios y del crecimiento de nuestra oferta."
+        s2:
+            title: "Tres maneras de evaluar la relación calidad-precio"
+            nav: "Evaluar la relación calidad-precio"
+            text1: "Un precio bajo no basta: el buen punto de comparación es una venta reciente de un inmueble similar en la misma zona."
+            lever1:
+                '1':
+                    title: "Comparar el precio firmado"
+                    text: "Consulte en la base DVF varias ventas recientes del mismo tipo y de superficie similar."
+                '2':
+                    title: "Evaluar las prestaciones"
+                    text: "A precio comparable, compruebe la distribución, la luz, los gastos y la eficiencia energética."
+                '3':
+                    title: "Cuantificar el potencial"
+                    text: "Sume las obras al precio solicitado antes de evaluar el interés del proyecto."
+        s3:
+            title: "Los precios de segunda mano: cuatro referencias"
+            nav: "Los precios de segunda mano"
+            text1: "Estas cifras sitúan los precios de los pisos de segunda mano en el 2.º trimestre de 2026. Dan un orden de magnitud por ciudad, no una estimación para una dirección ni una medida de la rapidez de venta."
+            chart1:
+                title: "Pisos de segunda mano: precio por m² en el 2.º trimestre de 2026"
+                source: "Fuente: {1}Notaires de France, nota de coyuntura n.º 73, octubre de 2026, p. 3.{/1} Precios medianos, salvo París: valoración según el índice Notaires–Insee."
+        s4:
+            title: "Cuatro mercados, cuatro puntos de comparación"
+            nav: "Cuatro mercados que comparar"
+            caption1: "Vistas de barrio a título ilustrativo. Para evaluar un inmueble, compare ventas de su calle o de su barrio."
+            city1:
+                title: "París · Comparar a escala de barrio"
+                text: "Para un piso antiguo, parta de ventas próximas en superficie y ubicación. En calles comparables, la planta, el ascensor y el estado de la vivienda pueden cambiar la comparación."
+            city2:
+                title: "Burdeos · Mirar más allá del precio anunciado"
+                text: "Compare el precio solicitado con las ventas firmadas de inmuebles similares. Examine el estado del edificio y las obras de la comunidad antes de concluir que hay un descuento."
+            city3:
+                title: "Lyon · Evaluar lo que incluye el precio"
+                text: "Para decidir entre dos pisos de precio similar, fíjese en la distribución, la luminosidad, el espacio exterior y los gastos. Compare inmuebles accesibles con los mismos transportes."
+                caption: "Imagen: boulevard de la Croix-Rousse."
+            city4:
+                title: "Marsella · Comparar ubicaciones cercanas"
+                text: "Unas vistas, una terraza o una orientación pueden cambiar el interés de un inmueble. Para no comparar situaciones demasiado diferentes, empiece por ventas de la misma zona."
+                caption: "Imagen: Vallon des Auffes."
+        s5:
+            title: "Agencias inmobiliarias: propongan un inmueble"
+            nav: "Proponer un inmueble"
+            text1: "¿Representa a una agencia inmobiliaria en Francia? ¿Acaba de captar un encargo de venta cuyo posicionamiento le parece especialmente atractivo? ¿Está convencido de que un inmueble merece más visibilidad y encontrará comprador rápidamente? Le invitamos a presentárnoslo y a contribuir al desarrollo de esta selección."
+            text2: "Para presentar un inmueble, prepare el precio solicitado, la superficie, la zona, las prestaciones, el certificado energético (DPE) y algunas ventas comparables que expliquen su posicionamiento."
+            cta1:
+                title: "¿Y si su próxima vivienda estuviera en Boolts?"
+                button: "Explorar los inmuebles"
+        s6:
+            title: "Fuentes y créditos"
+            accent1: "Fuentes documentales"
+            caption1: "{1}Notaires de France · Mapa de precios por m² en el 2.º trimestre de 2026{/1}"
+            caption2: "{1}Notaires de France · Nota de coyuntura n.º 73, página 3{/1}"
+            caption3: "{1}DGFiP · Base de transacciones inmobiliarias (DVF), precios de las ventas firmadas{/1}"
+            caption4: "{1}Service Public · Certificado de eficiencia energética (DPE){/1}"
+            caption5: "DVF no cubre Bas-Rhin, Haut-Rhin, Moselle ni Mayotte. La base no describe el estado de la vivienda."
+            accent2: "Fotografías · Wikimedia Commons (recortadas)"
+            caption6: "{1}París, avenue de l’Opéra · Thierry (Thbz){/1} · {2}CC BY-SA 3.0{/2}"
+            caption7: "{1}Burdeos, place du Parlement · Thomas BRENAC{/1} · {2}CC BY-SA 3.0{/2}"
+            caption8: "{1}Lyon, boulevard de la Croix-Rousse · Olivier Aumage{/1} · {2}CC BY-SA 2.0 FR{/2}"
+            caption9: "{1}Marsella, Vallon des Auffes · Zairon{/1} · {2}CC BY-SA 4.0{/2}"
     ma:
         title: "Su próximo flechazooooo inmobiliario"
         intro: "Inmuebles a buen precio, seleccionados con agencias que conocen su mercado local."

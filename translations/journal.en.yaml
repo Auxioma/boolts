@@ -58,9 +58,8 @@ editors_picks:
             text1: "The Boolts adventure is only just beginning. As our platform develops and new owners and property professionals join us, this section will welcome new discoveries, gradually covering more regions and architectural styles.\n\nWhether you already have a well-defined property project or are simply looking for inspiration, we invite you to come back regularly to discover the latest properties selected by our editorial team. Your next favourite may be among them."
             note1: "Find the Boolts editorial team’s next discoveries here."
             cta1:
-                title: "What if your next address were in Bordeaux?"
-                text: "Discover the apartments, houses and homes with character available across the metropolitan area and explore other ways of living in Nouvelle-Aquitaine."
-                button: "Explore properties in Bordeaux"
+                title: "What if your next home were on Boolts?"
+                button: "Explore properties"
         s6:
             title: "Sources and credits"
             accent1: "Documentary sources"
@@ -150,7 +149,7 @@ editors_picks:
             caption11: "{1}Ksar of Aït Ben Haddou · Wonker{/1} · {2}CC BY 2.0{/2}"
 living_in:
     fr:
-        cover1: "Place du Parlement in Bordeaux"
+        cover1: "Place de la Bourse in Bordeaux"
         title: "Living in Bordeaux"
         intro: "Between pale stone, the Garonne and Atlantic horizons."
         s1:
@@ -162,7 +161,6 @@ living_in:
                 '4': "Theoretical gross yield, apartments"
             caption1: "Price and yield: estimates as of 1 December 2026; yield calculated from the estimated average rent of 17.2 €/m²/month."
         s2:
-            eyebrow: "01 / ARCHITECTURE & HERITAGE"
             title: "The city of pale stone"
             subtitle: "The Port of the Moon, a heritage site still lived in."
             photo1:
@@ -173,13 +171,12 @@ living_in:
             heading1: "Homes that tell a story"
             text2: "Old parquet, fireplaces, mouldings and generous volumes set some apartments in the centre apart. The échoppe, a low house typical of Bordeaux, offers another kind of charm: a stone façade, a layout that runs deep and sometimes a garden at the back.\nIn older buildings, the condition of the co-ownership, façades, roof, utilities, damp and energy performance can significantly change the cost of a purchase. In protected areas, restrictions on works must be checked beforehand."
         s3:
-            eyebrow: "02 / NEIGHBOURHOODS"
             title: "The heart of Bordeaux"
             subtitle: "From historic streets to the most sought-after addresses."
             photo1:
                 '1':
                     alt: "Rue Notre-Dame, les Chartrons"
-                    credit: "Rue Notre-Dame, les Chartrons · Parrad.adrien · CC BY-SA 4.0 · {1}Photo source{/1}"
+                    credit: "Rue Notre-Dame, les Chartrons"
             heading1: "Les Chartrons — a neighbourhood life of its own"
             text1: "Once the district of wine merchants, Les Chartrons has kept a distinctive identity. Antique dealers, independent shops, cafés and converted wine warehouses make up a setting prized by those who want to live near the centre without giving up a village atmosphere. [5]"
             heading2: "Triangle d’Or, Quinconces and Saint-Pierre"
@@ -188,13 +185,12 @@ living_in:
             text3: "Close to the Jardin public and the centre, these areas combine bourgeois buildings, houses and local shops. They appeal to households looking for city living in a more residential setting."
             caption1: "Meilleurs Agents benchmarks, all property types, 1 Dec. 2026: Chartrons/Grand-Parc 4 802 €/m²; Hôtel de Ville/Quinconces 5 262 €/m²; Saint-Seurin/Fondaudège 5 026 €/m². [2]"
         s4:
-            eyebrow: "03 / NEIGHBOURHOODS"
             title: "Every neighbourhood has its rhythm"
             subtitle: "A metropolis that is changing without losing its identity."
             photo1:
                 '1':
                     alt: "Botanical garden, La Bastide"
-                    credit: "Botanical garden, La Bastide · Franck-fnba · CC BY-SA 4.0 · {1}Photo source{/1}"
+                    credit: "Botanical garden, La Bastide"
                 '2':
                     alt: "Double échoppe, Villenave-d’Ornon"
                     credit: "Double échoppe, Villenave-d’Ornon · Als33120 · CC BY-SA 4.0 · {1}Photo source{/1}"
@@ -207,19 +203,17 @@ living_in:
             heading4: "Saint-Jean station and Euratlantique"
             text4: "Around the station, urban transformation is drawing attention to the south of Bordeaux. Rail links and new buildings are strong points, to be weighed against the precise quality of each street and the projects still under way."
         s5:
-            eyebrow: "04 / BEYOND BORDEAUX"
             title: "Longing for a garden or the ocean?"
             subtitle: "Other ways to live in the Bordeaux area."
             heading1: "The inner suburbs: a different quality of life"
             text1: "Mérignac combines business activity and residential neighbourhoods. Pessac and Talence, close to the university campuses, attract students, working people and families. Bègles stands out for its districts of houses and its access to the south of Bordeaux. Le Bouscat offers a sought-after residential atmosphere, while Cenon and Lormont, on the right bank, open up more affordable budgets."
             photo1:
                 '1':
-                    alt: "Arcachon beach"
-                    credit: "Arcachon beach · Marc Ryckaert (MJJR) · CC BY 3.0 · {1}Photo source{/1}"
+                    alt: "Arcachon pier"
+                    credit: "Arcachon pier"
             heading2: "Arcachon Bay: the pleasure of a second address"
             text2: "In Arcachon, La Teste-de-Buch, Gujan-Mestras or on the Cap Ferret peninsula, the relationship with water, pines and light changes daily life. The bay is a separate market from Bordeaux, particularly sensitive to proximity to the water, seasonality and coastal risks.\nA second home here is as much a life project as an investment. Estimated house prices as of 1 December 2026 reach 7 091 €/m² in La Teste-de-Buch and 4 607 €/m² in Gujan-Mestras. [6] Local restrictions on holiday lets and upkeep costs should be examined before any project."
         s6:
-            eyebrow: "05 / MARKET FIGURES"
             title: "How much does an address cost?"
             subtitle: "Comparing areas on a consistent basis."
             text1: "The figures below are market estimates, not prices actually signed. The theoretical gross yield is the estimated monthly rent per m² multiplied by twelve, divided by the estimated purchase price per m²."
@@ -245,7 +239,6 @@ living_in:
                 row1: "Bordeaux (reference)"
             caption2: "Source [6]: Meilleurs Agents, apartment estimates as of 1 December 2026. Yields are ratios calculated by Boolts: excluding charges, vacancy, works, purchase costs, tax and financing."
         s7:
-            eyebrow: "06 / TRENDS & INVESTMENT"
             title: "A more selective market"
             subtitle: "After the long-term rise, a period of readjustment."
             figure1:
@@ -275,13 +268,11 @@ living_in:
             heading2: "The rules to know"
             text2: "In Bordeaux, the leases concerned have been subject to rent control since July 2022; the metropolitan authority has published an extension order dated 24 November 2026. [10] Energy ratings already exclude class G homes from the new leases and renewals concerned; class F follows in 2028 and class E in 2034. [11]\nHoliday letting requires checking, among other things, registration, change of use and any compensation measures. [12]"
         s8:
-            eyebrow: "07 / OUTLOOK"
             title: "Choosing Bordeaux for the right reasons"
             text1: "The metropolitan area gained population between 2017 and 2023, at an average annual rate of 1.3%, compared with 0.9% in the city itself. [1] Residential demand rests on a variety of uses: student life, metropolitan jobs, households seeking proximity and long-term wealth projects. This momentum does not, however, guarantee rising prices or the profitability of each property.\nBy 2030, the transformation of areas such as Euratlantique, the right bank and the former port land, along with energy renovation requirements, will remain subjects to watch. A property’s value will depend as much on its condition, exact location and running costs as on the neighbourhood’s reputation."
             cta1:
-                title: "What if your next address were in Bordeaux?"
-                text: "Discover the apartments, houses and homes with character available across the metropolitan area and explore other ways of living in Nouvelle-Aquitaine."
-                button: "Explore properties in Bordeaux"
+                title: "What if your next home were on Boolts?"
+                button: "Explore properties"
     ma:
         cover1: "Buildings on Boulevard Mohammed V in Casablanca"
         cover2: "The Hassan II Mosque in Casablanca"
@@ -598,11 +589,9 @@ properties_to_renovate:
         s10:
             title: "Giving existing buildings a new life"
             text1: "Investing in a property to renovate also means helping to preserve France’s built heritage. Restoring a façade, keeping old parquet, showcasing a fireplace or improving a home’s energy performance extends the life of existing buildings.\nThrough this section, Boolts wishes to highlight the properties that hold this potential for transformation."
-            note1: "Our selection of properties to renovate across France is coming soon."
             cta1:
-                title: "What if your next address were in Bordeaux?"
-                text: "Discover the apartments, houses and homes with character available across the metropolitan area and explore other ways of living in Nouvelle-Aquitaine."
-                button: "Explore properties in Bordeaux"
+                title: "What if your next home were on Boolts?"
+                button: "Explore properties"
     ma:
         cover1: "Riad to renovate"
         cover2: "Interior of an Art Deco apartment"
@@ -813,7 +802,7 @@ property_crush:
         cover1: "Avenue de l’Opéra in Paris"
         cover2: "Place du Parlement in Bordeaux"
         cover3: "The Vallon des Auffes in Marseille"
-        title: "Your next property cruuuuuuush"
+        title: "Your next property crush"
         intro: "Properties that stand out for their value for money on their local market."
         s1:
             title: "What makes a real opportunity"
@@ -852,19 +841,19 @@ property_crush:
             city3:
                 title: "Lyon · Assess what the price includes"
                 text: "To decide between two similarly priced apartments, look at the layout, light, outdoor space and charges. Compare properties served by the same transport links."
+                caption: "Photo: boulevard de la Croix-Rousse."
             city4:
                 title: "Marseille · Compare nearby locations"
                 text: "A view, a terrace or the orientation can change a property’s appeal. To avoid comparing situations that are too different, start with sales in the same area."
+                caption: "Photo: Vallon des Auffes."
         s5:
             title: "Estate agencies: submit a mandate"
             nav: "Submit a mandate"
             text1: "Do you represent an estate agency in France? Have you just taken on a mandate whose positioning seems particularly attractive? Are you convinced that a property deserves more visibility and will quickly find its buyer? We invite you to submit it to us and help develop this selection."
             text2: "To present a mandate, prepare the asking price, floor area, location, features, energy rating (DPE) and a few comparable sales that explain its positioning."
-            note1: "Because a real property opportunity is often a question of timing."
             cta1:
-                title: "What if your next address were in Bordeaux?"
-                text: "Discover the apartments, houses and homes with character available across the metropolitan area and explore other ways of living in Nouvelle-Aquitaine."
-                button: "Explore properties in Bordeaux"
+                title: "What if your next home were on Boolts?"
+                button: "Explore properties"
         s6:
             title: "Sources and credits"
             accent1: "Documentary sources"
@@ -1592,9 +1581,9 @@ country_living:
             text1: "This section will gradually welcome houses spotted in the Moroccan countryside, from the simplest to the most distinctive."
             note1: "Find the Boolts editorial team’s next discoveries away from the cities here."
             cta1:
-                title: "Why not start with Bouskoura?"
-                text: "Discover the villas and apartments available on the doorstep of Casablanca."
-                button: "Explore properties in Bouskoura"
+                title: "Ready for some fresh air?"
+                text: "Browse the properties available and refine your search to suit your wishes."
+                button: "Explore properties"
         s6:
             title: "Sources and credits"
             credit1: "Ourika valley, village"

@@ -57,8 +57,8 @@
     </div>
 {% endmacro %}
 
-{# Carte avec vignette : {key}.title / .text / .note #}
-{% macro city(key, image, has_note = true) %}
+{# Carte avec vignette : {key}.title / .text / .note / .caption #}
+{% macro city(key, image, has_note = true, has_caption = false) %}
     <div class="journal-page__card journal-page__city">
         <img
             src="{{ asset('images/pages/journal/' ~ image ~ '.jpg') }}"
@@ -72,6 +72,7 @@
             {% if has_note %}
                 <p class="p-accent mb-0">{{ (key ~ '.note')|trans }}</p>
             {% endif %}
+            {% if has_caption %}{{ _self.caption(key ~ '.caption') }}{% endif %}
         </div>
     </div>
 {% endmacro %}
@@ -108,13 +109,13 @@
     </div>
 {% endmacro %}
 
-{# Photos : {key}.{n}.alt, puis .title / .text (text) ou .credit (href, précédé de .alt si subject).
-   layout : '' (demi-largeur), 'wide' ou 'tall' (pleine largeur) #}
+{# Photos : {key}.{n}.alt, puis .title / .text (text) ou .credit (href, précédé de .alt si subject ; credit: true sans lien).
+   layout : '' ou 'square' (demi-largeur), 'wide' ou 'tall' (pleine largeur) #}
 {% macro photos(key, items, layout = '') %}
     <div class="row g-3">
         {% for item in items %}
             {% set photo = key ~ '.' ~ loop.index %}
-            <div class="col-12{{ layout ? '' : ' col-sm-6' }}">
+            <div class="col-12{{ layout in ['', 'square'] ? ' col-sm-6' }}">
                 <figure class="guide-page__figure mb-0">
                     <img
                         src="{{ asset('images/pages/journal/' ~ item.src ~ '.jpg') }}"
@@ -127,10 +128,10 @@
                             <p class="p-accent mb-0">{{ (photo ~ '.title')|trans }}</p>
                             <p class="guide-page__text mb-0">{{ (photo ~ '.text')|trans }}</p>
                         </figcaption>
-                    {% elseif item.href is defined %}
+                    {% elseif item.href is defined or (item.credit ?? false) %}
                         <figcaption class="guide-page__caption">
                             {% if item.subject ?? false %}<span class="d-block text-black">{{ (photo ~ '.alt')|trans }}</span>{% endif %}
-                            {{ _self.linked(photo ~ '.credit', [item.href]) }}
+                            {{ _self.linked(photo ~ '.credit', item.href is defined ? [item.href] : []) }}
                         </figcaption>
                     {% endif %}
                 </figure>
@@ -139,9 +140,9 @@
     </div>
 {% endmacro %}
 
-{# Tableau : en-têtes et cellules déjà traduits #}
-{% macro table(head, rows) %}
-    <div class="table-responsive journal-page__table">
+{# Tableau : en-têtes et cellules déjà traduits ; numeric : colonnes de chiffres alignées à droite #}
+{% macro table(head, rows, numeric = false) %}
+    <div class="table-responsive journal-page__table{{ numeric ? ' journal-page__table--numeric' }}">
         <table>
             <thead>
                 <tr>{% for cell in head %}<th scope="col">{{ cell }}</th>{% endfor %}</tr>
@@ -163,11 +164,11 @@
 {% endmacro %}
 
 {# Barres horizontales, titre {key}.title :
-   {max, ticks, rows: [{label, values: [x], displays: [x], primary}], source, hrefs} #}
+   {max, ticks, rows: [{label, values: [x], displays: [x], primary}], source, hrefs, row_height (px, lignes plus hautes)} #}
 {% macro bar_chart(key, data) %}
     <figure class="journal-page__chart mb-0">
         <h3 class="mb-0">{{ (key ~ '.title')|trans }}</h3>
-        <div class="journal-page__bars">
+        <div class="journal-page__bars{{ data.row_height is defined ? ' journal-page__bars--roomy' }}"{% if data.row_height is defined %} style="--row-height: {{ data.row_height }}px"{% endif %}>
             {% for row in data.rows %}
                 <span class="journal-page__bars-label">{{ row.label }}</span>
                 <span class="journal-page__bars-track" style="--steps: {{ data.ticks|length - 1 }}">
@@ -184,7 +185,7 @@
 {% endmacro %}
 
 {# Colonnes, une ou deux séries ({key}.legend{n}), valeurs négatives possibles :
-   {min, max, ticks (de haut en bas), legend (nombre de séries), rows: [{label, values, displays, primary}], source} #}
+   {min, max, ticks (de haut en bas), legend (nombre de séries), rows: [{label, values, displays, primary}], source, height (px, 190 par défaut)} #}
 {% macro column_chart(key, data) %}
     {% set min = data.min ?? 0 %}
     {% set range = data.max - min %}
@@ -202,7 +203,7 @@
                 <div class="journal-page__columns-ticks guide-page__caption" aria-hidden="true">
                     {% for tick in data.ticks %}<span>{{ tick }}</span>{% endfor %}
                 </div>
-                <div class="journal-page__columns-plot" style="--steps: {{ data.ticks|length - 1 }}; --zero: {{ (data.max / range * 100)|round(2) }}%">
+                <div class="journal-page__columns-plot" style="--steps: {{ data.ticks|length - 1 }}; --zero: {{ (data.max / range * 100)|round(2) }}%{{ data.height is defined ? '; --plot-height: ' ~ data.height ~ 'px' }}">
                     {% for row in data.rows %}
                         <div class="journal-page__columns-group">
                             {% for value in row.values %}
@@ -260,6 +261,17 @@
         <h3 class="mb-0">{{ (key ~ '.title')|trans }}</h3>
         <p class="mb-0">{{ (key ~ '.text')|trans }}</p>
         <a href="{{ href }}" class="link-blue p-accent d-inline-flex align-items-center gap-2">
+            {{ (key ~ '.button')|trans }}
+            <i class="icon-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+{% endmacro %}
+
+{# Invitation à explorer sans texte, lien en bouton : {key}.title / .button #}
+{% macro cta_button(key, href) %}
+    <div class="guide-page__tip gap-3">
+        <h3 class="mb-0">{{ (key ~ '.title')|trans }}</h3>
+        <a href="{{ href }}" class="journal-page__btn link-blue p-accent d-inline-flex align-items-center align-self-start gap-2 px-3 rounded-pill">
             {{ (key ~ '.button')|trans }}
             <i class="icon-arrow-right" aria-hidden="true"></i>
         </a>

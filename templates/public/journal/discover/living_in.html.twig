@@ -11,14 +11,15 @@
 
 {% set page = 'living_in' %}
 
+{# Nouvelle maquette : Bordeaux uniquement #}
+{% set main_class = country == 'fr' ? 'journal-page--v2' : '' %}
+{% set related_eyebrow = country != 'fr' %}
+
 {# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
 {% set article = {
         fr: {
-            cover: ['bordeaux-place-parlement-cover'],
+            cover: ['bordeaux-place-bourse'],
             cover_layout: 'single',
-            cover_credits: [
-                {author: 'Thomas BRENAC', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Place_du_Parlement,_Bordeaux.jpg'},
-            ],
             summary: {s2: 's2.title', s3: 's3.title', s4: 's4.title', s5: 's5.title', s6: 's6.title', s7: 's7.title', s8: 's8.title'},
         },
         ma: {

@@ -58,9 +58,8 @@ editors_picks:
             text1: "L’aventure Boolts ne fait que commencer. À mesure que notre plateforme se développe et que de nouveaux propriétaires et professionnels de l’immobilier nous rejoignent, cette rubrique accueillera de nouvelles découvertes, couvrant progressivement davantage de régions et de styles architecturaux.\n\nQue vous ayez déjà un projet immobilier bien défini ou que vous soyez simplement en quête d’inspiration, nous vous invitons à revenir régulièrement pour découvrir les dernières propriétés sélectionnées par notre rédaction. Votre prochain coup de cœur se trouve peut-être parmi elles."
             note1: "Retrouvez ici les prochaines découvertes de la rédaction Boolts."
             cta1:
-                title: "Et si votre prochaine adresse était à Bordeaux ?"
-                text: "Découvrez les appartements, maisons et biens de caractère disponibles dans la métropole et explorez d’autres façons de vivre en Nouvelle-Aquitaine."
-                button: "Explorer les biens à Bordeaux"
+                title: "Et si votre prochain bien était sur Boolts ?"
+                button: "Explorer les biens"
         s6:
             title: "Sources et crédits"
             accent1: "Sources documentaires"
@@ -150,7 +149,7 @@ editors_picks:
             caption11: "{1}Ksar d’Aït-Ben-Haddou · Wonker{/1} · {2}CC BY 2.0{/2}"
 living_in:
     fr:
-        cover1: "Place du Parlement à Bordeaux"
+        cover1: "Place de la Bourse à Bordeaux"
         title: "Vivre à Bordeaux"
         intro: "Entre pierre blonde, Garonne et horizons atlantiques."
         s1:
@@ -162,7 +161,6 @@ living_in:
                 '4': "Rendement brut théorique, appartements"
             caption1: "Prix et rendement : estimations au 1er décembre 2026 ; rendement calculé à partir du loyer moyen estimé de 17,2 €/m²/mois."
         s2:
-            eyebrow: "01 / ARCHITECTURE & HÉRITAGE"
             title: "La ville de pierre blonde"
             subtitle: "Le Port de la Lune, un patrimoine encore habité."
             photo1:
@@ -173,13 +171,12 @@ living_in:
             heading1: "Des biens qui racontent une histoire"
             text2: "Parquets anciens, cheminées, moulures et volumes généreux distinguent certains appartements du centre. L’échoppe, maison basse typique de Bordeaux, propose une autre forme de charme : une façade de pierre, une distribution en profondeur et parfois un jardin à l’arrière.\nDans l’ancien, l’état de la copropriété, les façades, la toiture, les réseaux, l’humidité et la performance énergétique peuvent modifier sensiblement le coût d’une acquisition. Dans les secteurs protégés, les contraintes de travaux doivent être vérifiées au préalable."
         s3:
-            eyebrow: "02 / LES QUARTIERS"
             title: "Le cœur bordelais"
             subtitle: "Des rues historiques aux adresses les plus recherchées."
             photo1:
                 '1':
                     alt: "Rue Notre-Dame, les Chartrons"
-                    credit: "Rue Notre-Dame, les Chartrons · Parrad.adrien · CC BY-SA 4.0 · {1}Photo source{/1}"
+                    credit: "Rue Notre-Dame, les Chartrons"
             heading1: "Les Chartrons — une vie de quartier à part"
             text1: "Ancien quartier de négociants en vin, les Chartrons ont conservé une identité singulière. Antiquaires, boutiques indépendantes, cafés et anciens chais reconvertis composent un cadre prisé par ceux qui souhaitent vivre près du centre sans renoncer à une ambiance de village. [5]"
             heading2: "Triangle d’Or, Quinconces et Saint-Pierre"
@@ -188,13 +185,12 @@ living_in:
             text3: "À proximité du Jardin public et du centre, ces secteurs mêlent immeubles bourgeois, maisons et commerces de proximité. Ils séduisent les ménages recherchant un quotidien urbain avec un environnement plus résidentiel."
             caption1: "Repères Meilleurs Agents, tous biens confondus, 1er déc. 2026 : Chartrons/Grand-Parc 4 802 €/m² ; Hôtel de Ville/Quinconces 5 262 €/m² ; Saint-Seurin/Fondaudège 5 026 €/m². [2]"
         s4:
-            eyebrow: "03 / LES QUARTIERS"
             title: "À chaque quartier, son rythme"
             subtitle: "Une métropole qui se transforme sans perdre son identité."
             photo1:
                 '1':
                     alt: "Jardin botanique, La Bastide"
-                    credit: "Jardin botanique, La Bastide · Franck-fnba · CC BY-SA 4.0 · {1}Photo source{/1}"
+                    credit: "Jardin botanique, La Bastide"
                 '2':
                     alt: "Échoppe double, Villenave-d’Ornon"
                     credit: "Échoppe double, Villenave-d’Ornon · Als33120 · CC BY-SA 4.0 · {1}Photo source{/1}"
@@ -207,19 +203,17 @@ living_in:
             heading4: "Gare Saint-Jean et Euratlantique"
             text4: "Autour de la gare, les transformations urbaines attirent l’attention sur le sud de Bordeaux. La desserte ferroviaire et les nouveaux immeubles sont des atouts, à confronter à la qualité précise de chaque rue et aux projets encore en cours."
         s5:
-            eyebrow: "04 / AU-DELÀ DE BORDEAUX"
             title: "Envie de jardin ou d’océan ?"
             subtitle: "Les autres manières d’habiter la région bordelaise."
             heading1: "La première couronne : une autre qualité de vie"
             text1: "Mérignac combine activités économiques et quartiers résidentiels. Pessac et Talence, proches des pôles universitaires, attirent étudiants, actifs et familles. Bègles se distingue par ses quartiers de maisons et son accès au sud de Bordeaux. Le Bouscat offre une ambiance résidentielle recherchée, tandis que Cenon et Lormont, sur la rive droite, permettent d’explorer des budgets plus accessibles."
             photo1:
                 '1':
-                    alt: "Plage d’Arcachon"
-                    credit: "Plage d’Arcachon · Marc Ryckaert (MJJR) · CC BY 3.0 · {1}Photo source{/1}"
+                    alt: "Jetée d’Arcachon"
+                    credit: "Jetée d’Arcachon"
             heading2: "Le bassin d’Arcachon : le plaisir d’une seconde adresse"
             text2: "À Arcachon, La Teste-de-Buch, Gujan-Mestras ou sur la presqu’île du Cap Ferret, le rapport à l’eau, aux pins et à la lumière change le quotidien. Le bassin est un marché distinct de Bordeaux, particulièrement sensible à la proximité de l’eau, à la saisonnalité et aux risques littoraux.\nLa maison secondaire y relève autant d’un projet de vie que d’un investissement. Les prix de maisons estimés au 1er décembre 2026 atteignent 7 091 €/m² à La Teste-de-Buch et 4 607 €/m² à Gujan-Mestras. [6] Les restrictions locales de location touristique et les coûts d’entretien sont à examiner avant tout projet."
         s6:
-            eyebrow: "05 / LES CHIFFRES DU MARCHÉ"
             title: "Combien coûte une adresse ?"
             subtitle: "Comparer les secteurs sur des bases cohérentes."
             text1: "Les chiffres ci-dessous sont des estimations de marché, pas des prix effectivement signés. Le rendement brut théorique correspond au loyer mensuel estimé par m² multiplié par douze, divisé par le prix d’achat estimé par m²."
@@ -245,7 +239,6 @@ living_in:
                 row1: "Bordeaux (référence)"
             caption2: "Source [6] : Meilleurs Agents, estimations appartements au 1er décembre 2026. Les rendements sont des ratios calculés par Boolts : hors charges, vacance, travaux, frais d’achat, fiscalité et financement."
         s7:
-            eyebrow: "06 / TENDANCES & INVESTISSEMENT"
             title: "Un marché plus sélectif"
             subtitle: "Après la hausse de long terme, une période de réajustement."
             figure1:
@@ -275,13 +268,11 @@ living_in:
             heading2: "Les règles à connaître"
             text2: "À Bordeaux, les baux concernés sont soumis à l’encadrement des loyers depuis juillet 2022 ; la Métropole publie un arrêté de prolongation daté du 24 novembre 2026. [10] Le DPE exclut déjà les logements classés G pour les nouveaux baux et renouvellements concernés ; les classes F en 2028 et E en 2034 suivent. [11]\nLa location touristique exige notamment de vérifier l’enregistrement, le changement d’usage et les éventuelles compensations. [12]"
         s8:
-            eyebrow: "07 / PERSPECTIVES"
             title: "Choisir Bordeaux pour les bonnes raisons"
             text1: "La métropole a gagné en population entre 2017 et 2023, à un rythme annuel moyen de 1,3 %, contre 0,9 % dans la commune. [1] La demande résidentielle repose sur une diversité d’usages : vie étudiante, emplois métropolitains, ménages en quête de proximité, et projets patrimoniaux. Ce dynamisme ne garantit toutefois ni la progression des prix ni la rentabilité de chaque bien.\nD’ici 2030, la transformation de secteurs comme Euratlantique, la rive droite et les anciennes emprises portuaires, ainsi que les exigences de rénovation énergétique, resteront des sujets à suivre. La valeur d’un bien dépendra autant de son état, de son emplacement exact et du coût d’usage que de la réputation du quartier."
             cta1:
-                title: "Et si votre prochaine adresse était à Bordeaux ?"
-                text: "Découvrez les appartements, maisons et biens de caractère disponibles dans la métropole et explorez d’autres façons de vivre en Nouvelle-Aquitaine."
-                button: "Explorer les biens à Bordeaux"
+                title: "Et si votre prochain bien était sur Boolts ?"
+                button: "Explorer les biens"
     ma:
         cover1: "Immeubles du boulevard Mohammed V à Casablanca"
         cover2: "La mosquée Hassan II à Casablanca"
@@ -598,11 +589,9 @@ properties_to_renovate:
         s10:
             title: "Redonner vie à l’immobilier existant"
             text1: "Investir dans un bien à rénover, c’est aussi participer à la préservation du patrimoine immobilier français. Restaurer une façade, conserver un parquet ancien, remettre en valeur une cheminée ou améliorer les performances énergétiques d’un logement permet de prolonger la vie de bâtiments existants.\nÀ travers cette rubrique, Boolts souhaite mettre en lumière les propriétés qui possèdent ce potentiel de transformation."
-            note1: "Découvrez prochainement notre sélection de biens à rénover à travers la France."
             cta1:
-                title: "Et si votre prochaine adresse était à Bordeaux ?"
-                text: "Découvrez les appartements, maisons et biens de caractère disponibles dans la métropole et explorez d’autres façons de vivre en Nouvelle-Aquitaine."
-                button: "Explorer les biens à Bordeaux"
+                title: "Et si votre prochain bien était sur Boolts ?"
+                button: "Explorer les biens"
     ma:
         cover1: "Riad à rénover"
         cover2: "Intérieur d’un appartement Art déco"
@@ -813,7 +802,7 @@ property_crush:
         cover1: "Avenue de l’Opéra à Paris"
         cover2: "Place du Parlement à Bordeaux"
         cover3: "Le vallon des Auffes à Marseille"
-        title: "Votre prochain cruuuuuuush immobilier"
+        title: "Votre prochain crush immobilier"
         intro: "Des biens qui se distinguent par leur rapport qualité-prix sur leur marché local."
         s1:
             title: "Ce qui fait une vraie opportunité"
@@ -852,19 +841,19 @@ property_crush:
             city3:
                 title: "Lyon · Évaluer ce que le prix comprend"
                 text: "Pour départager deux appartements de prix voisins, regardez le plan, la luminosité, l’espace extérieur et les charges. Comparez des biens accessibles depuis les mêmes transports."
+                caption: "Visuel : boulevard de la Croix-Rousse."
             city4:
                 title: "Marseille · Comparer des emplacements proches"
                 text: "Une vue, une terrasse ou une exposition peuvent changer l’intérêt d’un bien. Pour ne pas comparer des situations trop différentes, commencez par des ventes dans le même secteur."
+                caption: "Visuel : vallon des Auffes."
         s5:
             title: "Agences immobilières : proposez un mandat"
             nav: "Proposer un mandat"
             text1: "Vous représentez une agence immobilière en France ? Vous venez de rentrer un mandat dont le positionnement vous semble particulièrement attractif ? Vous êtes convaincu qu’un bien mérite davantage de visibilité et trouvera rapidement son acquéreur ? Nous vous invitons à nous le soumettre et à contribuer au développement de cette sélection."
             text2: "Pour présenter un mandat, préparez le prix demandé, la surface, le secteur, les prestations, le DPE et quelques ventes comparables qui expliquent son positionnement."
-            note1: "Parce qu’une véritable opportunité immobilière est souvent une question de timing."
             cta1:
-                title: "Et si votre prochaine adresse était à Bordeaux ?"
-                text: "Découvrez les appartements, maisons et biens de caractère disponibles dans la métropole et explorez d’autres façons de vivre en Nouvelle-Aquitaine."
-                button: "Explorer les biens à Bordeaux"
+                title: "Et si votre prochain bien était sur Boolts ?"
+                button: "Explorer les biens"
         s6:
             title: "Sources et crédits"
             accent1: "Sources documentaires"
@@ -1592,9 +1581,9 @@ country_living:
             text1: "Cette rubrique accueillera progressivement des maisons repérées dans les campagnes marocaines, des plus simples aux plus singulières."
             note1: "Retrouvez ici les prochaines découvertes de la rédaction Boolts loin des villes."
             cta1:
-                title: "Et si vous commenciez par Bouskoura ?"
-                text: "Découvrez les villas et appartements disponibles aux portes de Casablanca."
-                button: "Explorer les biens à Bouskoura"
+                title: "Prêt à prendre l’air ?"
+                text: "Parcourez les biens disponibles et affinez votre recherche selon vos envies."
+                button: "Explorer les biens"
         s6:
             title: "Sources et crédits"
             credit1: "Vallée de l’Ourika, village"

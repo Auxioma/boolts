@@ -1,30 +1,437 @@
-# Journal — pages Discover : titres, chapôs et libellés. Le corps des articles n'est pas encore traduit :
-# les clés absentes reprennent journal.fr.yaml (langue de repli).
+# Journal — pages Discover. Les quatre articles France du slider (editors_picks, living_in,
+# properties_to_renovate, property_crush) sont traduits en entier ; pour les articles Maroc et les autres pages,
+# seuls titres et chapôs le sont : les clés absentes reprennent journal.fr.yaml (langue de repli).
 editors_picks:
     fr:
+        cover1: "Parijse salon met historisch decor"
+        cover2: "Natuurstenen longère in Normandië"
+        cover3: "Villa Ephrussi de Rothschild en haar tuinen"
         title: "Onze favorieten van dit moment"
         intro: "Woningen met karakter, ontdekt door de Boolts-redactie in heel Frankrijk."
+        s1:
+            title: "Woningen waar u even bij stil wilt staan"
+            text1: "Van Bretagne tot de Côte d’Azur, van de grote steden tot de dorpen op het platteland: Frankrijk biedt een uitzonderlijke verscheidenheid aan vastgoed. In deze rubriek laat de redactie van Boolts u de woningen ontdekken die haar tijdens haar verkenningen van de Franse markt hebben bekoord.\n\nEen Parijs appartement met authentiek lijstwerk, een charmante Normandische longère, een tot loft verbouwd voormalig atelier, een natuurstenen huis in het hart van de Luberon of een villa met uitzicht op de Middellandse Zee: elke geselecteerde woning heeft een bijzondere aantrekkingskracht die het delen waard is.\n\nOnze selectie beperkt zich niet tot uitzonderlijke panden. We besteden ook bijzondere aandacht aan betaalbaardere woningen, opmerkelijke renovaties, bevoorrechte locaties en kansen met een interessante prijs-kwaliteitverhouding. Het doel: u woningen laten ontdekken waar u anders misschien aan voorbij was gelopen."
+        s2:
+            title: "Wat onze aandacht trekt"
+            text1: "Charme telt, maar is niet genoeg. Drie houvasten om verder te kijken dan de eerste indruk."
+            lever1:
+                '1':
+                    title: "Het karakter van de plek"
+                    text: "Een authentiek detail of een renovatie die de geest van de woning respecteert."
+                '2':
+                    title: "Het dagelijkse comfort"
+                    text: "Aangenaam licht, een indeling die werkt en een locatie die bij uw leven past."
+                '3':
+                    title: "De juiste prijs"
+                    text: "Een prijs om te vergelijken met die van soortgelijke woningen, rekening houdend met verbouwing en kosten."
+        s3:
+            title: "Vijf woonstijlen om te ontdekken"
+            city1:
+                title: "Parijs · Het appartement met authentiek lijstwerk"
+                text: "Oud parket, grote ramen en lijstwerk geven een interieur diepte. Let tijdens de bezichtiging vooral op hoe het licht valt en of de indeling van de kamers aan uw behoeften voldoet."
+                note: "Culturele tip: Musée Carnavalet, de transformatie van Parijs onder Haussmann."
+            city2:
+                title: "Normandië · De landelijke longère"
+                text: "Het langgerekte volume en het zadeldak geven de longère een herkenbaar silhouet. Let tijdens de bezichtiging op hoe de kamers op elkaar volgen en hoe het huis zich opent naar de tuin."
+                note: "Architectuurtip: CAUE de la Seine-Maritime, L’habitat rural."
+            city3:
+                title: "Parijs · Het voormalige atelier om opnieuw uit te vinden"
+                text: "Een glazen pui of een mooie plafondhoogte kan de manier waarop u een open ruimte bewoont veranderen. Het atelier Brancusi toont de rol van licht in een kunstenaarsatelier; het is geen voorbeeld van een gerenoveerde loft."
+                note: "Culturele tip: Centre Pompidou, atelier Brancusi."
+            city4:
+                title: "Luberon · Het natuurstenen huis"
+                text: "In Gordes getuigen de bouwwerken van droge steen van lokaal vakmanschap. Let bij het bezichtigen van een huis op hoe de oorspronkelijke materialen samengaan met recente aanpassingen."
+                note: "Erfgoedtip: Village des Bories, Gordes."
+            city5:
+                title: "Côte d’Azur · De villa met blik op zee"
+                text: "De aantrekkingskracht van een villa aan de kust zit evenzeer in de buitenruimtes als in het uitzicht. Terras, schaduw en ligging bepalen hoe u er dagelijks van geniet."
+                note: "Erfgoedtip: Villa en tuinen Ephrussi de Rothschild, Saint-Jean-Cap-Ferrat."
+        s4:
+            title: "De Franse woningvoorraad in cijfers"
+            text1: "Op 1 januari 2026 telt Frankrijk, zonder Mayotte, 38,6 miljoen woningen. Daarvan is 54,4 % een huis. Deze cijfers beschrijven de volledige voorraad, niet de woningen die momenteel te koop staan."
+            chart1:
+                title: "Verdeling van de woningvoorraad naar gebruik"
+                source: "Bron: {1}Insee en SDES, Insee Focus nr. 388{/1}, figuur 1. Frankrijk zonder Mayotte, op 1 januari 2026. Voorlopige gegevens."
+                row1: "Hoofdverblijven"
+                row2: "Tweede woningen en incidenteel gebruikte woningen"
+                row3: "Leegstaande woningen"
+        s5:
+            title: "Een selectie die groeit"
+            text1: "Het avontuur van Boolts is nog maar net begonnen. Naarmate ons platform groeit en nieuwe eigenaren en vastgoedprofessionals zich bij ons aansluiten, krijgt deze rubriek nieuwe ontdekkingen en bestrijkt ze geleidelijk meer regio’s en bouwstijlen.\n\nOf u nu al een duidelijk vastgoedproject hebt of gewoon inspiratie zoekt: kom regelmatig terug om de nieuwste door onze redactie geselecteerde woningen te ontdekken. Misschien zit uw volgende favoriet ertussen."
+            note1: "Hier vindt u de volgende ontdekkingen van de redactie van Boolts."
+            cta1:
+                title: "En als uw volgende woning op Boolts stond?"
+                button: "Woningen ontdekken"
+        s6:
+            title: "Bronnen en credits"
+            accent1: "Documentaire bronnen"
+            caption1: "{1}Insee en SDES · Woningvoorraad op 1 januari 2026 (Insee Focus nr. 388){/1}"
+            caption2: "{1}Musée Carnavalet · Transformatie en uitbreiding van Parijs, 1852–1900{/1}"
+            caption3: "{1}CAUE de la Seine-Maritime · Landelijk wonen{/1}"
+            caption4: "{1}Centre Pompidou · Atelier Brancusi{/1}"
+            caption5: "{1}Village des Bories · Gordes{/1}"
+            caption6: "{1}Villa en tuinen Ephrussi de Rothschild · De pronkzalen{/1}"
+            accent2: "Foto’s · Wikimedia Commons (bijgesneden)"
+            caption7: "{1}Parijs, musée Jacquemart-André · GFreihalter · CC BY-SA 4.0{/1}"
+            caption8: "{1}Normandische longère · Ulamm · Publiek domein{/1}"
+            caption9: "{1}Atelier Brancusi · Marko Kudjerski · CC BY 2.0{/1}"
+            caption10: "{1}Panorama van Gordes · Jean-Marc Rosier (rosier.pro) · CC BY-SA 3.0{/1}"
+            caption11: "{1}Villa Ephrussi de Rothschild · Fanpon · CC BY-SA 3.0{/1}"
     ma:
         title: "Onze favorieten van dit moment"
         intro: "Van de art deco van Casablanca tot de riads van Marrakesh: de ontdekkingen van de Boolts-redactie."
 living_in:
     fr:
+        cover1: "Place de la Bourse in Bordeaux"
         title: "Wonen in Bordeaux"
         intro: "Tussen lichte natuursteen, de Garonne en Atlantische horizonten."
+        s1:
+            text1: "Sommige steden ontdekt u door zomaar een straat in te slaan. Bordeaux is er zo een. De gevels van lichte natuursteen vangen in de loop van de dag telkens ander licht, de terrassen komen tot leven en de kades bieden midden in de metropool ruimte om te wandelen. Achter die zachte levensstijl tekent zich een stad van wijken af, elk met een eigen ritme.\nOf u nu een karaktervol appartement, een échoppe met tuin of een moderner adres zoekt: Bordeaux combineert erfgoed, stadsleven en de nabijheid van de Atlantische Oceaan."
+            figure1:
+                '1': "Inwoners van de gemeente (2023)"
+                '2': "Inwoners van de metropool (2023)"
+                '3': "Geschatte gemiddelde prijs, appartementen"
+                '4': "Theoretisch brutorendement, appartementen"
+            caption1: "Prijs en rendement: schattingen op 1 december 2026; rendement berekend op basis van de geschatte gemiddelde huur van 17,2 €/m²/maand."
+        s2:
+            title: "De stad van lichte natuursteen"
+            subtitle: "De Haven van de Maan, erfgoed dat nog altijd bewoond is."
+            photo1:
+                '1':
+                    alt: "Rue des Remparts, historisch centrum"
+                    credit: "Rue des Remparts, historisch centrum · Chabe01 · CC BY-SA 4.0 · {1}Fotobron{/1}"
+            text1: "Bordeaux, Haven van de Maan, staat sinds 2007 op de Werelderfgoedlijst van UNESCO en dankt een groot deel van zijn identiteit aan de stedenbouw van de Verlichting. De Place de la Bourse, het Grand-Théâtre en de klassieke zichtlijnen van het centrum vertellen het verhaal van een stad die rond de rivier en de handel is opgebouwd. [3]\nDit erfgoed moet ook worden gelezen in het licht van de koloniale handel en de slavenhandel, die bijdroegen aan de welvaart van de haven. Bordeaux begrijpen is tegelijk de schoonheid van zijn stadsensembles erkennen én de historische realiteit die ze heeft gevormd. [4]"
+            heading1: "Woningen die een verhaal vertellen"
+            text2: "Oud parket, schouwen, lijstwerk en royale ruimtes onderscheiden sommige appartementen in het centrum. De échoppe, een laag huis dat typisch is voor Bordeaux, heeft een andere charme: een natuurstenen gevel, een diepe indeling en soms een tuin aan de achterkant.\nBij oudere panden kunnen de staat van de vereniging van eigenaren, de gevels, het dak, de leidingen, vocht en de energieprestatie de kosten van een aankoop aanzienlijk veranderen. In beschermde gebieden moeten de beperkingen voor werkzaamheden vooraf worden nagegaan."
+        s3:
+            title: "Het hart van Bordeaux"
+            subtitle: "Van historische straten tot de meest gewilde adressen."
+            photo1:
+                '1':
+                    alt: "Rue Notre-Dame, les Chartrons"
+                    credit: "Rue Notre-Dame, les Chartrons"
+            heading1: "Les Chartrons — een wijk met een eigen leven"
+            text1: "Les Chartrons, de voormalige wijk van de wijnhandelaren, heeft een eigen identiteit behouden. Antiquairs, onafhankelijke winkels, cafés en herbestemde wijnpakhuizen vormen een omgeving die geliefd is bij wie dicht bij het centrum wil wonen zonder de dorpse sfeer op te geven. [5]"
+            heading2: "Triangle d’Or, Quinconces en Saint-Pierre"
+            text2: "De Triangle d’Or roept beelden op van stadspaleizen, grote winkeladressen en klassieke elegantie. Saint-Pierre biedt een intiemere sfeer: kleine pleinen, oude steegjes en restaurants. Bij een aankoop tellen geluidscomfort en lichtinval even zwaar als het adres."
+            heading3: "Saint-Seurin en Fondaudège"
+            text3: "Dicht bij de Jardin public en het centrum combineren deze buurten herenhuizen, woningen en buurtwinkels. Ze zijn in trek bij huishoudens die een stedelijk leven zoeken in een rustigere woonomgeving."
+            caption1: "Richtprijzen Meilleurs Agents, alle woningtypes, 1 dec. 2026: Chartrons/Grand-Parc 4 802 €/m²; Hôtel de Ville/Quinconces 5 262 €/m²; Saint-Seurin/Fondaudège 5 026 €/m². [2]"
+        s4:
+            title: "Elke wijk zijn eigen ritme"
+            subtitle: "Een metropool die verandert zonder haar identiteit te verliezen."
+            photo1:
+                '1':
+                    alt: "Botanische tuin, La Bastide"
+                    credit: "Botanische tuin, La Bastide"
+                '2':
+                    alt: "Dubbele échoppe, Villenave-d’Ornon"
+                    credit: "Dubbele échoppe, Villenave-d’Ornon · Als33120 · CC BY-SA 4.0 · {1}Fotobron{/1}"
+            heading1: "Saint-Michel, Les Capucins en Nansouty"
+            text1: "De Marché des Capucins en de pleinen van Saint-Michel geven dit deel van Bordeaux een volkse en kosmopolitische energie. Nansouty biedt een rustigere woonomgeving, gekenmerkt door échoppes en buurtstraten. La Victoire blijft dan weer verbonden met het studentenleven."
+            heading2: "La Bastide, Bacalan en de Bassins à flot"
+            text2: "Op de rechteroever biedt La Bastide uitzicht op het centrum, wandelgebieden en hedendaagse projecten. In het noorden illustreren de Bassins à flot en Bacalan de herbestemming van het oude havenlandschap rond cultuur, wonen en nieuwe functies. Controleer per adres het overstromingsrisico. [5]"
+            heading3: "Caudéran en Saint-Augustin"
+            text3: "Twee rustigere woonwerelden: Caudéran met zijn huizen, tuinen en het Parc Bordelais; Saint-Augustin met zijn buurtgevoel en de nabijheid van zorginstellingen. Ze sluiten beter aan op de behoeften van gezinnen en het dagelijkse comfort."
+            heading4: "Station Saint-Jean en Euratlantique"
+            text4: "Rond het station vestigen de stedelijke veranderingen de aandacht op het zuiden van Bordeaux. De treinverbinding en de nieuwe gebouwen zijn pluspunten, af te wegen tegen de precieze kwaliteit van elke straat en de projecten die nog lopen."
+        s5:
+            title: "Zin in een tuin of in de oceaan?"
+            subtitle: "Andere manieren om in de regio Bordeaux te wonen."
+            heading1: "De eerste ring: een andere levenskwaliteit"
+            text1: "Mérignac combineert bedrijvigheid en woonwijken. Pessac en Talence, dicht bij de universiteiten, trekken studenten, werkenden en gezinnen aan. Bègles onderscheidt zich door zijn wijken met huizen en de verbinding met het zuiden van Bordeaux. Le Bouscat biedt een gewilde woonsfeer, terwijl Cenon en Lormont op de rechteroever betaalbaardere opties bieden."
+            photo1:
+                '1':
+                    alt: "Pier van Arcachon"
+                    credit: "Pier van Arcachon"
+            heading2: "De baai van Arcachon: het plezier van een tweede adres"
+            text2: "In Arcachon, La Teste-de-Buch, Gujan-Mestras of op het schiereiland Cap Ferret veranderen het water, de dennen en het licht het dagelijks leven. De baai is een aparte markt, los van Bordeaux, en bijzonder gevoelig voor de nabijheid van het water, het seizoen en de kustrisico’s.\nEen tweede woning is er evenzeer een levensproject als een investering. De geschatte huizenprijzen bedragen op 1 december 2026 7 091 €/m² in La Teste-de-Buch en 4 607 €/m² in Gujan-Mestras. [6] Bekijk vóór elk project de lokale beperkingen op toeristische verhuur en de onderhoudskosten."
+        s6:
+            title: "Wat kost een adres?"
+            subtitle: "De buurten vergelijken op een samenhangende basis."
+            text1: "De onderstaande cijfers zijn marktschattingen, geen daadwerkelijk getekende prijzen. Het theoretische brutorendement is de geschatte maandhuur per m² maal twaalf, gedeeld door de geschatte aankoopprijs per m²."
+            heading1: "Bordeaux stad — samengevoegde gebieden"
+            table1:
+                head1: "Gebied"
+                head2: "Prijs / m²"
+                head3: "Huur / m²"
+                head4: "Bruto theor."
+                row1: "Centrum / Quinconces / Saint-Seurin"
+                row2: "Chartrons / Grand Parc"
+                row3: "Saint-Bruno / Saint-Augustin"
+                row5: "Capucins / Saint-Michel / Nansouty"
+                row6: "Caudéran / Barrière Judaïque"
+                row7: "Le Lac / Bacalan"
+            caption1: "Bron [7]: Le Figaro Immobilier, dec. 2026; door het portaal samengevoegde gebieden, maandhuren, gegevens niet homogeen met de volgende tabel. Deze verhoudingen zijn niet gelijk te stellen aan haalbare rendementen of wettelijke maxima."
+            heading2: "Buitengebied — appartementen"
+            table2:
+                head1: "Gemeente"
+                head2: "Prijs / m²"
+                head3: "Huur / m²"
+                head4: "Bruto theor."
+                row1: "Bordeaux (referentie)"
+            caption2: "Bron [6]: Meilleurs Agents, schattingen voor appartementen op 1 december 2026. De rendementen zijn door Boolts berekende verhoudingen: exclusief kosten, leegstand, verbouwing, aankoopkosten, belastingen en financiering."
+        s7:
+            title: "Een selectievere markt"
+            subtitle: "Na de stijging op lange termijn een periode van bijstelling."
+            figure1:
+                '1': "Mediaan volgens notarissen, bestaande appartementen [8]"
+                '2': "Jaarlijkse ontwikkeling volgens notarissen [8]"
+                '3': "Appartementen, geschatte ontwikkeling over 5 jaar [2]"
+                '4': "Waargenomen mediane huur in de agglomeratie, 2025 [9]"
+            text1: "De notariële gegevens van 1 september 2025 tot 31 augustus 2026 geven een mediaanprijs van 4 050 €/m² voor bestaande woningen. De schattingen op 1 december 2026 tonen over een jaar een daling van 0,9 % voor appartementen en 3,8 % voor huizen. Deze twee methoden meten niet precies dezelfde markt. [2, 8]\nDe in 2025 in de agglomeratie waargenomen huur van 12,8 €/m²/maand exclusief kosten ligt lager dan de schatting van 17,2 €/m² voor appartementen in Bordeaux in december 2026: data, gebieden en woningpopulaties verschillen. [2, 9]"
+            heading1: "Voorbeeld: een appartement van 50 m² kopen"
+            table1:
+                head1: "Aanname"
+                head2: "Bedrag"
+                row1: "Aankoop tegen 4 270 €/m²"
+                row2: "Aankoopkosten (aanname 7,5 %)"
+                row3: "Verbouwing en inrichting (aanname)"
+                row4: "Totale kosten (afgerond)"
+                row5: "Huur exclusief kosten (aanname)"
+                row5_2: "800 €/maand"
+                row6: "Ontvangen huur (11 maanden)"
+                row6_2: "8 800 €/jaar"
+                row7: "Niet-verhaalbare kosten, belasting en onderhoud (aanname)"
+                row7_2: "1 500 €/jaar"
+                row8: "Netto-exploitatieresultaat (vóór belasting en krediet)"
+                row8_2: "7 300 €/jaar"
+            accent1: "4,5 % bruto op de aankoopprijs / 3,0 % netto-exploitatie op de totale kosten"
+            caption1: "Illustratieve simulatie, geen voorspelling: de huur van 800 € moet altijd worden getoetst aan de verhoogde referentiehuur die geldt voor het adres en de woning. Zonder financiering, belastingen of grote toekomstige werkzaamheden."
+            heading2: "De regels die u moet kennen"
+            text2: "In Bordeaux vallen de betrokken huurcontracten sinds juli 2022 onder huurprijsregulering; de Métropole publiceert een verlengingsbesluit van 24 november 2026. [10] Op basis van het energielabel DPE zijn woningen met klasse G al uitgesloten bij de betrokken nieuwe en verlengde huurcontracten; klasse F volgt in 2028 en klasse E in 2034. [11]\nVoor toeristische verhuur moeten met name de registratie, de bestemmingswijziging en eventuele compensaties worden nagegaan. [12]"
+        s8:
+            title: "Om de juiste redenen voor Bordeaux kiezen"
+            text1: "De bevolking van de metropool groeide tussen 2017 en 2023 met gemiddeld 1,3 % per jaar, tegen 0,9 % in de gemeente. [1] De woningvraag berust op uiteenlopende behoeften: studentenleven, banen in de metropool, huishoudens die nabijheid zoeken en vermogensprojecten. Deze dynamiek garandeert echter geen prijsstijging en evenmin de rentabiliteit van elke woning.\nTot 2030 blijven de transformatie van gebieden als Euratlantique, de rechteroever en de oude haventerreinen, en de eisen rond energetische renovatie, onderwerpen om te volgen. De waarde van een woning zal evenzeer afhangen van de staat, de exacte ligging en de gebruikskosten als van de reputatie van de wijk."
+            cta1:
+                title: "En als uw volgende woning op Boolts stond?"
+                button: "Woningen ontdekken"
     ma:
         title: "Wonen in Casablanca"
         intro: "Van art-deco-erfgoed tot nieuwe horizonten aan de Atlantische Oceaan."
 properties_to_renovate:
     fr:
+        cover1: "Te renoveren haussmanniaans appartement"
+        cover2: "Keuken van een gerenoveerd appartement"
+        cover3: "Interieur van een natuurstenen buitenhuis"
         title: "Te renoveren woningen"
         intro: "En als de waarde van uw volgende woning nog gecreëerd moest worden?"
+        s1:
+            title: "Woningen met veel potentieel, geselecteerd door Boolts"
+            nav: "Woningen met veel potentieel"
+            text1: "In deze rubriek verzamelen we een selectie van te renoveren woningen in heel Frankrijk die onze aandacht hebben getrokken door hun ligging, architectuur, aankoopprijs of potentieel voor verbouwing en waardestijging.\n\nHaussmanniaanse appartementen in Parijs, échoppes in Bordeaux, buitenhuizen, voormalige ateliers, boerderijen of appartementen die een opfrisbeurt nodig hebben: al deze woningen zijn kansen om een ruimte te herdenken, haar weer een identiteit te geven en in sommige gevallen de waarde flink te verhogen.\n\nOmdat Boolts nog maar net is gestart, groeit deze selectie geleidelijk mee met de nieuwe advertenties op ons platform. Binnenkort krijgt onze zoekmachine een apart filter voor te renoveren woningen, zodat u deze kansen gemakkelijker vindt in de steden en regio’s die u interesseren."
+        s2:
+            title: "Waarom investeren in een te renoveren woning?"
+            text1: "Wie een al gerenoveerde woning koopt, betaalt doorgaans voor de meerwaarde die de vorige eigenaar heeft gecreëerd. Een woning kopen die werk nodig heeft, maakt het daarentegen onder bepaalde voorwaarden mogelijk die waarde zelf te creëren.\nEen appartement met een verouderd interieur, een weinig optimale indeling of een onvoldoende energieprestatie kan worden onderhandeld tegen een aanzienlijk lagere prijs dan een vergelijkbare woning die direct bewoonbaar is. Het belang van zo’n project berust op drie hefbomen: de onderhandelde aankoopprijs, de beheersing van het renovatiebudget en de eindwaarde van de woning op de lokale markt."
+            lever1:
+                '1':
+                    title: "Onder de marktprijs kopen"
+                    text: "Profiteren van een korting door de oorspronkelijke staat van de woning."
+                '2':
+                    title: "Waarde creëren"
+                    text: "De indeling, het comfort en de prestaties van de woning verbeteren."
+                '3':
+                    title: "Uw vermogen laten groeien"
+                    text: "Het potentieel voor doorverkoop en verhuur optimaliseren."
+            text2: "Het succes van een project hangt dus niet alleen af van de algemene ontwikkeling van de vastgoedmarkt. Het berust ook op het vermogen van de koper om potentieel te herkennen dat de markt nog niet volledig heeft gewaardeerd."
+        s3:
+            title: "De Franse vastgoedcontext: een markt die ruimte geeft om te onderhandelen?"
+            nav: "De Franse vastgoedcontext"
+            text1: "Volgens de gegevens van Notaires-Insee zijn de prijzen van bestaande woningen in Frankrijk in het derde kwartaal van 2026 met 0,3 % gedaald, na een daling van 1 % in het kwartaal ervoor. In deze context zijn sommige verkopers mogelijk eerder bereid te onderhandelen, vooral wanneer een woning ingrijpende werkzaamheden nodig heeft."
+            chart1:
+                title: "Kwartaalontwikkeling van de prijzen van bestaande woningen in Frankrijk"
+                source: "Bron: Notaires-Insee, derde kwartaal 2026."
+                row1: "K2 2026"
+                row2: "K3 2026"
+            text2: "In de grote Franse steden maken de grondkosten en de schaarste van bepaalde locaties renovatie bijzonder interessant. Soms is het zinvoller een goed gelegen ouder appartement te kopen dan een nieuwbouwwoning te zoeken in een minder centrale buurt."
+        s4:
+            title: "In welke Franse steden investeren in een te renoveren woning?"
+            nav: "In welke steden investeren?"
+            accent1: "Vergelijking van de appartementenmarkt — december 2026"
+            table1:
+                head1: "Stad"
+                head2: "Gemiddelde prijs per m²"
+                head3: "Maandhuur per m²"
+                head4: "Theoretisch brutorendement"
+            caption1: "Bron: Meilleurs Agents, schattingen op 1 december 2026. Rendementen berekend door Boolts op basis van gemiddelde prijzen en huren, vóór kosten, lasten, leegstand en belastingen. Deze gegevens hebben niet uitsluitend betrekking op te renoveren woningen."
+            chart1:
+                title: "De theoretische huurrendementen per stad"
+            text1: "Een hoog rendement betekent niet noodzakelijk dat de investering beter is. Ook de huurvraag, het gemak van doorverkoop, de kosten en de demografische vooruitzichten moeten worden meegewogen."
+        s5:
+            title: "Overzicht van de Franse steden"
+            city1:
+                title: "Parijs — Vermogenswaarde creëren"
+                text: "De hoge prijs per vierkante meter in Parijs maakt het mogelijk gemakkelijker om de kosten van de werkzaamheden terug te verdienen. Haussmanniaanse appartementen, voormalige dienstbodekamers die wettelijk bewoonbaar zijn en woningen met een voor verbetering vatbare indeling zijn interessante opties."
+                note: "Te verkennen gebieden: 10e, 11e, 12e, 18e, 19e en 20e arrondissement."
+            city2:
+                title: "Bordeaux — Oud erfgoed opnieuw uitvinden"
+                text: "De échoppes van Bordeaux, de panden van lichte natuursteen en de oude appartementen bieden bijzonder aantrekkelijke renovatiemogelijkheden. Het behoud van de oorspronkelijke materialen kan een woning helpen zich op de markt te onderscheiden."
+                note: "Te verkennen gebieden: Chartrons, Saint-Michel, Nansouty, Bastide en Bègles."
+            city3:
+                title: "Marseille — Kansen tegen betaalbaardere prijzen"
+                text: "Marseille kent een grote verscheidenheid aan vastgoedmarkten. Oude appartementen en karaktervolle panden kunnen interessante kansen bieden, vooral wanneer de renovatie het wooncomfort duidelijk verbetert.\nBesteed wel bijzondere aandacht aan de bouwkundige staat van de panden."
+                note: "Te verkennen gebieden: Vauban, Cinq-Avenues, Camas en delen van de Joliette."
+            city4:
+                title: "Lyon — Tussen erfgoed en economische aantrekkingskracht"
+                text: "De voormalige appartementen van de canuts (zijdewevers), de herenhuizen en de woningen bij universiteiten en bedrijvencentra vormen een interessant aanbod voor renovatieprojecten."
+                note: "Te verkennen gebieden: Croix-Rousse, Guillotière, Monplaisir en Villeurbanne."
+            city5:
+                title: "Lille — Renovatie ten dienste van het huurrendement"
+                text: "De studentenpopulatie en de aanwezigheid van talrijke economische centra zorgen voor een gevarieerde vraag. Stadshuizen en oude appartementen kunnen worden aangepast aan de wensen van studenten, jonge werkenden of gezinnen."
+                note: "Te verkennen gebieden: Wazemmes, Vauban, Fives en de buurgemeenten die met het openbaar vervoer bereikbaar zijn."
+            city6:
+                title: "Nantes — Het potentieel van een gevarieerde woningmarkt"
+                text: "Met oude appartementen, stadshuizen en wijken in verandering biedt Nantes verschillende mogelijkheden om vastgoed te herpositioneren. De nabijheid van vervoer, universiteiten en werkgelegenheid blijft een bepalend criterium."
+                note: "Te verkennen gebieden: Talensac, Hauts-Pavés, Saint-Félix en delen van het Île de Nantes."
+        s6:
+            title: "Energetische renovatie: een onmisbare hefboom voor waardestijging"
+            nav: "Energetische renovatie"
+            text1: "In Frankrijk is de energieprestatie van een woning een bepalende factor voor de marktwaarde geworden.\nAl in 2017 bleek uit notariële studies dat bestaande appartementen met klasse A of B, afhankelijk van het onderzochte gebied, 6 % tot 22 % duurder verkocht konden worden dan appartementen met klasse D. De Notaires de France zetten hun onderzoek naar deze ‘groene waarde’ van woningen voort.\nDit verschil is geen meerwaarde die u met werkzaamheden automatisch realiseert, maar het illustreert de invloed van de energieprestatie op de vastgoedwaarde."
+            chart1:
+                '1':
+                    class: "Klasse G"
+                    text: "Uitsluiting G"
+                '2':
+                    class: "Klasse F"
+                    text: "Uitsluiting F"
+                '3':
+                    class: "Klasse E"
+                    text: "Uitsluiting E"
+                title: "Tijdlijn van de verhuurbeperkingen in Europees Frankrijk"
+                source: "Tijdlijn voor de betrokken huurcontracten voor woonruimte, onder voorbehoud van uitzonderingen en wijzigingen in de regelgeving.\nBron: Service Public."
+            text2: "Een woning met een hoog energieverbruik kan dus interessant zijn om te kopen als een technisch haalbare en financieel beheersbare renovatie haar een betere energieklasse oplevert.\nNaast de doorverkoop kunnen deze werkzaamheden het comfort van de bewoners verbeteren en de mogelijkheid behouden om de woning de komende jaren te verhuren."
+        s7:
+            title: "Vergelijkende studie: gerenoveerd kopen of zelf renoveren?"
+            nav: "Vergelijkende studie"
+            text1: "Om het economische belang van renovatie te meten, maakt Boolts een simulatie voor een appartement van 60 m² in zes grote Franse steden.\nDe gehanteerde aannames zijn voor elke stad gelijk:"
+            table1:
+                head1: "Aanname"
+                head2: "Waarde"
+                row1: "Oppervlakte"
+                row2: "Onderhandelde korting bij aankoop"
+                row3: "Renovatiebudget"
+                row4: "Totaal renovatiebudget"
+                row5: "Aankoopkosten"
+                row6: "Verkoopkosten"
+                row7: "Eindwaarde"
+                row7_2: "Lokale gemiddelde prijs"
+                row8: "Huur na renovatie"
+                row8_2: "Lokale gemiddelde huur"
+            text2: "Het gaat om een aanname van een gerichte renovatie, zonder grote structurele ingrepen. Ter vergelijking: een in november 2026 gepubliceerd prijsoverzicht van bedrijven raamt de mediaanprijs van een volledige renovatie op ongeveer 1 200 €/m², exclusief bepaalde voorzieningen en met een nog te controleren btw-tarief."
+            heading1: "Potentiële meerwaarde bij doorverkoop"
+            table2:
+                head1: "Stad"
+                head2: "Totale projectkosten"
+                head3: "Geschatte bruto-opbrengst"
+                head4: "Marge na verkoopkosten"
+            chart1:
+                title: "Theoretische marge van een renovatieproject"
+                source: "Simulatie van Boolts, exclusief belastingen, financiering, aanhoudkosten en eventuele budgetoverschrijdingen."
+            text3: "Deze simulatie maakt een basisprincipe duidelijk: hoe hoger de prijs per vierkante meter ten opzichte van de renovatiekosten, hoe interessanter een renovatie financieel kan zijn.\nOmgekeerd kunnen de werkzaamheden in een stad met een relatief lage vierkantemeterprijs een te groot deel van de eindwaarde van de woning uitmaken."
+        s8:
+            title: "Wat is het effect op het huurrendement?"
+            chart1:
+                title: "Brutorendement op het geïnvesteerde kapitaal"
+                source: "Zelfde huur na de werkzaamheden in beide scenario’s. De aankoopkosten en het renovatiebudget zijn inbegrepen in het geïnvesteerde kapitaal. Exclusief kosten, leegstand en belastingen."
+                legend1: "Al gerenoveerd gekocht"
+                legend2: "Aankoop met renovatie"
+            text1: "Het belang van renoveren voor verhuur zit dus niet per se in de mogelijkheid om een hogere huur te vragen. Het kan simpelweg voortkomen uit lagere totale aankoopkosten voor een woning die uiteindelijk een gelijkwaardige kwaliteit biedt.\nControleer wel de regels voor huurontwikkeling en huurprijsregulering die gelden voor het adres van de woning en op de datum waarop het contract wordt getekend. Een renovatie geeft niet automatisch het recht om de huur vrij te verhogen."
+        s9:
+            title: "Simuleer uw eigen renovatieproject"
+            nav: "Simuleer uw eigen project"
+            table1:
+                head1: "Parameter"
+                head2: "Beginwaarde"
+                row1: "Oppervlakte (m²)"
+                row2: "Aankoopprijs (€)"
+                row3: "Renovatiebudget (€)"
+                row4: "Verwachte verkoopprijs (€)"
+                row5: "Maandhuur na renovatie (€)"
+            table2:
+                head1: "Totale investering"
+                head2: "Kostprijs per m²"
+                head3: "Geschatte verkoopmarge"
+                head4: "Bruto huurrendement"
+            caption1: "Aankoopkosten van 8 % en verkoopkosten van 5 %. Simulatie vóór belastingen en financiering."
+        s10:
+            title: "Bestaand vastgoed nieuw leven inblazen"
+            text1: "Investeren in een te renoveren woning is ook bijdragen aan het behoud van het Franse vastgoederfgoed. Een gevel restaureren, oud parket bewaren, een schouw in ere herstellen of de energieprestatie van een woning verbeteren: het verlengt het leven van bestaande gebouwen.\nMet deze rubriek wil Boolts de woningen in de schijnwerpers zetten die dit transformatiepotentieel bezitten."
+            cta1:
+                title: "En als uw volgende woning op Boolts stond?"
+                button: "Woningen ontdekken"
     ma:
         title: "Te renoveren woningen"
         intro: "Het Marokkaanse vastgoederfgoed opnieuw uitvinden."
 property_crush:
     fr:
-        title: "Uw volgende vastgoedcruuuuuuush"
+        cover1: "Avenue de l’Opéra in Parijs"
+        cover2: "Place du Parlement in Bordeaux"
+        cover3: "De Vallon des Auffes in Marseille"
+        title: "Uw volgende vastgoedcrush"
         intro: "Woningen die opvallen door hun prijs-kwaliteitverhouding op de lokale markt."
+        s1:
+            title: "Wat een echte kans maakt"
+            text1: "Op de Franse vastgoedmarkt vallen sommige woningen meteen op door hun positionering. Een appartement met een bijzonder scherpe prijs, een huis met betere voorzieningen dan vergelijkbare woningen of een pand waarvan het potentieel onderschat lijkt: stuk voor stuk kansen die bijzondere aandacht verdienen.\n\nDat is precies de ambitie van deze rubriek. Samen met een netwerk van betrouwbare makelaars willen we de woningen bijeenbrengen die op hun eigen markt een uitstekende prijs-kwaliteitverhouding bieden, overal in Frankrijk.\n\nWe doen een beroep op professionals met een gedegen kennis van hun gebied, zodat zij ons de woningen laten ontdekken waarvan de verkoopvoorwaarden volgens hen bijzonder gunstig zijn voor een snelle verkoop. Van Parijs tot Bordeaux, van Lyon tot Marseille, maar ook in middelgrote steden en op het platteland: we willen de kansen zichtbaar maken die zich echt onderscheiden van het bestaande aanbod.\n\nHet gaat dus niet zomaar om een selectie mooie woningen, maar om woningen waarvan de prijs, de ligging, de voorzieningen of het potentieel echte argumenten zijn op hun lokale markt.\n\nOmdat ons platform nog maar net in Frankrijk is gelanceerd, krijgt deze rubriek geleidelijk vorm, op het ritme van de vertrouwensrelaties die we met vastgoedprofessionals opbouwen en van de groei van ons aanbod."
+        s2:
+            title: "Drie manieren om de prijs-kwaliteitverhouding te beoordelen"
+            nav: "De prijs-kwaliteitverhouding beoordelen"
+            text1: "Een lage prijs is niet genoeg: het juiste vergelijkingspunt is een recente verkoop van een soortgelijke woning in dezelfde buurt."
+            lever1:
+                '1':
+                    title: "De getekende prijs vergelijken"
+                    text: "Bekijk in de database DVF meerdere recente verkopen van hetzelfde type en met een vergelijkbare oppervlakte."
+                '2':
+                    title: "De voorzieningen beoordelen"
+                    text: "Controleer bij een vergelijkbare prijs de indeling, het licht, de kosten en de energieprestatie."
+                '3':
+                    title: "Het potentieel becijferen"
+                    text: "Tel de werkzaamheden op bij de vraagprijs voordat u het belang van het project beoordeelt."
+        s3:
+            title: "De prijzen van bestaande woningen: vier richtpunten"
+            nav: "De prijzen van bestaande woningen"
+            text1: "Deze cijfers geven de prijzen van bestaande appartementen in het 2e kwartaal van 2026 weer. Ze geven per stad een orde van grootte, geen schatting per adres en geen maat voor de verkoopsnelheid."
+            chart1:
+                title: "Bestaande appartementen: prijs per m² in het 2e kwartaal van 2026"
+                source: "Bron: {1}Notaires de France, conjunctuurnota nr. 73, oktober 2026, p. 3.{/1} Mediaanprijzen, behalve Parijs: waardering volgens de index Notaires–Insee."
+        s4:
+            title: "Vier markten, vier vergelijkingspunten"
+            nav: "Vier markten om te vergelijken"
+            caption1: "Buurtbeelden ter illustratie. Vergelijk om een woning te beoordelen verkopen in de straat of de wijk."
+            city1:
+                title: "Parijs · Vergelijken op wijkniveau"
+                text: "Ga bij een ouder appartement uit van verkopen met een vergelijkbare oppervlakte en ligging. In een vergelijkbare straat kunnen de verdieping, de lift en de staat van de woning de vergelijking veranderen."
+            city2:
+                title: "Bordeaux · Verder kijken dan de vraagprijs"
+                text: "Vergelijk de vraagprijs met de getekende verkopen van soortgelijke woningen. Bekijk de staat van het gebouw en de werkzaamheden van de vereniging van eigenaren voordat u besluit dat er sprake is van een korting."
+            city3:
+                title: "Lyon · Beoordelen wat de prijs omvat"
+                text: "Let bij de keuze tussen twee appartementen met een vergelijkbare prijs op de indeling, het licht, de buitenruimte en de kosten. Vergelijk woningen die met hetzelfde vervoer bereikbaar zijn."
+                caption: "Beeld: boulevard de la Croix-Rousse."
+            city4:
+                title: "Marseille · Nabijgelegen locaties vergelijken"
+                text: "Uitzicht, een terras of de ligging kunnen een woning meer of minder interessant maken. Begin met verkopen in dezelfde buurt, zodat u geen te verschillende situaties vergelijkt."
+                caption: "Beeld: Vallon des Auffes."
+        s5:
+            title: "Makelaars: draag een woning aan"
+            nav: "Een woning aandragen"
+            text1: "Vertegenwoordigt u een makelaarskantoor in Frankrijk? Hebt u net een verkoopopdracht binnengehaald waarvan de positionering u bijzonder aantrekkelijk lijkt? Bent u ervan overtuigd dat een woning meer zichtbaarheid verdient en snel een koper zal vinden? Wij nodigen u uit om deze aan ons voor te leggen en bij te dragen aan de uitbreiding van deze selectie."
+            text2: "Om een woning aan te dragen, houdt u de vraagprijs, de oppervlakte, de buurt, de voorzieningen, het energielabel (DPE) en enkele vergelijkbare verkopen bij de hand die de positionering verklaren."
+            cta1:
+                title: "En als uw volgende woning op Boolts stond?"
+                button: "Woningen ontdekken"
+        s6:
+            title: "Bronnen en credits"
+            accent1: "Documentaire bronnen"
+            caption1: "{1}Notaires de France · Kaart van de prijzen per m² in het 2e kwartaal van 2026{/1}"
+            caption2: "{1}Notaires de France · Conjunctuurnota nr. 73, pagina 3{/1}"
+            caption3: "{1}DGFiP · Database van vastgoedtransacties (DVF), prijzen van getekende verkopen{/1}"
+            caption4: "{1}Service Public · Energielabel (DPE){/1}"
+            caption5: "DVF dekt Bas-Rhin, Haut-Rhin, Moselle en Mayotte niet. De database beschrijft de staat van de woning niet."
+            accent2: "Foto’s · Wikimedia Commons (bijgesneden)"
+            caption6: "{1}Parijs, avenue de l’Opéra · Thierry (Thbz){/1} · {2}CC BY-SA 3.0{/2}"
+            caption7: "{1}Bordeaux, place du Parlement · Thomas BRENAC{/1} · {2}CC BY-SA 3.0{/2}"
+            caption8: "{1}Lyon, boulevard de la Croix-Rousse · Olivier Aumage{/1} · {2}CC BY-SA 2.0 FR{/2}"
+            caption9: "{1}Marseille, vallon des Auffes · Zairon{/1} · {2}CC BY-SA 4.0{/2}"
     ma:
         title: "Uw volgende vastgoedcruuuuuuush"
         intro: "Goed geprijsde woningen, gevonden met makelaars die hun lokale markt kennen."

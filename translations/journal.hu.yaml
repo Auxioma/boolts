@@ -1,30 +1,437 @@
-# Journal — pages Discover : titres, chapôs et libellés. Le corps des articles n'est pas encore traduit :
-# les clés absentes reprennent journal.fr.yaml (langue de repli).
+# Journal — pages Discover. Les quatre articles France du slider (editors_picks, living_in,
+# properties_to_renovate, property_crush) sont traduits en entier ; pour les articles Maroc et les autres pages,
+# seuls titres et chapôs le sont : les clés absentes reprennent journal.fr.yaml (langue de repli).
 editors_picks:
     fr:
+        cover1: "Párizsi szalon történelmi díszítéssel"
+        cover2: "Kőből épült longère Normandiában"
+        cover3: "A Villa Ephrussi de Rothschild és kertjei"
         title: "Pillanatnyi kedvenceink"
         intro: "Karakteres ingatlanok, amelyeket a Boolts szerkesztősége fedezett fel Franciaország-szerte."
+        s1:
+            title: "Ingatlanok, amelyeknél érdemes megállni"
+            text1: "Bretagne-tól a Côte d’Azurig, a nagyvárosoktól a vidéki falvakig Franciaország kivételesen sokszínű ingatlankínálattal rendelkezik. Ebben a rovatban a Boolts szerkesztősége azokat az ingatlanokat mutatja be, amelyek a francia piac felfedezése során elbűvölték.\n\nEgy párizsi lakás korabeli stukkókkal, egy bájos normandiai longère, egy loftlakássá alakított egykori műterem, egy kőház a Luberon szívében vagy egy villa kilátással a Földközi-tengerre: minden kiválasztott ingatlan különleges vonzerővel bír, amelyet érdemes megosztani.\n\nVálogatásunk nem korlátozódik a kivételes ingatlanokra. Külön figyelmet fordítunk a megfizethetőbb otthonokra, a figyelemre méltó felújításokra, a kiváltságos helyszínekre és a kedvező ár-érték arányú lehetőségekre is. Célunk, hogy olyan ingatlanokat mutassunk meg Önnek, amelyek mellett talán megállás nélkül elment volna."
+        s2:
+            title: "Ami felkelti a figyelmünket"
+            text1: "A báj számít, de nem elég. Íme három szempont, hogy az első benyomáson túl is megnézze az ingatlant."
+            lever1:
+                '1':
+                    title: "A hely karaktere"
+                    text: "Egy korabeli részlet vagy az ingatlan szellemét tiszteletben tartó felújítás."
+                '2':
+                    title: "A mindennapi kényelem"
+                    text: "Kellemes fény, jól működő alaprajz és az Ön életéhez illő elhelyezkedés."
+                '3':
+                    title: "A megfelelő ár"
+                    text: "Olyan ár, amelyet hasonló ingatlanokéval kell összevetni, a munkálatokat és a költségeket is figyelembe véve."
+        s3:
+            title: "Öt ingatlanstílus, amelyet érdemes felfedezni"
+            city1:
+                title: "Párizs · Lakás korabeli stukkókkal"
+                text: "A régi parketta, a nagy ablakok és a stukkók karaktert adnak a belső térnek. Megtekintéskor főként azt figyelje, hogyan járja át a fény a lakást, és hogy a szobák elrendezése megfelel-e az igényeinek."
+                note: "Kulturális ajánló: Musée Carnavalet, Párizs átalakulása Haussmann idején."
+            city2:
+                title: "Normandia · A vidéki longère"
+                text: "Elnyújtott tömege és nyeregteteje felismerhető sziluettet ad a longère-nek. Megtekintéskor figyelje meg, hogyan követik egymást a helyiségek, és hogyan nyílik a ház a kertre."
+                note: "Építészeti ajánló: CAUE de la Seine-Maritime, L’habitat rural."
+            city3:
+                title: "Párizs · Az újragondolásra váró egykori műterem"
+                text: "Egy üvegfal vagy a nagy belmagasság átalakíthatja egy nyitott tér használatát. A Brancusi-műterem a fény szerepét szemlélteti egy művész műtermében; nem felújított loftlakás példája."
+                note: "Kulturális ajánló: Centre Pompidou, Brancusi-műterem."
+            city4:
+                title: "Luberon · A kőház"
+                text: "Gordes-ban a szárazon rakott kőépítmények a helyi mesterségbeli tudásról tanúskodnak. Egy ház megtekintésekor figyelje meg, hogyan illeszkednek az eredeti anyagok az újabb átalakításokhoz."
+                note: "Örökségi ajánló: Village des Bories, Gordes."
+            city5:
+                title: "Côte d’Azur · A tengerre néző villa"
+                text: "Egy tengerparti villa vonzereje éppúgy a külső terekben rejlik, mint a kilátásban. A terasz, az árnyék és a tájolás meghatározza, hogyan élvezheti nap mint nap."
+                note: "Örökségi ajánló: Villa Ephrussi de Rothschild és kertjei, Saint-Jean-Cap-Ferrat."
+        s4:
+            title: "A francia lakásállomány számokban"
+            text1: "2026. január 1-jén Franciaország Mayotte nélkül 38,6 millió lakást számlál. Ezek 54,4 %-a családi ház. Ezek a számok a teljes állományt írják le, nem a jelenleg eladó ingatlanokat."
+            chart1:
+                title: "A lakásállomány megoszlása használat szerint"
+                source: "Forrás: {1}Insee és SDES, Insee Focus 388. szám{/1}, 1. ábra. Franciaország Mayotte nélkül, 2026. január 1. Előzetes adatok."
+                row1: "Állandó lakóhelyek"
+                row2: "Másodlagos és alkalmanként használt lakások"
+                row3: "Üresen álló lakások"
+        s5:
+            title: "Egy bővülő válogatás"
+            text1: "A Boolts kalandja még csak most kezdődik. Ahogy platformunk fejlődik, és új tulajdonosok és ingatlanszakemberek csatlakoznak hozzánk, ez a rovat új felfedezésekkel bővül, és fokozatosan egyre több régiót és építészeti stílust mutat be.\n\nAkár már pontosan körvonalazott ingatlanterve van, akár csak ihletet keres, látogasson vissza rendszeresen, hogy felfedezze a szerkesztőségünk által legutóbb kiválasztott ingatlanokat. Lehet, hogy következő kedvence is köztük van."
+            note1: "Itt találja a Boolts szerkesztőségének következő felfedezéseit."
+            cta1:
+                title: "Mi lenne, ha következő ingatlana a Boolts oldalán várná?"
+                button: "Ingatlanok felfedezése"
+        s6:
+            title: "Források és képjegyzék"
+            accent1: "Dokumentumforrások"
+            caption1: "{1}Insee és SDES · Lakásállomány 2026. január 1-jén (Insee Focus 388. szám){/1}"
+            caption2: "{1}Musée Carnavalet · Párizs átalakulása és bővítése, 1852–1900{/1}"
+            caption3: "{1}CAUE de la Seine-Maritime · A vidéki lakóház{/1}"
+            caption4: "{1}Centre Pompidou · Brancusi-műterem{/1}"
+            caption5: "{1}Village des Bories · Gordes{/1}"
+            caption6: "{1}Villa Ephrussi de Rothschild és kertjei · A dísztermek{/1}"
+            accent2: "Fényképek · Wikimedia Commons (körbevágva)"
+            caption7: "{1}Párizs, musée Jacquemart-André · GFreihalter · CC BY-SA 4.0{/1}"
+            caption8: "{1}Normandiai longère · Ulamm · Közkincs{/1}"
+            caption9: "{1}Brancusi-műterem · Marko Kudjerski · CC BY 2.0{/1}"
+            caption10: "{1}Gordes panorámája · Jean-Marc Rosier (rosier.pro) · CC BY-SA 3.0{/1}"
+            caption11: "{1}Villa Ephrussi de Rothschild · Fanpon · CC BY-SA 3.0{/1}"
     ma:
         title: "Pillanatnyi kedvenceink"
         intro: "Casablanca art decójától Marrákes riadjaiig: a Boolts szerkesztőségének felfedezései."
 living_in:
     fr:
+        cover1: "A Place de la Bourse Bordeaux-ban"
         title: "Élet Bordeaux-ban"
         intro: "Világos kő, a Garonne és atlanti horizontok között."
+        s1:
+            text1: "Vannak városok, amelyeket egy utcasarkon befordulva fedezünk fel. Bordeaux is ilyen. A világos kőhomlokzatokat a nap folyamán más és más fény éri, a teraszok megtelnek élettel, a rakpartok pedig a metropolisz szívében kínálnak sétahelyet. E kellemes életmód mögött a városnegyedek városa rajzolódik ki, mindegyik a maga ritmusával.\nAkár karakteres lakást, kertes échoppe-ot vagy modernebb címet keres, Bordeaux egyesíti az örökséget, a városi életet és az Atlanti-óceán közelségét."
+            figure1:
+                '1': "Lakosok a városban (2023)"
+                '2': "Lakosok a metropoliszban (2023)"
+                '3': "Becsült átlagár, lakások"
+                '4': "Elméleti bruttó hozam, lakások"
+            caption1: "Ár és hozam: 2026. december 1-jei becslések; a hozamot a 17,2 €/m²/hó becsült átlagos bérleti díj alapján számítottuk."
+        s2:
+            title: "A világos kő városa"
+            subtitle: "A Hold kikötője, egy ma is lakott örökség."
+            photo1:
+                '1':
+                    alt: "Rue des Remparts, történelmi központ"
+                    credit: "Rue des Remparts, történelmi központ · Chabe01 · CC BY-SA 4.0 · {1}Fotó forrása{/1}"
+            text1: "Bordeaux, a Hold kikötője 2007 óta az UNESCO világörökség része, és identitásának nagy részét a felvilágosodás korának várostervezésének köszönheti. A Place de la Bourse, a Grand-Théâtre és a központ klasszikus távlatai egy olyan városról mesélnek, amelynek története a folyó és a kereskedelem köré épült. [3]\nEzt az örökséget a gyarmati kereskedelem és a rabszolga-kereskedelem történetén keresztül is olvasni kell, amely hozzájárult a kikötő felvirágzásához. Bordeaux megértése azt jelenti, hogy egyszerre ismerjük el városi együtteseinek szépségét és az azokat formáló történelmi valóságot. [4]"
+            heading1: "Ingatlanok, amelyek történetet mesélnek"
+            text2: "Régi parketta, kandallók, stukkók és tágas terek jellemzik a központ egyes lakásait. Az échoppe, a Bordeaux-ra jellemző alacsony ház másfajta bájt kínál: kőhomlokzatot, mélységben elrendezett teret és néha hátsó kertet.\nRégi épületeknél a társasház, a homlokzat, a tető és a vezetékek állapota, a nedvesség és az energiahatékonyság érezhetően módosíthatja a vásárlás költségét. A védett övezetekben előzetesen ellenőrizni kell a munkálatokra vonatkozó korlátozásokat."
+        s3:
+            title: "Bordeaux szíve"
+            subtitle: "A történelmi utcáktól a legkeresettebb címekig."
+            photo1:
+                '1':
+                    alt: "Rue Notre-Dame, les Chartrons"
+                    credit: "Rue Notre-Dame, les Chartrons"
+            heading1: "Les Chartrons — egy negyed saját élettel"
+            text1: "Az egykori borkereskedő-negyed, Les Chartrons megőrizte egyedi identitását. Régiségkereskedők, független üzletek, kávézók és átalakított borraktárak alkotnak olyan környezetet, amelyet azok kedvelnek, akik a központ közelében szeretnének élni anélkül, hogy lemondanának a falusias hangulatról. [5]"
+            heading2: "Triangle d’Or, Quinconces és Saint-Pierre"
+            text2: "A Triangle d’Or a városi palotákat, a nagy bevásárlócímeket és a klasszikus eleganciát idézi. Saint-Pierre meghittebb hangulatot kínál: kis terek, régi sikátorok és éttermek. Vásárláskor a zajvédelem és a világosság éppannyit számít, mint a cím."
+            heading3: "Saint-Seurin és Fondaudège"
+            text3: "A Jardin public és a központ közelében ezek a városrészek polgári épületeket, házakat és helyi üzleteket vegyítenek. Azokat a háztartásokat vonzzák, amelyek városi életet keresnek nyugodtabb lakókörnyezetben."
+            caption1: "Meilleurs Agents irányárak, minden ingatlantípus, 2026. dec. 1.: Chartrons/Grand-Parc 4 802 €/m²; Hôtel de Ville/Quinconces 5 262 €/m²; Saint-Seurin/Fondaudège 5 026 €/m². [2]"
+        s4:
+            title: "Minden negyednek megvan a ritmusa"
+            subtitle: "Egy metropolisz, amely identitását megőrizve alakul át."
+            photo1:
+                '1':
+                    alt: "Botanikus kert, La Bastide"
+                    credit: "Botanikus kert, La Bastide"
+                '2':
+                    alt: "Dupla échoppe, Villenave-d’Ornon"
+                    credit: "Dupla échoppe, Villenave-d’Ornon · Als33120 · CC BY-SA 4.0 · {1}Fotó forrása{/1}"
+            heading1: "Saint-Michel, Les Capucins és Nansouty"
+            text1: "A Marché des Capucins és Saint-Michel terei népszerű és kozmopolita energiát adnak Bordeaux e részének. Nansouty nyugodtabb lakókörnyezetet kínál, amelyet az échoppe-ok és a kis utcák jellemeznek. La Victoire pedig továbbra is a diákélethez kötődik."
+            heading2: "La Bastide, Bacalan és a Bassins à flot"
+            text2: "A jobb parton La Bastide kilátást nyújt a központra, sétálóhelyeket és kortárs beruházásokat kínál. Északon a Bassins à flot és Bacalan az egykori kikötői táj átalakulását szemlélteti a kultúra, a lakhatás és az új funkciók köré szervezve. Cím szerint ellenőrizze az árvízveszélyt. [5]"
+            heading3: "Caudéran és Saint-Augustin"
+            text3: "Két nyugodtabb lakóövezet: Caudéran a házaival, kertjeivel és a Parc Bordelais-val; Saint-Augustin a negyed hangulatával és az egészségügyi központok közelségével. Inkább a családi élet és a mindennapi kényelem igényeinek felelnek meg."
+            heading4: "Saint-Jean pályaudvar és Euratlantique"
+            text4: "A pályaudvar környékén a városi átalakulások Bordeaux déli részére irányítják a figyelmet. A vasúti kapcsolat és az új épületek előnyt jelentenek, de össze kell vetni őket az egyes utcák tényleges minőségével és a még zajló projektekkel."
+        s5:
+            title: "Kertre vagy óceánra vágyik?"
+            subtitle: "Más módok, ahogyan Bordeaux térségében élhet."
+            heading1: "Az első elővárosi gyűrű: másfajta életminőség"
+            text1: "Mérignac a gazdasági tevékenységet és a lakónegyedeket ötvözi. Pessac és Talence az egyetemi központok közelében diákokat, dolgozókat és családokat vonz. Bègles családi házas negyedeivel és Bordeaux déli részéhez való kapcsolatával tűnik ki. Le Bouscat keresett lakókörnyezetet kínál, míg a jobb parti Cenon és Lormont kedvezőbb költségvetéssel is elérhető."
+            photo1:
+                '1':
+                    alt: "Az arcachoni móló"
+                    credit: "Az arcachoni móló"
+            heading2: "Az Arcachoni-medence: egy második cím öröme"
+            text2: "Arcachonban, La Teste-de-Buch-ben, Gujan-Mestras-ban vagy a Cap Ferret-félszigeten a víz, a fenyők és a fény közelsége megváltoztatja a mindennapokat. A medence Bordeaux-tól elkülönülő piac, amely különösen érzékeny a víz közelségére, a szezonalitásra és a tengerparti kockázatokra.\nA nyaraló itt éppúgy életterv, mint befektetés. A házak becsült ára 2026. december 1-jén La Teste-de-Buch-ben eléri a 7 091 €/m², Gujan-Mestras-ban a 4 607 €/m² értéket. [6] A turisztikai bérbeadás helyi korlátozásait és a fenntartási költségeket minden projekt előtt meg kell vizsgálni."
+        s6:
+            title: "Mennyibe kerül egy cím?"
+            subtitle: "A városrészek összehasonlítása egységes alapon."
+            text1: "Az alábbi számok piaci becslések, nem ténylegesen megkötött ügyletek árai. Az elméleti bruttó hozam a becsült havi bérleti díj négyzetméterenként, tizenkettővel szorozva és a becsült négyzetméterenkénti vételárral osztva."
+            heading1: "Bordeaux város — összevont városrészek"
+            table1:
+                head1: "Városrész"
+                head2: "Ár / m²"
+                head3: "Bérleti díj / m²"
+                head4: "Elm. bruttó"
+                row1: "Központ / Quinconces / Saint-Seurin"
+                row2: "Chartrons / Grand Parc"
+                row3: "Saint-Bruno / Saint-Augustin"
+                row5: "Capucins / Saint-Michel / Nansouty"
+                row6: "Caudéran / Barrière Judaïque"
+                row7: "Le Lac / Bacalan"
+            caption1: "Forrás [7]: Le Figaro Immobilier, 2026. dec.; a portál által összevont városrészek és területek, havi bérleti díjak, az adatok nem egységesek a következő táblázattal. Ezek az arányok nem tekinthetők elérhető hozamnak vagy jogszabályi felső határnak."
+            heading2: "Elővárosok — lakások"
+            table2:
+                head1: "Település"
+                head2: "Ár / m²"
+                head3: "Bérleti díj / m²"
+                head4: "Elm. bruttó"
+                row1: "Bordeaux (referencia)"
+            caption2: "Forrás [6]: Meilleurs Agents, lakásokra vonatkozó becslések, 2026. december 1. A hozamok a Boolts által számított arányok: rezsi, üres időszak, munkálatok, vásárlási költségek, adó és finanszírozás nélkül."
+        s7:
+            title: "Egy válogatósabb piac"
+            subtitle: "A hosszú távú emelkedés után a kiigazítás időszaka."
+            figure1:
+                '1': "Közjegyzői medián, használt lakások [8]"
+                '2': "Éves közjegyzői változás [8]"
+                '3': "Lakások, becsült változás 5 év alatt [2]"
+                '4': "Az agglomerációban megfigyelt medián bérleti díj, 2025 [9]"
+            text1: "A 2025. szeptember 1. és 2026. augusztus 31. közötti közjegyzői adatok szerint a használt lakások mediánára 4 050 €/m². A 2026. december 1-jei becslések egy év alatt a lakásoknál 0,9 %-os, a házaknál 3,8 %-os csökkenést mutatnak. A két módszer nem pontosan ugyanazt a piacot méri. [2, 8]\nAz agglomerációban 2025-ben megfigyelt, rezsi nélküli 12,8 €/m²/hó bérleti díj alacsonyabb, mint a bordeaux-i lakásokra 2026 decemberében becsült 17,2 €/m²: az időpontok, a területek és a lakások köre eltérő. [2, 9]"
+            heading1: "Példa: 50 m²-es lakás vásárlása"
+            table1:
+                head1: "Feltételezés"
+                head2: "Összeg"
+                row1: "Vásárlás 4 270 €/m² áron"
+                row2: "Vásárlási költségek (felt. 7,5 %)"
+                row3: "Munkálatok és berendezés (felt.)"
+                row4: "Teljes költség (kerekítve)"
+                row5: "Bérleti díj rezsi nélkül (felt.)"
+                row5_2: "800 €/hó"
+                row6: "Befolyt bérleti díjak (11 hónap)"
+                row6_2: "8 800 €/év"
+                row7: "Át nem hárítható költségek, adó és karbantartás (felt.)"
+                row7_2: "1 500 €/év"
+                row8: "Nettó működési bevétel (adó és hitel előtt)"
+                row8_2: "7 300 €/év"
+            accent1: "4,5 % bruttó a vételárra / 3,0 % nettó működési a teljes költségre vetítve"
+            caption1: "Szemléltető, nem előrejelző szimuláció: a 800 €-s bérleti díjat feltétlenül össze kell vetni a címre és a lakásra érvényes emelt referencia-bérleti díjjal. Finanszírozás, adó és jövőbeli nagyobb munkálatok nélkül."
+            heading2: "A szabályok, amelyeket ismerni kell"
+            text2: "Bordeaux-ban az érintett bérleti szerződésekre 2022 júliusa óta bérletidíj-szabályozás vonatkozik; a Métropole 2026. november 24-i keltezésű hosszabbító rendeletet tett közzé. [10] A DPE energetikai tanúsítvány alapján a G osztályú lakások az érintett új és megújított szerződéseknél már ki vannak zárva; 2028-ban az F, 2034-ben az E osztály következik. [11]\nA turisztikai bérbeadásnál különösen ellenőrizni kell a nyilvántartásba vételt, a rendeltetésváltozást és az esetleges kompenzációt. [12]"
+        s8:
+            title: "Bordeaux-t választani jó okból"
+            text1: "A metropolisz népessége 2017 és 2023 között évente átlagosan 1,3 %-kal nőtt, szemben a városban mért 0,9 %-kal. [1] A lakáskereslet sokféle igényre épül: diákélet, nagyvárosi munkahelyek, közelséget kereső háztartások és vagyonépítési tervek. Ez a lendület azonban sem az árak emelkedését, sem az egyes ingatlanok jövedelmezőségét nem garantálja.\n2030-ig az Euratlantique, a jobb part és az egykori kikötői területek átalakulása, valamint az energetikai felújítás követelményei továbbra is figyelmet érdemelnek. Egy ingatlan értéke éppúgy függ majd az állapotától, a pontos elhelyezkedésétől és a fenntartási költségétől, mint a negyed hírnevétől."
+            cta1:
+                title: "Mi lenne, ha következő ingatlana a Boolts oldalán várná?"
+                button: "Ingatlanok felfedezése"
     ma:
         title: "Élet Casablancában"
         intro: "Az art deco örökségtől az Atlanti-óceán új horizontjaiig."
 properties_to_renovate:
     fr:
+        cover1: "Felújítandó haussmanni lakás"
+        cover2: "Felújított lakás konyhája"
+        cover3: "Vidéki kőház belső tere"
         title: "Felújítandó ingatlanok"
         intro: "Mi lenne, ha következő ingatlana értékét még csak ezután kellene megteremteni?"
+        s1:
+            title: "Nagy potenciálú ingatlanok a Boolts válogatásában"
+            nav: "Nagy potenciálú ingatlanok"
+            text1: "Ebben a rovatban olyan franciaországi felújítandó ingatlanokat gyűjtünk össze, amelyek elhelyezkedésükkel, építészetükkel, vételárukkal vagy átalakítási és értéknövelési lehetőségeikkel különösen felkeltették a figyelmünket.\n\nHaussmanni lakások Párizsban, bordeaux-i échoppe-ok, vidéki házak, egykori műhelyek, tanyák vagy felfrissítésre szoruló lakások: ezek az ingatlanok mind lehetőséget adnak egy tér újragondolására, identitásának visszaadására és bizonyos esetekben értékének jelentős növelésére.\n\nMivel a Boolts még az indulás első napjainál tart, ez a válogatás a platformunkon megjelenő új hirdetésekkel fokozatosan bővül. Keresőnkbe hamarosan külön szűrő kerül a felújítandó ingatlanokhoz, hogy könnyebben megtalálja ezeket a lehetőségeket az Önt érdeklő városokban és régiókban."
+        s2:
+            title: "Miért érdemes felújítandó ingatlanba fektetni?"
+            text1: "Aki már felújított ingatlant vásárol, általában megfizeti az előző tulajdonos által teremtett értéktöbbletet. Ezzel szemben egy felújításra szoruló lakás megvásárlása bizonyos feltételek mellett lehetővé teszi, hogy ezt az értéket maga hozza létre.\nEgy elavult berendezésű, rosszul elrendezett vagy gyenge energiahatékonyságú lakás érezhetően alacsonyabb áron alkudható ki, mint egy hasonló, azonnal költözhető otthon. Egy ilyen ügylet három fő tényezőn múlik: a kialkudott vételáron, a felújítási költségkeret kézben tartásán és az ingatlan végső értékén a helyi piacon."
+            lever1:
+                '1':
+                    title: "Piaci ár alatt vásárolni"
+                    text: "Kihasználni a lakás kiinduló állapotából adódó árengedményt."
+                '2':
+                    title: "Értéket teremteni"
+                    text: "Javítani az ingatlan elrendezését, kényelmét és energiahatékonyságát."
+                '3':
+                    title: "Növelni a vagyona értékét"
+                    text: "Optimalizálni a továbbértékesítés és a bérbeadás lehetőségeit."
+            text2: "Egy ügylet sikere tehát nem csupán az ingatlanpiac általános alakulásától függ. Azon is múlik, hogy a vevő felismeri-e azt a potenciált, amelyet a piac még nem árazott be teljesen."
+        s3:
+            title: "A francia ingatlanpiaci környezet: kedvező piac az alkuhoz?"
+            nav: "A francia ingatlanpiaci környezet"
+            text1: "A Notaires-Insee adatai szerint a használt lakások ára Franciaországban 2026 harmadik negyedévében 0,3 %-kal csökkent, az előző negyedévi 1 %-os csökkenés után. Ebben a környezetben egyes eladók hajlandóbbak lehetnek az alkura, különösen ha az ingatlan jelentős munkálatokat igényel."
+            chart1:
+                title: "A használt ingatlanok árának negyedéves alakulása Franciaországban"
+                source: "Forrás: Notaires-Insee, 2026 harmadik negyedév."
+                row1: "2026 Q2"
+                row2: "2026 Q3"
+            text2: "A nagy francia városokban a telekárak és egyes helyszínek ritkasága különösen érdekessé teszi a felújítást. Néha célszerűbb egy jó helyen lévő régi lakást megvenni, mint újépítésű otthont keresni egy kevésbé központi részen."
+        s4:
+            title: "Mely francia városokban érdemes felújítandó ingatlanba fektetni?"
+            nav: "Mely városokban érdemes befektetni?"
+            accent1: "A lakáspiac összehasonlítása — 2026. december"
+            table1:
+                head1: "Város"
+                head2: "Átlagár m²-enként"
+                head3: "Havi bérleti díj m²-enként"
+                head4: "Elméleti bruttó hozam"
+            caption1: "Forrás: Meilleurs Agents, 2026. december 1-jei becslések. A hozamokat a Boolts számította az átlagárak és átlagos bérleti díjak alapján, díjak, rezsi, üres időszak és adó előtt. Ezek az adatok nem kizárólag felújítandó ingatlanokra vonatkoznak."
+            chart1:
+                title: "Elméleti bérleti hozamok városonként"
+            text1: "A magas hozam nem feltétlenül jelenti azt, hogy a befektetés jobb. A bérleti keresletet, az újraértékesítés könnyűségét, a költségeket és a demográfiai kilátásokat is figyelembe kell venni."
+        s5:
+            title: "Körkép a francia városokról"
+            city1:
+                title: "Párizs — Vagyoni érték teremtése"
+                text: "A magas párizsi négyzetméterár révén a munkálatok költsége könnyebben megtérülhet. A haussmanni lakások, a jogszerűen lakható egykori cselédszobák és a jobb elrendezéssel javítható otthonok érdekes lehetőségeket kínálnak."
+                note: "Felfedezésre érdemes részek: a 10., 11., 12., 18., 19. és 20. kerület."
+            city2:
+                title: "Bordeaux — A régi örökség újragondolása"
+                text: "A bordeaux-i échoppe-ok, a világos kőépületek és a régi lakások különösen vonzó felújítási lehetőségeket kínálnak. Az eredeti anyagok megőrzése segíthet abban, hogy egy ingatlan kitűnjön a piacon."
+                note: "Felfedezésre érdemes részek: Chartrons, Saint-Michel, Nansouty, Bastide és Bègles."
+            city3:
+                title: "Marseille — Lehetőségek kedvezőbb áron"
+                text: "Marseille ingatlanpiaca rendkívül sokszínű. A régi lakások és a karakteres épületek érdekes lehetőségeket kínálhatnak, különösen ha a felújítás érezhetően javítja a lakás kényelmét.\nAz épületek szerkezeti állapotára azonban különösen oda kell figyelni."
+                note: "Felfedezésre érdemes részek: Vauban, Cinq-Avenues, Camas és a Joliette egyes részei."
+            city4:
+                title: "Lyon — Örökség és gazdasági vonzerő között"
+                text: "A canut-k (selyemszövők) egykori lakásai, a polgári épületek és az egyetemi és üzleti központok közelében lévő otthonok érdekes állományt jelentenek a felújítási projektekhez."
+                note: "Felfedezésre érdemes részek: Croix-Rousse, Guillotière, Monplaisir és Villeurbanne."
+            city5:
+                title: "Lille — Felújítás a bérleti hozam szolgálatában"
+                text: "A diákok és a számos gazdasági központ jelenléte sokrétű keresletet teremt. A városi házak és a régi lakások a diákok, a fiatal dolgozók vagy a családok igényeihez igazíthatók."
+                note: "Felfedezésre érdemes részek: Wazemmes, Vauban, Fives és a tömegközlekedéssel elérhető szomszédos települések."
+            city6:
+                title: "Nantes — Egy sokszínű lakáspiac potenciálja"
+                text: "Régi lakásaival, városi házaival és átalakuló negyedeivel Nantes több lehetőséget is kínál az ingatlanok újrapozicionálására. A közlekedés, az egyetemek és a munkahelyek közelsége továbbra is döntő szempont."
+                note: "Felfedezésre érdemes részek: Talensac, Hauts-Pavés, Saint-Félix és az Île de Nantes egyes részei."
+        s6:
+            title: "Az energetikai felújítás: az értéknövelés megkerülhetetlen eszköze"
+            nav: "Az energetikai felújítás"
+            text1: "Franciaországban a lakások energiahatékonysága a piaci érték meghatározó elemévé vált.\nA közjegyzői tanulmányok már 2017-ben kimutatták, hogy az A vagy B osztályú használt lakások a vizsgált területtől függően 6–22 %-kal drágábban kelhettek el, mint a D osztályúak. A Notaires de France tovább vizsgálja a lakások e „zöld értékét”.\nEz a különbség nem olyan értéktöbblet, amely a munkálatokkal automatikusan elérhető, de jól szemlélteti az energiahatékonyság hatását az ingatlanok értékére."
+            chart1:
+                '1':
+                    class: "G osztály"
+                    text: "G kizárása"
+                '2':
+                    class: "F osztály"
+                    text: "F kizárása"
+                '3':
+                    class: "E osztály"
+                    text: "E kizárása"
+                title: "A bérbeadási korlátozások ütemterve Franciaország európai területén"
+                source: "Az érintett lakásbérleti szerződésekre vonatkozó ütemterv, a kivételek és a jogszabályi változások fenntartásával.\nForrás: Service Public."
+            text2: "Egy nagy energiafogyasztású ingatlan tehát érdekes vétel lehet, ha egy műszakilag megvalósítható és pénzügyileg kézben tartott felújítással jobb energetikai besorolást kaphat.\nA továbbértékesítésen túl ezek a munkálatok javíthatják a lakók kényelmét, és megőrizhetik a lakás bérbeadásának lehetőségét a következő években."
+        s7:
+            title: "Összehasonlító tanulmány: felújítottat venni vagy magunk felújítani?"
+            nav: "Összehasonlító tanulmány"
+            text1: "A felújítás gazdasági előnyének méréséhez a Boolts egy 60 m²-es lakásra vonatkozó szimulációt készített hat nagy francia városban.\nAz alkalmazott feltételezések minden városban azonosak:"
+            table1:
+                head1: "Feltételezés"
+                head2: "Érték"
+                row1: "Alapterület"
+                row2: "Vásárláskor kialkudott árengedmény"
+                row3: "Felújítási költségkeret"
+                row4: "Teljes felújítási költségkeret"
+                row5: "Vásárlási költségek"
+                row6: "Eladási költségek"
+                row7: "Végső érték"
+                row7_2: "Helyi átlagár"
+                row8: "Bérleti díj felújítás után"
+                row8_2: "Helyi átlagos bérleti díj"
+            text2: "Célzott felújítást feltételezünk, jelentős szerkezeti beavatkozás nélkül. Összehasonlításképpen: egy 2026 novemberében közzétett vállalkozói árfelmérés a teljes felújítás mediánárát 1 200 €/m² körülire teszi, egyes berendezések nélkül és ellenőrizendő áfával."
+            heading1: "Értéknövekedési potenciál továbbértékesítéskor"
+            table2:
+                head1: "Város"
+                head2: "A projekt teljes költsége"
+                head3: "Becsült bruttó eladási ár"
+                head4: "Haszon az eladási költségek után"
+            chart1:
+                title: "Egy felújítási projekt elméleti haszna"
+                source: "A Boolts szimulációja, adó, finanszírozás, tartási költségek és a munkálatok esetleges költségtúllépése nélkül."
+            text3: "Ez a szimuláció egy alapelvre világít rá: minél magasabb a négyzetméterár a munkálatok költségéhez képest, annál kedvezőbb lehet pénzügyileg egy felújítás.\nEzzel szemben egy olyan városban, ahol a négyzetméterár viszonylag alacsony, a munkálatok a lakás végső értékének túl nagy részét tehetik ki."
+        s8:
+            title: "Milyen hatással van a bérleti hozamra?"
+            chart1:
+                title: "Bruttó hozam a befektetett tőkére"
+                source: "A munkálatok után mindkét esetben azonos bérleti díj. A vásárlási költségek és a felújítási költségkeret a befektetett tőke részét képezik. Rezsi, üres időszak és adók nélkül."
+                legend1: "Már felújítottan vásárolva"
+                legend2: "Vásárlás felújítással"
+            text1: "A bérbeadási célú felújítás előnye tehát nem feltétlenül a magasabb bérleti díj lehetőségében rejlik. Egyszerűen adódhat abból, hogy a végül azonos minőséget kínáló lakás teljes bekerülési költsége alacsonyabb.\nMindazonáltal ellenőrizni kell a bérleti díjak alakulására és szabályozására vonatkozó előírásokat, amelyek az ingatlan címén és a szerződés aláírásának napján érvényesek. A felújítás nem ad automatikusan jogot a bérleti díj szabad emelésére."
+        s9:
+            title: "Szimulálja saját felújítási projektjét"
+            nav: "Szimulálja saját projektjét"
+            table1:
+                head1: "Paraméter"
+                head2: "Kiinduló érték"
+                row1: "Alapterület (m²)"
+                row2: "Vételár (€)"
+                row3: "Felújítási költségkeret (€)"
+                row4: "Remélt eladási ár (€)"
+                row5: "Havi bérleti díj felújítás után (€)"
+            table2:
+                head1: "Teljes befektetés"
+                head2: "Bekerülési költség m²-enként"
+                head3: "Becsült eladási haszon"
+                head4: "Bruttó bérleti hozam"
+            caption1: "8 %-os vásárlási és 5 %-os eladási költség. Szimuláció adó és finanszírozás előtt."
+        s10:
+            title: "Új életet adni a meglévő ingatlanoknak"
+            text1: "Felújítandó ingatlanba fektetni azt is jelenti, hogy részt veszünk a francia ingatlanörökség megőrzésében. Egy homlokzat helyreállítása, egy régi parketta megőrzése, egy kandalló kiemelése vagy egy lakás energiahatékonyságának javítása meghosszabbítja a meglévő épületek életét.\nEzzel a rovattal a Boolts azokat az ingatlanokat szeretné bemutatni, amelyekben megvan ez az átalakulási lehetőség."
+            cta1:
+                title: "Mi lenne, ha következő ingatlana a Boolts oldalán várná?"
+                button: "Ingatlanok felfedezése"
     ma:
         title: "Felújítandó ingatlanok"
         intro: "A marokkói ingatlanörökség újragondolása."
 property_crush:
     fr:
-        title: "Következő ingatlanszereeeelme"
+        cover1: "Az Avenue de l’Opéra Párizsban"
+        cover2: "A Place du Parlement Bordeaux-ban"
+        cover3: "A Vallon des Auffes Marseille-ben"
+        title: "Következő ingatlanszerelme"
         intro: "Ingatlanok, amelyek ár-érték arányukkal kitűnnek a helyi piacon."
+        s1:
+            title: "Mitől lesz valami igazi lehetőség"
+            text1: "A francia ingatlanpiacon egyes ingatlanok azonnal kitűnnek pozicionálásukkal. Egy különösen versenyképes áron kínált lakás, a hasonlóknál jobb felszereltségű ház vagy egy alulértékeltnek tűnő potenciállal bíró ingatlan: mind olyan lehetőség, amely külön figyelmet érdemel.\n\nPontosan ez a rovat célja. Megbízható ingatlanügynökségek hálózatára támaszkodva szeretnénk összegyűjteni azokat az ingatlanokat, amelyek saját piacukon kiváló ár-érték arányt kínálnak, Franciaország-szerte.\n\nOlyan szakembereket kérünk fel, akik alaposan ismerik saját térségüket, hogy mutassák meg nekünk azokat az ingatlanokat, amelyek értékesítési feltételei szerintük különösen kedveznek a gyors eladásnak. Párizstól Bordeaux-ig, Lyontól Marseille-ig, de a közepes városokban és vidéken is azt szeretnénk, hogy felszínre kerüljenek a meglévő kínálatból valóban kiemelkedő lehetőségek.\n\nNem egyszerűen szép ingatlanok válogatásáról lesz tehát szó, hanem olyanokról, amelyek ára, elhelyezkedése, felszereltsége vagy potenciálja valódi érv a helyi piacon.\n\nMivel platformunk csak most indult Franciaországban, ez a rovat fokozatosan épül fel, az ingatlanszakemberekkel kialakított bizalmi kapcsolatok és kínálatunk bővülésének ütemében."
+        s2:
+            title: "Három mód az ár-érték arány megítélésére"
+            nav: "Az ár-érték arány megítélése"
+            text1: "Az alacsony ár nem elég: a jó viszonyítási pont egy hasonló ingatlan közelmúltbeli eladása ugyanazon a környéken."
+            lever1:
+                '1':
+                    title: "A tényleges eladási ár összehasonlítása"
+                    text: "Nézzen meg a DVF adatbázisban több, azonos típusú és hasonló alapterületű közelmúltbeli eladást."
+                '2':
+                    title: "A felszereltség értékelése"
+                    text: "Hasonló ár mellett ellenőrizze az alaprajzot, a fényt, a költségeket és az energiahatékonyságot."
+                '3':
+                    title: "A potenciál számszerűsítése"
+                    text: "Adja hozzá a munkálatok költségét a kért árhoz, mielőtt értékeli a projektet."
+        s3:
+            title: "A használt lakások árai: négy viszonyítási pont"
+            nav: "A használt lakások árai"
+            text1: "Ezek a számok a használt lakások 2026. 2. negyedévi árait mutatják. Városonkénti nagyságrendet adnak, nem egy adott címre vonatkozó becslést, és nem az eladás gyorsaságát mérik."
+            chart1:
+                title: "Használt lakások: négyzetméterár 2026 2. negyedévében"
+                source: "Forrás: {1}Notaires de France, 73. számú konjunktúrajelentés, 2026. október, 3. o.{/1} Mediánárak, Párizs kivételével: a Notaires–Insee index szerinti érték."
+        s4:
+            title: "Négy piac, négy viszonyítási pont"
+            nav: "Négy összehasonlítandó piac"
+            caption1: "A városképek illusztrációk. Egy ingatlan értékeléséhez hasonlítsa össze az utcájában vagy a negyedében történt eladásokat."
+            city1:
+                title: "Párizs · Összehasonlítás a negyed szintjén"
+                text: "Régi lakás esetén hasonló alapterületű és elhelyezkedésű eladásokból induljon ki. Hasonló utcában az emelet, a lift és a lakás állapota is megváltoztathatja az összehasonlítást."
+            city2:
+                title: "Bordeaux · Túltekinteni a meghirdetett áron"
+                text: "Hasonlítsa össze a kért árat a hasonló ingatlanok tényleges eladási áraival. Vizsgálja meg az épület állapotát és a társasházi munkálatokat, mielőtt árengedményre következtet."
+            city3:
+                title: "Lyon · Felmérni, mit tartalmaz az ár"
+                text: "Ha két hasonló árú lakás között kell döntenie, nézze meg az alaprajzot, a fényviszonyokat, a külső teret és a költségeket. Ugyanazzal a közlekedéssel elérhető ingatlanokat hasonlítson össze."
+                caption: "Kép: boulevard de la Croix-Rousse."
+            city4:
+                title: "Marseille · Közeli helyszínek összehasonlítása"
+                text: "A kilátás, a terasz vagy a tájolás megváltoztathatja egy ingatlan vonzerejét. Hogy ne túl eltérő helyzeteket hasonlítson össze, kezdje az ugyanazon környéken történt eladásokkal."
+                caption: "Kép: Vallon des Auffes."
+        s5:
+            title: "Ingatlanügynökségek: ajánljanak ingatlant"
+            nav: "Ingatlan ajánlása"
+            text1: "Franciaországi ingatlanügynökséget képvisel? Most kapott egy megbízást, amelynek pozicionálását különösen vonzónak tartja? Meggyőződése, hogy egy ingatlan nagyobb láthatóságot érdemel, és gyorsan vevőre talál? Kérjük, mutassa be nekünk, és járuljon hozzá e válogatás bővítéséhez."
+            text2: "Egy ingatlan bemutatásához készítse elő a kért árat, az alapterületet, a környéket, a felszereltséget, az energetikai tanúsítványt (DPE) és néhány hasonló eladást, amely megmagyarázza a pozicionálását."
+            cta1:
+                title: "Mi lenne, ha következő ingatlana a Boolts oldalán várná?"
+                button: "Ingatlanok felfedezése"
+        s6:
+            title: "Források és képjegyzék"
+            accent1: "Dokumentumforrások"
+            caption1: "{1}Notaires de France · Négyzetméterárak térképe, 2026 2. negyedév{/1}"
+            caption2: "{1}Notaires de France · 73. számú konjunktúrajelentés, 3. oldal{/1}"
+            caption3: "{1}DGFiP · Ingatlantranzakciók adatbázisa (DVF), tényleges eladási árak{/1}"
+            caption4: "{1}Service Public · Energetikai tanúsítvány (DPE){/1}"
+            caption5: "A DVF nem tartalmazza Bas-Rhin, Haut-Rhin, Moselle és Mayotte adatait. Az adatbázis nem írja le a lakás állapotát."
+            accent2: "Fényképek · Wikimedia Commons (körbevágva)"
+            caption6: "{1}Párizs, avenue de l’Opéra · Thierry (Thbz){/1} · {2}CC BY-SA 3.0{/2}"
+            caption7: "{1}Bordeaux, place du Parlement · Thomas BRENAC{/1} · {2}CC BY-SA 3.0{/2}"
+            caption8: "{1}Lyon, boulevard de la Croix-Rousse · Olivier Aumage{/1} · {2}CC BY-SA 2.0 FR{/2}"
+            caption9: "{1}Marseille, vallon des Auffes · Zairon{/1} · {2}CC BY-SA 4.0{/2}"
     ma:
         title: "Következő ingatlanszereeeelme"
         intro: "Jó áron kínált ingatlanok, a helyi piacot ismerő ügynökségekkel kiválasztva."

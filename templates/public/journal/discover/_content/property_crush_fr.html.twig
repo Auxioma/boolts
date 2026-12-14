@@ -24,8 +24,9 @@
     <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
     <p class="guide-page__text mb-0">{{ (p ~ 's3.text1')|trans|nl2br }}</p>
     {{ ui.bar_chart(p ~ 's3.chart1', {
+        row_height: 36,
         max: 10000,
-        ticks: ['0 €/m²', '2 000 €/m²', '4 000 €/m²', '6 000 €/m²', '8 000 €/m²', '10 000 €/m²'],
+        ticks: ['0 €', '2 000 €', '4 000 €', '6 000 €', '8 000 €', '10 000 €'],
         source: true,
         hrefs: ['https://www.vlt.notaires.fr/documents/note-de-conjoncture-immobiliere-73-octobre-2026.pdf#page=3'],
         rows: [
@@ -42,16 +43,15 @@
     {{ ui.caption(p ~ 's4.caption1') }}
     {{ ui.city(p ~ 's4.city1', 'vignette-crush-paris', false) }}
     {{ ui.city(p ~ 's4.city2', 'vignette-crush-bordeaux', false) }}
-    {{ ui.city(p ~ 's4.city3', 'vignette-crush-lyon', false) }}
-    {{ ui.city(p ~ 's4.city4', 'vignette-crush-marseille', false) }}
+    {{ ui.city(p ~ 's4.city3', 'vignette-crush-lyon', false, true) }}
+    {{ ui.city(p ~ 's4.city4', 'vignette-crush-marseille', false, true) }}
 </section>
 
 <section class="guide-page__section" id="s5">
     <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
     <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
     <p class="guide-page__text mb-0">{{ (p ~ 's5.text2')|trans|nl2br }}</p>
-    {{ ui.note(p ~ 's5.note1') }}
-    {{ ui.cta(p ~ 's5.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'bordeaux'})) }}
+    {{ ui.cta_button(p ~ 's5.cta1', path('app_public_search_navbar')) }}
 </section>
 
 <section class="guide-page__section" id="s6">

@@ -33,6 +33,7 @@
     <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
     <p class="guide-page__text mb-0">{{ (p ~ 's4.text1')|trans|nl2br }}</p>
     {{ ui.bar_chart(p ~ 's4.chart1', {
+        row_height: 42,
         max: 100,
         ticks: ['0 %', '20 %', '40 %', '60 %', '80 %', '100 %'],
         source: true,

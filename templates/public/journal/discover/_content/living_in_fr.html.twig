@@ -17,13 +17,12 @@
 
 <section class="guide-page__section" id="s2">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's2.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's2.subtitle')|trans }}</p>
     </div>
     {{ ui.photos(p ~ 's2.photo1', [
         {src: 'bordeaux-rue-remparts', href: 'https://commons.wikimedia.org/wiki/File:Rue_Remparts_-_Bordeaux_(FR33)_-_2022-09-10_-_1.jpg'},
-    ]) }}
+    ], 'square') }}
     <p class="guide-page__text mb-0">{{ (p ~ 's2.text1')|trans|nl2br }}</p>
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's2.heading1')|trans }}</h3>
@@ -33,13 +32,12 @@
 
 <section class="guide-page__section" id="s3">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's3.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's3.subtitle')|trans }}</p>
     </div>
     {{ ui.photos(p ~ 's3.photo1', [
-        {src: 'bordeaux-chartrons', href: 'https://commons.wikimedia.org/wiki/File:Rue_Notre_Dame.jpg'},
-    ]) }}
+        {src: 'bordeaux-chartrons', credit: true},
+    ], 'square') }}
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's3.heading1')|trans }}</h3>
         <p class="guide-page__text mb-0">{{ (p ~ 's3.text1')|trans|nl2br }}</p>
@@ -57,12 +55,11 @@
 
 <section class="guide-page__section" id="s4">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's4.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's4.subtitle')|trans }}</p>
     </div>
     {{ ui.photos(p ~ 's4.photo1', [
-        {src: 'bordeaux-jardin-botanique', href: 'https://commons.wikimedia.org/wiki/File:Bordeaux_jardin_botanique_bastide_2025-11.jpg'},
+        {src: 'bordeaux-jardin-botanique', credit: true},
         {src: 'bordeaux-echoppe', href: 'https://commons.wikimedia.org/wiki/File:Echoppe-P1020121.jpg'},
     ]) }}
     <div class="journal-page__group">
@@ -85,7 +82,6 @@
 
 <section class="guide-page__section" id="s5">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's5.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's5.subtitle')|trans }}</p>
     </div>
@@ -94,8 +90,8 @@
         <p class="guide-page__text mb-0">{{ (p ~ 's5.text1')|trans|nl2br }}</p>
     </div>
     {{ ui.photos(p ~ 's5.photo1', [
-        {src: 'arcachon-plage', href: 'https://commons.wikimedia.org/wiki/File:Arcachon_Plage_R05.jpg'},
-    ]) }}
+        {src: 'arcachon-jetee', credit: true},
+    ], 'square') }}
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's5.heading2')|trans }}</h3>
         <p class="guide-page__text mb-0">{{ (p ~ 's5.text2')|trans|nl2br }}</p>
@@ -104,7 +100,6 @@
 
 <section class="guide-page__section" id="s6">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's6.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's6.subtitle')|trans }}</p>
     </div>
@@ -123,7 +118,7 @@
         [(p ~ 's6.table1.row5')|trans, '4 034 €', '23 €', '6,8 %'],
         [(p ~ 's6.table1.row6')|trans, '3 952 €', '18 €', '5,5 %'],
         [(p ~ 's6.table1.row7')|trans, '3 871 €', '19 €', '5,9 %'],
-    ]) }}
+    ], true) }}
     {{ ui.caption(p ~ 's6.caption1') }}
     <h3 class="mb-0">{{ (p ~ 's6.heading2')|trans }}</h3>
     {{ ui.table([
@@ -142,13 +137,12 @@
         ['Lormont', '2 484 €', '14,4 €', '7,0 %'],
         ['La Teste-de-Buch', '4 482 €', '15,2 €', '4,1 %'],
         ['Gujan-Mestras', '3 999 €', '14,5 €', '4,4 %'],
-    ]) }}
+    ], true) }}
     {{ ui.caption(p ~ 's6.caption2') }}
 </section>
 
 <section class="guide-page__section" id="s7">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's7.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's7.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's7.subtitle')|trans }}</p>
     </div>
@@ -167,7 +161,7 @@
         [(p ~ 's7.table1.row6')|trans, (p ~ 's7.table1.row6_2')|trans],
         [(p ~ 's7.table1.row7')|trans, (p ~ 's7.table1.row7_2')|trans],
         [(p ~ 's7.table1.row8')|trans, (p ~ 's7.table1.row8_2')|trans],
-    ]) }}
+    ], true) }}
     <p class="p-accent mb-0">{{ (p ~ 's7.accent1')|trans }}</p>
     {{ ui.caption(p ~ 's7.caption1') }}
     <div class="journal-page__group">
@@ -177,10 +171,7 @@
 </section>
 
 <section class="guide-page__section" id="s8">
-    <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's8.eyebrow')|trans }}</p>
-        <h2 class="mb-0">{{ (p ~ 's8.title')|trans }}</h2>
-    </div>
+    <h2 class="mb-0">{{ (p ~ 's8.title')|trans }}</h2>
     <p class="guide-page__text mb-0">{{ (p ~ 's8.text1')|trans|nl2br }}</p>
-    {{ ui.cta(p ~ 's8.cta1', path('app_public_search_city', {countrySlug: footer_cities_country_slug(), citySlug: 'bordeaux'})) }}
+    {{ ui.cta_button(p ~ 's8.cta1', path('app_public_search_navbar')) }}
 </section>

@@ -11,6 +11,10 @@
 
 {% set page = 'property_crush' %}
 
+{# Nouvelle maquette : France uniquement #}
+{% set main_class = country == 'fr' ? 'journal-page--v2' : '' %}
+{% set related_eyebrow = country != 'fr' %}
+
 {# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
 {% set article = {
         fr: {

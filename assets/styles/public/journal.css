@@ -164,6 +164,10 @@
     object-fit: cover;
 }
 
+.journal-page__photo--square {
+    aspect-ratio: 1;
+}
+
 .journal-page__photo--wide {
     aspect-ratio: 848 / 328;
 }
@@ -205,6 +209,14 @@
 
 .journal-page__table tbody tr:nth-child(even) {
     background: var(--journal-neutral);
+}
+
+.journal-page__table--numeric :is(th, td):not(:first-child) {
+    text-align: right;
+}
+
+.journal-page__table--numeric table:has(th:nth-child(4)) th:not(:first-child) {
+    width: 19%;
 }
 
 /* ---------- Graphiques ---------- */
@@ -319,7 +331,7 @@
 .journal-page__columns-plot {
     position: relative;
     display: flex;
-    height: 190px;
+    height: var(--plot-height, 190px);
     border-bottom: 1px solid var(--color-gray-light);
     background: repeating-linear-gradient(
         to bottom,
@@ -423,7 +435,80 @@
     color: var(--color-primary);
 }
 
+/* ---------- Bouton tertiaire ---------- */
+
+.journal-page__btn {
+    height: 44px;
+    transition: background-color var(--transition-fast);
+}
+
+.journal-page__btn:hover {
+    background: var(--journal-bar);
+}
+
+.journal-page__btn i {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* ---------- Nouvelle maquette : coups de cœur (Figma 7543:5641), Bordeaux (7527:6404), biens à rénover (7527:6570), crush (7545:6797) ---------- */
+
+.journal-page--v2 .guide-page__separator {
+    margin-top: 48px;
+}
+
+.journal-page--v2 .guide-page__guide {
+    padding-bottom: 64px;
+}
+
+.journal-page--v2 .guide-page__summary i {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.journal-page--v2 .guide-page__caption a {
+    text-decoration: none;
+}
+
+.journal-page--v2 .guide-page__caption a:hover {
+    text-decoration: underline;
+}
+
+.journal-page__bars--roomy .journal-page__bars-track {
+    min-height: var(--row-height);
+}
+
+.journal-page--v2 .journal-page__bars:not(.journal-page__bars--roomy) .journal-page__bar {
+    height: 16px;
+}
+
+.journal-page--v2 .journal-page__bars:not(.journal-page__bars--roomy) .journal-page__bars-track .guide-page__caption,
+.journal-page--v2 .journal-page__columns-group .guide-page__caption {
+    color: var(--color-black);
+}
+
+.journal-page--v2 .journal-page__columns-group .journal-page__bar:only-child {
+    width: min(50%, 155px);
+}
+
+.journal-page--v2 .journal-page__legend {
+    justify-content: flex-start;
+    gap: 8px 24px;
+    margin-bottom: 24px;
+}
+
+.journal-page--v2 .journal-page__tag:not(.is-primary) {
+    padding: 4px 16px;
+}
+
 /* ---------- Responsive ---------- */
+
+@media (min-width: 576px) {
+    /* La colonne des libellés suit le plus long d'entre eux. */
+    .journal-page--v2 .journal-page__bars {
+        grid-template-columns: fit-content(200px) minmax(0, 1fr);
+    }
+}
 
 @media (min-width: 992px) {
     .journal-page .guide-page__article-grid {
