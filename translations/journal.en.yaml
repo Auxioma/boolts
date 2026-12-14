@@ -1,0 +1,1609 @@
+# Journal — pages Discover, version anglaise complète.
+editors_picks:
+    fr:
+        cover1: "Parisian living room with period décor"
+        cover2: "Stone longère in Normandy"
+        cover3: "Villa Ephrussi de Rothschild and its gardens"
+        title: "Our favourites right now"
+        intro: "Homes with character, spotted by the Boolts editorial team across France."
+        s1:
+            title: "Properties worth stopping for"
+            text1: "From Brittany to the Côte d’Azur, from major cities to country villages, France offers exceptional property diversity. In this section, the Boolts editorial team invites you to discover the homes that won it over while exploring the French market.\n\nA Paris apartment with period mouldings, a charming Normandy longère, a former workshop converted into a loft, a stone house in the heart of the Luberon or a villa overlooking the Mediterranean: each selected property has a particular appeal that deserves to be shared.\n\nOur selection is not limited to exceptional properties. We also pay close attention to more affordable homes, remarkable renovations, prime locations and opportunities offering interesting value for money. The aim is to help you discover properties you might otherwise have passed by without stopping."
+        s2:
+            title: "What catches our attention"
+            text1: "Charm matters, but it is not enough. Here are three pointers for looking at a property beyond the first impression."
+            lever1:
+                '1':
+                    title: "The character of the place"
+                    text: "A period detail or a renovation that respects the spirit of the property."
+                '2':
+                    title: "Everyday comfort"
+                    text: "Pleasant light, a layout that works and a location suited to the way you live."
+                '3':
+                    title: "The right price"
+                    text: "A price to compare with similar properties, taking works and charges into account."
+        s3:
+            title: "Five styles of home to explore"
+            city1:
+                title: "Paris · The apartment with period mouldings"
+                text: "Old parquet, large windows and mouldings give an interior depth. When you visit, look above all at how the light moves through the rooms and whether the layout suits your needs."
+                note: "Cultural reference: Musée Carnavalet, the transformation of Paris under Haussmann."
+            city2:
+                title: "Normandy · The country longère"
+                text: "Its elongated shape and pitched roof give the longère a recognisable silhouette. When you visit, look at how the rooms follow on from one another and how the house opens onto the garden."
+                note: "Architectural reference: CAUE de la Seine-Maritime, rural housing."
+            city3:
+                title: "Paris · The former workshop to reinvent"
+                text: "A glass roof or high ceilings can transform the way you live in an open space. The Brancusi studio illustrates the role of light in an artist’s workshop; it is not an example of a renovated loft."
+                note: "Cultural reference: Centre Pompidou, the Brancusi studio."
+            city4:
+                title: "Luberon · The stone house"
+                text: "In Gordes, dry-stone buildings bear witness to local craftsmanship. In a house you visit, look at how the original materials sit alongside more recent alterations."
+                note: "Heritage reference: Village des Bories, Gordes."
+            city5:
+                title: "Côte d’Azur · The villa facing the sea"
+                text: "The appeal of a coastal villa lies as much in its outdoor spaces as in its view. Terrace, shade and orientation change how you enjoy it day to day."
+                note: "Heritage reference: Villa and Gardens Ephrussi de Rothschild, Saint-Jean-Cap-Ferrat."
+        s4:
+            title: "French housing stock in figures"
+            text1: "On 1 January 2026, France excluding Mayotte had 38.6 million homes. Of these, 54.4% are houses. These figures describe the whole housing stock, not the properties currently for sale."
+            chart1:
+                title: "Breakdown of the housing stock by use"
+                source: "Source: {1}Insee and SDES, Insee Focus no. 388{/1}, figure 1. France excluding Mayotte, as of 1 January 2026. Provisional data."
+                row1: "Main residences"
+                row2: "Second homes and occasional residences"
+                row3: "Vacant homes"
+        s5:
+            title: "A growing selection"
+            text1: "The Boolts adventure is only just beginning. As our platform develops and new owners and property professionals join us, this section will welcome new discoveries, gradually covering more regions and architectural styles.\n\nWhether you already have a well-defined property project or are simply looking for inspiration, we invite you to come back regularly to discover the latest properties selected by our editorial team. Your next favourite may be among them."
+            note1: "Find the Boolts editorial team’s next discoveries here."
+            cta1:
+                title: "What if your next address were in Bordeaux?"
+                text: "Discover the apartments, houses and homes with character available across the metropolitan area and explore other ways of living in Nouvelle-Aquitaine."
+                button: "Explore properties in Bordeaux"
+        s6:
+            title: "Sources and credits"
+            accent1: "Documentary sources"
+            caption1: "{1}Insee and SDES · Housing stock as of 1 January 2026 (Insee Focus no. 388){/1}"
+            caption2: "{1}Musée Carnavalet · Transformation and expansion of Paris, 1852–1900{/1}"
+            caption3: "{1}CAUE de la Seine-Maritime · Rural housing{/1}"
+            caption4: "{1}Centre Pompidou · The Brancusi studio{/1}"
+            caption5: "{1}Village des Bories · Gordes{/1}"
+            caption6: "{1}Villa and Gardens Ephrussi de Rothschild · The state rooms{/1}"
+            accent2: "Photographs · Wikimedia Commons (cropped)"
+            caption7: "{1}Paris, musée Jacquemart-André · GFreihalter · CC BY-SA 4.0{/1}"
+            caption8: "{1}Normandy longère · Ulamm · Public domain{/1}"
+            caption9: "{1}Atelier Brancusi · Marko Kudjerski · CC BY 2.0{/1}"
+            caption10: "{1}Panorama of Gordes · Jean-Marc Rosier (rosier.pro) · CC BY-SA 3.0{/1}"
+            caption11: "{1}Villa Ephrussi de Rothschild · Fanpon · CC BY-SA 3.0{/1}"
+    ma:
+        cover1: "Patio of the Bahia Palace in Marrakesh"
+        cover2: "Art Deco façade in Casablanca"
+        cover3: "The ramparts of Essaouira"
+        title: "Our favourites right now"
+        intro: "From Casablanca’s Art Deco to the riads of Marrakesh, the Boolts editorial team’s discoveries."
+        s1:
+            title: "Properties that tell the story of Morocco"
+            text1: "This section brings together the Boolts editorial team’s favourites across Morocco. From Art Deco apartments in Casablanca to traditional riads in Marrakesh, by way of contemporary villas, seaside residences and houses nestled in natural landscapes, our selection celebrates the Kingdom’s architectural and property diversity.\n\nHere we gather the properties that have particularly caught our attention, whether for their architecture, the quality of their renovation, their location, their individuality or their value for money. Our aim is to highlight properties that stand out on the market, regardless of their size or price range."
+        s2:
+            title: "What catches our attention"
+            text1: "Beyond price and floor area, three criteria guide the editorial team’s eye."
+            lever1:
+                '1':
+                    title: "Distinctive architecture"
+                    text: "An Art Deco façade, a patio or materials that give the place its character."
+                '2':
+                    title: "A careful renovation"
+                    text: "Work that improves comfort without erasing the original details."
+                '3':
+                    title: "A location that makes sense"
+                    text: "A neighbourhood, a coastline or a landscape that matches the way you want to live."
+        s3:
+            title: "Five ways to live in Morocco"
+            city1:
+                title: "Casablanca · The Art Deco apartment"
+                text: "Balconies, geometric lines and ironwork set certain façades in the centre apart. In an older apartment, the layout, the light and the condition of the building matter as much as the period details."
+            city2:
+                title: "Marrakesh · The riad facing its patio"
+                text: "Around an inner courtyard, the riad arranges its rooms away from the street. Light, ventilation and access from the medina are good pointers when assessing this type of home."
+            city3:
+                title: "Rabat · The villa opening onto the garden"
+                text: "For a villa, look at how the living spaces open onto the garden or terrace. Orientation and shade change how you enjoy it from season to season."
+            city4:
+                title: "Essaouira · The residence near the coast"
+                text: "You experience the closeness of the sea on foot as much as from a window. Check access to shops, exposure to the wind and how the outdoor spaces are sheltered."
+            city5:
+                title: "Aït Ben Haddou · Earthen homes in the landscape"
+                text: "The ksar shows how an earthen ensemble fits into its surroundings. For a house away from the big cities, find out about access, utilities and the upkeep of materials."
+        s4:
+            title: "Urban housing stock in Morocco"
+            nav: "Urban housing stock"
+            text1: "The Haut-Commissariat au Plan counted 8.34 million homes in urban areas in 2024. This chart shows how they are split by occupancy. It measures neither the supply for sale nor prices."
+            chart1:
+                title: "Breakdown of urban housing by occupancy"
+                source: "Source: {1}Haut-Commissariat au Plan, RGPH 2024.{/1} Published in December 2025. Scope: urban housing in Morocco."
+                row1: "Occupied homes"
+                row2: "Second or seasonal homes"
+                row3: "Vacant homes"
+        s5:
+            title: "A selection that keeps growing"
+            text1: "As Boolts is still in the first days of its launch, this selection will gradually grow with the new listings published on our platform and our editorial team’s discoveries. Beyond the major cities, we are keen to show you destinations and properties that are sometimes little known and deserve particular attention.\n\nWhether you are looking for a main residence, a pied-à-terre, a second home or an investment opportunity, we invite you to check this section regularly to discover our latest finds and draw inspiration for your future property projects."
+            note1: "Find the Boolts editorial team’s next discoveries in Morocco here."
+            cta1:
+                title: "What if your next address were in Casablanca?"
+                text: "Discover the apartments, houses and homes with character available in Casablanca and explore other ways of living in Morocco."
+                button: "Explore properties in Casablanca"
+        s6:
+            title: "Sources and credits"
+            accent1: "Documentary sources"
+            caption1: "{1}Haut-Commissariat au Plan · Urban housing stock in Morocco, RGPH 2024{/1}"
+            caption2: "{1}UNESCO · Casablanca, city of the 20th century, crossroads of influences (tentative list){/1}"
+            caption3: "{1}UNESCO · Medina of Marrakesh{/1}"
+            caption4: "{1}UNESCO · Rabat, modern capital and historic city{/1}"
+            caption5: "{1}UNESCO · Medina of Essaouira{/1}"
+            caption6: "{1}UNESCO · Ksar of Aït Ben Haddou{/1}"
+            accent2: "Photographs · Wikimedia Commons (cropped)"
+            caption7: "{1}Casablanca, Art Deco façade · Oumaima Loudini{/1} · {2}CC BY 4.0{/2}"
+            caption8: "{1}Marrakesh, small riad of the Bahia Palace · C messier{/1} · {2}CC BY-SA 4.0{/2}"
+            caption9: "{1}Rabat, villa Narjis · Ninara{/1} · {2}CC BY 2.0{/2}"
+            caption10: "{1}Essaouira, ramparts · Kayaky{/1} · {2}CC BY 3.0{/2}"
+            caption11: "{1}Ksar of Aït Ben Haddou · Wonker{/1} · {2}CC BY 2.0{/2}"
+living_in:
+    fr:
+        cover1: "Place du Parlement in Bordeaux"
+        title: "Living in Bordeaux"
+        intro: "Between pale stone, the Garonne and Atlantic horizons."
+        s1:
+            text1: "Some cities reveal themselves at the turn of a street. Bordeaux is one of them. The pale stone façades catch a different light as the day goes by, the terraces come to life and the quays offer a place to stroll in the very heart of the city. Behind this gentle way of life lies a city of neighbourhoods, each with its own rhythm.\nWhether you are looking for an apartment with character, an échoppe with a garden or a more contemporary address, Bordeaux combines heritage, city life and proximity to the Atlantic."
+            figure1:
+                '1': "Inhabitants in the city (2023)"
+                '2': "Inhabitants in the metropolitan area (2023)"
+                '3': "Estimated average price, apartments"
+                '4': "Theoretical gross yield, apartments"
+            caption1: "Price and yield: estimates as of 1 December 2026; yield calculated from the estimated average rent of 17.2 €/m²/month."
+        s2:
+            eyebrow: "01 / ARCHITECTURE & HERITAGE"
+            title: "The city of pale stone"
+            subtitle: "The Port of the Moon, a heritage site still lived in."
+            photo1:
+                '1':
+                    alt: "Rue des Remparts, historic centre"
+                    credit: "Rue des Remparts, historic centre · Chabe01 · CC BY-SA 4.0 · {1}Photo source{/1}"
+            text1: "Listed as a UNESCO World Heritage Site since 2007, Bordeaux, Port of the Moon, owes much of its identity to the urban planning of the Enlightenment. The Place de la Bourse, the Grand-Théâtre and the classical vistas of the centre tell of a city whose history was built around the river and trade. [3]\nThis heritage must also be read through the history of colonial trade and the slave trade, which contributed to the port’s prosperity. Understanding Bordeaux means recognising both the beauty of its urban ensembles and the historical realities that shaped them. [4]"
+            heading1: "Homes that tell a story"
+            text2: "Old parquet, fireplaces, mouldings and generous volumes set some apartments in the centre apart. The échoppe, a low house typical of Bordeaux, offers another kind of charm: a stone façade, a layout that runs deep and sometimes a garden at the back.\nIn older buildings, the condition of the co-ownership, façades, roof, utilities, damp and energy performance can significantly change the cost of a purchase. In protected areas, restrictions on works must be checked beforehand."
+        s3:
+            eyebrow: "02 / NEIGHBOURHOODS"
+            title: "The heart of Bordeaux"
+            subtitle: "From historic streets to the most sought-after addresses."
+            photo1:
+                '1':
+                    alt: "Rue Notre-Dame, les Chartrons"
+                    credit: "Rue Notre-Dame, les Chartrons · Parrad.adrien · CC BY-SA 4.0 · {1}Photo source{/1}"
+            heading1: "Les Chartrons — a neighbourhood life of its own"
+            text1: "Once the district of wine merchants, Les Chartrons has kept a distinctive identity. Antique dealers, independent shops, cafés and converted wine warehouses make up a setting prized by those who want to live near the centre without giving up a village atmosphere. [5]"
+            heading2: "Triangle d’Or, Quinconces and Saint-Pierre"
+            text2: "The Triangle d’Or evokes private mansions, prestigious shopping addresses and classical elegance. Saint-Pierre offers a more intimate atmosphere: small squares, old lanes and restaurants. When buying, acoustic comfort and natural light matter as much as the address."
+            heading3: "Saint-Seurin and Fondaudège"
+            text3: "Close to the Jardin public and the centre, these areas combine bourgeois buildings, houses and local shops. They appeal to households looking for city living in a more residential setting."
+            caption1: "Meilleurs Agents benchmarks, all property types, 1 Dec. 2026: Chartrons/Grand-Parc 4 802 €/m²; Hôtel de Ville/Quinconces 5 262 €/m²; Saint-Seurin/Fondaudège 5 026 €/m². [2]"
+        s4:
+            eyebrow: "03 / NEIGHBOURHOODS"
+            title: "Every neighbourhood has its rhythm"
+            subtitle: "A metropolis that is changing without losing its identity."
+            photo1:
+                '1':
+                    alt: "Botanical garden, La Bastide"
+                    credit: "Botanical garden, La Bastide · Franck-fnba · CC BY-SA 4.0 · {1}Photo source{/1}"
+                '2':
+                    alt: "Double échoppe, Villenave-d’Ornon"
+                    credit: "Double échoppe, Villenave-d’Ornon · Als33120 · CC BY-SA 4.0 · {1}Photo source{/1}"
+            heading1: "Saint-Michel, Les Capucins and Nansouty"
+            text1: "The Capucins market and the squares of Saint-Michel give this part of Bordeaux a lively, cosmopolitan energy. Nansouty offers a more residential setting, marked by échoppes and neighbourhood streets. La Victoire, meanwhile, remains associated with student life."
+            heading2: "La Bastide, Bacalan and the Bassins à flot"
+            text2: "On the right bank, La Bastide offers views of the centre, places to stroll and contemporary developments. To the north, the Bassins à flot and Bacalan illustrate the conversion of the former port landscape around culture, housing and new uses. Check flood-risk exposure for the specific address. [5]"
+            heading3: "Caudéran and Saint-Augustin"
+            text3: "Two more residential worlds: Caudéran for its houses, gardens and the Parc Bordelais; Saint-Augustin for its neighbourhood spirit and proximity to healthcare facilities. They are better suited to family life and everyday comfort."
+            heading4: "Saint-Jean station and Euratlantique"
+            text4: "Around the station, urban transformation is drawing attention to the south of Bordeaux. Rail links and new buildings are strong points, to be weighed against the precise quality of each street and the projects still under way."
+        s5:
+            eyebrow: "04 / BEYOND BORDEAUX"
+            title: "Longing for a garden or the ocean?"
+            subtitle: "Other ways to live in the Bordeaux area."
+            heading1: "The inner suburbs: a different quality of life"
+            text1: "Mérignac combines business activity and residential neighbourhoods. Pessac and Talence, close to the university campuses, attract students, working people and families. Bègles stands out for its districts of houses and its access to the south of Bordeaux. Le Bouscat offers a sought-after residential atmosphere, while Cenon and Lormont, on the right bank, open up more affordable budgets."
+            photo1:
+                '1':
+                    alt: "Arcachon beach"
+                    credit: "Arcachon beach · Marc Ryckaert (MJJR) · CC BY 3.0 · {1}Photo source{/1}"
+            heading2: "Arcachon Bay: the pleasure of a second address"
+            text2: "In Arcachon, La Teste-de-Buch, Gujan-Mestras or on the Cap Ferret peninsula, the relationship with water, pines and light changes daily life. The bay is a separate market from Bordeaux, particularly sensitive to proximity to the water, seasonality and coastal risks.\nA second home here is as much a life project as an investment. Estimated house prices as of 1 December 2026 reach 7 091 €/m² in La Teste-de-Buch and 4 607 €/m² in Gujan-Mestras. [6] Local restrictions on holiday lets and upkeep costs should be examined before any project."
+        s6:
+            eyebrow: "05 / MARKET FIGURES"
+            title: "How much does an address cost?"
+            subtitle: "Comparing areas on a consistent basis."
+            text1: "The figures below are market estimates, not prices actually signed. The theoretical gross yield is the estimated monthly rent per m² multiplied by twelve, divided by the estimated purchase price per m²."
+            heading1: "Bordeaux city — grouped areas"
+            table1:
+                head1: "Area"
+                head2: "Price / m²"
+                head3: "Rent / m²"
+                head4: "Theor. gross"
+                row1: "Centre / Quinconces / Saint-Seurin"
+                row2: "Chartrons / Grand Parc"
+                row3: "Saint-Bruno / Saint-Augustin"
+                row5: "Capucins / Saint-Michel / Nansouty"
+                row6: "Caudéran / Barrière Judaïque"
+                row7: "Le Lac / Bacalan"
+            caption1: "Source [7]: Le Figaro Immobilier, Dec. 2026; areas and boundaries grouped by the portal, monthly rents, data not consistent with the following table. Do not treat these ratios as achievable yields or legal caps."
+            heading2: "Suburbs — apartments"
+            table2:
+                head1: "Town"
+                head2: "Price / m²"
+                head3: "Rent / m²"
+                head4: "Theor. gross"
+                row1: "Bordeaux (reference)"
+            caption2: "Source [6]: Meilleurs Agents, apartment estimates as of 1 December 2026. Yields are ratios calculated by Boolts: excluding charges, vacancy, works, purchase costs, tax and financing."
+        s7:
+            eyebrow: "06 / TRENDS & INVESTMENT"
+            title: "A more selective market"
+            subtitle: "After the long-term rise, a period of readjustment."
+            figure1:
+                '1': "Notarial median, older apartments [8]"
+                '2': "Annual notarial change [8]"
+                '3': "Apartments, estimated change over 5 years [2]"
+                '4': "Median rent recorded in the urban area, 2025 [9]"
+            text1: "Notarial data from 1 September 2025 to 31 August 2026 give a median price of 4 050 €/m² for older properties. Estimates as of 1 December 2026 show a one-year fall of 0.9% for apartments and 3.8% for houses. These two methods do not measure exactly the same market. [2, 8]\nThe rent of 12.8 €/m²/month excluding charges observed in the urban area in 2025 is lower than the estimate of 17.2 €/m² for Bordeaux apartments in December 2026: dates, boundaries and housing populations differ. [2, 9]"
+            heading1: "Example: buying a 50 m² apartment"
+            table1:
+                head1: "Assumption"
+                head2: "Amount"
+                row1: "Purchase at 4 270 €/m²"
+                row2: "Purchase costs (assumed 7.5%)"
+                row3: "Works and fittings (assumed)"
+                row4: "Total cost (rounded)"
+                row5: "Rent excluding charges (assumed)"
+                row5_2: "800 €/month"
+                row6: "Rent received (11 months)"
+                row6_2: "8 800 €/year"
+                row7: "Non-recoverable charges, tax and upkeep (assumed)"
+                row7_2: "1 500 €/year"
+                row8: "Net operating income (before tax and loan)"
+                row8_2: "7 300 €/year"
+            accent1: "4.5% gross on the purchase price / 3.0% net operating yield on the total cost"
+            caption1: "Illustrative simulation, not a forecast: the 800 € rent must be checked against the increased reference rent applicable to the address and the home. Excluding financing, tax and major future works."
+            heading2: "The rules to know"
+            text2: "In Bordeaux, the leases concerned have been subject to rent control since July 2022; the metropolitan authority has published an extension order dated 24 November 2026. [10] Energy ratings already exclude class G homes from the new leases and renewals concerned; class F follows in 2028 and class E in 2034. [11]\nHoliday letting requires checking, among other things, registration, change of use and any compensation measures. [12]"
+        s8:
+            eyebrow: "07 / OUTLOOK"
+            title: "Choosing Bordeaux for the right reasons"
+            text1: "The metropolitan area gained population between 2017 and 2023, at an average annual rate of 1.3%, compared with 0.9% in the city itself. [1] Residential demand rests on a variety of uses: student life, metropolitan jobs, households seeking proximity and long-term wealth projects. This momentum does not, however, guarantee rising prices or the profitability of each property.\nBy 2030, the transformation of areas such as Euratlantique, the right bank and the former port land, along with energy renovation requirements, will remain subjects to watch. A property’s value will depend as much on its condition, exact location and running costs as on the neighbourhood’s reputation."
+            cta1:
+                title: "What if your next address were in Bordeaux?"
+                text: "Discover the apartments, houses and homes with character available across the metropolitan area and explore other ways of living in Nouvelle-Aquitaine."
+                button: "Explore properties in Bordeaux"
+    ma:
+        cover1: "Buildings on Boulevard Mohammed V in Casablanca"
+        cover2: "The Hassan II Mosque in Casablanca"
+        cover3: "The Maret building in Casablanca"
+        title: "Living in Casablanca"
+        intro: "From Art Deco heritage to new Atlantic horizons."
+        s1:
+            eyebrow: "01 / DISCOVER"
+            title: "One city, many ways to live."
+            text1: "Casablanca is a city you discover through contrasts. In the morning, the cafés of the historic centre come to life under the arcades. A few kilometres away, the towers of Casa Finance City sketch another skyline. And at the weekend, the Atlantic is a reminder that Morocco’s economic capital is also a seaside city.\nLiving here means choosing between the energy of the central districts, the calm of residential areas and the open spaces of the outskirts. For future owners, this diversity translates into very different markets, sometimes just a few streets apart."
+            figure1:
+                '1': "Inhabitants, city (2024)"
+                '2': "MAD/m² · asking price"
+                '3': "MAD/m² · monthly rent"
+                '4': "Indicative gross yield"
+            caption1: "Sources: HCP, RGPH 2024; mon-bien.ma, December 2026 barometer. Asking prices and rents, not signed transactions."
+        s2:
+            eyebrow: "02 / ARCHITECTURE & HERITAGE"
+            title: "Casablanca’s Art Deco soul."
+            subtitle: "You only have to look up to discover another city: one of sculpted façades, curved balconies and mosaics."
+            photo1:
+                '1':
+                    alt: "Maret building"
+                    credit: "{1}View the photograph · Reda benkhadra · CC BY-SA 4.0{/1}"
+                '2':
+                    alt: "Boulevard Mohammed V"
+                    credit: "{1}View the photograph · Reda benkhadra · CC BY-SA 4.0{/1}"
+            caption1: "Photographs linked to Wikimedia Commons."
+            heading1: "An open-air heritage"
+            text1: "In the early 20th century, in the context of the French protectorate, Casablanca became a testing ground for urban planning. Art Deco, neo-Moorish influences and modernism stand side by side, blending new techniques and Moroccan craftsmanship.\nBoulevard Mohammed V and the streets around Place Mohammed V preserve many examples. From the 1920s to the 1950s, this architecture accompanied the city’s rapid transformation. Since 2013, Casablanca has been on UNESCO’s World Heritage tentative list, without being inscribed as a World Heritage Site."
+            accent1: "Living in the historic centre means choosing a place that tells a story."
+            heading2: "Three landmarks for discovering this heritage"
+            text2: "Boulevard Mohammed V — A walk among arcades, white façades and buildings with character.\nMaret building — Its curved balconies and ornamentation illustrate the personality of the historic centre.\nPlace Mohammed V — A civic ensemble where monumental architecture and Moroccan influences meet."
+            heading3: "What if older buildings were the real luxury?"
+            text3: "Older apartments can offer fine volumes, high ceilings and decorative elements that are hard to reproduce. Restoring rather than replacing preserves this character."
+            figure1:
+                '1': "Median asking price per m²"
+                '2': "Theoretical gross yield"
+            caption2: "City-centre benchmarks, not only for Art Deco buildings. The condition of the co-ownership, utilities, works and heritage constraints can significantly change the equation."
+        s3:
+            eyebrow: "03 / WHERE TO LIVE?"
+            title: "Every neighbourhood has its rhythm."
+            subtitle: "A terrace in Racine, an apartment near the offices or a house with a garden: the choice depends first on your daily life."
+            card1:
+                '1':
+                    label: "NEIGHBOURHOOD LIFE"
+                    title: "Gauthier"
+                    text: "Cafés, restaurants and shops close by. A city address appreciated for its liveliness."
+                    note: "19 097 MAD/m² · Gauthier · benchmark · 7.1%"
+                '2':
+                    label: "PREMIUM"
+                    title: "Racine & Triangle d’Or"
+                    text: "Sought-after addresses, well-kept buildings and high-end services. The entry price is higher."
+                    note: "19 194 MAD/m² · Racine · benchmark · 6.3%"
+                '3':
+                    label: "ACTIVE CITY"
+                    title: "Maârif & Palmier"
+                    text: "Shops and city movement set the pace in these districts with varied types of housing."
+                    note: "16 495 MAD/m² · Maârif · benchmark · 7.7%"
+                '4':
+                    label: "PRESTIGE & COAST"
+                    title: "Anfa & Aïn Diab"
+                    text: "Villas, residences and openness to the Atlantic. Supply varies greatly with proximity to the sea."
+                    note: "21 778 MAD/m² · Aïn Diab · benchmark · 5.2%"
+                '5':
+                    label: "RESIDENTIAL"
+                    title: "Oasis, CIL & Californie"
+                    text: "Areas for families seeking calm and more generous floor areas."
+                    note: "21 029 MAD/m² · Oasis · benchmark · 7.2%"
+                '6':
+                    label: "HERITAGE & AFFORDABILITY"
+                    title: "Mers Sultan & Belvédère"
+                    text: "Well-established neighbourhood life, older buildings and purchase budgets that are often more affordable."
+                    note: "11 404 MAD/m² · Belvédère · benchmark · 7.7%"
+            photo1:
+                '1':
+                    alt: "Casa Finance City"
+                    credit: "{1}View the photograph · Turdyfirst · CC BY-SA 4.0{/1}"
+            heading1: "Casa Finance City, the new face of the city"
+            text1: "On the site of the former Anfa airport, offices, contemporary residences and public spaces form a new business hub. Homes close to work appeal in particular to executives and mobile professionals."
+            accent1: "23 684 MAD/m² · 6.7% indicative gross yield"
+            caption1: "The yield should be weighed against residence charges, services and competing supply. Source: mon-bien.ma, November 2026."
+        s4:
+            eyebrow: "04 / BEYOND THE CITY"
+            title: "Longing for space or the ocean?"
+            subtitle: "Bouskoura and Dar Bouazza offer two alternatives to the density of the centre, without giving up the Casablanca job market."
+            photo1:
+                '1':
+                    alt: "Bouskoura forest"
+                    credit: "{1}View the photograph · Saad Jadir · CC BY-SA 4.0{/1}"
+            eyebrow2: "NATURE & FAMILY LIFE"
+            heading1: "Bouskoura"
+            text1: "The forest and landscaped residential developments give Bouskoura a different pace. Villas, apartments in residences and gardens attract households in search of space. Check the daily commute and the services around the property, especially if you work in the centre."
+            figure1:
+                '1': "Median asking price"
+                '2': "Indicative gross"
+            photo2:
+                '1':
+                    alt: "Tamaris beach, Dar Bouazza"
+                    credit: "{1}View the photograph · fabien Barbier · CC BY-SA 3.0{/1}"
+            eyebrow3: "OCEAN & OUTDOOR LIVING"
+            heading2: "Dar Bouazza"
+            text2: "West of Casablanca, the coast of Dar Bouazza and Tamaris invites a more seaside way of life. Here you will find main residences, pieds-à-terre and weekend houses. Proximity to the beach, upkeep linked to the sea air and travel are decisive."
+            figure2:
+                '1': "Median asking price"
+                '2': "Indicative gross"
+            caption1: "Municipal aggregates: mon-bien.ma, December 2026. Yields do not specifically reflect holiday letting."
+        s5:
+            eyebrow: "05 / THE PROPERTY MARKET"
+            title: "Stable prices, fewer sales."
+            subtitle: "In the third quarter of 2026, activity slowed in Casablanca while the price index changed little. A context that calls for comparing properties more closely rather than expecting a general rise."
+            figure1:
+                '1': "Prices · Q3 / Q2 2026"
+                '2': "Transactions · Q3 / Q2 2026"
+            caption1: "Prices by type: apartments −0.1%; houses +2.0%; villas −5.6%; land −1.3%. Source: Bank Al-Maghrib / ANCFCC, IPAI no. 68, Q3 2026."
+            heading1: "How much does a home cost by neighbourhood?"
+            table1:
+                head1: "Neighbourhood"
+                head2: "Sale MAD/m²"
+                head3: "Rent MAD/m²/month"
+                head4: "Gross yield"
+                row1: "City centre"
+                row15: "Triangle d’Or"
+            caption2: "Source: mon-bien.ma, neighbourhood data as of 5 November 2026; * Bouskoura and Dar Bouazza: municipal aggregates from December 2026. Theoretical yields before charges, tax, financing, vacancy and works. The properties compared are not necessarily identical."
+        s6:
+            eyebrow: "06 / INVEST"
+            title: "Yield is not the whole story."
+            subtitle: "A good purchase is about more than its price per square metre. Its condition, how easily it lets and how readily it resells matter just as much."
+            heading1: "Simulate a project in the historic centre"
+            text1: "Take an 80 m² apartment to renovate, bought at the benchmark of 13 000 MAD/m²."
+            table1:
+                head1: "Assumption"
+                head2: "Value"
+                row1: "Floor area"
+                row2: "Purchase price"
+                row3: "Works"
+                row4: "Purchase costs"
+                row5: "Monthly rent"
+                row6: "Months let per year"
+                row7: "Annual charges"
+            figure1:
+                '1': "Net operating yield"
+                '2': "Gross at full occupancy"
+            table2:
+                head1: "Result"
+                head2: "Amount"
+                row1: "Total investment"
+                row2: "Annual rental income"
+                row3: "Income after charges"
+            caption1: "Illustrative simulation, before tax and financing. The assumptions are neither a quote nor a guarantee of performance."
+            heading2: "Three habits before buying"
+            text2: "Inspect — Have the structure, damp, electrics, plumbing and common areas checked, especially in older buildings.\nVerify — Review the land title, co-ownership documents, permits and rules of use with a local professional.\nCompare — Study genuinely comparable properties, time to let and charges, and test a cautious resale scenario."
+            heading3: "What about tomorrow?"
+            text3: "By 2030, investment in infrastructure, transport and urban amenities may support the appeal of certain areas. The effects will be uneven: real accessibility, build quality and changes in supply matter more than a promise of uniform growth."
+        s7:
+            eyebrow: "07 / FREQUENTLY ASKED QUESTIONS"
+            title: "Before you settle in."
+            heading1: "Which neighbourhood suits a life on foot?"
+            text1: "Gauthier, Maârif, Racine and parts of the centre offer local shops and services. Pavement quality, noise and parking vary from street to street."
+            heading2: "Is the Art Deco centre a good investment?"
+            text2: "It can offer an attractive entry price and character, but the condition of the buildings and the renovation budget are essential. The available data cover the city centre, not a separate Art Deco segment."
+            heading3: "Bouskoura or Dar Bouazza: what is the difference?"
+            text3: "Bouskoura favours a green residential setting; Dar Bouazza favours the coast. Compare travel times and the availability of services all year round."
+            heading4: "How should the yields shown be read?"
+            text4: "They are indicative gross yields drawn from listing data. They do not take account of charges, tax, financing or vacant periods."
+            cta1:
+                title: "What if your next address were in Casablanca?"
+                text: "Boolts helps you discover new destinations and their property markets."
+                button: "Discover Boolts"
+properties_to_renovate:
+    fr:
+        cover1: "Haussmann apartment to renovate"
+        cover2: "Kitchen of a renovated apartment"
+        cover3: "Interior of a stone country house"
+        title: "Properties to renovate"
+        intro: "What if the value of your next property were still waiting to be created?"
+        s1:
+            title: "High-potential properties, selected by Boolts"
+            nav: "High-potential properties"
+            text1: "In this section, we will bring together a selection of properties to renovate across France that have particularly caught our attention for their location, architecture, purchase price or potential for transformation and added value.\n\nHaussmann apartments in Paris, Bordeaux échoppes, country houses, former workshops, farmhouses or apartments in need of updating: each of these properties is an opportunity to rethink a space, give it a new identity and, in some cases, significantly increase its value.\n\nAs Boolts is still in the first days of its launch, this selection will gradually grow with the new listings published on our platform. A filter dedicated to properties to renovate will soon be added to our search engine, making it easier to find these opportunities in the towns and regions that interest you."
+        s2:
+            title: "Why invest in a property to renovate?"
+            text1: "Buying an already renovated property generally means paying for the added value created by its previous owner. Conversely, buying a home that needs work allows you, under certain conditions, to create that value yourself.\nAn apartment with dated décor, an inefficient layout or insufficient energy performance can be negotiated at a noticeably lower price than a comparable home that is ready to live in. The appeal of such a project rests on three main levers: the price negotiated at purchase, control of the renovation budget and the final value of the property on its local market."
+            lever1:
+                '1':
+                    title: "Buy below market price"
+                    text: "Benefit from a discount linked to the home’s initial condition."
+                '2':
+                    title: "Create value"
+                    text: "Improve the property’s layout, comfort and performance."
+                '3':
+                    title: "Enhance your assets"
+                    text: "Optimise resale and rental potential."
+            text2: "The success of a project does not therefore depend solely on general changes in the property market. It also rests on the buyer’s ability to identify potential that the market has not yet fully priced in."
+        s3:
+            title: "The French property context: a market open to negotiation?"
+            nav: "The French property context"
+            text1: "According to Notaires-Insee data, prices of existing homes in France fell by 0.3% in the third quarter of 2026, after a 1% fall in the previous quarter. In this context, some sellers may be more willing to negotiate, especially when a property needs major work."
+            chart1:
+                title: "Quarterly change in prices of existing homes in France"
+                source: "Source: Notaires-Insee, third quarter of 2026."
+                row1: "Q2 2026"
+                row2: "Q3 2026"
+            text2: "In major French cities, the cost of land and the scarcity of certain locations help make renovation particularly attractive. It can be wiser to buy a well-located older apartment than to look for a new home in a less central area."
+        s4:
+            title: "Which French cities should you choose to invest in a property to renovate?"
+            nav: "Which cities to invest in?"
+            accent1: "Apartment market comparison — December 2026"
+            table1:
+                head1: "City"
+                head2: "Average price per m²"
+                head3: "Monthly rent per m²"
+                head4: "Theoretical gross yield"
+            caption1: "Source: Meilleurs Agents, estimates as of 1 December 2026. Yields calculated by Boolts from average prices and rents, before costs, charges, vacancy and tax. These data do not relate exclusively to properties to renovate."
+            chart1:
+                title: "Theoretical rental yields by city"
+            text1: "A high yield does not necessarily mean a better investment. Rental demand, ease of resale, charges and demographic outlook must also be taken into account."
+        s5:
+            title: "A tour of French cities"
+            city1:
+                title: "Paris — Creating long-term value"
+                text: "The high value of a square metre in Paris can make it easier to absorb the cost of works. Haussmann apartments, former maids’ rooms that are legally habitable and homes whose layout can be improved are interesting avenues."
+                note: "Areas to explore: 10th, 11th, 12th, 18th, 19th and 20th arrondissements."
+            city2:
+                title: "Bordeaux — Reinventing historic heritage"
+                text: "Bordeaux échoppes, pale stone buildings and older apartments offer particularly appealing renovation possibilities. Preserving original materials can help a property stand out on the market."
+                note: "Areas to explore: Chartrons, Saint-Michel, Nansouty, Bastide and Bègles."
+            city3:
+                title: "Marseille — Opportunities at more affordable prices"
+                text: "Marseille has a wide variety of property markets. Older apartments and buildings with character can offer interesting opportunities, especially when renovation clearly improves the home’s comfort.\nParticular attention must, however, be paid to the structural condition of buildings."
+                note: "Areas to explore: Vauban, Cinq-Avenues, Camas and parts of La Joliette."
+            city4:
+                title: "Lyon — Between heritage and economic appeal"
+                text: "Former silk workers’ apartments, bourgeois buildings and homes close to university and business hubs make up an interesting stock for renovation projects."
+                note: "Areas to explore: Croix-Rousse, Guillotière, Monplaisir and Villeurbanne."
+            city5:
+                title: "Lille — Renovation in the service of rental yield"
+                text: "The student population and the presence of many business hubs favour diversified demand. Town houses and older apartments can be adapted to the expectations of students, young professionals or families."
+                note: "Areas to explore: Wazemmes, Vauban, Fives and neighbouring towns served by public transport."
+            city6:
+                title: "Nantes — The potential of a diversified residential market"
+                text: "With older apartments, town houses and districts undergoing change, Nantes offers several possibilities for repositioning a property. Proximity to transport, universities and job centres remains a decisive criterion."
+                note: "Areas to explore: Talensac, Hauts-Pavés, Saint-Félix and parts of the Île de Nantes."
+        s6:
+            title: "Energy renovation: an essential lever for adding value"
+            nav: "Energy renovation"
+            text1: "In France, a home’s energy performance has become a decisive factor in its market value.\nAs early as 2017, notarial studies found that older apartments rated A or B could sell for 6% to 22% more than apartments rated D, depending on the areas studied. The Notaires de France are continuing their studies of this “green value” of housing.\nThis difference is not a capital gain that works will automatically deliver, but it illustrates the influence of energy performance on property value."
+            chart1:
+                '1':
+                    class: "Class G"
+                    text: "G excluded"
+                '2':
+                    class: "Class F"
+                    text: "F excluded"
+                '3':
+                    class: "Class E"
+                    text: "E excluded"
+                title: "Timetable of rental restrictions in mainland France"
+                source: "Timetable applicable to the residential leases concerned, subject to exceptions and regulatory changes.\nSource: Service Public."
+            text2: "An energy-hungry property may therefore be worth buying if a technically feasible and financially controlled renovation allows it to reach a better energy rating.\nBeyond resale, this work can help improve occupants’ comfort and preserve the possibility of letting the home in the years to come."
+        s7:
+            title: "Comparative study: buy renovated or renovate yourself?"
+            nav: "Comparative study"
+            text1: "To measure the economic interest of renovation, Boolts offers a simulation based on a 60 m² apartment in six major French cities.\nThe assumptions used are identical for each city:"
+            table1:
+                head1: "Assumption"
+                head2: "Value"
+                row1: "Floor area"
+                row2: "Discount negotiated at purchase"
+                row3: "Works budget"
+                row4: "Total works budget"
+                row5: "Purchase costs"
+                row6: "Resale costs"
+                row7: "Final value"
+                row7_2: "Local average price"
+                row8: "Rent after renovation"
+                row8_2: "Local average rent"
+            text2: "This assumes a targeted renovation with no major structural work. By way of comparison, a survey of contractors’ prices published in November 2026 puts the median price of a full renovation at around 1 200 €/m², excluding certain equipment and with VAT to be checked."
+            heading1: "Potential capital gain on resale"
+            table2:
+                head1: "City"
+                head2: "Total project cost"
+                head3: "Estimated gross resale"
+                head4: "Margin after resale costs"
+            chart1:
+                title: "Theoretical margin on a renovation project"
+                source: "Boolts simulation, excluding tax, financing, holding costs and possible works overruns."
+            text3: "This simulation highlights a fundamental principle: the higher the property value per square metre relative to the cost of works, the more financially attractive a renovation can be.\nConversely, in a city where the price per square metre is relatively low, works can represent too large a share of the home’s final value."
+        s8:
+            title: "What is the impact on rental yield?"
+            chart1:
+                title: "Gross yield on invested capital"
+                source: "Same rent after works in both scenarios. Purchase costs and the works budget are included in the invested capital. Excluding charges, vacancy and taxes."
+                legend1: "Bought already renovated"
+                legend2: "Bought and renovated"
+            text1: "The appeal of renovating to let does not therefore necessarily rest on being able to ask for a higher rent. It can simply come from a lower total purchase cost for a home that ultimately offers equivalent quality.\nYou should nevertheless check the rules on rent increases and rent control that apply to the property’s address and on the date the lease is signed. A renovation does not automatically give the right to raise the rent freely."
+        s9:
+            title: "Simulate your own renovation project"
+            nav: "Simulate your own project"
+            table1:
+                head1: "Parameter"
+                head2: "Initial value"
+                row1: "Floor area (m²)"
+                row2: "Purchase price (€)"
+                row3: "Works budget (€)"
+                row4: "Expected resale price (€)"
+                row5: "Monthly rent after renovation (€)"
+            table2:
+                head1: "Total investment"
+                head2: "Cost per m²"
+                head3: "Estimated resale margin"
+                head4: "Gross rental yield"
+            caption1: "Purchase costs of 8% and resale costs of 5%. Simulation before tax and financing."
+        s10:
+            title: "Giving existing buildings a new life"
+            text1: "Investing in a property to renovate also means helping to preserve France’s built heritage. Restoring a façade, keeping old parquet, showcasing a fireplace or improving a home’s energy performance extends the life of existing buildings.\nThrough this section, Boolts wishes to highlight the properties that hold this potential for transformation."
+            note1: "Our selection of properties to renovate across France is coming soon."
+            cta1:
+                title: "What if your next address were in Bordeaux?"
+                text: "Discover the apartments, houses and homes with character available across the metropolitan area and explore other ways of living in Nouvelle-Aquitaine."
+                button: "Explore properties in Bordeaux"
+    ma:
+        cover1: "Riad to renovate"
+        cover2: "Interior of an Art Deco apartment"
+        cover3: "Restored patio of a riad"
+        title: "Properties to renovate"
+        intro: "Reinventing Morocco’s property heritage."
+        s1:
+            title: "Properties whose potential is yet to be revealed"
+            nav: "Potential yet to be revealed"
+            text1: "In this section, we will bring together a selection of properties to renovate across Morocco, chosen for their location, architectural identity, purchase price or the possibilities for transformation they offer.\n\nFrom Art Deco apartments in Casablanca to old riads in Marrakesh and Fez, by way of the historic districts of Rabat, the traditional houses of Tangier and residences on the Atlantic coast, Morocco’s property heritage offers many possibilities for renovation.\n\nThe selection will gradually grow with new listings and the editorial team’s discoveries. A filter dedicated to properties to renovate is also planned to make searching easier."
+        s2:
+            title: "Why is renovation worthwhile in Morocco?"
+            nav: "Why renovate in Morocco?"
+            text1: "The Moroccan property market is often associated with new developments. Yet some older properties enjoy particularly sought-after locations, in the heart of districts where land has become scarce.\n\nA well-located older apartment can have greater potential than a new home further out, provided its structure, co-ownership and surroundings are satisfactory."
+            lever1:
+                '1':
+                    title: "Buy below market price"
+                    text: "Benefit from a discount linked to the home’s initial condition."
+                '2':
+                    title: "Create value"
+                    text: "Improve the property’s layout, comfort and performance."
+                '3':
+                    title: "Enhance your assets"
+                    text: "Optimise resale and rental potential."
+            photo1:
+                '1':
+                    alt: "Untapped potential"
+                    title: "Untapped potential"
+                    text: "Older spaces whose layout and features can be rethought."
+                '2':
+                    alt: "A new identity"
+                    title: "A new identity"
+                    text: "A dialogue between architectural heritage and contemporary comfort."
+            caption1: "Two possible states of a home. The photographs do not show the same property."
+            text2: "Renovation makes it possible to modernise features, improve the interior layout and preserve remarkable architectural elements. The project’s success nevertheless depends on the purchase price and control of the works."
+        s3:
+            title: "How the Moroccan property market is changing"
+            nav: "The Moroccan property market"
+            text1: "In the third quarter of 2026, the real estate price index published jointly by Bank Al-Maghrib and ANCFCC shows a relatively stable national market."
+            chart1:
+                title: "Change in real estate prices in Morocco"
+                source: "Source: Bank Al-Maghrib and ANCFCC, IPAI Q3 2026."
+                row1: "Quarterly change"
+                row2: "Annual change"
+                row3: "Residential · quarter"
+                row4: "Land · quarter"
+            text2: "In a relatively stable market, buyers cannot rely solely on rising prices to add value to their investment. Renovation can create value independently of any market appreciation."
+        s4:
+            title: "Which Moroccan cities should you choose to invest in a property to renovate?"
+            nav: "Which cities to invest in?"
+            accent1: "Comparison of property prices and yields — December 2026"
+            table1:
+                head1: "City"
+                head2: "Median price per m²"
+                head3: "Monthly rent per m²"
+                head4: "Gross yield"
+            caption1: "Source: mon-bien.ma, December 2026 property barometer. Asking prices and theoretical yields based on active listings, not final transactions."
+            chart1:
+                title: "Gross rental yields by city"
+            text1: "A high gross yield is not enough to assess an investment. Rental demand, ease of resale, charges and the quality of the property must also be part of the decision."
+        s5:
+            title: "A tour of Moroccan cities"
+            city1:
+                title: "Casablanca — The exceptional potential of Art Deco heritage"
+                text: "Casablanca has a singular architectural heritage. In its historic centre, many buildings constructed between the 1920s and 1950s offer high ceilings, large openings and original details worth preserving. Before buying, check the condition of the common areas, floors, utilities and façades."
+                note: "Areas to explore: city centre, Belvédère, Maârif, Mers Sultan, Gauthier and Racine."
+            table1:
+                head1: "Neighbourhood"
+                head2: "Median price per m²"
+                head3: "Indicative gross yield"
+                row1: "City centre"
+            caption1: "Source: mon-bien.ma, December 2026 listings."
+            city2:
+                title: "Marrakesh — Reinventing property through the art of living"
+                text: "Renovating a riad, an old villa or a well-located apartment can create a property with a strong identity. In Guéliz, older apartments lend themselves to projects combining modernist architecture and contemporary décor. In the medina, examine the structure, accessibility and permits before committing."
+                note: "Areas to explore: medina, Guéliz, Majorelle, Targa, Palmeraie and Hivernage."
+            table2:
+                head1: "Neighbourhood"
+                head2: "Median price per m²"
+                head3: "Indicative gross yield"
+                row1: "Route de Fès"
+                row3: "Palmeraie"
+            caption2: "Source: mon-bien.ma. Theoretical residential yields, not holiday lets."
+            city3:
+                title: "Rabat — Enhancing a sought-after residential heritage"
+                text: "The capital benefits from diversified residential demand. Older apartments in Hassan, Agdal and the central districts can offer good renovation potential. The median asking price of 16 208 DH/m² can help absorb well-sized works."
+                note: "Areas to explore: Hassan, Agdal and the central districts."
+            city4:
+                title: "Tangier — Between international heritage and modernity"
+                text: "Apartments in the former international centre, houses in the Kasbah and properties overlooking the strait lend themselves to distinctive projects. Resale potential nevertheless depends on the micro-location and quality of the property."
+                note: "Median asking price: 9 740 DH/m²."
+            city5:
+                title: "Agadir — Modernising residential and seaside property"
+                text: "In established residential districts and close to the coast, older apartments can gain in thermal comfort, quality of fittings and functionality. This potential applies to main residences and second homes alike."
+                note: "Median asking price: 10 196 DH/m²."
+            city6:
+                title: "Fez — Remarkable heritage, projects to study carefully"
+                text: "The old houses and riads of Fez bear witness to Moroccan craftsmanship. While purchase prices are more affordable, traditional restoration can represent a large share of the budget. Plan ahead for costs, the choice of craftspeople and resale conditions."
+                note: "Median asking price: 6 154 DH/m²."
+        s6:
+            title: "How much does it cost to renovate an apartment in Morocco?"
+            nav: "The works budget"
+            text1: "The cost of works depends on the home’s initial condition, the materials and the level of finish. The benchmarks below are commercial estimates for an 80 m² apartment with standard features."
+            chart1:
+                title: "Estimated renovation budget by city"
+                source: "Source: Estima.ma, apartment renovation calculator. Commercial estimates, not contractual quotes."
+            text2: "A targeted renovation can cost noticeably less than a complete refurbishment. Conversely, work on the structure, waterproofing, utilities or heritage features can considerably increase the budget."
+        s7:
+            title: "Comparative study: potential capital gain after renovation"
+            nav: "Comparative study"
+            text1: "To illustrate how value is created, Boolts compares the purchase of a 60 m² apartment in six Moroccan cities, using the same renovation assumptions."
+            table1:
+                head1: "Assumption"
+                head2: "Value"
+                row1: "Floor area"
+                row2: "Discount negotiated at purchase"
+                row3: "Targeted renovation budget"
+                row4: "Total works budget"
+                row5: "Estimated purchase costs"
+                row6: "Estimated resale costs"
+                row7: "Value after renovation"
+                row7_2: "Local median price"
+                row8: "Rent after renovation"
+                row8_2: "Local median rent"
+            text2: "The 30% discount is an assumption of selective negotiation, not an average observed on the Moroccan market."
+            heading1: "Simulation results"
+            table2:
+                head1: "City"
+                head2: "Total investment"
+                head3: "Estimated gross resale"
+                head4: "Margin after resale costs"
+            chart1:
+                title: "Potential margin on invested capital"
+                source: "Boolts simulation, excluding financing, tax, holding costs and works overruns."
+            text3: "The results illustrate the potential advantage of cities where the property’s final value is high relative to the cost of renovation. In more affordable markets, negotiating the initial price or targeting the works can make the difference."
+            chart2:
+                title: "Minimum discount needed to break even in Morocco"
+                source: "Break-even point under the same assumptions, excluding financing, tax and holding costs."
+        s8:
+            title: "Buying to let: what difference in yield?"
+            nav: "Buying to let"
+            chart1:
+                title: "Standard purchase versus purchase with renovation"
+                source: "Gross yields calculated on total invested capital, for identical rent. Excluding charges, tax and rental vacancy."
+                legend1: "Bought already renovated"
+                legend2: "Bought and renovated"
+            text1: "For identical rent, a renovation can improve the yield by reducing the initial capital needed to acquire a home with comparable features. This approach does not guarantee a better yield in every city."
+        s9:
+            title: "A concrete example: an apartment in Casablanca"
+            nav: "Example in Casablanca"
+            photo1:
+                '1':
+                    alt: "Renovated interior"
+            heading1: "A 60 m² apartment rethought"
+            caption1: "Fictional case study · Casablanca"
+            table1:
+                head1: "Item"
+                head2: "Amount"
+                row1: "Negotiated purchase price"
+                row2: "Purchase costs"
+                row3: "Works"
+                row4: "Total investment"
+                row5: "Gross value after renovation"
+                row6: "Estimated monthly rent"
+            table2:
+                head1: "Margin after costs"
+                head2: "Gross rental yield"
+                head3: "Without renovation"
+                head4: "Yield difference"
+                row1_4: "+1.5 points"
+            caption2: "Comparison: purchase of an already renovated property at 960 000 DH, with 7% purchase costs."
+        s10:
+            title: "The potential of furnished and holiday letting"
+            nav: "Furnished and holiday letting"
+            text1: "In cities with strong tourist appeal, renovation can help reposition a home on the furnished market. You must, however, take account of furniture, upkeep, commissions, management and seasonal fluctuations."
+            heading1: "Holiday letting simulation"
+            table1:
+                head1: "Parameter"
+                head2: "Initial value"
+                row1: "Total investment, including furniture"
+                row2: "Average price per night"
+                row3: "Annual occupancy rate"
+                row4: "Operating costs as a share of revenue"
+            table2:
+                head1: "Annual revenue"
+                head2: "Income after charges"
+                head3: "Gross yield"
+                head4: "Net operating yield"
+            caption1: "Illustrative assumptions, not observed on the market. Excluding taxes, loan and exceptional expenses. Subject to an operating permit."
+        s11:
+            title: "What to check before buying"
+            nav: "Checks before buying"
+            text1: "Check the land title, planning compliance, works permits, the condition of the common areas and the project’s technical feasibility. Keep invoices and receipts: some expenses may be taken into account when calculating taxable property gains, subject to the applicable rules."
+        s12:
+            title: "Preserving heritage while creating value"
+            nav: "Preserving heritage"
+            text1: "Zellige, tadelakt, woodwork, artisan ironwork and mosaics can regain a central place in interiors suited to contemporary living. Boolts wishes to highlight this potential, whether in an Art Deco apartment, a historic riad or a coastal residence."
+            note1: "Our selection of properties to renovate across Morocco is coming soon."
+            cta1:
+                title: "What if your next address were in Casablanca?"
+                text: "Discover the apartments, houses and homes with character available in Casablanca and explore other ways of living in Morocco."
+                button: "Explore properties in Casablanca"
+        s13:
+            title: "References and methodology"
+            text1: "Bank Al-Maghrib and ANCFCC — Real estate price index (IPAI).\nmon-bien.ma — Barometer of asking prices and rents.\nEstima.ma — Commercial estimates of renovation budgets.\n\nThe simulations are educational: they do not measure an average observed capital gain and do not guarantee any result."
+property_crush:
+    fr:
+        cover1: "Avenue de l’Opéra in Paris"
+        cover2: "Place du Parlement in Bordeaux"
+        cover3: "The Vallon des Auffes in Marseille"
+        title: "Your next property cruuuuuuush"
+        intro: "Properties that stand out for their value for money on their local market."
+        s1:
+            title: "What makes a real opportunity"
+            text1: "On the French property market, some homes immediately stand out for their positioning. An apartment offered at a particularly competitive price, a house with better features than comparable properties or a home whose potential seems undervalued: all opportunities that deserve particular attention.\n\nThat is precisely the ambition of this section. Relying on a network of trusted estate agencies, we want to bring together the properties that offer excellent value for money on their respective markets, all over France.\n\nWe will call on professionals with solid expertise in their geographic area to introduce us to the properties whose sale conditions they consider particularly favourable to a quick sale. From Paris to Bordeaux, from Lyon to Marseille, but also in medium-sized towns and rural areas, our ambition is to bring out the opportunities that truly stand apart from the existing supply.\n\nThis will not simply be a selection of beautiful properties, but of homes whose price, location, features or potential are real arguments on their local market.\n\nAs our platform has only just been launched in France, this section will be built gradually, at the pace of the trusting relationships we establish with property professionals and as our offering grows."
+        s2:
+            title: "Three ways to assess value for money"
+            nav: "Assess value for money"
+            text1: "A low price is not enough: the right point of comparison is a recent sale of a similar property in the same area."
+            lever1:
+                '1':
+                    title: "Compare signed prices"
+                    text: "Look at several recent sales of the same type and a similar floor area in the DVF database."
+                '2':
+                    title: "Assess the features"
+                    text: "At a comparable price, check the layout, light, charges and energy performance."
+                '3':
+                    title: "Cost the potential"
+                    text: "Add the cost of works to the asking price before judging the project’s appeal."
+        s3:
+            title: "Prices of existing homes: four benchmarks"
+            nav: "Prices of existing homes"
+            text1: "These figures show the prices of older apartments in the 2nd quarter of 2026. They give an order of magnitude by city, not an estimate for an address or a measure of how quickly homes sell."
+            chart1:
+                title: "Older apartments: price per m² in the 2nd quarter of 2026"
+                source: "Source: {1}Notaires de France, market report no. 73, October 2026, p. 3.{/1} Median prices, except Paris: valuation of the Notaires–Insee index."
+        s4:
+            title: "Four markets, four points of comparison"
+            nav: "Four markets to compare"
+            caption1: "Neighbourhood views for illustration. To assess a property, compare sales in its street or neighbourhood."
+            city1:
+                title: "Paris · Compare at neighbourhood level"
+                text: "For an older apartment, start from sales close in floor area and location. On a comparable street, the floor, lift and condition of the home can change the comparison."
+            city2:
+                title: "Bordeaux · Look beyond the asking price"
+                text: "Compare the asking price with signed sales of similar properties. Examine the condition of the building and the co-ownership works before concluding that there is a discount."
+            city3:
+                title: "Lyon · Assess what the price includes"
+                text: "To decide between two similarly priced apartments, look at the layout, light, outdoor space and charges. Compare properties served by the same transport links."
+            city4:
+                title: "Marseille · Compare nearby locations"
+                text: "A view, a terrace or the orientation can change a property’s appeal. To avoid comparing situations that are too different, start with sales in the same area."
+        s5:
+            title: "Estate agencies: submit a mandate"
+            nav: "Submit a mandate"
+            text1: "Do you represent an estate agency in France? Have you just taken on a mandate whose positioning seems particularly attractive? Are you convinced that a property deserves more visibility and will quickly find its buyer? We invite you to submit it to us and help develop this selection."
+            text2: "To present a mandate, prepare the asking price, floor area, location, features, energy rating (DPE) and a few comparable sales that explain its positioning."
+            note1: "Because a real property opportunity is often a question of timing."
+            cta1:
+                title: "What if your next address were in Bordeaux?"
+                text: "Discover the apartments, houses and homes with character available across the metropolitan area and explore other ways of living in Nouvelle-Aquitaine."
+                button: "Explore properties in Bordeaux"
+        s6:
+            title: "Sources and credits"
+            accent1: "Documentary sources"
+            caption1: "{1}Notaires de France · Map of prices per m² in the 2nd quarter of 2026{/1}"
+            caption2: "{1}Notaires de France · Market report no. 73, page 3{/1}"
+            caption3: "{1}DGFiP · Property transaction database (DVF), signed sale prices{/1}"
+            caption4: "{1}Service Public · Energy performance certificate (DPE){/1}"
+            caption5: "DVF does not cover Bas-Rhin, Haut-Rhin, Moselle or Mayotte. The database does not describe the condition of the home."
+            accent2: "Photographs · Wikimedia Commons (cropped)"
+            caption6: "{1}Paris, avenue de l’Opéra · Thierry (Thbz){/1} · {2}CC BY-SA 3.0{/2}"
+            caption7: "{1}Bordeaux, place du Parlement · Thomas BRENAC{/1} · {2}CC BY-SA 3.0{/2}"
+            caption8: "{1}Lyon, boulevard de la Croix-Rousse · Olivier Aumage{/1} · {2}CC BY-SA 2.0 FR{/2}"
+            caption9: "{1}Marseille, vallon des Auffes · Zairon{/1} · {2}CC BY-SA 4.0{/2}"
+    ma:
+        cover1: "Art Deco façade in Casablanca"
+        cover2: "Villa in Rabat"
+        cover3: "Small riad of the Bahia Palace in Marrakesh"
+        title: "Your next property cruuuuuuush"
+        intro: "Well-priced properties, spotted with agencies that know their local market."
+        s1:
+            title: "Boolts opportunities in Morocco"
+            nav: "Boolts opportunities"
+            text1: "Some property opportunities stay on the market for only a very short time. A particularly attractive price, a prime location, remarkable features or significant potential for added value: all reasons why you sometimes need to decide quickly."
+            text2: "Through this section, Boolts wishes to help you discover properties offering excellent value for money across Morocco, selected in collaboration with estate agencies that we trust and whose knowledge of their local market we value."
+        s2:
+            title: "How the properties will be chosen"
+            text1: "From Casablanca to Marrakesh, by way of Rabat, Tangier, Agadir and the Kingdom’s other cities, we will invite these professionals to submit the properties they consider real opportunities. We will place particular emphasis on whether the asking price makes sense given the property’s location, features and characteristics."
+            text2: "Unlike our editorial favourites, this section aims to highlight properties whose qualities and pricing are likely to favour a quick sale."
+            lever1:
+                '1':
+                    title: "A consistent price"
+                    text: "Compare the asking price with that of comparable properties on the local market."
+                '2':
+                    title: "A sought-after location"
+                    text: "Assess the neighbourhood, its access and nearby services."
+                '3':
+                    title: "Qualities that stand out"
+                    text: "Examine the property’s condition, features and potential for added value."
+        s3:
+            title: "The Moroccan market in figures"
+            nav: "The market in figures"
+            text1: "In 2025, the number of property transactions in Morocco rose by 3.1% compared with 2024, across all categories. This indicator does not measure time to sell."
+            chart1:
+                title: "Change in the number of transactions · 2025 compared with 2024"
+                source: "Source: Bank Al-Maghrib and ANCFCC, IPAI bulletin no. 65, 2025 annual review."
+                row1: "Residential"
+                row2: "Land"
+                row3: "Commercial use"
+        s4:
+            title: "A selection taking shape"
+            text1: "As Boolts is still in the first days of its launch in Morocco, this selection will gradually grow as we develop our network of trusted estate agencies across the Kingdom."
+            note1: "The first opportunities will be published here as selections are made."
+        s5:
+            title: "Professionals: submit a property"
+            nav: "Submit a property"
+            text1: "Are you a property professional in Morocco? Do you have a property in your portfolio that you are convinced will not stay on the market for long? Share it with us and help enrich this section by submitting your best opportunities."
+            note1: "Great opportunities don’t always wait. Neither does your next property crush."
+            cta1:
+                title: "What if your next address were in Casablanca?"
+                text: "Discover the apartments, houses and homes with character available in Casablanca and explore other ways of living in Morocco."
+                button: "Explore properties in Casablanca"
+        s6:
+            title: "Sources and credits"
+            accent1: "Documentary sources"
+            caption1: "{1}Bank Al-Maghrib and ANCFCC · Real estate price index, 2025 review{/1}"
+            accent2: "Photographs · Wikimedia Commons (cropped)"
+            caption2: "{1}Casablanca, Art Deco façade · Oumaima Loudini{/1} · {2}CC BY 4.0{/2}"
+            caption3: "{1}Marrakesh, small riad of the Bahia Palace · C messier{/1} · {2}CC BY-SA 4.0{/2}"
+            caption4: "{1}Rabat, villa Narjis · Ninara{/1} · {2}CC BY 2.0{/2}"
+agency_spotlight:
+    fr:
+        cover1: "View of the Vieux-Port in Marseille"
+        cover2: "The Vallon des Auffes"
+        cover3: "Street in the Panier district of Marseille"
+        title: "The agencies everyone rates in Marseille"
+        intro: "In Marseille, a good agency knows its neighbourhood street by street. Here is how to recognise one."
+        s1:
+            title: "In Marseille, it all starts with the neighbourhood"
+            nav: "It is all about proximity"
+            text1: "From one arrondissement to the next, Marseille changes its face: older buildings in the centre, town houses, residences facing the sea. A well-established agency can explain these differences, place a price in context and point out what a listing does not always say.\n\nThis section will highlight Marseille agencies for the quality of their support and their knowledge of the area. Boolts verifies that agencies exist before their listings are published."
+        s2:
+            title: "What we look at"
+            text1: "A highly rated agency is more than a well-placed shop window. Three criteria guide the editorial team."
+            lever1:
+                '1':
+                    title: "Knowledge of the area"
+                    text: "Properties handled in the neighbourhood and prices explained using comparable sales."
+                '2':
+                    title: "Quality of listings"
+                    text: "Accurate photos, exact floor area, energy rating displayed and charges itemised."
+                '3':
+                    title: "Clear fees"
+                    text: "A readable fee scale and a mandate in which every line is explained before signing."
+        s3:
+            title: "Four areas, four markets"
+            nav: "Four areas to know"
+            text1: "These areas illustrate the diversity of Marseille’s housing. They are also a good starting point for testing an agency’s local knowledge."
+            card1:
+                '1':
+                    label: "On the heights"
+                    title: "Vauban"
+                    text: "A hillside area where the view, access and parking can change a property’s appeal."
+                '2':
+                    label: "Neighbourhood life"
+                    title: "Cinq-Avenues"
+                    text: "Older buildings and local shops. The condition of the co-ownership deserves a close look."
+                '3':
+                    label: "City centre"
+                    title: "Camas"
+                    text: "Older apartments to compare by floor, natural light and condition of the building."
+                '4':
+                    label: "Undergoing change"
+                    title: "La Joliette"
+                    text: "Offices, recent homes and older buildings stand side by side close to the port."
+            figure1:
+                '1': "Estimated average price, apartments"
+                '2': "Theoretical gross yield"
+            caption1: "Source: Meilleurs Agents, estimates as of 1 December 2026. Yields calculated by Boolts from average prices and rents, before costs, charges, vacancy and tax."
+        s4:
+            title: "Four questions before signing a mandate"
+            nav: "Before signing a mandate"
+            heading1: "Which comparable properties have you handled recently?"
+            text1: "The answer should rely on sales close in floor area, condition and location, not on a city-wide average price."
+            heading2: "How do you justify your valuation?"
+            text2: "Ask for a range and the references used. A high price with no comparable can lengthen the time to sell."
+            heading3: "Who will handle my file?"
+            text3: "Identify the person who will organise viewings, report back and present offers."
+            heading4: "What does the mandate include?"
+            text4: "Reread the term, cancellation conditions, type of mandate and fee split before signing."
+        s5:
+            title: "A selection taking shape"
+            text1: "As Boolts is still in the first days of its launch, this selection will grow as new partner agencies join in Marseille and its region."
+            note1: "The first Marseille agencies will be presented here as selections are made."
+            cta1:
+                title: "Looking for a property in Marseille?"
+                text: "Browse the properties available in the city and contact the agencies offering them directly."
+                button: "Explore properties in Marseille"
+        s6:
+            title: "Sources and credits"
+            credit1: "Marseille, view of the Vieux-Port"
+            credit2: "Marseille, vallon des Auffes"
+            credit3: "Marseille, Panier district"
+    ma:
+        cover1: "Patio of the Bahia Palace in Marrakesh"
+        cover2: "Restored patio of a riad"
+        cover3: "The Koutoubia in Marrakesh"
+        title: "The agencies everyone rates in Marrakesh"
+        intro: "In Marrakesh, from the medina to the Palmeraie, a good agency makes all the difference."
+        s1:
+            title: "In Marrakesh, every neighbourhood has its codes"
+            nav: "It is all about proximity"
+            text1: "A riad in the medina, an apartment in Guéliz, a villa in the Palmeraie: properties, procedures and prices are not comparable. A well-established agency can explain these differences and steer your search towards the area that suits your project.\n\nThis section will highlight Marrakesh agencies for the quality of their support and their knowledge of the area. Boolts verifies that agencies exist before their listings are published."
+        s2:
+            title: "What we look at"
+            text1: "A highly rated agency is more than a fine address. Three criteria guide the editorial team."
+            lever1:
+                '1':
+                    title: "Knowledge of the area"
+                    text: "Properties handled in the neighbourhood and prices explained using comparable examples."
+                '2':
+                    title: "Complete files"
+                    text: "Land title, plans and permits presented from the first viewings."
+                '3':
+                    title: "Clear fees"
+                    text: "Fees stated in writing and support set out in detail before any commitment."
+        s3:
+            title: "Price benchmarks by neighbourhood"
+            nav: "Benchmarks by neighbourhood"
+            text1: "Before meeting an agency, keep these orders of magnitude in mind. They will help you understand the valuation you are given."
+            table1:
+                head1: "Neighbourhood"
+                head2: "Median price per m²"
+                head3: "Indicative gross yield"
+                row1: "Route de Fès"
+                row3: "Palmeraie"
+            caption1: "Source: mon-bien.ma. Theoretical residential yields, not holiday lets."
+        s4:
+            title: "Four questions to ask your agency"
+            nav: "Before you commit"
+            heading1: "Does the property have a land title?"
+            text1: "Ask to see the ownership documents and have them checked before any payment, especially for an old house in the medina."
+            heading2: "Which works were authorised?"
+            text2: "For a renovated riad, ask for permits and invoices. The condition of the structure, utilities and waterproofing deserves a technical inspection."
+            heading3: "How do you justify the asking price?"
+            text3: "The answer should rely on properties close in floor area, condition and location, not on a city-wide average."
+            heading4: "Who will support me until signing?"
+            text4: "Identify your contact and the steps they handle, especially if you are preparing your purchase remotely."
+        s5:
+            title: "A selection taking shape"
+            text1: "As Boolts is still in the first days of its launch in Morocco, this selection will grow as new partner agencies join in Marrakesh and its region."
+            note1: "The first Marrakesh agencies will be presented here as selections are made."
+            cta1:
+                title: "Looking for a property in Marrakesh?"
+                text: "Browse the properties available in the city and contact the agencies offering them directly."
+                button: "Explore properties in Marrakesh"
+        s6:
+            title: "Sources and credits"
+            credit1: "Marrakesh, small riad of the Bahia Palace"
+            credit2: "Marrakesh, the Koutoubia"
+where_to_invest:
+    fr:
+        cover1: "View of the Vieux-Port in Marseille"
+        cover2: "Kitchen of a renovated apartment"
+        cover3: "The Grand-Place in Lille"
+        title: "Top 4 cities to invest in France"
+        intro: "Saint-Étienne, Reims, Lille, Marseille: four cities where the theoretical yield stands out."
+        s1:
+            title: "How to read this ranking"
+            text1: "Where should you invest when rental yield comes first? We compared eleven French cities using the same indicator: the theoretical gross yield, i.e. twelve months of average rent divided by the average purchase price per square metre.\n\nThis ranking is a starting point. It says nothing about the quality of a building, how easy it is to let or the outlook for resale."
+        s2:
+            title: "Our top 4"
+            nav: "The top 4"
+            card1:
+                '1':
+                    label: "No. 1"
+                    title: "Saint-Étienne"
+                    text: "The lowest entry price in our comparison. Choosing the right building and studying rental demand are decisive here."
+                    note: "1 166 €/m² · 12.5% theoretical gross"
+                '2':
+                    label: "No. 2"
+                    title: "Reims"
+                    text: "A price per square metre that remains contained compared with the major cities, with an average rent of 13.80 €/m²."
+                    note: "2 476 €/m² · 6.7% theoretical gross"
+                '3':
+                    label: "No. 3"
+                    title: "Lille"
+                    text: "The student population and business hubs favour diversified demand."
+                    note: "3 256 €/m² · 6.1% theoretical gross"
+                '4':
+                    label: "No. 4"
+                    title: "Marseille"
+                    text: "A wide variety of markets, level with Montpellier on rounded yield. The structural condition of buildings should be checked."
+                    note: "3 536 €/m² · 5.7% theoretical gross"
+            caption1: "Source: Meilleurs Agents, estimates as of 1 December 2026. Yields calculated by Boolts from average prices and rents, before costs, charges, vacancy and tax."
+        s3:
+            title: "Yields in the other cities"
+            nav: "City comparison"
+            text1: "Cities where the square metre is most expensive often show a lower yield. They may meet other goals, such as long-term capital growth."
+            chart1:
+                title: "Theoretical gross yield by city"
+                source: "Source: Meilleurs Agents, estimates as of 1 December 2026. Yields calculated by Boolts from average prices and rents, before costs, charges, vacancy and tax."
+        s4:
+            title: "Beyond gross yield"
+            nav: "Beyond yield"
+            text1: "Two properties with identical yields can deliver very different results. Before choosing a city, look at these three points too."
+            lever1:
+                '1':
+                    title: "Rental demand"
+                    text: "Universities, job centres and transport affect how easily you can let all year round."
+                '2':
+                    title: "Actual charges"
+                    text: "Property tax, co-ownership charges, upkeep and vacancy reduce the final yield."
+                '3':
+                    title: "Resale"
+                    text: "A well-located, well-maintained property remains easier to sell."
+            heading1: "Renovate to improve the equation"
+            text2: "Buying a home to renovate can reduce the invested capital, provided you control the works budget and check energy performance."
+        s5:
+            title: "From ranking to project"
+            nav: "Take action"
+            text1: "Choose one or two cities, compare listings close in floor area and condition, then redo the calculation with the price, rent and charges of the property that interests you."
+            note1: "A good investment is chosen street by street, not just city by city."
+            cta1:
+                title: "Why not start with Lille?"
+                text: "Browse the apartments and houses available in the city and compare neighbourhoods."
+                button: "Explore properties in Lille"
+        s6:
+            title: "Sources and credits"
+            credit1: "Marseille, view of the Vieux-Port"
+            credit2: "Lille, Grand-Place"
+    ma:
+        cover1: "Patio of the Bahia Palace in Marrakesh"
+        cover2: "Interior of an Art Deco apartment"
+        cover3: "The ramparts of the Kasbah of the Udayas in Rabat"
+        title: "Top 4 cities to invest in Morocco"
+        intro: "Fez, Kenitra, Rabat, Marrakesh: four cities where the theoretical yield stands out."
+        s1:
+            title: "How to read this ranking"
+            text1: "Where should you invest when rental yield comes first? We compared eleven Moroccan cities using the same indicator: the theoretical gross yield, i.e. twelve months of rent divided by the purchase price per square metre.\n\nThis ranking is a starting point. It says nothing about the quality of a building, how easy it is to let or the outlook for resale."
+        s2:
+            title: "Our top 4"
+            nav: "The top 4"
+            card1:
+                '1':
+                    label: "No. 1"
+                    title: "Fez"
+                    text: "The most affordable purchase price in the comparison. For an old house, restoration can represent a large share of the budget."
+                    note: "6 154 DH/m² · 10.3% gross"
+                '2':
+                    label: "No. 2"
+                    title: "Kenitra"
+                    text: "A moderate entry price and a monthly rent of 43 DH/m² put the city in second place."
+                    note: "6 525 DH/m² · 7.9% gross"
+                '3':
+                    label: "No. 3"
+                    title: "Rabat"
+                    text: "The capital benefits from diversified residential demand, with the highest price per square metre in the comparison."
+                    note: "16 208 DH/m² · 7.6% gross"
+                '4':
+                    label: "No. 4"
+                    title: "Marrakesh"
+                    text: "Riads, villas and apartments form distinct markets to be studied separately."
+                    note: "12 364 DH/m² · 7.3% gross"
+            caption1: "Source: mon-bien.ma, December 2026 property barometer. Asking prices and theoretical yields based on active listings, not final transactions."
+        s3:
+            title: "Yields in the other cities"
+            nav: "City comparison"
+            text1: "The gap between cities is sometimes small: the quality of the property and its location then matter more than the ranking."
+            chart1:
+                title: "Theoretical gross yield by city"
+                source: "Source: mon-bien.ma, December 2026 property barometer. Asking prices and theoretical yields based on active listings, not final transactions."
+        s4:
+            title: "Beyond gross yield"
+            nav: "Beyond yield"
+            text1: "Two properties with identical yields can deliver very different results. Before choosing a city, look at these three points too."
+            lever1:
+                '1':
+                    title: "Rental demand"
+                    text: "Universities, job centres and transport affect how easily you can let all year round."
+                '2':
+                    title: "Actual charges"
+                    text: "Upkeep, management, tax and vacancy reduce the final yield."
+                '3':
+                    title: "Resale"
+                    text: "A titled, well-located and well-maintained property remains easier to sell."
+            heading1: "Renovate to improve the equation"
+            text2: "Buying a home to renovate can reduce the invested capital, provided you control the works budget and obtain the necessary permits."
+        s5:
+            title: "From ranking to project"
+            nav: "Take action"
+            text1: "Choose one or two cities, compare listings close in floor area and condition, then redo the calculation with the price, rent and charges of the property that interests you."
+            note1: "A good investment is chosen street by street, not just city by city."
+            cta1:
+                title: "Why not start with Rabat?"
+                text: "Browse the apartments and houses available in the city and compare neighbourhoods."
+                button: "Explore properties in Rabat"
+        s6:
+            title: "Sources and credits"
+            credit1: "Marrakesh, small riad of the Bahia Palace"
+            credit2: "Rabat, Kasbah of the Udayas"
+affordable_homes:
+    fr:
+        cover1: "Stone longère in Normandy"
+        cover2: "Kitchen of a renovated apartment"
+        cover3: "The Grand-Place in Lille"
+        title: "Become a homeowner for less than 50 000 €"
+        intro: "A small home, an affordable city or a property to freshen up: what a budget of 50 000 € can buy in France."
+        s1:
+            title: "50 000 €: is it still possible?"
+            nav: "One budget, several projects"
+            text1: "Yes, but not everywhere, nor for just any property. Depending on the city, the same budget may buy a one-bedroom apartment, a studio or a very small space.\n\nThis section will bring together properties in France with an asking price below 50 000 €. The aim: to help you tell a real opportunity from a property whose total cost will far exceed the starting price."
+        s2:
+            title: "How many square metres for 50 000 €?"
+            nav: "How many square metres?"
+            text1: "We divided this budget by the average price per square metre of an apartment in eleven cities. The calculation includes neither purchase costs nor works."
+            chart1:
+                title: "Theoretical floor area for a budget of 50 000 €"
+                source: "Boolts calculation based on average prices estimated by Meilleurs Agents as of 1 December 2026, excluding costs and works. Floor areas rounded to the nearest square metre."
+        s3:
+            title: "Three ways to buy at a low price"
+            nav: "Three avenues to explore"
+            lever1:
+                '1':
+                    title: "Choose an affordable city"
+                    text: "For the same budget, changing city can multiply the floor area available."
+                '2':
+                    title: "Accept some work"
+                    text: "A home that needs freshening up is easier to negotiate, if the works are costed before the offer."
+                '3':
+                    title: "Look smaller"
+                    text: "A small, well-located home can be easier to let or resell."
+        s4:
+            title: "From asking price to real budget"
+            nav: "The real cost of buying"
+            text1: "A low price catches the eye. Before committing, add up all the expenses."
+            table1:
+                head1: "Item"
+                head2: "To check"
+                row1: "Purchase costs"
+                row1_2: "Around 8% of the price for existing homes"
+                row2: "Works"
+                row2_2: "Quotes, utilities, roof and energy performance"
+                row3: "Co-ownership"
+                row3_2: "Annual charges and works already voted"
+                row4: "Property tax"
+                row4_2: "Amount on the latest bill"
+                row5: "Possible letting"
+                row5_2: "Energy rating and rules applicable to the home"
+            caption1: "The 8% rate is the assumption used in Boolts simulations. Ask your notary for a precise estimate."
+            heading1: "A low price is not always a good deal"
+            text2: "A property listed below market price for a long time may hide a run-down building, a home that cannot be let as it stands or high charges. Ask for the minutes of the co-owners’ meetings and visit at different times of day."
+        s5:
+            title: "A selection taking shape"
+            text1: "This selection will gradually grow with the listings published on Boolts. Come back regularly to discover new properties."
+            note1: "Our selection of properties under 50 000 € is coming soon."
+            cta1:
+                title: "Why not start with Saint-Étienne?"
+                text: "It is the most affordable city in our comparison. Discover the properties available and compare neighbourhoods."
+                button: "Explore properties in Saint-Étienne"
+        s6:
+            title: "Sources and credits"
+            credit1: "Normandy longère"
+            credit2: "Lille, Grand-Place"
+    ma:
+        cover1: "Interior of an Art Deco apartment"
+        cover2: "Art Deco façade in Casablanca"
+        cover3: "Building on Boulevard Mohammed V in Casablanca"
+        title: "Become a homeowner for less than 500 000 DH"
+        intro: "A family apartment in Fez, a first purchase in Kenitra or a small home in Agadir: what a budget of 500 000 DH can buy."
+        s1:
+            title: "500 000 DH: what can you buy?"
+            nav: "One budget, several projects"
+            text1: "The answer depends first on the city. The same budget may buy a family apartment in Fez or a small home in Casablanca.\n\nThis section will bring together properties in Morocco with an asking price below 500 000 DH. The aim: to help you tell a real opportunity from a property whose total cost will far exceed the starting price."
+        s2:
+            title: "How many square metres for 500 000 DH?"
+            nav: "How many square metres?"
+            text1: "We divided this budget by the median price per square metre of an apartment in eleven cities. The calculation includes neither purchase costs nor works."
+            chart1:
+                title: "Theoretical floor area for a budget of 500 000 DH"
+                source: "Boolts calculation based on median asking prices from mon-bien.ma in December 2026, excluding costs and works. Floor areas rounded to the nearest square metre."
+        s3:
+            title: "Three ways to buy at a low price"
+            nav: "Three avenues to explore"
+            lever1:
+                '1':
+                    title: "Choose an affordable city"
+                    text: "For the same budget, changing city can double the floor area available."
+                '2':
+                    title: "Accept some work"
+                    text: "A home that needs freshening up is easier to negotiate, if the works are costed before the offer."
+                '3':
+                    title: "Change neighbourhood"
+                    text: "Within the same city, prices can vary markedly from one area to another."
+        s4:
+            title: "From asking price to real budget"
+            nav: "The real cost of buying"
+            text1: "A low price catches the eye. Before committing, add up all the expenses."
+            table1:
+                head1: "Item"
+                head2: "To check"
+                row1: "Purchase costs"
+                row1_2: "Around 7% of the price"
+                row2: "Works"
+                row2_2: "Quotes, utilities, waterproofing and structure"
+                row3: "Co-ownership"
+                row3_2: "Annual charges and condition of the common areas"
+                row4: "Documents"
+                row4_2: "Land title and permits"
+                row5: "Fittings"
+                row5_2: "Kitchen, air conditioning and any furniture"
+            caption1: "The 7% rate is the assumption used in Boolts simulations. Ask your notary for a precise estimate."
+            heading1: "A low price is not always a good deal"
+            text2: "A property listed well below market price may hide a run-down building, a legal situation to clarify or major works. Check the documents before any payment and visit at different times of day."
+        s5:
+            title: "A selection taking shape"
+            text1: "This selection will gradually grow with the listings published on Boolts. Come back regularly to discover new properties."
+            note1: "Our selection of properties under 500 000 DH is coming soon."
+            cta1:
+                title: "Why not start with Fez?"
+                text: "It is the most affordable city in our comparison. Discover the properties available and compare neighbourhoods."
+                button: "Explore properties in Fez"
+        s6:
+            title: "Sources and credits"
+            credit1: "Casablanca, Art Deco façade"
+            credit2: "Casablanca, building on Boulevard Mohammed V"
+coastal_living:
+    fr:
+        cover1: "The Grande Plage in Biarritz"
+        cover2: "Arcachon beach"
+        cover3: "Gardens of the Villa Ephrussi de Rothschild"
+        title: "Living by the sea"
+        intro: "From the Côte d’Azur to Arcachon Bay, the questions to ask before living by the sea."
+        s1:
+            title: "Every coastline has its own daily life"
+            nav: "Choosing your coastline"
+            text1: "Living by the sea is not just about a view. It is a light, a climate, very distinct seasons and another way of organising your days. In winter, the bustle of summer can give way to a much calmer pace.\n\nMain residence, second home or rental project: start by deciding how you will use the property, then choose the coastline that suits it."
+        s2:
+            title: "Three ways to live by the sea"
+            nav: "Three waterside addresses"
+            city1:
+                title: "Nice · The Mediterranean in the city"
+                text: "Beaches, transport and shops: seaside living is combined here with the services of a large city. The estimated average price of an apartment reaches 5 090 €/m²."
+                note: "Theoretical gross yield: 4.9%."
+            city2:
+                title: "Marseille · Villages within the city"
+                text: "From the Vallon des Auffes to La Joliette, the atmosphere changes from one neighbourhood to the next. A view, a terrace or the orientation can change a property’s appeal."
+                note: "Estimated average price: 3 536 €/m²."
+            city3:
+                title: "Arcachon Bay · Between pines and tides"
+                text: "A separate market from Bordeaux, sensitive to proximity to the water and to seasonality. Apartments are estimated at 4 482 €/m² in La Teste-de-Buch and 3 999 €/m² in Gujan-Mestras."
+                note: "To check: coastal risks, town by town."
+            caption1: "Source: Meilleurs Agents, estimates as of 1 December 2026. Yields calculated by Boolts from average prices and rents, before costs, charges, vacancy and tax."
+        s3:
+            title: "Three habits before buying"
+            nav: "Habits before buying"
+            lever1:
+                '1':
+                    title: "Come off-season"
+                    text: "Visit in winter to judge the atmosphere, exposure to the wind and which services stay open."
+                '2':
+                    title: "Check the risks"
+                    text: "Erosion, coastal flooding and river flooding should be checked for the property’s address."
+                '3':
+                    title: "Plan for upkeep"
+                    text: "Sea air puts façades, joinery and outdoor equipment under strain."
+        s4:
+            title: "Your questions about living by the sea"
+            nav: "Frequently asked questions"
+            heading1: "Should you buy on the seafront?"
+            text1: "You pay for the view, and for exposure to sea spray too. An address a few streets from the beach can offer more calm, more space and less upkeep."
+            heading2: "Can you let during the summer?"
+            text2: "The rules vary by town and co-ownership. Check registration, any change of use and the co-ownership rules before building your budget."
+            heading3: "How do you compare two properties?"
+            text3: "Look at orientation, outdoor space, parking and walking time. Then compare recent sales in the same town."
+        s5:
+            title: "Finding your address by the sea"
+            nav: "Finding your address"
+            text1: "This section will gradually welcome properties spotted along the French coast, from the Channel to the Mediterranean."
+            note1: "Find the Boolts editorial team’s next waterside discoveries here."
+            cta1:
+                title: "What if your next address were in Nice?"
+                text: "Discover the apartments and houses available in the city and compare neighbourhoods."
+                button: "Explore properties in Nice"
+        s6:
+            title: "Sources and credits"
+            credit1: "Biarritz, Grande Plage"
+            credit2: "Arcachon, beach"
+            credit3: "Villa Ephrussi de Rothschild"
+            credit4: "Marseille, vallon des Auffes"
+    ma:
+        cover1: "Agadir Bay"
+        cover2: "The ramparts of Essaouira"
+        cover3: "Tamaris beach in Dar Bouazza"
+        title: "Living by the sea"
+        intro: "From Agadir to Tangier, the questions to ask before living by the ocean."
+        s1:
+            title: "Every coastline has its own daily life"
+            nav: "Choosing your coastline"
+            text1: "Living by the sea is not just about a view. It is a light, a climate and another way of organising your days. Between a large seaside city and a quieter town, daily life changes markedly once summer is over.\n\nMain residence, pied-à-terre or rental project: start by deciding how you will use the property, then choose the coastline that suits it."
+        s2:
+            title: "Four ways to live by the sea"
+            nav: "Four addresses by the water"
+            city1:
+                title: "Agadir · The seaside city"
+                text: "Residential districts and residences near the coast suit year-round living as well as a second home."
+                note: "Median asking price: 10 196 DH/m²."
+            city2:
+                title: "Essaouira · On foot between medina and ocean"
+                text: "You experience the closeness of the sea on foot as much as from a window. Check exposure to the wind and how the outdoor spaces are sheltered."
+            city3:
+                title: "Tangier · Facing the strait"
+                text: "Properties overlooking the strait lend themselves to distinctive projects. Resale potential depends on the micro-location."
+                note: "Median asking price: 9 740 DH/m²."
+            city4:
+                title: "Dar Bouazza · The ocean near Casablanca"
+                text: "Main residences and weekend houses stand side by side west of Casablanca. Daily travel should be considered."
+                note: "Median asking price: 14 500 DH/m²."
+            caption1: "Source: mon-bien.ma, December 2026 property barometer. Asking prices and theoretical yields based on active listings, not final transactions."
+        s3:
+            title: "Three habits before buying"
+            nav: "Habits before buying"
+            lever1:
+                '1':
+                    title: "Come off-season"
+                    text: "Visit outside summer to judge the atmosphere, the wind and which services stay open."
+                '2':
+                    title: "Check the documents"
+                    text: "Land title, permits and coastal planning rules should be verified."
+                '3':
+                    title: "Plan for upkeep"
+                    text: "Sea air puts façades, joinery and outdoor equipment under strain."
+        s4:
+            title: "Your questions about living by the sea"
+            nav: "Frequently asked questions"
+            heading1: "Should you buy on the seafront?"
+            text1: "You pay for the view, and for exposure to sea spray too. An address a few streets from the beach can offer more calm, more space and less upkeep."
+            heading2: "Can you let during the summer?"
+            text2: "Holiday letting means checking operating permits, the residence’s rules and management fees before building your budget."
+            heading3: "How do you compare two properties?"
+            text3: "Look at orientation, outdoor space, parking and walking time. Then compare listings in the same area."
+        s5:
+            title: "Finding your address by the ocean"
+            nav: "Finding your address"
+            text1: "This section will gradually welcome properties spotted along the Moroccan coast, from the Atlantic to the Mediterranean."
+            note1: "Find the Boolts editorial team’s next waterside discoveries here."
+            cta1:
+                title: "What if your next address were in Agadir?"
+                text: "Discover the apartments and houses available in the city and compare neighbourhoods."
+                button: "Explore properties in Agadir"
+        s6:
+            title: "Sources and credits"
+            credit1: "Agadir, the bay"
+            credit2: "Essaouira, ramparts"
+            credit3: "Dar Bouazza, Tamaris beach"
+country_living:
+    fr:
+        cover1: "Stone longère in Normandy"
+        cover2: "Interior of a stone country house"
+        cover3: "The Luberon seen from Gordes"
+        title: "The pleasure of a country house"
+        intro: "From the Normandy longère to the stone house in the Luberon, what to know before heading for the country."
+        s1:
+            title: "Change pace, without improvising"
+            nav: "Change pace"
+            text1: "Space, a garden, the quiet of the morning: there are good reasons to dream of a country house. It also means rethinking travel, heating, upkeep and everyday services.\n\nBefore falling for a façade, spend an ordinary day there: the journey to school or work, the shopping, mobile coverage and the neighbours."
+        s2:
+            title: "Three houses, three characters"
+            nav: "Three houses with character"
+            city1:
+                title: "The Normandy longère"
+                text: "Its elongated shape and pitched roof give it a recognisable silhouette. Look at how the rooms follow on from one another and how the house opens onto the garden."
+                note: "To check: the condition of the roof and damp in the walls."
+            city2:
+                title: "The stone house in the Luberon"
+                text: "Stone buildings bear witness to local craftsmanship. Look at how the original materials sit alongside more recent alterations."
+                note: "To check: local rules before any alteration."
+            city3:
+                title: "The farmhouse to transform"
+                text: "Large volumes and outbuildings open up many possibilities. The budget depends mainly on the structure, utilities and insulation."
+                note: "To check: whether the use of the outbuildings can be changed."
+        s3:
+            title: "The checklist to keep when visiting"
+            nav: "The viewing checklist"
+            table1:
+                head1: "Point to check"
+                head2: "Why it matters"
+                row1: "Sanitation"
+                row1_2: "An individual system may need to be brought up to standard"
+                row2: "Heating and insulation"
+                row2_2: "Large volumes weigh on the energy bill"
+                row3: "Internet and mobile"
+                row3_2: "Essential for remote working"
+                row4: "Access and easements"
+                row4_2: "Paths, rights of way and upkeep to clarify"
+                row5: "Land"
+                row5_2: "Boundaries, building rights and annual upkeep"
+        s4:
+            title: "Three habits before buying"
+            nav: "Habits before buying"
+            lever1:
+                '1':
+                    title: "Test the journeys"
+                    text: "Drive the route at the times you will actually use it."
+                '2':
+                    title: "Have the works costed"
+                    text: "Roof, utilities and insulation should be budgeted before the offer."
+                '3':
+                    title: "Meet the town hall"
+                    text: "Planning, neighbouring projects and services: the answers are often local."
+            heading1: "Main residence or weekend house?"
+            text1: "For year-round living, prioritise services and journeys. For a second home, think about upkeep in your absence, security and travel time."
+        s5:
+            title: "Finding your country house"
+            nav: "Finding your house"
+            text1: "This section will gradually welcome houses spotted in the French countryside, from the simplest to the most distinctive."
+            note1: "Find the Boolts editorial team’s next discoveries away from the cities here."
+            cta1:
+                title: "Ready for some fresh air?"
+                text: "Browse the properties available and refine your search to suit your wishes."
+                button: "Explore properties"
+        s6:
+            title: "Sources and credits"
+            credit1: "Normandy longère"
+            credit2: "Village of Gordes"
+    ma:
+        cover1: "Village in the Ourika valley"
+        cover2: "Restored patio of a traditional house"
+        cover3: "Bouskoura forest"
+        title: "The pleasure of a country house"
+        intro: "From the Ourika valley to the outskirts of Casablanca, what to know before heading for the country."
+        s1:
+            title: "Change pace, without improvising"
+            nav: "Change pace"
+            text1: "Space, a garden, open landscapes: there are good reasons to dream of a country house. It also means rethinking travel, water supply, upkeep and everyday services.\n\nBefore falling for a view, spend an ordinary day there: road access, the shopping, mobile coverage and the neighbours."
+        s2:
+            title: "Three landscapes, three ways to live"
+            nav: "Three landscapes to explore"
+            city1:
+                title: "The Ourika valley"
+                text: "In the High Atlas, some thirty kilometres from Marrakesh, the valley attracts those seeking cool air and mountain scenery. Access and the banks of the wadi should be studied carefully."
+                note: "To check: flood exposure and access in all seasons."
+            city2:
+                title: "Earthen homes of the South"
+                text: "The ksar of Aït Ben Haddou shows how an earthen ensemble fits into its surroundings. These buildings require regular upkeep and skilled craftspeople."
+                note: "To check: utilities and the upkeep of materials."
+            city3:
+                title: "Bouskoura, nature close to the city"
+                text: "The forest and landscaped residential developments bring a different pace to daily life, without giving up the Casablanca job market."
+                note: "Median asking price: 10 840 DH/m²."
+            caption1: "Source: mon-bien.ma, December 2026 property barometer, for Bouskoura."
+        s3:
+            title: "The checklist to keep when visiting"
+            nav: "The viewing checklist"
+            table1:
+                head1: "Point to check"
+                head2: "Why it matters"
+                row1: "Land title"
+                row1_2: "The land’s legal status must be checked before any payment"
+                row2: "Water and electricity"
+                row2_2: "Connections, wells and permits to verify"
+                row3: "Access"
+                row3_2: "Road condition and access in all seasons"
+                row4: "Internet and mobile"
+                row4_2: "Essential for remote working"
+                row5: "Building rights"
+                row5_2: "Permitted floor area and rules applicable to the land"
+        s4:
+            title: "Three habits before buying"
+            nav: "Habits before buying"
+            lever1:
+                '1':
+                    title: "Test the journeys"
+                    text: "Drive the route at the times you will actually use it."
+                '2':
+                    title: "Have the works costed"
+                    text: "Structure, waterproofing and utilities should be budgeted before the offer."
+                '3':
+                    title: "Ask around locally"
+                    text: "The municipality, neighbours and craftspeople know the land’s constraints."
+            heading1: "Main residence or weekend house?"
+            text1: "For year-round living, prioritise services and journeys. For a second home, think about caretaking, garden upkeep and travel time."
+        s5:
+            title: "Finding your country house"
+            nav: "Finding your house"
+            text1: "This section will gradually welcome houses spotted in the Moroccan countryside, from the simplest to the most distinctive."
+            note1: "Find the Boolts editorial team’s next discoveries away from the cities here."
+            cta1:
+                title: "Why not start with Bouskoura?"
+                text: "Discover the villas and apartments available on the doorstep of Casablanca."
+                button: "Explore properties in Bouskoura"
+        s6:
+            title: "Sources and credits"
+            credit1: "Ourika valley, village"
+            credit2: "Bouskoura forest"
+            credit3: "Ksar of Aït Ben Haddou"
+ui:
+    eyebrow: "The Boolts editorial team"
+    journal: "The journal"
+    summary: "In this article"
+    related: "Read also"
+    credits: "Photographs · Wikimedia Commons (cropped)"
+    public_domain: "Public domain"

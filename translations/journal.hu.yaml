@@ -1,0 +1,72 @@
+# Journal — pages Discover : titres, chapôs et libellés. Le corps des articles n'est pas encore traduit :
+# les clés absentes reprennent journal.fr.yaml (langue de repli).
+editors_picks:
+    fr:
+        title: "Pillanatnyi kedvenceink"
+        intro: "Karakteres ingatlanok, amelyeket a Boolts szerkesztősége fedezett fel Franciaország-szerte."
+    ma:
+        title: "Pillanatnyi kedvenceink"
+        intro: "Casablanca art decójától Marrákes riadjaiig: a Boolts szerkesztőségének felfedezései."
+living_in:
+    fr:
+        title: "Élet Bordeaux-ban"
+        intro: "Világos kő, a Garonne és atlanti horizontok között."
+    ma:
+        title: "Élet Casablancában"
+        intro: "Az art deco örökségtől az Atlanti-óceán új horizontjaiig."
+properties_to_renovate:
+    fr:
+        title: "Felújítandó ingatlanok"
+        intro: "Mi lenne, ha következő ingatlana értékét még csak ezután kellene megteremteni?"
+    ma:
+        title: "Felújítandó ingatlanok"
+        intro: "A marokkói ingatlanörökség újragondolása."
+property_crush:
+    fr:
+        title: "Következő ingatlanszereeeelme"
+        intro: "Ingatlanok, amelyek ár-érték arányukkal kitűnnek a helyi piacon."
+    ma:
+        title: "Következő ingatlanszereeeelme"
+        intro: "Jó áron kínált ingatlanok, a helyi piacot ismerő ügynökségekkel kiválasztva."
+agency_spotlight:
+    fr:
+        title: "Marseille legnépszerűbb ingatlanügynökségei"
+        intro: "Marseille-ben egy jó ügynökség utcáról utcára ismeri a környékét. Így ismerheti fel."
+    ma:
+        title: "Marrákes legnépszerűbb ingatlanügynökségei"
+        intro: "Marrákesben a medinától a Palmeraie-ig egy jó ügynökség sokat számít."
+where_to_invest:
+    fr:
+        title: "A 4 legjobb város befektetéshez Franciaországban"
+        intro: "Saint-Étienne, Reims, Lille, Marseille: négy város, ahol kiemelkedő az elméleti hozam."
+    ma:
+        title: "A 4 legjobb város befektetéshez Marokkóban"
+        intro: "Fez, Kenitra, Rabat, Marrákes: négy város, ahol kiemelkedő az elméleti hozam."
+affordable_homes:
+    fr:
+        title: "Legyen tulajdonos kevesebb mint 50 000 €-ért"
+        intro: "Kis lakás, megfizethető város vagy felfrissítendő ingatlan: mire elég 50 000 € Franciaországban."
+    ma:
+        title: "Legyen tulajdonos kevesebb mint 500 000 DH-ért"
+        intro: "Családi lakás Fezben, első vásárlás Kenitrában vagy kis lakás Agadirban: mire elég 500 000 DH."
+coastal_living:
+    fr:
+        title: "Élet a tengernél"
+        intro: "A Côte d’Azurtől az arcachoni öbölig: kérdések, amelyeket érdemes feltenni, mielőtt a tengerhez költözik."
+    ma:
+        title: "Élet a tengernél"
+        intro: "Agadirtól Tangerig: kérdések, amelyeket érdemes feltenni, mielőtt az óceánhoz költözik."
+country_living:
+    fr:
+        title: "Egy vidéki ház öröme"
+        intro: "A normandiai longère-től a luberoni kőházig: amit tudni érdemes a vidékre költözés előtt."
+    ma:
+        title: "Egy vidéki ház öröme"
+        intro: "Az Ourika-völgytől Casablanca környékéig: amit tudni érdemes a vidékre költözés előtt."
+ui:
+    eyebrow: "A Boolts szerkesztősége"
+    journal: "Magazin"
+    summary: "Ebben a cikkben"
+    related: "Olvassa el ezt is"
+    credits: "Fényképek · Wikimedia Commons (vágott képek)"
+    public_domain: "Közkincs"

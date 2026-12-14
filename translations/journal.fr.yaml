@@ -411,7 +411,7 @@ living_in:
             title: "Le rendement ne dit pas tout."
             subtitle: "Un bien bien acheté ne se résume pas à son prix au mètre carré. Son état, sa facilité de location et sa liquidité à la revente comptent autant."
             heading1: "Simulez un projet dans le centre historique"
-            text1: "Prenons un appartement de 80 m² à rénover, acheté au repère de 13 000 MAD/m². Le simulateur de la page web permet de modifier ces hypothèses."
+            text1: "Prenons un appartement de 80 m² à rénover, acheté au repère de 13 000 MAD/m²."
             table1:
                 head1: "Hypothèse"
                 head2: "Valeur"
@@ -938,7 +938,7 @@ agency_spotlight:
     fr:
         cover1: "Vue sur le Vieux-Port de Marseille"
         cover2: "Le vallon des Auffes"
-        cover3: "Rue résidentielle de Marseille"
+        cover3: "Rue du quartier du Panier à Marseille"
         title: "Les agences qui ont la cote à Marseille"
         intro: "À Marseille, une bonne agence connaît son quartier rue par rue. Voici comment la reconnaître."
         s1:
@@ -1006,10 +1006,11 @@ agency_spotlight:
             title: "Sources et crédits"
             credit1: "Marseille, vue sur le Vieux-Port"
             credit2: "Marseille, vallon des Auffes"
+            credit3: "Marseille, quartier du Panier"
     ma:
         cover1: "Patio du palais de la Bahia à Marrakech"
         cover2: "Patio restauré d’un riad"
-        cover3: "Galerie intérieure d’un riad"
+        cover3: "La Koutoubia à Marrakech"
         title: "Les agences qui ont la cote à Marrakech"
         intro: "À Marrakech, de la médina à la Palmeraie, une bonne agence fait toute la différence."
         s1:
@@ -1062,11 +1063,12 @@ agency_spotlight:
         s6:
             title: "Sources et crédits"
             credit1: "Marrakech, petit riad du palais de la Bahia"
+            credit2: "Marrakech, la Koutoubia"
 where_to_invest:
     fr:
         cover1: "Vue sur le Vieux-Port de Marseille"
         cover2: "Cuisine d’un appartement rénové"
-        cover3: "Rue de maisons en brique"
+        cover3: "La Grand-Place de Lille"
         title: "Top 4 des villes où investir en France"
         intro: "Saint-Étienne, Reims, Lille, Marseille : quatre villes où le rendement théorique se démarque."
         s1:
@@ -1132,10 +1134,11 @@ where_to_invest:
         s6:
             title: "Sources et crédits"
             credit1: "Marseille, vue sur le Vieux-Port"
+            credit2: "Lille, Grand-Place"
     ma:
         cover1: "Patio du palais de la Bahia à Marrakech"
         cover2: "Intérieur d’un appartement Art déco"
-        cover3: "Façade d’un immeuble de Rabat"
+        cover3: "Les remparts de la kasbah des Oudayas à Rabat"
         title: "Top 4 des villes où investir au Maroc"
         intro: "Fès, Kénitra, Rabat, Marrakech : quatre villes où le rendement théorique se démarque."
         s1:
@@ -1201,11 +1204,12 @@ where_to_invest:
         s6:
             title: "Sources et crédits"
             credit1: "Marrakech, petit riad du palais de la Bahia"
+            credit2: "Rabat, kasbah des Oudayas"
 affordable_homes:
     fr:
         cover1: "Longère en pierre en Normandie"
         cover2: "Cuisine d’un appartement rénové"
-        cover3: "Rue de maisons en brique"
+        cover3: "La Grand-Place de Lille"
         title: "Devenez propriétaire pour moins de 50 000 €"
         intro: "Petite surface, ville accessible ou bien à rafraîchir : ce que permet un budget de 50 000 € en France."
         s1:
@@ -1263,10 +1267,11 @@ affordable_homes:
         s6:
             title: "Sources et crédits"
             credit1: "Longère normande"
+            credit2: "Lille, Grand-Place"
     ma:
         cover1: "Intérieur d’un appartement Art déco"
         cover2: "Façade Art déco à Casablanca"
-        cover3: "Immeuble du centre de Tanger"
+        cover3: "Immeuble du boulevard Mohammed V à Casablanca"
         title: "Devenez propriétaire pour moins de 500 000 DH"
         intro: "Appartement familial à Fès, premier achat à Kénitra ou petite surface à Agadir : ce que permet un budget de 500 000 DH."
         s1:
@@ -1324,6 +1329,7 @@ affordable_homes:
         s6:
             title: "Sources et crédits"
             credit1: "Casablanca, façade Art déco"
+            credit2: "Casablanca, immeuble du boulevard Mohammed V"
 coastal_living:
     fr:
         cover1: "La Grande Plage de Biarritz"
@@ -1457,7 +1463,7 @@ country_living:
     fr:
         cover1: "Longère en pierre en Normandie"
         cover2: "Intérieur d’une maison de campagne en pierre"
-        cover3: "Paysage du Luberon"
+        cover3: "Le Luberon vu de Gordes"
         title: "Le plaisir d’une maison à la campagne"
         intro: "De la longère normande à la maison en pierre du Luberon, ce qu’il faut savoir avant de prendre le large."
         s1:
@@ -1522,7 +1528,7 @@ country_living:
         s6:
             title: "Sources et crédits"
             credit1: "Longère normande"
-            credit2: "Panorama de Gordes"
+            credit2: "Village de Gordes"
     ma:
         cover1: "Village de la vallée de l’Ourika"
         cover2: "Patio restauré d’une maison traditionnelle"

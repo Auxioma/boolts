@@ -1,0 +1,72 @@
+# Journal — pages Discover : titres, chapôs et libellés. Le corps des articles n'est pas encore traduit :
+# les clés absentes reprennent journal.fr.yaml (langue de repli).
+editors_picks:
+    fr:
+        title: "Onze favorieten van dit moment"
+        intro: "Woningen met karakter, ontdekt door de Boolts-redactie in heel Frankrijk."
+    ma:
+        title: "Onze favorieten van dit moment"
+        intro: "Van de art deco van Casablanca tot de riads van Marrakesh: de ontdekkingen van de Boolts-redactie."
+living_in:
+    fr:
+        title: "Wonen in Bordeaux"
+        intro: "Tussen lichte natuursteen, de Garonne en Atlantische horizonten."
+    ma:
+        title: "Wonen in Casablanca"
+        intro: "Van art-deco-erfgoed tot nieuwe horizonten aan de Atlantische Oceaan."
+properties_to_renovate:
+    fr:
+        title: "Te renoveren woningen"
+        intro: "En als de waarde van uw volgende woning nog gecreëerd moest worden?"
+    ma:
+        title: "Te renoveren woningen"
+        intro: "Het Marokkaanse vastgoederfgoed opnieuw uitvinden."
+property_crush:
+    fr:
+        title: "Uw volgende vastgoedcruuuuuuush"
+        intro: "Woningen die opvallen door hun prijs-kwaliteitverhouding op de lokale markt."
+    ma:
+        title: "Uw volgende vastgoedcruuuuuuush"
+        intro: "Goed geprijsde woningen, gevonden met makelaars die hun lokale markt kennen."
+agency_spotlight:
+    fr:
+        title: "De populairste makelaars van Marseille"
+        intro: "In Marseille kent een goede makelaar zijn wijk straat voor straat. Zo herkent u er een."
+    ma:
+        title: "De populairste makelaars van Marrakesh"
+        intro: "In Marrakesh maakt een goede makelaar het verschil, van de medina tot de Palmeraie."
+where_to_invest:
+    fr:
+        title: "Top 4 van steden om in te investeren in Frankrijk"
+        intro: "Saint-Étienne, Reims, Lille, Marseille: vier steden waar het theoretische rendement eruit springt."
+    ma:
+        title: "Top 4 van steden om in te investeren in Marokko"
+        intro: "Fez, Kenitra, Rabat, Marrakesh: vier steden waar het theoretische rendement eruit springt."
+affordable_homes:
+    fr:
+        title: "Word eigenaar voor minder dan 50 000 €"
+        intro: "Een kleine woning, een betaalbare stad of een op te frissen pand: wat een budget van 50 000 € in Frankrijk mogelijk maakt."
+    ma:
+        title: "Word eigenaar voor minder dan 500 000 DH"
+        intro: "Een gezinsappartement in Fez, een eerste aankoop in Kenitra of een kleine woning in Agadir: wat een budget van 500 000 DH mogelijk maakt."
+coastal_living:
+    fr:
+        title: "Wonen aan zee"
+        intro: "Van de Côte d’Azur tot de baai van Arcachon: de vragen om te stellen voordat u aan zee gaat wonen."
+    ma:
+        title: "Wonen aan zee"
+        intro: "Van Agadir tot Tanger: de vragen om te stellen voordat u aan de oceaan gaat wonen."
+country_living:
+    fr:
+        title: "Het plezier van een huis op het platteland"
+        intro: "Van de Normandische longère tot het stenen huis in de Luberon: wat u moet weten voordat u de stap zet."
+    ma:
+        title: "Het plezier van een huis op het platteland"
+        intro: "Van de Ourikavallei tot de omgeving van Casablanca: wat u moet weten voordat u de stap zet."
+ui:
+    eyebrow: "De Boolts-redactie"
+    journal: "Het journaal"
+    summary: "In dit artikel"
+    related: "Lees ook"
+    credits: "Foto’s · Wikimedia Commons (bijgesneden)"
+    public_domain: "Publiek domein"

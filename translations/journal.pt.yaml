@@ -1,0 +1,72 @@
+# Journal — pages Discover : titres, chapôs et libellés. Le corps des articles n'est pas encore traduit :
+# les clés absentes reprennent journal.fr.yaml (langue de repli).
+editors_picks:
+    fr:
+        title: "Os nossos favoritos do momento"
+        intro: "Imóveis com carácter, descobertos pela redação da Boolts em toda a França."
+    ma:
+        title: "Os nossos favoritos do momento"
+        intro: "Da Art Déco de Casablanca aos riads de Marraquexe, as descobertas da redação da Boolts."
+living_in:
+    fr:
+        title: "Viver em Bordéus"
+        intro: "Entre pedra clara, o Garona e horizontes atlânticos."
+    ma:
+        title: "Viver em Casablanca"
+        intro: "Do património Art Déco aos novos horizontes do Atlântico."
+properties_to_renovate:
+    fr:
+        title: "Imóveis para renovar"
+        intro: "E se o valor do seu próximo imóvel ainda estivesse por criar?"
+    ma:
+        title: "Imóveis para renovar"
+        intro: "Reinventar o património imobiliário marroquino."
+property_crush:
+    fr:
+        title: "A sua próxima paixooooonite imobiliária"
+        intro: "Imóveis que se destacam pela relação qualidade-preço no seu mercado local."
+    ma:
+        title: "A sua próxima paixooooonite imobiliária"
+        intro: "Imóveis a bom preço, descobertos com agências que conhecem o seu mercado local."
+agency_spotlight:
+    fr:
+        title: "As agências mais bem cotadas de Marselha"
+        intro: "Em Marselha, uma boa agência conhece o seu bairro rua a rua. Saiba como reconhecê-la."
+    ma:
+        title: "As agências mais bem cotadas de Marraquexe"
+        intro: "Em Marraquexe, da medina à Palmeraie, uma boa agência faz toda a diferença."
+where_to_invest:
+    fr:
+        title: "Top 4 das cidades para investir em França"
+        intro: "Saint-Étienne, Reims, Lille, Marselha: quatro cidades onde a rentabilidade teórica se destaca."
+    ma:
+        title: "Top 4 das cidades para investir em Marrocos"
+        intro: "Fez, Kenitra, Rabat, Marraquexe: quatro cidades onde a rentabilidade teórica se destaca."
+affordable_homes:
+    fr:
+        title: "Torne-se proprietário por menos de 50 000 €"
+        intro: "Uma casa pequena, uma cidade acessível ou um imóvel para refrescar: o que permite um orçamento de 50 000 € em França."
+    ma:
+        title: "Torne-se proprietário por menos de 500 000 DH"
+        intro: "Apartamento familiar em Fez, primeira compra em Kenitra ou casa pequena em Agadir: o que permite um orçamento de 500 000 DH."
+coastal_living:
+    fr:
+        title: "Viver junto ao mar"
+        intro: "Da Côte d’Azur à baía de Arcachon, as perguntas a fazer antes de viver de frente para o mar."
+    ma:
+        title: "Viver junto ao mar"
+        intro: "De Agadir a Tânger, as perguntas a fazer antes de viver de frente para o oceano."
+country_living:
+    fr:
+        title: "O prazer de uma casa no campo"
+        intro: "Da longère normanda à casa de pedra do Luberon, o que é preciso saber antes de dar o passo."
+    ma:
+        title: "O prazer de uma casa no campo"
+        intro: "Do vale de Ourika aos arredores de Casablanca, o que é preciso saber antes de dar o passo."
+ui:
+    eyebrow: "A redação da Boolts"
+    journal: "O jornal"
+    summary: "Neste artigo"
+    related: "Leia também"
+    credits: "Fotografias · Wikimedia Commons (recortadas)"
+    public_domain: "Domínio público"

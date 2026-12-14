@@ -1,0 +1,72 @@
+# Journal — pages Discover : titres, chapôs et libellés. Le corps des articles n'est pas encore traduit :
+# les clés absentes reprennent journal.fr.yaml (langue de repli).
+editors_picks:
+    fr:
+        title: "Unsere aktuellen Favoriten"
+        intro: "Immobilien mit Charakter, entdeckt von der Boolts-Redaktion in ganz Frankreich."
+    ma:
+        title: "Unsere aktuellen Favoriten"
+        intro: "Vom Art déco Casablancas bis zu den Riads von Marrakesch: die Entdeckungen der Boolts-Redaktion."
+living_in:
+    fr:
+        title: "Leben in Bordeaux"
+        intro: "Zwischen hellem Stein, der Garonne und atlantischen Horizonten."
+    ma:
+        title: "Leben in Casablanca"
+        intro: "Vom Art-déco-Erbe zu den neuen Horizonten am Atlantik."
+properties_to_renovate:
+    fr:
+        title: "Immobilien zum Renovieren"
+        intro: "Und wenn der Wert Ihrer nächsten Immobilie erst noch geschaffen werden müsste?"
+    ma:
+        title: "Immobilien zum Renovieren"
+        intro: "Das marokkanische Immobilienerbe neu erfinden."
+property_crush:
+    fr:
+        title: "Ihr nächster Immobilien-Cruuuuuuush"
+        intro: "Immobilien, die durch ihr Preis-Leistungs-Verhältnis auf dem lokalen Markt überzeugen."
+    ma:
+        title: "Ihr nächster Immobilien-Cruuuuuuush"
+        intro: "Immobilien zu guten Preisen, ausgewählt mit Agenturen, die ihren lokalen Markt kennen."
+agency_spotlight:
+    fr:
+        title: "Die gefragtesten Agenturen in Marseille"
+        intro: "In Marseille kennt eine gute Agentur ihr Viertel Straße für Straße. So erkennen Sie sie."
+    ma:
+        title: "Die gefragtesten Agenturen in Marrakesch"
+        intro: "In Marrakesch macht eine gute Agentur den Unterschied, von der Medina bis zur Palmeraie."
+where_to_invest:
+    fr:
+        title: "Top 4 der Städte für Investitionen in Frankreich"
+        intro: "Saint-Étienne, Reims, Lille, Marseille: vier Städte, in denen die theoretische Rendite heraussticht."
+    ma:
+        title: "Top 4 der Städte für Investitionen in Marokko"
+        intro: "Fès, Kenitra, Rabat, Marrakesch: vier Städte, in denen die theoretische Rendite heraussticht."
+affordable_homes:
+    fr:
+        title: "Eigentum für weniger als 50 000 €"
+        intro: "Kleine Wohnfläche, erschwingliche Stadt oder Objekt zum Auffrischen: was ein Budget von 50 000 € in Frankreich ermöglicht."
+    ma:
+        title: "Eigentum für weniger als 500 000 DH"
+        intro: "Familienwohnung in Fès, erster Kauf in Kenitra oder kleine Wohnung in Agadir: was ein Budget von 500 000 DH ermöglicht."
+coastal_living:
+    fr:
+        title: "Leben am Meer"
+        intro: "Von der Côte d’Azur bis zum Becken von Arcachon: die Fragen, die Sie sich vor dem Leben am Meer stellen sollten."
+    ma:
+        title: "Leben am Meer"
+        intro: "Von Agadir bis Tanger: die Fragen, die Sie sich vor dem Leben am Ozean stellen sollten."
+country_living:
+    fr:
+        title: "Die Freude an einem Haus auf dem Land"
+        intro: "Von der normannischen Longère bis zum Steinhaus im Luberon: was Sie vor dem Schritt aufs Land wissen sollten."
+    ma:
+        title: "Die Freude an einem Haus auf dem Land"
+        intro: "Vom Ourika-Tal bis in die Umgebung von Casablanca: was Sie vor dem Schritt aufs Land wissen sollten."
+ui:
+    eyebrow: "Die Boolts-Redaktion"
+    journal: "Das Journal"
+    summary: "In diesem Artikel"
+    related: "Lesen Sie auch"
+    credits: "Fotografien · Wikimedia Commons (zugeschnitten)"
+    public_domain: "Gemeinfrei"
