@@ -51,7 +51,7 @@ jobs:
 
             php bin/console doctrine:schema:drop --full-database --force
             php bin/console d:s:u --force
-            APP_ENV=prod APP_DEBUG=0 php -d memory_limit=1024M bin/console doctrine:fixtures:load --no-interaction --env=prod --no-debug
+            php -d memory_limit=1024M bin/console doctrine:fixtures:load --no-interaction
 
             echo "Nettoyage cache Symfony..."
 
