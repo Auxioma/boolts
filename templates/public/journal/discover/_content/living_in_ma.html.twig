@@ -10,10 +10,7 @@
 {% import 'public/journal/discover/_macros.html.twig' as ui %}
 
 <section class="guide-page__section" id="s1">
-    <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's1.eyebrow')|trans }}</p>
-        <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
-    </div>
+    <h2 class="mb-0">{{ (p ~ 's1.title')|trans }}</h2>
     <p class="guide-page__text mb-0">{{ (p ~ 's1.text1')|trans|nl2br }}</p>
     {{ ui.figures(p ~ 's1.figure1', ['3,22 M', '16 000', '96', '7,2 %']) }}
     {{ ui.caption(p ~ 's1.caption1') }}
@@ -21,13 +18,12 @@
 
 <section class="guide-page__section" id="s2">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's2.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's2.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's2.subtitle')|trans }}</p>
     </div>
     {{ ui.photos(p ~ 's2.photo1', [
-        {src: 'casablanca-immeuble-maret-facade', subject: true, href: 'https://commons.wikimedia.org/wiki/File:Immeuble_Maret.jpg'},
-        {src: 'casablanca-boulevard-batiment', subject: true, href: 'https://commons.wikimedia.org/wiki/File:B%C3%A2timent_Boulevard_Mohammed_V_01.jpg'},
+        {src: 'casablanca-maret', subject: true, href: asset('images/pages/journal/casablanca-maret.jpg')},
+        {src: 'casablanca-mohammed-v', subject: true, href: asset('images/pages/journal/casablanca-mohammed-v.jpg')},
     ]) }}
     {{ ui.caption(p ~ 's2.caption1') }}
     <div class="journal-page__group">
@@ -49,13 +45,12 @@
 
 <section class="guide-page__section" id="s3">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's3.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's3.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's3.subtitle')|trans }}</p>
     </div>
     {{ ui.cards(p ~ 's3.card1', 6) }}
     {{ ui.photos(p ~ 's3.photo1', [
-        {src: 'casablanca-finance-city', subject: true, href: 'https://commons.wikimedia.org/wiki/File:CFC_Casa_Tower.jpg'},
+        {src: 'casablanca-littoral', credit: true},
     ], 'wide') }}
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's3.heading1')|trans }}</h3>
@@ -67,12 +62,11 @@
 
 <section class="guide-page__section" id="s4">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's4.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's4.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's4.subtitle')|trans }}</p>
     </div>
     {{ ui.photos(p ~ 's4.photo1', [
-        {src: 'bouskoura-foret', subject: true, href: 'https://commons.wikimedia.org/wiki/File:Sunshine_inside_the_woods.jpg'},
+        {src: 'bouskoura-sous-bois', credit: true},
     ], 'wide') }}
     <div class="journal-page__group">
         <p class="guide-page__eyebrow mb-0">{{ (p ~ 's4.eyebrow2')|trans }}</p>
@@ -81,7 +75,7 @@
     </div>
     {{ ui.figures(p ~ 's4.figure1', ['10 840 MAD/m²', '7,0 %']) }}
     {{ ui.photos(p ~ 's4.photo2', [
-        {src: 'dar-bouazza', subject: true, href: 'https://commons.wikimedia.org/wiki/File:Tamaris_beach,_Dar_bouazza.JPG'},
+        {src: 'dar-bouazza-tamaris', credit: true},
     ], 'wide') }}
     <div class="journal-page__group">
         <p class="guide-page__eyebrow mb-0">{{ (p ~ 's4.eyebrow3')|trans }}</p>
@@ -94,7 +88,6 @@
 
 <section class="guide-page__section" id="s5">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's5.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's5.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's5.subtitle')|trans }}</p>
     </div>
@@ -124,19 +117,18 @@
         [(p ~ 's5.table1.row15')|trans, '23 176', '102', '5,3 %'],
         ['Aïn Diab', '21 778', '94', '5,2 %'],
         ['CIL', '19 718', '81', '4,9 %'],
-    ]) }}
+    ], true) }}
     {{ ui.caption(p ~ 's5.caption2') }}
 </section>
 
 <section class="guide-page__section" id="s6">
     <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's6.eyebrow')|trans }}</p>
         <h2 class="mb-0">{{ (p ~ 's6.title')|trans }}</h2>
         <p class="p-accent guide-page__text mb-0">{{ (p ~ 's6.subtitle')|trans }}</p>
     </div>
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's6.heading1')|trans }}</h3>
-        <p class="mb-0">{{ (p ~ 's6.text1')|trans|nl2br }}</p>
+        <p class="guide-page__text mb-0">{{ (p ~ 's6.text1')|trans|nl2br }}</p>
     </div>
     {{ ui.table([
         (p ~ 's6.table1.head1')|trans,
@@ -149,7 +141,7 @@
         [(p ~ 's6.table1.row5')|trans, '8 500 MAD'],
         [(p ~ 's6.table1.row6')|trans, '11'],
         [(p ~ 's6.table1.row7')|trans, '12 000 MAD'],
-    ]) }}
+    ], true) }}
     {{ ui.figures(p ~ 's6.figure1', ['6,3 %', '7,9 %']) }}
     {{ ui.table([
         (p ~ 's6.table2.head1')|trans,
@@ -158,38 +150,35 @@
         [(p ~ 's6.table2.row1')|trans, '1 292 800 MAD'],
         [(p ~ 's6.table2.row2')|trans, '93 500 MAD'],
         [(p ~ 's6.table2.row3')|trans, '81 500 MAD'],
-    ]) }}
+    ], true) }}
     {{ ui.caption(p ~ 's6.caption1') }}
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's6.heading2')|trans }}</h3>
-        <p class="mb-0">{{ (p ~ 's6.text2')|trans|nl2br }}</p>
+        <p class="guide-page__text mb-0">{{ (p ~ 's6.text2')|trans|nl2br }}</p>
     </div>
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's6.heading3')|trans }}</h3>
-        <p class="mb-0">{{ (p ~ 's6.text3')|trans|nl2br }}</p>
+        <p class="guide-page__text mb-0">{{ (p ~ 's6.text3')|trans|nl2br }}</p>
     </div>
 </section>
 
 <section class="guide-page__section" id="s7">
-    <div class="journal-page__group">
-        <p class="guide-page__eyebrow mb-0">{{ (p ~ 's7.eyebrow')|trans }}</p>
-        <h2 class="mb-0">{{ (p ~ 's7.title')|trans }}</h2>
-    </div>
+    <h2 class="mb-0">{{ (p ~ 's7.title')|trans }}</h2>
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's7.heading1')|trans }}</h3>
-        <p class="mb-0">{{ (p ~ 's7.text1')|trans|nl2br }}</p>
+        <p class="guide-page__text mb-0">{{ (p ~ 's7.text1')|trans|nl2br }}</p>
     </div>
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's7.heading2')|trans }}</h3>
-        <p class="mb-0">{{ (p ~ 's7.text2')|trans|nl2br }}</p>
+        <p class="guide-page__text mb-0">{{ (p ~ 's7.text2')|trans|nl2br }}</p>
     </div>
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's7.heading3')|trans }}</h3>
-        <p class="mb-0">{{ (p ~ 's7.text3')|trans|nl2br }}</p>
+        <p class="guide-page__text mb-0">{{ (p ~ 's7.text3')|trans|nl2br }}</p>
     </div>
     <div class="journal-page__group">
         <h3 class="mb-0">{{ (p ~ 's7.heading4')|trans }}</h3>
-        <p class="mb-0">{{ (p ~ 's7.text4')|trans|nl2br }}</p>
+        <p class="guide-page__text mb-0">{{ (p ~ 's7.text4')|trans|nl2br }}</p>
     </div>
-    {{ ui.cta(p ~ 's7.cta1', path('app_home')) }}
+    {{ ui.cta_button(p ~ 's7.cta1', path('app_public_search_navbar')) }}
 </section>

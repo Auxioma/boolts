@@ -110,12 +110,12 @@
 {% endmacro %}
 
 {# Photos : {key}.{n}.alt, puis .title / .text (text) ou .credit (href, précédé de .alt si subject ; credit: true sans lien).
-   layout : '' ou 'square' (demi-largeur), 'wide' ou 'tall' (pleine largeur) #}
+   layout : '', 'square' ou 'half' (demi-largeur), 'wide' ou 'tall' (pleine largeur) #}
 {% macro photos(key, items, layout = '') %}
     <div class="row g-3">
         {% for item in items %}
             {% set photo = key ~ '.' ~ loop.index %}
-            <div class="col-12{{ layout in ['', 'square'] ? ' col-sm-6' }}">
+            <div class="col-12{{ layout in ['', 'square', 'half'] ? ' col-sm-6' }}">
                 <figure class="guide-page__figure mb-0">
                     <img
                         src="{{ asset('images/pages/journal/' ~ item.src ~ '.jpg') }}"
@@ -248,9 +248,9 @@
     </figure>
 {% endmacro %}
 
-{# Annonce sur fond violet clair #}
-{% macro note(key) %}
-    <div class="guide-page__tip">
+{# Annonce sur fond violet clair, ou gris (neutral) #}
+{% macro note(key, neutral = false) %}
+    <div class="guide-page__tip{{ neutral ? ' journal-page__note--neutral' }}">
         <p class="h-03 mb-0">{{ key|trans }}</p>
     </div>
 {% endmacro %}

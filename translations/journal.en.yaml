@@ -129,9 +129,8 @@ editors_picks:
             text1: "As Boolts is still in the first days of its launch, this selection will gradually grow with the new listings published on our platform and our editorial team’s discoveries. Beyond the major cities, we are keen to show you destinations and properties that are sometimes little known and deserve particular attention.\n\nWhether you are looking for a main residence, a pied-à-terre, a second home or an investment opportunity, we invite you to check this section regularly to discover our latest finds and draw inspiration for your future property projects."
             note1: "Find the Boolts editorial team’s next discoveries in Morocco here."
             cta1:
-                title: "What if your next address were in Casablanca?"
-                text: "Discover the apartments, houses and homes with character available in Casablanca and explore other ways of living in Morocco."
-                button: "Explore properties in Casablanca"
+                title: "What if your next home were on Boolts?"
+                button: "Explore properties"
         s6:
             title: "Sources and credits"
             accent1: "Documentary sources"
@@ -274,13 +273,10 @@ living_in:
                 title: "What if your next home were on Boolts?"
                 button: "Explore properties"
     ma:
-        cover1: "Buildings on Boulevard Mohammed V in Casablanca"
-        cover2: "The Hassan II Mosque in Casablanca"
-        cover3: "The Maret building in Casablanca"
+        cover1: "View of Casablanca and the Hassan II Mosque"
         title: "Living in Casablanca"
         intro: "From Art Deco heritage to new Atlantic horizons."
         s1:
-            eyebrow: "01 / DISCOVER"
             title: "One city, many ways to live."
             text1: "Casablanca is a city you discover through contrasts. In the morning, the cafés of the historic centre come to life under the arcades. A few kilometres away, the towers of Casa Finance City sketch another skyline. And at the weekend, the Atlantic is a reminder that Morocco’s economic capital is also a seaside city.\nLiving here means choosing between the energy of the central districts, the calm of residential areas and the open spaces of the outskirts. For future owners, this diversity translates into very different markets, sometimes just a few streets apart."
             figure1:
@@ -290,16 +286,15 @@ living_in:
                 '4': "Indicative gross yield"
             caption1: "Sources: HCP, RGPH 2024; mon-bien.ma, December 2026 barometer. Asking prices and rents, not signed transactions."
         s2:
-            eyebrow: "02 / ARCHITECTURE & HERITAGE"
             title: "Casablanca’s Art Deco soul."
             subtitle: "You only have to look up to discover another city: one of sculpted façades, curved balconies and mosaics."
             photo1:
                 '1':
                     alt: "Maret building"
-                    credit: "{1}View the photograph · Reda benkhadra · CC BY-SA 4.0{/1}"
+                    credit: "{1}View the photograph{/1}"
                 '2':
                     alt: "Boulevard Mohammed V"
-                    credit: "{1}View the photograph · Reda benkhadra · CC BY-SA 4.0{/1}"
+                    credit: "{1}View the photograph{/1}"
             caption1: "Photographs linked to Wikimedia Commons."
             heading1: "An open-air heritage"
             text1: "In the early 20th century, in the context of the French protectorate, Casablanca became a testing ground for urban planning. Art Deco, neo-Moorish influences and modernism stand side by side, blending new techniques and Moroccan craftsmanship.\nBoulevard Mohammed V and the streets around Place Mohammed V preserve many examples. From the 1920s to the 1950s, this architecture accompanied the city’s rapid transformation. Since 2013, Casablanca has been on UNESCO’s World Heritage tentative list, without being inscribed as a World Heritage Site."
@@ -313,7 +308,6 @@ living_in:
                 '2': "Theoretical gross yield"
             caption2: "City-centre benchmarks, not only for Art Deco buildings. The condition of the co-ownership, utilities, works and heritage constraints can significantly change the equation."
         s3:
-            eyebrow: "03 / WHERE TO LIVE?"
             title: "Every neighbourhood has its rhythm."
             subtitle: "A terrace in Racine, an apartment near the offices or a house with a garden: the choice depends first on your daily life."
             card1:
@@ -350,19 +344,18 @@ living_in:
             photo1:
                 '1':
                     alt: "Casa Finance City"
-                    credit: "{1}View the photograph · Turdyfirst · CC BY-SA 4.0{/1}"
+                    credit: "Casa Finance City"
             heading1: "Casa Finance City, the new face of the city"
             text1: "On the site of the former Anfa airport, offices, contemporary residences and public spaces form a new business hub. Homes close to work appeal in particular to executives and mobile professionals."
             accent1: "23 684 MAD/m² · 6.7% indicative gross yield"
             caption1: "The yield should be weighed against residence charges, services and competing supply. Source: mon-bien.ma, November 2026."
         s4:
-            eyebrow: "04 / BEYOND THE CITY"
             title: "Longing for space or the ocean?"
             subtitle: "Bouskoura and Dar Bouazza offer two alternatives to the density of the centre, without giving up the Casablanca job market."
             photo1:
                 '1':
                     alt: "Bouskoura forest"
-                    credit: "{1}View the photograph · Saad Jadir · CC BY-SA 4.0{/1}"
+                    credit: "Bouskoura forest"
             eyebrow2: "NATURE & FAMILY LIFE"
             heading1: "Bouskoura"
             text1: "The forest and landscaped residential developments give Bouskoura a different pace. Villas, apartments in residences and gardens attract households in search of space. Check the daily commute and the services around the property, especially if you work in the centre."
@@ -372,7 +365,7 @@ living_in:
             photo2:
                 '1':
                     alt: "Tamaris beach, Dar Bouazza"
-                    credit: "{1}View the photograph · fabien Barbier · CC BY-SA 3.0{/1}"
+                    credit: "Tamaris beach, Dar Bouazza"
             eyebrow3: "OCEAN & OUTDOOR LIVING"
             heading2: "Dar Bouazza"
             text2: "West of Casablanca, the coast of Dar Bouazza and Tamaris invites a more seaside way of life. Here you will find main residences, pieds-à-terre and weekend houses. Proximity to the beach, upkeep linked to the sea air and travel are decisive."
@@ -381,7 +374,6 @@ living_in:
                 '2': "Indicative gross"
             caption1: "Municipal aggregates: mon-bien.ma, December 2026. Yields do not specifically reflect holiday letting."
         s5:
-            eyebrow: "05 / THE PROPERTY MARKET"
             title: "Stable prices, fewer sales."
             subtitle: "In the third quarter of 2026, activity slowed in Casablanca while the price index changed little. A context that calls for comparing properties more closely rather than expecting a general rise."
             figure1:
@@ -398,7 +390,6 @@ living_in:
                 row15: "Triangle d’Or"
             caption2: "Source: mon-bien.ma, neighbourhood data as of 5 November 2026; * Bouskoura and Dar Bouazza: municipal aggregates from December 2026. Theoretical yields before charges, tax, financing, vacancy and works. The properties compared are not necessarily identical."
         s6:
-            eyebrow: "06 / INVEST"
             title: "Yield is not the whole story."
             subtitle: "A good purchase is about more than its price per square metre. Its condition, how easily it lets and how readily it resells matter just as much."
             heading1: "Simulate a project in the historic centre"
@@ -428,7 +419,6 @@ living_in:
             heading3: "What about tomorrow?"
             text3: "By 2030, investment in infrastructure, transport and urban amenities may support the appeal of certain areas. The effects will be uneven: real accessibility, build quality and changes in supply matter more than a promise of uniform growth."
         s7:
-            eyebrow: "07 / FREQUENTLY ASKED QUESTIONS"
             title: "Before you settle in."
             heading1: "Which neighbourhood suits a life on foot?"
             text1: "Gauthier, Maârif, Racine and parts of the centre offer local shops and services. Pavement quality, noise and parking vary from street to street."
@@ -439,9 +429,8 @@ living_in:
             heading4: "How should the yields shown be read?"
             text4: "They are indicative gross yields drawn from listing data. They do not take account of charges, tax, financing or vacant periods."
             cta1:
-                title: "What if your next address were in Casablanca?"
-                text: "Boolts helps you discover new destinations and their property markets."
-                button: "Discover Boolts"
+                title: "What if your next home were on Boolts?"
+                button: "Explore properties"
 properties_to_renovate:
     fr:
         cover1: "Haussmann apartment to renovate"
@@ -625,7 +614,6 @@ properties_to_renovate:
                     alt: "A new identity"
                     title: "A new identity"
                     text: "A dialogue between architectural heritage and contemporary comfort."
-            caption1: "Two possible states of a home. The photographs do not show the same property."
             text2: "Renovation makes it possible to modernise features, improve the interior layout and preserve remarkable architectural elements. The project’s success nevertheless depends on the purchase price and control of the works."
         s3:
             title: "How the Moroccan property market is changing"
@@ -791,11 +779,11 @@ properties_to_renovate:
             text1: "Zellige, tadelakt, woodwork, artisan ironwork and mosaics can regain a central place in interiors suited to contemporary living. Boolts wishes to highlight this potential, whether in an Art Deco apartment, a historic riad or a coastal residence."
             note1: "Our selection of properties to renovate across Morocco is coming soon."
             cta1:
-                title: "What if your next address were in Casablanca?"
-                text: "Discover the apartments, houses and homes with character available in Casablanca and explore other ways of living in Morocco."
-                button: "Explore properties in Casablanca"
+                title: "What if your next home were on Boolts?"
+                button: "Explore properties"
         s13:
-            title: "References and methodology"
+            title: "Sources and credits"
+            nav: "References and methodology"
             text1: "Bank Al-Maghrib and ANCFCC — Real estate price index (IPAI).\nmon-bien.ma — Barometer of asking prices and rents.\nEstima.ma — Commercial estimates of renovation budgets.\n\nThe simulations are educational: they do not measure an average observed capital gain and do not guarantee any result."
 property_crush:
     fr:
@@ -871,7 +859,7 @@ property_crush:
         cover1: "Art Deco façade in Casablanca"
         cover2: "Villa in Rabat"
         cover3: "Small riad of the Bahia Palace in Marrakesh"
-        title: "Your next property cruuuuuuush"
+        title: "Your next property crush"
         intro: "Well-priced properties, spotted with agencies that know their local market."
         s1:
             title: "Boolts opportunities in Morocco"
@@ -910,11 +898,9 @@ property_crush:
             title: "Professionals: submit a property"
             nav: "Submit a property"
             text1: "Are you a property professional in Morocco? Do you have a property in your portfolio that you are convinced will not stay on the market for long? Share it with us and help enrich this section by submitting your best opportunities."
-            note1: "Great opportunities don’t always wait. Neither does your next property crush."
             cta1:
-                title: "What if your next address were in Casablanca?"
-                text: "Discover the apartments, houses and homes with character available in Casablanca and explore other ways of living in Morocco."
-                button: "Explore properties in Casablanca"
+                title: "What if your next home were on Boolts?"
+                button: "Explore properties"
         s6:
             title: "Sources and credits"
             accent1: "Documentary sources"

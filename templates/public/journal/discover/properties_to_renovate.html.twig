@@ -11,9 +11,8 @@
 
 {% set page = 'properties_to_renovate' %}
 
-{# Nouvelle maquette : France uniquement #}
-{% set main_class = country == 'fr' ? 'journal-page--v2' : '' %}
-{% set related_eyebrow = country != 'fr' %}
+{% set main_class = country == 'fr' ? 'journal-page--v2' : 'journal-page--v2 journal-page--charts-ma' %}
+{% set related_eyebrow = false %}
 
 {# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
 {% set article = {
@@ -23,7 +22,7 @@
         },
         ma: {
             cover: ['riad-a-renover', 'interieur-art-deco', 'patio-restaure'],
-            summary: {s1: 's1.nav', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.title', s6: 's6.nav', s7: 's7.nav', s8: 's8.nav', s9: 's9.nav', s10: 's10.nav', s11: 's11.nav', s12: 's12.nav', s13: 's13.title'},
+            summary: {s1: 's1.nav', s2: 's2.nav', s3: 's3.nav', s4: 's4.nav', s5: 's5.title', s6: 's6.nav', s7: 's7.nav', s8: 's8.nav', s9: 's9.nav', s10: 's10.nav', s11: 's11.nav', s12: 's12.nav', s13: 's13.nav'},
         },
     }[country] %}
 

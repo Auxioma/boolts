@@ -11,9 +11,8 @@
 
 {% set page = 'living_in' %}
 
-{# Nouvelle maquette : Bordeaux uniquement #}
-{% set main_class = country == 'fr' ? 'journal-page--v2' : '' %}
-{% set related_eyebrow = country != 'fr' %}
+{% set main_class = 'journal-page--v2' %}
+{% set related_eyebrow = false %}
 
 {# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
 {% set article = {
@@ -23,13 +22,8 @@
             summary: {s2: 's2.title', s3: 's3.title', s4: 's4.title', s5: 's5.title', s6: 's6.title', s7: 's7.title', s8: 's8.title'},
         },
         ma: {
-            cover: ['casablanca-boulevard-mohammed-v', 'casablanca-hassan-ii', 'casablanca-immeuble-maret'],
-            cover_layout: 'columns',
-            cover_credits: [
-                {author: 'Reda benkhadra', license: 'CC0', href: 'https://commons.wikimedia.org/wiki/File:Boulevard_Mohammed_V,_Casablanca.jpg'},
-                {author: 'Walaadari', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Maroc,_Mosqu%C3%A9e_Hassan_2,_Grand_Casablanca_2.jpg'},
-                {author: 'Reda benkhadra', license: 'CC BY-SA 4.0', href: 'https://commons.wikimedia.org/wiki/File:Immeuble_Maret_2.jpg'},
-            ],
+            cover: ['casablanca-panorama'],
+            cover_layout: 'panorama',
             summary: {s1: 's1.title', s2: 's2.title', s3: 's3.title', s4: 's4.title', s5: 's5.title', s6: 's6.title', s7: 's7.title'},
         },
     }[country] %}

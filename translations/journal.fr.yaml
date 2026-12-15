@@ -129,9 +129,8 @@ editors_picks:
             text1: "Boolts étant encore aux premiers jours de son lancement, cette sélection s’enrichira progressivement au fil des nouvelles annonces publiées sur notre plateforme et des découvertes de notre rédaction. Nous avons à cœur de vous faire découvrir, au-delà des grandes métropoles, des destinations et des biens parfois méconnus qui méritent une attention particulière.\n\nQue vous soyez à la recherche d’une résidence principale, d’un pied-à-terre, d’une maison secondaire ou d’une opportunité d’investissement, nous vous invitons à consulter régulièrement cette rubrique pour découvrir nos dernières trouvailles et vous inspirer pour vos futurs projets immobiliers."
             note1: "Retrouvez ici les prochaines découvertes de la rédaction Boolts au Maroc."
             cta1:
-                title: "Et si votre prochaine adresse était à Casablanca ?"
-                text: "Découvrez les appartements, maisons et biens de caractère disponibles à Casablanca et explorez d’autres façons de vivre au Maroc."
-                button: "Explorer les biens à Casablanca"
+                title: "Et si votre prochain bien était sur Boolts ?"
+                button: "Explorer les biens"
         s6:
             title: "Sources et crédits"
             accent1: "Sources documentaires"
@@ -274,13 +273,10 @@ living_in:
                 title: "Et si votre prochain bien était sur Boolts ?"
                 button: "Explorer les biens"
     ma:
-        cover1: "Immeubles du boulevard Mohammed V à Casablanca"
-        cover2: "La mosquée Hassan II à Casablanca"
-        cover3: "L’immeuble Maret à Casablanca"
+        cover1: "Vue de Casablanca et de la mosquée Hassan II"
         title: "Vivre à Casablanca"
         intro: "Du patrimoine Art déco aux nouveaux horizons de l’Atlantique."
         s1:
-            eyebrow: "01 / DÉCOUVRIR"
             title: "Une ville, plusieurs façons de vivre."
             text1: "Casablanca est une ville qui se découvre par contrastes. Le matin, les cafés du centre historique s’animent sous les arcades. À quelques kilomètres, les tours de Casa Finance City dessinent un autre horizon. Et le week-end, l’Atlantique rappelle que la capitale économique du Maroc est aussi une ville de bord de mer.\nVivre ici, c’est choisir entre l’énergie des quartiers centraux, la douceur des secteurs résidentiels et les grands espaces de la périphérie. Pour les futurs propriétaires, cette diversité se traduit par des marchés très différents, parfois à quelques rues de distance."
             figure1:
@@ -290,16 +286,15 @@ living_in:
                 '4': "Rendement brut indicatif"
             caption1: "Sources : HCP, RGPH 2024 ; mon-bien.ma, baromètre décembre 2026. Prix et loyers affichés, non transactions signées."
         s2:
-            eyebrow: "02 / ARCHITECTURE & PATRIMOINE"
             title: "L’âme Art déco de Casablanca."
             subtitle: "Il suffit de lever les yeux pour découvrir une autre ville : celle des façades sculptées, des balcons arrondis et des mosaïques."
             photo1:
                 '1':
                     alt: "Immeuble Maret"
-                    credit: "{1}Voir la photographie · Reda benkhadra · CC BY-SA 4.0{/1}"
+                    credit: "{1}Voir la photographie{/1}"
                 '2':
                     alt: "Boulevard Mohammed V"
-                    credit: "{1}Voir la photographie · Reda benkhadra · CC BY-SA 4.0{/1}"
+                    credit: "{1}Voir la photographie{/1}"
             caption1: "Photographies liées à Wikimedia Commons."
             heading1: "Un patrimoine à ciel ouvert"
             text1: "Au début du XXe siècle, dans le contexte du protectorat français, Casablanca devient un terrain d’expérimentation urbanistique. L’Art déco, les influences néo-mauresques et le modernisme se côtoient, mêlant techniques nouvelles et savoir-faire marocains.\nLe boulevard Mohammed V et les rues autour de la place Mohammed V en conservent de nombreux témoignages. Des années 1920 aux années 1950, cette architecture accompagne la transformation rapide de la ville. Depuis 2013, Casablanca figure sur la liste indicative du patrimoine mondial de l’UNESCO, sans être inscrite au patrimoine mondial."
@@ -313,7 +308,6 @@ living_in:
                 '2': "Rendement brut théorique"
             caption2: "Repères du centre-ville, pas uniquement du parc Art déco. L’état de la copropriété, les réseaux, les travaux et les contraintes patrimoniales peuvent modifier fortement l’équation."
         s3:
-            eyebrow: "03 / OÙ HABITER ?"
             title: "À chaque quartier, son rythme."
             subtitle: "Une terrasse à Racine, un appartement près des bureaux ou une maison avec jardin : le choix dépend d’abord de votre quotidien."
             card1:
@@ -350,19 +344,18 @@ living_in:
             photo1:
                 '1':
                     alt: "Casa Finance City"
-                    credit: "{1}Voir la photographie · Turdyfirst · CC BY-SA 4.0{/1}"
+                    credit: "Casa Finance City"
             heading1: "Casa Finance City, le nouveau visage de la ville"
             text1: "Sur le secteur de l’ancien aéroport d’Anfa, les bureaux, résidences contemporaines et espaces publics composent un nouveau pôle économique. Les logements proches du travail intéressent notamment les cadres et les actifs mobiles."
             accent1: "23 684 MAD/m² · 6,7 % de rendement brut indicatif"
             caption1: "Le rendement doit être mis en regard des charges de résidence, des prestations et de l’offre concurrente. Source : mon-bien.ma, novembre 2026."
         s4:
-            eyebrow: "04 / AU-DELÀ DE LA VILLE"
             title: "Envie d’espace ou d’océan ?"
             subtitle: "Bouskoura et Dar Bouazza proposent deux alternatives à la densité du centre, sans renoncer au bassin d’emploi casablancais."
             photo1:
                 '1':
                     alt: "Forêt de Bouskoura"
-                    credit: "{1}Voir la photographie · Saad Jadir · CC BY-SA 4.0{/1}"
+                    credit: "Forêt de Bouskoura"
             eyebrow2: "NATURE & VIE FAMILIALE"
             heading1: "Bouskoura"
             text1: "La forêt et les ensembles résidentiels paysagers donnent à Bouskoura une autre cadence. Villas, appartements en résidence et jardins attirent les ménages en quête d’espace. Vérifiez le trajet quotidien et les services autour du bien, notamment si vous travaillez au centre."
@@ -372,7 +365,7 @@ living_in:
             photo2:
                 '1':
                     alt: "Plage de Tamaris, Dar Bouazza"
-                    credit: "{1}Voir la photographie · fabien Barbier · CC BY-SA 3.0{/1}"
+                    credit: "Plage de Tamaris, Dar Bouazza"
             eyebrow3: "OCÉAN & VIE EN PLEIN AIR"
             heading2: "Dar Bouazza"
             text2: "À l’ouest de Casablanca, le littoral de Dar Bouazza et de Tamaris invite à une vie plus balnéaire. On y trouve des résidences principales, des pieds-à-terre et des maisons pour les week-ends. La proximité de la plage, l’entretien lié à l’air marin et les déplacements sont déterminants."
@@ -381,7 +374,6 @@ living_in:
                 '2': "Brut indicatif"
             caption1: "Agrégats communaux : mon-bien.ma, décembre 2026. Les rendements ne correspondent pas spécifiquement à la location touristique."
         s5:
-            eyebrow: "05 / LE MARCHÉ IMMOBILIER"
             title: "Des prix stables, des ventes moins nombreuses."
             subtitle: "Au troisième trimestre 2026, l’activité ralentit à Casablanca, alors que l’indice des prix évolue peu. Un contexte qui invite à comparer davantage les biens plutôt qu’à anticiper une hausse générale."
             figure1:
@@ -398,7 +390,6 @@ living_in:
                 row15: "Triangle d’Or"
             caption2: "Source : mon-bien.ma, données de quartiers au 5 novembre 2026 ; * Bouskoura et Dar Bouazza : agrégats communaux de décembre 2026. Rendements théoriques avant charges, fiscalité, financement, vacance et travaux. Les biens comparés ne sont pas nécessairement identiques."
         s6:
-            eyebrow: "06 / INVESTIR"
             title: "Le rendement ne dit pas tout."
             subtitle: "Un bien bien acheté ne se résume pas à son prix au mètre carré. Son état, sa facilité de location et sa liquidité à la revente comptent autant."
             heading1: "Simulez un projet dans le centre historique"
@@ -428,7 +419,6 @@ living_in:
             heading3: "Et demain ?"
             text3: "À l’horizon 2030, les investissements dans les infrastructures, les transports et les équipements urbains peuvent soutenir l’attractivité de certains secteurs. Les effets seront inégaux : l’accessibilité réelle, la qualité de la construction et l’évolution de l’offre comptent davantage qu’une promesse de hausse uniforme."
         s7:
-            eyebrow: "07 / LES QUESTIONS FRÉQUENTES"
             title: "Avant de vous installer."
             heading1: "Quel quartier choisir pour une vie à pied ?"
             text1: "Gauthier, Maârif, Racine et certains secteurs du centre offrent des commerces et services de proximité. La qualité des trottoirs, le bruit et le stationnement varient selon la rue."
@@ -439,9 +429,8 @@ living_in:
             heading4: "Comment interpréter les rendements présentés ?"
             text4: "Ce sont des rendements bruts indicatifs issus de données d’annonces. Ils ne tiennent pas compte des charges, de la fiscalité, du financement ni des périodes de vacance."
             cta1:
-                title: "Et si votre prochaine adresse était à Casablanca ?"
-                text: "Boolts vous accompagne dans la découverte de nouvelles destinations et de leurs marchés immobiliers."
-                button: "Découvrir Boolts"
+                title: "Et si votre prochain bien était sur Boolts ?"
+                button: "Explorer les biens"
 properties_to_renovate:
     fr:
         cover1: "Appartement haussmannien à rénover"
@@ -625,7 +614,6 @@ properties_to_renovate:
                     alt: "Une nouvelle identité"
                     title: "Une nouvelle identité"
                     text: "Un dialogue entre patrimoine architectural et confort contemporain."
-            caption1: "Deux états possibles d’un logement. Les photographies ne montrent pas le même bien."
             text2: "La rénovation permet de moderniser les prestations, d’améliorer la distribution intérieure et de conserver des éléments architecturaux remarquables. La réussite du projet dépend toutefois du prix d’achat et de la maîtrise des travaux."
         s3:
             title: "L’évolution du marché immobilier marocain"
@@ -791,11 +779,11 @@ properties_to_renovate:
             text1: "Le zellige, le tadelakt, la menuiserie en bois, les ferronneries artisanales et les mosaïques peuvent retrouver une place centrale dans des intérieurs adaptés aux usages contemporains. Boolts souhaite mettre en lumière ce potentiel, qu’il s’agisse d’un appartement Art déco, d’un riad historique ou d’une résidence du littoral."
             note1: "Retrouvez prochainement notre sélection de biens à rénover à travers le Maroc."
             cta1:
-                title: "Et si votre prochaine adresse était à Casablanca ?"
-                text: "Découvrez les appartements, maisons et biens de caractère disponibles à Casablanca et explorez d’autres façons de vivre au Maroc."
-                button: "Explorer les biens à Casablanca"
+                title: "Et si votre prochain bien était sur Boolts ?"
+                button: "Explorer les biens"
         s13:
-            title: "Références et méthodologie"
+            title: "Sources et crédits"
+            nav: "Références et méthodologie"
             text1: "Bank Al-Maghrib et ANCFCC — Indice des prix des actifs immobiliers (IPAI).\nmon-bien.ma — Baromètre des prix affichés et des loyers.\nEstima.ma — Estimations commerciales de budgets de rénovation.\n\nLes simulations sont pédagogiques : elles ne mesurent pas une plus-value moyenne observée et ne garantissent aucun résultat."
 property_crush:
     fr:
@@ -871,7 +859,7 @@ property_crush:
         cover1: "Façade Art déco à Casablanca"
         cover2: "Villa à Rabat"
         cover3: "Petit riad du palais de la Bahia à Marrakech"
-        title: "Votre prochain cruuuuuuush immobilier"
+        title: "Votre prochain crush immobilier"
         intro: "Des biens au prix bien placé, repérés avec des agences qui connaissent leur marché local."
         s1:
             title: "Les opportunités Boolts au Maroc"
@@ -910,11 +898,9 @@ property_crush:
             title: "Professionnels : proposez un bien"
             nav: "Proposer un bien"
             text1: "Vous êtes un professionnel de l’immobilier au Maroc ? Vous disposez dans votre portefeuille d’un bien dont vous êtes convaincu qu’il ne restera pas longtemps sur le marché ? Faites-le-nous découvrir et participez à l’enrichissement de cette rubrique en nous soumettant vos meilleures opportunités."
-            note1: "Les belles opportunités n’attendent pas toujours. Votre prochain crush immobilier non plus."
             cta1:
-                title: "Et si votre prochaine adresse était à Casablanca ?"
-                text: "Découvrez les appartements, maisons et biens de caractère disponibles à Casablanca et explorez d’autres façons de vivre au Maroc."
-                button: "Explorer les biens à Casablanca"
+                title: "Et si votre prochain bien était sur Boolts ?"
+                button: "Explorer les biens"
         s6:
             title: "Sources et crédits"
             accent1: "Sources documentaires"

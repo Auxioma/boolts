@@ -20,8 +20,9 @@ use App\Entity\HomeSlide;
  * Ne sert qu'à l'installation (App\Service\HomeSlider\HomeSlideInstaller) : une fois
  * en base, les cartes se modifient uniquement dans le back-office.
  *
- * Chaque carte reprend le sujet de la page Discover vers laquelle elle pointe, et une
- * photo déjà créditée dans cette page (certaines sont sous licence Creative Commons).
+ * Chaque carte reprend le sujet de la page Discover vers laquelle elle pointe. Pour la
+ * France, les photos sont déjà créditées dans cette page (certaines sont sous licence
+ * Creative Commons) ; pour le Maroc, les visuels viennent de la maquette Figma.
  *
  * @phpstan-type Layer array<string, mixed>
  * @phpstan-type Slide array{country: string, row: string, name: string, linkPage: string, content: array<string, mixed>}
@@ -78,10 +79,16 @@ final class HomeSlideCatalog
                 ],
             ],
             'ma' => [
-                ['photo-riad', 'photo-riad', 'photo-riad'],
+                ['photo-riad-1', 'photo-riad-2', 'photo-riad-3'],
                 [
-                    'Riad au patio restauré', 'Riad with a restored patio', 'Riad con patio restaurado', 'Riad mit restauriertem Innenhof',
-                    'Riade com pátio restaurado', 'Riad con patio restaurato', 'Riad met gerestaureerde patio', 'Riad felújított belső udvarral',
+                    'Magnifique riad marocain avec patio et piscine – Charme authentique à Marrakech',
+                    'Beautiful Moroccan riad with patio and pool – Authentic charm in Marrakesh',
+                    'Magnífico riad marroquí con patio y piscina – Encanto auténtico en Marrakech',
+                    'Prächtiger Riad mit Innenhof und Pool – Authentischer Charme in Marrakesch',
+                    'Magnífico riade marroquino com pátio e piscina – Charme autêntico em Marraquexe',
+                    'Magnifico riad marocchino con patio e piscina – Fascino autentico a Marrakech',
+                    'Prachtige Marokkaanse riad met patio en zwembad – Authentieke charme in Marrakesh',
+                    'Gyönyörű marokkói riad belső udvarral és medencével – Autentikus báj Marrákesben',
                 ],
             ],
         ][$country];
@@ -117,15 +124,24 @@ final class HomeSlideCatalog
             ['x' => 15, 'y' => 117, 'w' => 220, 'h' => 22, 'fontSize' => 17] + $white,
         );
         $layers[] = self::text('Légende de la photo', $caption,
-            ['x' => 310, 'y' => 218, 'w' => 300, 'h' => 50, 'fontSize' => 18, 'lineHeight' => 23] + $white,
-            ['x' => 15, 'y' => 302, 'w' => 220, 'h' => 46, 'fontSize' => 16, 'lineHeight' => 21] + $white,
+            ['x' => 310, 'y' => 218, 'w' => 300, 'h' => 'ma' === $country ? 69 : 50, 'fontSize' => 18, 'lineHeight' => 23] + $white,
+            ['x' => 15, 'y' => 302, 'w' => 220, 'h' => 'ma' === $country ? 84 : 46, 'fontSize' => 16, 'lineHeight' => 21] + $white,
         );
 
+        $background = [
+            'fr' => 'radial-gradient(60% 95% at 76% 100%, #a91fb0 0%, rgba(169, 31, 176, 0) 100%), '
+                .'radial-gradient(36% 75% at 52% 0%, #94268f 0%, rgba(148, 38, 143, 0) 100%), '
+                .'radial-gradient(30% 50% at 0% 0%, #7d3440 0%, rgba(125, 52, 64, 0) 100%), '
+                .'linear-gradient(#6c0000, #6c0000)',
+            'ma' => 'radial-gradient(40% 75% at 4% 82%, #c01ae0 0%, rgba(192, 26, 224, 0) 100%), '
+                .'radial-gradient(62% 70% at 36% 100%, #b21fc4 0%, rgba(178, 31, 196, 0) 100%), '
+                .'radial-gradient(34% 85% at 42% 0%, #8a1f80 0%, rgba(138, 31, 128, 0) 100%), '
+                .'radial-gradient(30% 50% at 0% 0%, #7d3440 0%, rgba(125, 52, 64, 0) 100%), '
+                .'linear-gradient(#6c0000, #6c0000)',
+        ][$country];
+
         return self::slide($country, HomeSlide::ROW_TOP, 'Crush immobilier', 'property_crush',
-            'radial-gradient(60% 95% at 76% 100%, #a91fb0 0%, rgba(169, 31, 176, 0) 100%), '
-            .'radial-gradient(36% 75% at 52% 0%, #94268f 0%, rgba(148, 38, 143, 0) 100%), '
-            .'radial-gradient(30% 50% at 0% 0%, #7d3440 0%, rgba(125, 52, 64, 0) 100%), '
-            .'linear-gradient(#6c0000, #6c0000)',
+            $background,
             null, $layers);
     }
 
@@ -135,9 +151,15 @@ final class HomeSlideCatalog
     private static function editorsPicks(string $country): array
     {
         return self::largePhoto($country, 'Coups de cœur', 'editors_picks', $country.'-coups-de-coeur', [
-            'Nos coups de cœur du mois.', 'Our favourites of the month.', 'Nuestros favoritos del mes.', 'Unsere Favoriten des Monats.',
-            'Os nossos favoritos do mês.', 'I nostri preferiti del mese.', 'Onze favorieten van de maand.', 'A hónap kedvencei.',
-        ]);
+            'fr' => [
+                'Nos coups de cœur du mois.', 'Our favourites of the month.', 'Nuestros favoritos del mes.', 'Unsere Favoriten des Monats.',
+                'Os nossos favoritos do mês.', 'I nostri preferiti del mese.', 'Onze favorieten van de maand.', 'A hónap kedvencei.',
+            ],
+            'ma' => [
+                'Nos coups de cœur du moment', 'Our favourites of the moment', 'Nuestros favoritos del momento', 'Unsere aktuellen Favoriten',
+                'Os nossos favoritos do momento', 'I nostri preferiti del momento', 'Onze favorieten van dit moment', 'Aktuális kedvenceink',
+            ],
+        ][$country]);
     }
 
     /**
@@ -173,10 +195,6 @@ final class HomeSlideCatalog
             'Imóveis para renovar', 'Immobili da ristrutturare', 'Te renoveren woningen', 'Felújítandó ingatlanok',
         ];
 
-        if ('ma' === $country) {
-            return self::largePhoto($country, 'Biens à rénover', 'properties_to_renovate', 'ma-renover', $title);
-        }
-
         $ink = ['color' => self::INK];
 
         return self::slide($country, HomeSlide::ROW_TOP, 'Biens à rénover', 'properties_to_renovate', '#fded9b', null, [
@@ -202,25 +220,35 @@ final class HomeSlideCatalog
      */
     private static function coastalLiving(string $country): array
     {
-        $cities = [
-            'fr' => [
+        if ('ma' === $country) {
+            return self::slide($country, HomeSlide::ROW_BOTTOM, 'Vivre à la mer', 'coastal_living', '#24445c', 'ma-mer', [
+                self::smallOverlay(),
+                self::text('Villes', [
+                    "Taghazout – Essaouira\nSafi – Agadir\nEl Jadida", "Taghazout – Essaouira\nSafi – Agadir\nEl Jadida",
+                    "Taghazout – Esauira\nSafí – Agadir\nEl Yadida", "Taghazout – Essaouira\nSafi – Agadir\nEl Jadida",
+                    "Taghazout – Essaouira\nSafi – Agadir\nEl Jadida", "Taghazout – Essaouira\nSafi – Agadir\nEl Jadida",
+                    "Taghazout – Essaouira\nSafi – Agadir\nEl Jadida", "Taghazout – Essaouira\nSafi – Agadir\nEl Jadida",
+                ],
+                    ['x' => 16, 'y' => 16, 'w' => 230, 'h' => 69, 'fontSize' => 18, 'lineHeight' => 23] + self::ON_PHOTO,
+                    ['x' => 16, 'y' => 74, 'w' => 167, 'h' => 92, 'fontSize' => 18, 'lineHeight' => 23] + self::ON_PHOTO),
+                self::text('Accroche', ['Vivre', 'Live', 'Vivir junto', 'Leben', 'Viver junto', 'Vivere', 'Wonen', 'Élet a'],
+                    ['x' => 16, 'y' => 137, 'w' => 200, 'h' => 22, 'fontSize' => 18] + self::ON_PHOTO,
+                    ['x' => 16, 'y' => 16, 'w' => 165, 'h' => 22, 'fontSize' => 18] + self::ON_PHOTO),
+                self::text('Titre', ['à la mer', 'by the sea', 'al mar', 'am Meer', 'ao mar', 'al mare', 'aan zee', 'tengernél'],
+                    ['x' => 16, 'y' => 157, 'w' => 230, 'h' => 42, 'fontSize' => 38, 'lineHeight' => 42] + self::ON_PHOTO,
+                    ['x' => 16, 'y' => 36, 'w' => 168, 'h' => 32, 'fontSize' => 30, 'lineHeight' => 32] + self::ON_PHOTO),
+            ]);
+        }
+
+        return self::smallPhoto($country, 'Vivre à la mer', 'coastal_living', 'fr-mer', 1,
+            ['Vivre', 'Live', 'Vivir', 'Leben', 'Viver', 'Vivere', 'Wonen', 'Élet'],
+            ['à la mer', 'by the sea', 'junto al mar', 'am Meer', 'junto ao mar', 'al mare', 'aan zee', 'a tengernél'],
+            [self::text('Villes', [
                 "Biarritz – Nice\nMarseille – Arcachon", "Biarritz – Nice\nMarseille – Arcachon",
                 "Biarritz – Niza\nMarsella – Arcachon", "Biarritz – Nizza\nMarseille – Arcachon",
                 "Biarritz – Nice\nMarselha – Arcachon", "Biarritz – Nizza\nMarsiglia – Arcachon",
                 "Biarritz – Nice\nMarseille – Arcachon", "Biarritz – Nizza\nMarseille – Arcachon",
             ],
-            'ma' => [
-                "Agadir – Essaouira\nTanger – Dar Bouazza", "Agadir – Essaouira\nTangier – Dar Bouazza",
-                "Agadir – Esauira\nTánger – Dar Bouazza", "Agadir – Essaouira\nTanger – Dar Bouazza",
-                "Agadir – Essaouira\nTânger – Dar Bouazza", "Agadir – Essaouira\nTangeri – Dar Bouazza",
-                "Agadir – Essaouira\nTanger – Dar Bouazza", "Agadir – Essaouira\nTanger – Dar Bouazza",
-            ],
-        ][$country];
-
-        return self::smallPhoto($country, 'Vivre à la mer', 'coastal_living', $country.'-mer', 1,
-            ['Vivre', 'Live', 'Vivir', 'Leben', 'Viver', 'Vivere', 'Wonen', 'Élet'],
-            ['à la mer', 'by the sea', 'junto al mar', 'am Meer', 'junto ao mar', 'al mare', 'aan zee', 'a tengernél'],
-            [self::text('Villes', $cities,
                 ['x' => 16, 'y' => 150, 'w' => 190, 'h' => 49, 'valign' => 'bottom', 'fontSize' => 14, 'lineHeight' => 18] + self::ON_PHOTO,
                 ['x' => 16, 'y' => 78, 'w' => 165, 'h' => 80, 'fontSize' => 14, 'lineHeight' => 19] + self::ON_PHOTO)],
         );
@@ -238,15 +266,29 @@ final class HomeSlideCatalog
                 'Torne-se proprietário em França por menos de', 'Diventi proprietario in Francia con meno di',
                 'Word eigenaar in Frankrijk voor minder dan', 'Legyen tulajdonos Franciaországban ennyi alatt:',
             ]],
-            'ma' => ['500 000 DH', 'photo-art-deco', [
-                'Devenez propriétaire au Maroc pour moins de', 'Become a homeowner in Morocco for less than',
-                'Sea propietario en Marruecos por menos de', 'Eigentum in Marokko für weniger als',
-                'Torne-se proprietário em Marrocos por menos de', 'Diventi proprietario in Marocco con meno di',
-                'Word eigenaar in Marokko voor minder dan', 'Legyen tulajdonos Marokkóban ennyi alatt:',
+            'ma' => ['500 000 MAD', 'photo-villa-maroc', [
+                'Devenez propriétaire pour moins de', 'Become a homeowner for less than',
+                'Sea propietario por menos de', 'Eigentum für weniger als',
+                'Torne-se proprietário por menos de', 'Diventi proprietario con meno di',
+                'Word eigenaar voor minder dan', 'Legyen tulajdonos ennyi alatt:',
             ]],
         ][$country];
         $ink = ['color' => self::INK];
         $card = ['radius' => 7, 'shadow' => '0 0 14px rgba(0, 0, 0, 0.2)'];
+
+        if ('ma' === $country) {
+            return self::slide($country, HomeSlide::ROW_BOTTOM, 'Petits budgets', 'affordable_homes', 'linear-gradient(110deg, #ffbcbc 5%, #5630cf 100%)', null, [
+                self::image('Photo', $photo,
+                    ['x' => 250, 'y' => 16, 'w' => 117, 'h' => 117] + $card,
+                    ['x' => 16, 'y' => 156, 'w' => 156, 'h' => 104] + $card),
+                self::text('Accroche', $text,
+                    ['x' => 16, 'y' => 16, 'w' => 195, 'h' => 63, 'fontSize' => 18, 'lineHeight' => 21] + $ink,
+                    ['x' => 16, 'y' => 16, 'w' => 165, 'h' => 63, 'valign' => 'bottom', 'fontSize' => 18, 'lineHeight' => 21] + $ink),
+                self::text('Prix', array_fill(0, \count(self::LOCALES), $price),
+                    ['x' => 16, 'y' => 79, 'w' => 230, 'h' => 48, 'fontSize' => 31, 'lineHeight' => 48] + $ink,
+                    ['x' => 16, 'y' => 79, 'w' => 168, 'h' => 29, 'fontSize' => 23, 'lineHeight' => 29] + $ink),
+            ]);
+        }
 
         return self::slide($country, HomeSlide::ROW_BOTTOM, 'Petits budgets', 'affordable_homes', 'linear-gradient(110deg, #ffbcbc 5%, #5630cf 100%)', null, [
             self::image('Photo', $photo,
@@ -256,8 +298,8 @@ final class HomeSlideCatalog
                 ['x' => 16, 'y' => 16, 'w' => 220, 'h' => 64, 'valign' => 'bottom', 'fontSize' => 18, 'lineHeight' => 21] + $ink,
                 ['x' => 16, 'y' => 14, 'w' => 165, 'h' => 106, 'valign' => 'bottom', 'fontSize' => 17, 'lineHeight' => 21] + $ink),
             self::text('Prix', array_fill(0, \count(self::LOCALES), $price),
-                ['x' => 16, 'y' => 82, 'w' => 230, 'h' => 48, 'fontSize' => 'ma' === $country ? 36 : 42, 'lineHeight' => 48] + $ink,
-                ['x' => 16, 'y' => 122, 'w' => 165, 'h' => 36, 'fontSize' => 'ma' === $country ? 25 : 31, 'lineHeight' => 36] + $ink),
+                ['x' => 16, 'y' => 82, 'w' => 230, 'h' => 48, 'fontSize' => 42, 'lineHeight' => 48] + $ink,
+                ['x' => 16, 'y' => 122, 'w' => 165, 'h' => 36, 'fontSize' => 31, 'lineHeight' => 36] + $ink),
         ]);
     }
 
@@ -266,15 +308,28 @@ final class HomeSlideCatalog
      */
     private static function whereToInvest(string $country): array
     {
-        return self::smallPhoto($country, 'Où investir', 'where_to_invest', $country.'-investir', 2,
+        if ('ma' === $country) {
+            $white = ['color' => '#ffffff'];
+
+            return self::slide($country, HomeSlide::ROW_BOTTOM, 'Où investir', 'where_to_invest', '#038dcb', 'ma-investir', [
+                self::text('Accroche', [
+                    "Top 4 des villes\noù investir", "Top 4 cities\nto invest in", "Top 4 de ciudades\npara invertir en", "Top 4 der Städte\nzum Investieren in",
+                    "Top 4 das cidades\npara investir em", "Le 4 migliori città\nper investire in", "Top 4 van steden\nom te investeren in", "A 4 legjobb város\nbefektetéshez",
+                ],
+                    ['x' => 16, 'y' => 109, 'w' => 210, 'h' => 42, 'fontSize' => 18, 'lineHeight' => 21] + $white,
+                    ['x' => 16, 'y' => 16, 'w' => 170, 'h' => 42, 'fontSize' => 18, 'lineHeight' => 21] + $white),
+                self::text('Titre', ['au Maroc', 'Morocco', 'Marruecos', 'Marokko', 'Marrocos', 'Marocco', 'Marokko', 'Marokkó'],
+                    ['x' => 16, 'y' => 148, 'w' => 230, 'h' => 53, 'fontSize' => 38, 'lineHeight' => 53] + $white,
+                    ['x' => 16, 'y' => 58, 'w' => 168, 'h' => 38, 'fontSize' => 30, 'lineHeight' => 38] + $white),
+            ]);
+        }
+
+        return self::smallPhoto($country, 'Où investir', 'where_to_invest', 'fr-investir', 2,
             [
                 'Top 4 des villes où investir', 'Top 4 cities to invest in', 'Las 4 mejores ciudades para invertir', 'Top 4 der Städte zum Investieren',
                 'Top 4 das cidades para investir', 'Le 4 migliori città in cui investire', 'Top 4 van steden om te investeren', 'A 4 legjobb város befektetéshez',
             ],
-            [
-                'fr' => ['en France', 'France', 'en Francia', 'in Frankreich', 'em França', 'in Francia', 'in Frankrijk', 'Franciaország'],
-                'ma' => ['au Maroc', 'Morocco', 'en Marruecos', 'in Marokko', 'em Marrocos', 'in Marocco', 'in Marokko', 'Marokkó'],
-            ][$country],
+            ['en France', 'France', 'en Francia', 'in Frankreich', 'em França', 'in Francia', 'in Frankrijk', 'Franciaország'],
         );
     }
 
@@ -300,20 +355,24 @@ final class HomeSlideCatalog
             ]);
         }
 
+        // Le titre hongrois habituel est trop long à côté de la liste des agences.
+        $title[7] = 'Népszerű irodák';
         $layers = [self::overlay(HomeSlide::ROW_BOTTOM, 'rgba(0, 0, 0, 0.5)', 'rgba(0, 0, 0, 0.5)')];
         $agencies = [
-            ['logo-vaneau', "Vaneau\nMaroc", "Vaneau\nMorocco"],
-            ['logo-sothebys', "Sotheby’s\nMorocco", "Sotheby’s\nMorocco"],
-            ['logo-laforain', "Laforain\nImmobilier", "Laforain\nImmobilier"],
+            ['logo-immobilier-sans-frontieres', "L’immobilier\nsans\nfrontières", 16, 106, 54],
+            ['logo-sothebys', "Sotheby’s\nMorocco", 90, 172, 36],
+            ['logo-laforain', "Laforain\nImmobilier", 146, 220, 36],
         ];
 
-        foreach ($agencies as $index => [$logo, $nameFr, $name]) {
+        // y (ordinateur), y (mobile) et hauteur du nom ; le logo est centré dessus.
+        foreach ($agencies as $index => [$logo, $name, $desktopY, $mobileY, $height]) {
+            $logoOffset = ($height - 36) / 2;
             $layers[] = self::image('Logo '.($index + 1), $logo,
-                ['x' => 16, 'y' => 16 + 57 * $index, 'w' => 36, 'h' => 36],
-                ['x' => 16, 'y' => 118 + 50 * $index, 'w' => 36, 'h' => 36]);
-            $layers[] = self::text('Agence '.($index + 1), [$nameFr, ...array_fill(0, \count(self::LOCALES) - 1, $name)],
-                ['x' => 62, 'y' => 16 + 57 * $index, 'w' => 115, 'h' => 36, 'valign' => 'middle', 'fontSize' => 16, 'lineHeight' => 18] + self::ON_PHOTO,
-                ['x' => 61, 'y' => 118 + 50 * $index, 'w' => 115, 'h' => 36, 'valign' => 'middle', 'fontSize' => 16, 'lineHeight' => 18] + self::ON_PHOTO);
+                ['x' => 16, 'y' => $desktopY + $logoOffset, 'w' => 36, 'h' => 36],
+                ['x' => 16, 'y' => $mobileY + $logoOffset, 'w' => 36, 'h' => 36]);
+            $layers[] = self::text('Agence '.($index + 1), array_fill(0, \count(self::LOCALES), $name),
+                ['x' => 63, 'y' => $desktopY, 'w' => 115, 'h' => $height, 'valign' => 'middle', 'fontSize' => 18, 'lineHeight' => 18] + self::ON_PHOTO,
+                ['x' => 62, 'y' => $mobileY, 'w' => 120, 'h' => $height, 'valign' => 'middle', 'fontSize' => 18, 'lineHeight' => 18] + self::ON_PHOTO);
         }
 
         return self::slide($country, HomeSlide::ROW_BOTTOM, 'Agences à Marrakech', 'agency_spotlight', '#24445c', 'ma-agences', [
@@ -322,7 +381,7 @@ final class HomeSlideCatalog
                 ['x' => 207, 'y' => 16, 'w' => 160, 'h' => 22, 'align' => 'right', 'fontSize' => 18] + self::ON_PHOTO,
                 ['x' => 16, 'y' => 18, 'w' => 160, 'h' => 22, 'fontSize' => 18] + self::ON_PHOTO),
             self::text('Titre', $title,
-                ['x' => 165, 'y' => 46, 'w' => 202, 'h' => 100, 'align' => 'right', 'fontSize' => 27, 'lineHeight' => 30] + self::ON_PHOTO,
+                ['x' => 167, 'y' => 47, 'w' => 200, 'h' => 100, 'align' => 'right', 'fontSize' => 30, 'lineHeight' => 30] + self::ON_PHOTO,
                 ['x' => 16, 'y' => 46, 'w' => 165, 'h' => 66, 'fontSize' => 18, 'lineHeight' => 21] + self::ON_PHOTO),
         ]);
     }
@@ -332,20 +391,32 @@ final class HomeSlideCatalog
      */
     private static function countryLiving(string $country): array
     {
-        $onPhoto = 'ma' === $country;
-        $style = $onPhoto ? self::ON_PHOTO : ['color' => self::INK];
+        $ink = ['color' => self::INK];
+        $ma = 'ma' === $country;
+        [$kicker, $title] = $ma ? [
+            [
+                'Plaisir d’une maison à la', 'The joy of a home in the', 'El placer de una casa en el', 'Freude am Haus auf dem',
+                'O prazer de uma casa no', 'Il piacere di una casa in', 'Genieten van een huis op het', 'Egy ház öröme',
+            ],
+            ['campagne', 'countryside', 'campo', 'Land', 'campo', 'campagna', 'platteland', 'vidéken'],
+        ] : [
+            ['Des maisons à la', 'Houses in the', 'Casas en el', 'Häuser auf dem', 'Casas no', 'Case in', 'Huizen op het', 'Házak'],
+            ['Campagne', 'Countryside', 'Campo', 'Land', 'Campo', 'Campagna', 'Platteland', 'Vidéken'],
+        ];
 
-        return self::slide($country, HomeSlide::ROW_BOTTOM, 'Maisons à la campagne', 'country_living', '#bde7c5', $country.'-campagne', [
-            ...($onPhoto ? [self::smallOverlay()] : []),
+        // Même illustration pour les deux pays.
+        return self::slide($country, HomeSlide::ROW_BOTTOM, 'Maisons à la campagne', 'country_living', '#bde7c5', 'fr-campagne', [
             self::text('Pays', self::countryName($country),
-                ['x' => 16, 'y' => 16, 'w' => 220, 'h' => 22, 'fontSize' => 18] + $style,
-                ['x' => 16, 'y' => 18, 'w' => 160, 'h' => 22, 'fontSize' => 18] + $style),
-            self::text('Accroche', ['Des maisons à la', 'Houses in the', 'Casas en el', 'Häuser auf dem', 'Casas no', 'Case in', 'Huizen op het', 'Házak'],
-                ['x' => 16, 'y' => 46, 'w' => 220, 'h' => 22, 'fontSize' => 18] + $style,
-                ['x' => 16, 'y' => 48, 'w' => 160, 'h' => 22, 'fontSize' => 18] + $style),
-            self::text('Titre', ['Campagne', 'Countryside', 'Campo', 'Land', 'Campo', 'Campagna', 'Platteland', 'Vidéken'],
-                ['x' => 16, 'y' => 66, 'w' => 245, 'h' => 48, 'fontSize' => 40, 'lineHeight' => 48] + $style,
-                ['x' => 16, 'y' => 68, 'w' => 168, 'h' => 34, 'fontSize' => 26, 'lineHeight' => 34] + $style),
+                ['x' => 16, 'y' => 16, 'w' => 220, 'h' => 22, 'fontSize' => 18] + $ink,
+                ['x' => 16, 'y' => 18, 'w' => 160, 'h' => 22, 'fontSize' => 18] + $ink),
+            self::text('Accroche', $kicker,
+                ['x' => 16, 'y' => 46, 'w' => $ma ? 265 : 220, 'h' => 22, 'fontSize' => 18] + $ink,
+                ['x' => 16, 'y' => 48, 'w' => 160, 'h' => $ma ? 42 : 22, 'fontSize' => 18] + ($ma ? ['valign' => 'bottom'] : []) + $ink),
+            self::text('Titre', $title,
+                ['x' => 16, 'y' => 66, 'w' => $ma ? 265 : 245, 'h' => 48, 'fontSize' => $ma ? 42 : 40, 'lineHeight' => 48] + $ink,
+                $ma
+                    ? ['x' => 16, 'y' => 90, 'w' => 160, 'h' => 21, 'fontSize' => 18] + $ink
+                    : ['x' => 16, 'y' => 68, 'w' => 168, 'h' => 34, 'fontSize' => 26, 'lineHeight' => 34] + $ink),
         ]);
     }
 

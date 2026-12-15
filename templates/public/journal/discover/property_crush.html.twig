@@ -1,6 +1,6 @@
 {#
  Template: templates/public/journal/discover/property_crush.html.twig
- Role: Page « Votre prochain cruuuuuuush immobilier » du journal.
+ Role: Page « Votre prochain crush immobilier » du journal.
  Context: Rendu par App\Controller\Public\Journal\DiscoverController, route app_journal_discover_property_crush
           (/{fr|ma}-{langue}/journal/discover/property-crush/).
  Maintenance: Mise en page commune dans _layout.html.twig ; un corps d'article par pays dans _content/ ;
@@ -11,9 +11,8 @@
 
 {% set page = 'property_crush' %}
 
-{# Nouvelle maquette : France uniquement #}
-{% set main_class = country == 'fr' ? 'journal-page--v2' : '' %}
-{% set related_eyebrow = country != 'fr' %}
+{% set main_class = 'journal-page--v2' %}
+{% set related_eyebrow = false %}
 
 {# Photos de couverture (images/pages/journal/) et sommaire : section → clé de l'intitulé #}
 {% set article = {

@@ -47,17 +47,8 @@
     grid-row: span 2;
 }
 
-.journal-page__cover--columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+.journal-page__cover--panorama {
     height: 596px;
-    border: 0;
-    border-radius: 0;
-}
-
-.journal-page__cover--columns img {
-    border: 1px solid var(--color-gray-light);
-    border-radius: var(--radius-8);
 }
 
 /* ---------- Article ---------- */
@@ -166,6 +157,10 @@
 
 .journal-page__photo--square {
     aspect-ratio: 1;
+}
+
+.journal-page__photo--half {
+    aspect-ratio: 416 / 232;
 }
 
 .journal-page__photo--wide {
@@ -501,6 +496,26 @@
     padding: 4px 16px;
 }
 
+/* Annonce grise : coups de cœur Maroc (7546:7943) */
+.journal-page__note--neutral {
+    background: var(--journal-neutral);
+}
+
+/* Graphiques en colonnes : biens à rénover Maroc (7542:26935) */
+.journal-page--charts-ma .journal-page__columns-group .guide-page__caption {
+    color: #6d6f72;
+}
+
+.journal-page--charts-ma .journal-page__columns-group .journal-page__bar:only-child {
+    width: min(50%, 72px);
+}
+
+.journal-page--charts-ma .journal-page__legend {
+    justify-content: center;
+    gap: 8px 48px;
+    margin-bottom: 0;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (min-width: 576px) {
@@ -539,11 +554,6 @@
 @media (max-width: 575.98px) {
     .journal-page__cover {
         height: 340px;
-    }
-
-    .journal-page__cover--columns {
-        gap: 8px;
-        height: 260px;
     }
 
     .journal-page__city {
