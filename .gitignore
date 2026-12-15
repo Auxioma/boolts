@@ -14,6 +14,8 @@
 ###> phpunit/phpunit ###
 /phpunit.xml
 /.phpunit.cache/
+/.idea/
+/.vscode/
 ###< phpunit/phpunit ###
 
 ###> symfony/asset-mapper ###
