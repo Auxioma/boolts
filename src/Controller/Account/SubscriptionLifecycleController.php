@@ -12,6 +12,7 @@
 
 namespace App\Controller\Account;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\Billing\AgencySubscription;
 use App\Entity\User;
 use App\Repository\Billing\AgencySubscriptionRepository;
@@ -26,7 +27,6 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use App\Controller\Traits\TranslatesMessages;
 
 #[Route(
     path: [

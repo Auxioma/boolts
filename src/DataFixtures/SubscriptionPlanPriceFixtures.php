@@ -64,7 +64,7 @@ final class SubscriptionPlanPriceFixtures extends Fixture implements DependentFi
 
                 // Les références existantes (utilisées par les autres fixtures) restent sur l'EUR.
                 $reference = self::SUBSCRIPTION_PLAN_PRICE_REFERENCE_PREFIX.str_replace('-', '_', $data['code']);
-                $this->addReference('EUR' === $code ? $reference : $reference.'_'.strtolower($code), $price);
+                $this->addReference('EUR' === $code ? $reference : $reference.'_'.mb_strtolower($code), $price);
             }
         }
 

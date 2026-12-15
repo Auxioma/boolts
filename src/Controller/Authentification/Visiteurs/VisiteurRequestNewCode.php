@@ -12,6 +12,7 @@
 
 namespace App\Controller\Authentification\Visiteurs;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Service\Authentification\EmailVerificationService;
@@ -19,7 +20,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * HTTP controller for module Authentification / Visiteurs / VisiteurRequestNewCode.

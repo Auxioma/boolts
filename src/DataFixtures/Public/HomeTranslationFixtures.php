@@ -48,7 +48,7 @@ final class HomeTranslationFixtures extends Fixture
                 'home.listings.previous' => 'Précédent',
                 'home.listings.next' => 'Suivant',
                 'home.content.title' => 'Le monde est plein d’adresses. Trouvez la vôtre.',
-                'home.content.description' => "Avec Boolts, explorez des opportunités immobilières partout dans le monde, proposées par des agences dont nous vérifions l’existence avant publication.",
+                'home.content.description' => 'Avec Boolts, explorez des opportunités immobilières partout dans le monde, proposées par des agences dont nous vérifions l’existence avant publication.',
                 'home.partout.title' => 'Achetez. Louez. Partout.',
                 'home.partout.more' => 'Voir plus',
                 'home.codes.title' => 'Boolts redéfinit',

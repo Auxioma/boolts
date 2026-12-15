@@ -15,23 +15,23 @@
 {% set reachedStep = stepperStep|default(step) %}
 
 {% set steps = [
-    { step: 1, title: 'mes_biens.stepper.type_bien'|trans },
-    { step: 2, title: 'mes_biens.stepper.type_transaction'|trans },
-    { step: 3, title: 'mes_biens.stepper.adresse'|trans },
-    { step: 4, title: 'mes_biens.stepper.caracteristiques'|trans },
+    {step: 1, title: 'mes_biens.stepper.type_bien'|trans},
+    {step: 2, title: 'mes_biens.stepper.type_transaction'|trans},
+    {step: 3, title: 'mes_biens.stepper.adresse'|trans},
+    {step: 4, title: 'mes_biens.stepper.caracteristiques'|trans},
 ] %}
 
 {# L'étape 5 est affichée uniquement si l'adresse est en France. #}
 {% if showBilanEnergetique %}
     {% set steps = steps|merge([
-        { step: 5, title: 'mes_biens.stepper.bilan_energetique'|trans },
+        {step: 5, title: 'mes_biens.stepper.bilan_energetique'|trans},
     ]) %}
 {% endif %}
 
 {% set steps = steps|merge([
-    { step: 6, title: 'mes_biens.stepper.photos'|trans },
-    { step: 7, title: 'mes_biens.stepper.description'|trans },
-    { step: 8, title: 'mes_biens.stepper.prix'|trans },
+    {step: 6, title: 'mes_biens.stepper.photos'|trans},
+    {step: 7, title: 'mes_biens.stepper.description'|trans},
+    {step: 8, title: 'mes_biens.stepper.prix'|trans},
 ]) %}
 
 {# Position visuelle : sans bilan énergétique, les étapes 6/7/8 remontent d'un cran. #}

@@ -78,7 +78,7 @@ final class VisitorLocaleExtension extends AbstractExtension
     {
         $this->listingCounts ??= $this->propertyRepository->countPublishedByCountry();
 
-        return ($this->listingCounts[strtoupper($iso)] ?? 0) > self::MIN_LISTINGS;
+        return ($this->listingCounts[mb_strtoupper($iso)] ?? 0) > self::MIN_LISTINGS;
     }
 
     /**
@@ -88,7 +88,7 @@ final class VisitorLocaleExtension extends AbstractExtension
      */
     public function countryInModal(string $iso): bool
     {
-        return \in_array(strtoupper($iso), $this->launchCountries, true) || $this->countryHasListings($iso);
+        return \in_array(mb_strtoupper($iso), $this->launchCountries, true) || $this->countryHasListings($iso);
     }
 
     /**
@@ -127,7 +127,7 @@ final class VisitorLocaleExtension extends AbstractExtension
          */
         $visitorLocale = null !== $request ? $this->visitorLocaleResolver->resolve($request) : null;
         $countryLocale = $visitorLocale['countryLocale'] ?? null;
-        $detectedCountry = strtoupper((string) ($visitorLocale['countryCode'] ?? ''));
+        $detectedCountry = mb_strtoupper((string) ($visitorLocale['countryCode'] ?? ''));
 
         return $this->modalData = [
             'countries' => $this->countries($locale),
@@ -149,7 +149,7 @@ final class VisitorLocaleExtension extends AbstractExtension
         $countries = [];
 
         foreach ($this->paysRepository->findBy(['iso' => $this->launchCountries]) as $pays) {
-            $iso = strtoupper((string) $pays->getIso());
+            $iso = mb_strtoupper((string) $pays->getIso());
 
             if (!$this->countryInModal($iso)) {
                 continue;
@@ -177,7 +177,7 @@ final class VisitorLocaleExtension extends AbstractExtension
         $languages = [];
 
         foreach ($this->languesRepository->findBy(['iso' => VisitorLocaleResolver::SUPPORTED], ['id' => 'ASC']) as $langue) {
-            $iso = strtolower((string) $langue->getIso());
+            $iso = mb_strtolower((string) $langue->getIso());
 
             $languages[] = [
                 'iso' => $iso,
@@ -198,7 +198,7 @@ final class VisitorLocaleExtension extends AbstractExtension
         $currencies = [];
 
         foreach ($this->deviseRepository->findAll() as $devise) {
-            $code = strtoupper((string) $devise->getCode());
+            $code = mb_strtoupper((string) $devise->getCode());
 
             if ('' === $code) {
                 continue;

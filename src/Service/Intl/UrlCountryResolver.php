@@ -47,7 +47,7 @@ final class UrlCountryResolver
 
     public function findPays(?string $country): ?Pays
     {
-        $iso = strtoupper(trim((string) $country));
+        $iso = mb_strtoupper(mb_trim((string) $country));
 
         if (1 !== preg_match('/^[A-Z]{2}$/', $iso)) {
             return null;
@@ -72,7 +72,7 @@ final class UrlCountryResolver
     {
         $country = $request->attributes->get(self::ROUTE_PARAM);
 
-        return \is_string($country) && '' !== $country ? strtolower($country) : null;
+        return \is_string($country) && '' !== $country ? mb_strtolower($country) : null;
     }
 
     /**
@@ -83,7 +83,7 @@ final class UrlCountryResolver
     {
         $detected = $this->visitorLocaleResolver->detectedCountryCode($request);
 
-        return $this->exists($detected) ? strtolower((string) $detected) : $this->defaultCountry();
+        return $this->exists($detected) ? mb_strtolower((string) $detected) : $this->defaultCountry();
     }
 
     /**
@@ -105,11 +105,11 @@ final class UrlCountryResolver
      */
     public function currentIso(): string
     {
-        return strtoupper($this->current());
+        return mb_strtoupper($this->current());
     }
 
     public function defaultCountry(): string
     {
-        return strtolower($this->defaultCountry);
+        return mb_strtolower($this->defaultCountry);
     }
 }

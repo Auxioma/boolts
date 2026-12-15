@@ -79,7 +79,7 @@ class LangueParler
 
     public function getLabelWithFlag(): string
     {
-        return trim(($this->getFlag() ?? '').' '.$this->name);
+        return mb_trim(($this->getFlag() ?? '').' '.$this->name);
     }
 
     /**

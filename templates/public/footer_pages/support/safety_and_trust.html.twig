@@ -23,11 +23,11 @@
 {% endblock %}
 
 {% block guide_content %}
-    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+    {{ include('public/navbar_pages/_guide_content.html.twig', {
         p: p,
         figure_src: 'images/pages/assistance/securite-confiance-article.jpg',
         related_src: 'images/pages/assistance/conseils-anti-fraude.jpg',
         related_title: 'footer.support.anti_fraud'|trans,
         related_href: path('app_support_anti_fraud_tips'),
-    } only %}
+    }, false) }}
 {% endblock %}

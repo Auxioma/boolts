@@ -12,6 +12,7 @@
 
 namespace App\Controller\Public;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\User;
 use App\Routing\PublicRoute;
 use App\Service\Messagerie\MessagerieManager;
@@ -20,7 +21,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * Bouton « Envoie message agence » de la page agence : ouvre (ou reprend) le contact

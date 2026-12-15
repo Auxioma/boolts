@@ -9,6 +9,7 @@
  * Ce code source est la propriété exclusive de Auxioma Web Agency et Pastelit Co.
  * Toute reproduction, modification, distribution ou utilisation sans autorisation préalable est interdite.
  */
+
 namespace App\Twig;
 
 use App\Service\FooterCitiesProvider;

@@ -12,13 +12,13 @@
 
 namespace App\Mailer;
 
+use App\Entity\User;
+use App\Service\Intl\RecipientLocale;
 use Scheb\TwoFactorBundle\Mailer\AuthCodeMailerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use App\Service\Intl\RecipientLocale;
-use App\Entity\User;
 
 final class TwoFactorEmailMailer implements AuthCodeMailerInterface
 {

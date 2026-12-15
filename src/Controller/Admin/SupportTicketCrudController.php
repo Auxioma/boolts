@@ -198,9 +198,9 @@ class SupportTicketCrudController extends AbstractCrudController
             return '—';
         }
 
-        $name = in_array('ROLE_AGENCE', $agence->getRoles(), true)
-            ? trim((string) $agence->getEntreprise())
-            : trim($agence->getPrenom().' '.$agence->getNom());
+        $name = \in_array('ROLE_AGENCE', $agence->getRoles(), true)
+            ? mb_trim((string) $agence->getEntreprise())
+            : mb_trim($agence->getPrenom().' '.$agence->getNom());
 
         return '' === $name
             ? (string) $agence->getEmail()
@@ -213,6 +213,6 @@ class SupportTicketCrudController extends AbstractCrudController
             return '—';
         }
 
-        return in_array('ROLE_AGENCE', $user->getRoles(), true) ? 'Agence' : 'Particulier';
+        return \in_array('ROLE_AGENCE', $user->getRoles(), true) ? 'Agence' : 'Particulier';
     }
 }

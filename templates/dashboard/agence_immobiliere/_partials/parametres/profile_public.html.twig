@@ -66,7 +66,7 @@
             {% set totalDone = doneRequiredItems|length %}
 
             {% set progress = totalRequired > 0 ? ((totalDone / totalRequired) * 100)|round : 0 %}
-            {% set publicProfileUrl = app.user.slug is not empty ? path('app_public_detail_agence', {slug : app.user.slug}) : '' %}
+            {% set publicProfileUrl = app.user.slug is not empty ? path('app_public_detail_agence', {slug: app.user.slug}) : '' %}
             {% set profileComplete = totalDone == totalRequired %}
             {% set publicProfileReady = publicProfileUrl is not empty and profileComplete %}
             {% set hasContactAddress = app.user and (app.user.adresseContact is not empty or app.user.codePostalContact is not empty or app.user.villeContact is not empty or app.user.paysContact is not empty) %}
@@ -158,7 +158,7 @@
 
                                     {# <button type="button" class="btn btn-link p-0 text-decoration-none js-edit-button js-btn-pen" data-action="click->field-save#handle" data-field-save-field-param="entreprise" data-field-save-input-param="#{{ form.entreprise.vars.id }}" data-field-save-output-param="#entreprise-public-value">
                                         <i class="icon-pen"></i>
-                                    </button> 
+                                    </button>
                                     #}
                                 </div>
 
@@ -170,7 +170,7 @@
                                             },
                                         }) }}
 
-                                        {#  
+                                        {#
                                         <button type="button" class="btn btn-link p-0 text-decoration-none js-btn-save" data-action="click->field-save#handle" data-field-save-field-param="entreprise" data-field-save-input-param="#{{ form.entreprise.vars.id }}" data-field-save-output-param="#entreprise-public-value">
                                             <i class="icon-save"></i>
                                         </button>
@@ -218,8 +218,6 @@
 
                     </div>
                 </div>
-
-                
 
                 <div
                     class="connexion-securite mt-32 bg-white"
@@ -768,7 +766,7 @@
 
                                         <span class="js-opening-status paragraphe">{{ 'detail_bien.hours.closed'|trans }}</span>
 
-                                        <div class="opening-slot js-opening-first" hidden> 
+                                        <div class="opening-slot js-opening-first" hidden>
                                             {{ protoOuvertureMatin|replace({__name__: '0'})|raw }}
                                             {{ protoFermetureMatin|replace({__name__: '0'})|raw }}
                                         </div>

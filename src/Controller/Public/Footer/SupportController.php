@@ -25,7 +25,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class SupportController extends AbstractController
 {
     /**
-     * Centre d’aide
+     * Centre d’aide.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/support/help-center/',
@@ -39,7 +39,7 @@ final class SupportController extends AbstractController
     }
 
     /**
-     * Nous contacter
+     * Nous contacter.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/support/contact-us/',
@@ -53,7 +53,7 @@ final class SupportController extends AbstractController
     }
 
     /**
-     * Sécurité et confiance
+     * Sécurité et confiance.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/support/safety-and-trust/',
@@ -67,7 +67,7 @@ final class SupportController extends AbstractController
     }
 
     /**
-     * Signaler un problème
+     * Signaler un problème.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/support/report-a-problem/',
@@ -81,7 +81,7 @@ final class SupportController extends AbstractController
     }
 
     /**
-     * Conseils anti-fraude
+     * Conseils anti-fraude.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/support/anti-fraud-tips/',

@@ -12,6 +12,7 @@
 
 namespace App\Controller\Public;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\AgencyProfileDailyVisit;
 use App\Entity\Enum\StatutAnnonceImmobiliere;
 use App\Entity\Filter\ModalFilter;
@@ -25,6 +26,7 @@ use App\Repository\PropertyRepository;
 use App\Repository\UserRepository;
 use App\Routing\PublicRoute;
 use App\Service\ContactForm\ContactMailer;
+use App\Service\Intl\VisitorCurrencyResolver;
 use App\Service\Property\CountryCodeResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -32,7 +34,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * HTTP controller for module Public / DetailAgenceController.
@@ -54,6 +55,7 @@ final class DetailAgenceController extends AbstractController
      */
     public function __construct(
         private readonly ContactMailer $contactMailer,
+        private readonly VisitorCurrencyResolver $visitorCurrencyResolver,
     ) {
     }
 
@@ -92,6 +94,8 @@ final class DetailAgenceController extends AbstractController
         $allowedSorts = [
             'p.createdAt',
             'p.views',
+            PropertyRepository::SORT_PRICE,
+            PropertyRepository::SORT_SURFACE,
         ];
 
         if (!\in_array($sort, $allowedSorts, true)) {
@@ -120,6 +124,7 @@ final class DetailAgenceController extends AbstractController
                 direction: mb_strtoupper($direction),
                 locale: $request->getLocale(),
                 statuts: self::PUBLIC_STATUTS,
+                priceDevise: $this->visitorCurrencyResolver->resolve(),
             ),
             $request->query->getInt('page', 1),
             8,

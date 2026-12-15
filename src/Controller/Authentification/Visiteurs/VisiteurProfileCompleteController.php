@@ -12,6 +12,7 @@
 
 namespace App\Controller\Authentification\Visiteurs;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Form\Authentification\CompleteProfileType;
 use App\Repository\UserRepository;
 use App\Service\Registration\RegistrationLocaleResolver;
@@ -24,7 +25,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * HTTP controller for module Authentification / Visiteurs / VisiteurProfileCompleteController.

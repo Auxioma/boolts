@@ -64,14 +64,14 @@
                                     </p>
 
                                     <div class="agence-profile-infos">
-                                         <p class="mb-0" style="color:#5d00ff">{{ user.emailContact }}</p>  
+                                         <p class="mb-0" style="color:#5d00ff">{{ user.emailContact }}</p>
                                          <p class="mt-2 mb-0" style="color:#0b0f14">{{ 'detail_agence.profile.agency_type'|trans }} -
                                             {{ user.adresseContact }}
                                             {{ user.codePostalContact }}
                                             {{ user.villeContact }}
-                                            {{ user.paysContact is not empty ? ', ' ~ user.paysContact : '' }}    
+                                            {{ user.paysContact is not empty ? ', ' ~ user.paysContact : '' }}
                                         </p>
-                                     
+
                                     </div>
 
                                     {# Liste des langue parlé #}
@@ -103,8 +103,6 @@
                                 </div>
                                 <div class="d-flex flex-wrap gap-2">
 
-                                   
-
                                     <button
                                         type="button"
                                         class="agence-filter-btn rounded-pill p-accent"
@@ -123,7 +121,6 @@
 
                             {# Liste des biens immobiliers #}
                             <section class="agence-properties">
-                                
 
                                 <div class="row g-3 g-lg-4">
 
@@ -358,7 +355,6 @@
                 direction: app.request.query.get('direction', 'desc'),
             } : {},
         }) }}
-
 
     </div>
 

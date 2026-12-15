@@ -38,7 +38,7 @@ final class CurrencySwitchController extends AbstractController
     public function switch(Request $request, string $code, DeviseRepository $deviseRepository): Response
     {
         $response = new RedirectResponse($this->safeRedirect($request));
-        $devise = $deviseRepository->findOneBy(['code' => strtoupper($code)]);
+        $devise = $deviseRepository->findOneBy(['code' => mb_strtoupper($code)]);
 
         if (null !== $devise) {
             $response->headers->setCookie(

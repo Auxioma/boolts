@@ -90,16 +90,16 @@ final class LocaleCountryCatalog
      */
     public static function localeFor(?string $countryCode, ?string $regionCode = null): ?string
     {
-        $country = strtoupper(trim((string) $countryCode));
+        $country = mb_strtoupper(mb_trim((string) $countryCode));
 
         if (!isset(self::COUNTRIES[$country])) {
             return null;
         }
 
-        $region = strtoupper(trim((string) $regionCode));
+        $region = mb_strtoupper(mb_trim((string) $regionCode));
 
         if (str_contains($region, '-')) {
-            $region = substr($region, strrpos($region, '-') + 1);
+            $region = mb_substr($region, mb_strrpos($region, '-') + 1);
         }
 
         return self::REGIONS[$country][$region] ?? self::COUNTRIES[$country];
@@ -121,7 +121,7 @@ final class LocaleCountryCatalog
             return $locale;
         }
 
-        $country = strtoupper(trim((string) $countryCode));
+        $country = mb_strtoupper(mb_trim((string) $countryCode));
 
         if (isset(self::SITE_LANGUAGE_COUNTRIES[$country])) {
             $language = self::SITE_LANGUAGE_COUNTRIES[$country];

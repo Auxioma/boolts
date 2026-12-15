@@ -12,6 +12,7 @@
 
 namespace App\Controller\Public;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\Property;
 use App\Entity\User;
 use App\Routing\PublicRoute;
@@ -21,7 +22,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * Ouvre (ou reprend) la conversation entre le visiteur connecté et l'agence d'un bien,

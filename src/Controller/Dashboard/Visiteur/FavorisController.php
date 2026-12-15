@@ -12,6 +12,7 @@
 
 namespace App\Controller\Dashboard\Visiteur;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\Favoris;
 use App\Entity\Property;
 use App\Repository\FavorisRepository;
@@ -21,7 +22,6 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Controller\Traits\TranslatesMessages;
 
 #[IsGranted('ROLE_USER')]
 /**

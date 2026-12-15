@@ -12,6 +12,7 @@
 
 namespace App\Controller\Public;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\CategoryBien;
 use App\Entity\CategoryBienTransaction;
 use App\Entity\Filter\ModalFilter;
@@ -22,6 +23,7 @@ use App\Form\SearchBar\FilterCityCountryType;
 use App\Repository\PropertyRepository;
 use App\Routing\PublicRoute;
 use App\Service\Intl\UrlCountryResolver;
+use App\Service\Intl\VisitorCurrencyResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -33,7 +35,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Uid\Uuid;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * HTTP controller for module Public / SearchController.
@@ -57,6 +58,7 @@ final class SearchController extends AbstractController
         private readonly PropertyRepository $propertyRepository,
         private readonly PaginatorInterface $paginator,
         private readonly EntityManagerInterface $entityManager,
+        private readonly VisitorCurrencyResolver $visitorCurrencyResolver,
     ) {
     }
 
@@ -254,7 +256,7 @@ final class SearchController extends AbstractController
         $sort = (string) $request->query->get('sort', 'p.createdAt');
         $direction = mb_strtolower((string) $request->query->get('direction', 'desc'));
 
-        if (!\in_array($sort, ['p.createdAt', 'p.views'], true)) {
+        if (!\in_array($sort, ['p.createdAt', 'p.views', PropertyRepository::SORT_PRICE, PropertyRepository::SORT_SURFACE], true)) {
             $sort = 'p.createdAt';
         }
 
@@ -363,7 +365,8 @@ final class SearchController extends AbstractController
                     $filters,
                     $locale,
                     $sort,
-                    mb_strtoupper($direction)
+                    mb_strtoupper($direction),
+                    $this->visitorCurrencyResolver->resolve()
                 );
 
             /*
@@ -399,7 +402,8 @@ final class SearchController extends AbstractController
                         $mapBounds['west'],
                         $criteria['selectedCountryCode'] ?? null,
                         $sort,
-                        mb_strtoupper($direction)
+                        mb_strtoupper($direction),
+                        $this->visitorCurrencyResolver->resolve()
                     );
             } else {
                 /*
@@ -415,7 +419,8 @@ final class SearchController extends AbstractController
                         $locale,
                         $criteria['selectedCountryCode'] ?? null,
                         $sort,
-                        mb_strtoupper($direction)
+                        mb_strtoupper($direction),
+                        $this->visitorCurrencyResolver->resolve()
                     );
             }
         }

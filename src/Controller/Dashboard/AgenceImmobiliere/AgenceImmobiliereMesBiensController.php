@@ -12,6 +12,7 @@
 
 namespace App\Controller\Dashboard\AgenceImmobiliere;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\AgencyNotification;
 use App\Entity\CategoryBienTransaction;
 use App\Entity\Enum\StatutAnnonceImmobiliere;
@@ -43,7 +44,6 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use App\Controller\Traits\TranslatesMessages;
 
 #[Route(
     path: PublicRoute::PREFIX.'/dashboard/pro/listings',

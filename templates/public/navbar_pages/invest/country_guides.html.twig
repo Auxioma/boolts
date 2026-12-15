@@ -23,12 +23,12 @@
 {% endblock %}
 
 {% block guide_content %}
-    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+    {{ include('public/navbar_pages/_guide_content.html.twig', {
         p: p,
         figure_src: 'images/pages/investir/illustration-investissement.jpg',
         related_src: 'images/pages/investir/quartier-residentiel-etranger.jpg',
         related_title: 'navbar.invest.abroad'|trans,
         related_href: path('app_invest_abroad'),
         eyebrow_style: 'chapter',
-    } only %}
+    }, false) }}
 {% endblock %}

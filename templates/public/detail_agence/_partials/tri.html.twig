@@ -21,6 +21,14 @@
                                         {% set currentLabel = 'detail_agence.sort.current.views_desc'|trans %}
                                     {% elseif currentSort == 'p.views' and currentDirection == 'asc' %}
                                         {% set currentLabel = 'detail_agence.sort.current.views_asc'|trans %}
+                                    {% elseif currentSort == 'price' and currentDirection == 'asc' %}
+                                        {% set currentLabel = 'detail_agence.sort.current.price_asc'|trans %}
+                                    {% elseif currentSort == 'price' and currentDirection == 'desc' %}
+                                        {% set currentLabel = 'detail_agence.sort.current.price_desc'|trans %}
+                                    {% elseif currentSort == 'surface' and currentDirection == 'asc' %}
+                                        {% set currentLabel = 'detail_agence.sort.current.surface_asc'|trans %}
+                                    {% elseif currentSort == 'surface' and currentDirection == 'desc' %}
+                                        {% set currentLabel = 'detail_agence.sort.current.surface_desc'|trans %}
                                     {% endif %}
 {# sort_icon_only (page de recherche) : même rendu que le bouton Filtres de la toolbar (icône seule sous 992px) #}
 {% set sortIconOnly = sort_icon_only|default(false) %}
@@ -78,6 +86,38 @@
             role="menuitem"
         >
             {{ 'detail_agence.sort.option.views_asc'|trans }}
+        </a>
+
+        <a
+            href="{{ path(routeName, baseParams|merge({sort: 'price', direction: 'asc'})) }}"
+            class="agence-filter-sort__item {{ currentSort == 'price' and currentDirection == 'asc' ? 'agence-filter-sort__item--active' : '' }}"
+            role="menuitem"
+        >
+            {{ 'detail_agence.sort.option.price_asc'|trans }}
+        </a>
+
+        <a
+            href="{{ path(routeName, baseParams|merge({sort: 'price', direction: 'desc'})) }}"
+            class="agence-filter-sort__item {{ currentSort == 'price' and currentDirection == 'desc' ? 'agence-filter-sort__item--active' : '' }}"
+            role="menuitem"
+        >
+            {{ 'detail_agence.sort.option.price_desc'|trans }}
+        </a>
+
+        <a
+            href="{{ path(routeName, baseParams|merge({sort: 'surface', direction: 'asc'})) }}"
+            class="agence-filter-sort__item {{ currentSort == 'surface' and currentDirection == 'asc' ? 'agence-filter-sort__item--active' : '' }}"
+            role="menuitem"
+        >
+            {{ 'detail_agence.sort.option.surface_asc'|trans }}
+        </a>
+
+        <a
+            href="{{ path(routeName, baseParams|merge({sort: 'surface', direction: 'desc'})) }}"
+            class="agence-filter-sort__item {{ currentSort == 'surface' and currentDirection == 'desc' ? 'agence-filter-sort__item--active' : '' }}"
+            role="menuitem"
+        >
+            {{ 'detail_agence.sort.option.surface_desc'|trans }}
         </a>
 
     </div>

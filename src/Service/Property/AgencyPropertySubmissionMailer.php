@@ -15,6 +15,7 @@ namespace App\Service\Property;
 use App\Entity\Enum\StatutAnnonceImmobiliere;
 use App\Entity\Property;
 use App\Entity\User;
+use App\Service\Intl\RecipientLocale;
 use App\Service\Intl\UrlCountryResolver;
 use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
@@ -22,7 +23,6 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use App\Service\Intl\RecipientLocale;
 
 /**
  * E-mails transactionnels envoyés à l'agence propriétaire tout au long du
@@ -224,7 +224,7 @@ final readonly class AgencyPropertySubmissionMailer
         $params = ['slug' => $slug];
 
         // Lien dans le pays du bien (/{pays}-{langue}/…) ; sinon pays du contexte du routeur.
-        $country = strtolower((string) $property->getCodeIsoPays());
+        $country = mb_strtolower((string) $property->getCodeIsoPays());
 
         if (1 === preg_match('/^[a-z]{2}$/', $country)) {
             $params[UrlCountryResolver::ROUTE_PARAM] = $country;

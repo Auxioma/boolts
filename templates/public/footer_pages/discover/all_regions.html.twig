@@ -23,11 +23,11 @@
 {% endblock %}
 
 {% block guide_content %}
-    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+    {{ include('public/navbar_pages/_guide_content.html.twig', {
         p: p,
         figure_src: 'images/pages/decouvrir/toutes-les-regions-article.jpg',
         related_src: 'images/pages/decouvrir/toutes-les-villes.jpg',
         related_title: 'footer.discover.cities'|trans,
         related_href: path('app_discover_all_cities'),
-    } only %}
+    }, false) }}
 {% endblock %}

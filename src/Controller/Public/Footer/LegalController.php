@@ -25,7 +25,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class LegalController extends AbstractController
 {
     /**
-     * Confidentialité
+     * Confidentialité.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/legal/privacy/',
@@ -39,7 +39,7 @@ final class LegalController extends AbstractController
     }
 
     /**
-     * Conditions générales
+     * Conditions générales.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/legal/terms/',
@@ -53,7 +53,7 @@ final class LegalController extends AbstractController
     }
 
     /**
-     * Fonctionnement du site
+     * Fonctionnement du site.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/legal/how-it-works/',

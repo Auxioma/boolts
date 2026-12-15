@@ -94,8 +94,6 @@
                 </div>
             </div>
 
-
-
             {# Pages Discover du journal : France et Maroc uniquement #}
             {% set journal_country = visitor_country_iso()|lower %}
             {% if journal_country in constant('App\\Controller\\Public\\Journal\\DiscoverController::COUNTRIES') %}
@@ -239,8 +237,6 @@ position: absolute;
   position: relative;
                 }
 
-
-
                 /* ==================================================
                        TABLETTE
                        ================================================== */
@@ -383,7 +379,7 @@ top: -116px;
                                     </h2>
 
                                     <p>
-                                        {{ 'home.app.description'|trans }} 
+                                        {{ 'home.app.description'|trans }}
                                     </p>
 
                                     <a

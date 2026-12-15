@@ -145,13 +145,13 @@
 
                     <ul class="dpe-bien-list">
                         {% for row in [
-                            { letter: 'a', range: '< 71' },
-                            { letter: 'b', range: '71 – 110' },
-                            { letter: 'c', range: '111 – 180' },
-                            { letter: 'd', range: '181 – 250' },
-                            { letter: 'e', range: '251 – 330' },
-                            { letter: 'f', range: '331 – 420' },
-                            { letter: 'g', range: '> 420' },
+                            {letter: 'a', range: '< 71'},
+                            {letter: 'b', range: '71 – 110'},
+                            {letter: 'c', range: '111 – 180'},
+                            {letter: 'd', range: '181 – 250'},
+                            {letter: 'e', range: '251 – 330'},
+                            {letter: 'f', range: '331 – 420'},
+                            {letter: 'g', range: '> 420'},
                         ] %}
                             <li class="dpe-bien-row dpe-bien-row-{{ row.letter }} {% if row.letter == dpe_bien_active %}active{% endif %}" data-letter="{{ row.letter }}">
                                 <span class="dpe-bien-letter paragraphe">{{ row.letter|upper }}</span>
@@ -174,7 +174,7 @@
                                 for="{{ form.dpeMin.vars.id }}"
                                 class="mb-16 p-accent"
                             >
-                                {{ 'mes_biens.bilan_energetique.couts.minimum'|trans }} 
+                                {{ 'mes_biens.bilan_energetique.couts.minimum'|trans }}
                                 <span>{{ 'mes_biens.optional'|trans }}</span>
                             </label>
 

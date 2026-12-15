@@ -23,11 +23,11 @@
 {% endblock %}
 
 {% block guide_content %}
-    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+    {{ include('public/navbar_pages/_guide_content.html.twig', {
         p: p,
         figure_src: 'images/pages/monde/devenez-pionnier-article.jpg',
         related_src: 'images/pages/monde/devenir-partenaire.jpg',
         related_title: 'footer.world.partner'|trans,
         related_href: path('app_global_become_a_partner'),
-    } only %}
+    }, false) }}
 {% endblock %}

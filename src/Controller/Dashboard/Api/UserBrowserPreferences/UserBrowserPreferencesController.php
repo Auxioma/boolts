@@ -12,6 +12,7 @@
 
 namespace App\Controller\Dashboard\Api\UserBrowserPreferences;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\FuseauHoraire;
 use App\Entity\Langues;
 use App\Entity\Pays;
@@ -25,7 +26,6 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Controller\Traits\TranslatesMessages;
 
 #[IsGranted('IS_AUTHENTICATED_FULLY')]
 /**

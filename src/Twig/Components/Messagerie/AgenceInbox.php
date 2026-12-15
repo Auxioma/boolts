@@ -115,7 +115,7 @@ final class AgenceInbox
      */
     public function getAnnonces(): array
     {
-        $query = mb_strtolower(trim($this->query));
+        $query = mb_strtolower(mb_trim($this->query));
 
         return array_values(array_filter(
             $this->getAllAnnonces(),
@@ -180,7 +180,7 @@ final class AgenceInbox
      */
     public function getConversations(): array
     {
-        $query = mb_strtolower(trim($this->conversationQuery));
+        $query = mb_strtolower(mb_trim($this->conversationQuery));
         $unread = $this->getUnreadByConversation();
 
         return array_values(array_filter(

@@ -13,11 +13,11 @@
 namespace App\Service\Authentification;
 
 use App\Entity\User;
+use App\Service\Intl\RecipientLocale;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use App\Service\Intl\RecipientLocale;
 
 final readonly class EmailVerificationService
 {

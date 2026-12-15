@@ -13,8 +13,8 @@
 namespace App\Form\Authentification;
 
 use App\Entity\LangueParler;
-use App\Repository\LangueParlerRepository;
 use App\Entity\User;
+use App\Repository\LangueParlerRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;

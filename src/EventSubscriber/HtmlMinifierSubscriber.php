@@ -65,7 +65,7 @@ class HtmlMinifierSubscriber implements EventSubscriberInterface
 
         $contentType = (string) $response->headers->get('Content-Type', '');
 
-        if (!str_starts_with(strtolower($contentType), 'text/html')) {
+        if (!str_starts_with(mb_strtolower($contentType), 'text/html')) {
             return;
         }
 
@@ -120,7 +120,7 @@ class HtmlMinifierSubscriber implements EventSubscriberInterface
         $minified = preg_replace_callback(
             "#\x1A(\d+)\x1A#",
             static fn (array $matches): string => $protectedBlocks[(int) $matches[1]],
-            trim($minified)
+            mb_trim($minified)
         );
 
         return $minified ?? $html;

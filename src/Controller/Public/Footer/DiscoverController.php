@@ -25,7 +25,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DiscoverController extends AbstractController
 {
     /**
-     * Toutes les villes
+     * Toutes les villes.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/discover/all-cities/',
@@ -39,7 +39,7 @@ final class DiscoverController extends AbstractController
     }
 
     /**
-     * Toutes les régions
+     * Toutes les régions.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/discover/all-regions/',
@@ -53,7 +53,7 @@ final class DiscoverController extends AbstractController
     }
 
     /**
-     * Tous les pays
+     * Tous les pays.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/discover/all-countries/',

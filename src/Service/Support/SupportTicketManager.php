@@ -94,7 +94,7 @@ final class SupportTicketManager
      */
     private function validate(string $content): array
     {
-        $content = trim($content);
+        $content = mb_trim($content);
 
         if ('' === $content) {
             return [$this->translator->trans('messaging.error.empty')];
@@ -109,7 +109,7 @@ final class SupportTicketManager
 
     private function addMessage(SupportTicket $ticket, User $sender, bool $fromAdmin, string $content): void
     {
-        $content = trim($content);
+        $content = mb_trim($content);
 
         $message = (new SupportMessage())
             ->setTicket($ticket)

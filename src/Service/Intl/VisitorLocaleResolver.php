@@ -178,7 +178,7 @@ final readonly class VisitorLocaleResolver
 
     private function countryCode(mixed $value): ?string
     {
-        $code = strtoupper(trim((string) $value));
+        $code = mb_strtoupper(mb_trim((string) $value));
 
         // "XX" / "T1" : codes Cloudflare pour pays inconnu / Tor.
         return 1 === preg_match('/^[A-Z]{2}$/', $code) && 'XX' !== $code ? $code : null;
@@ -186,7 +186,7 @@ final readonly class VisitorLocaleResolver
 
     private function supported(mixed $locale): ?string
     {
-        $locale = strtolower(substr(trim((string) $locale), 0, 2));
+        $locale = mb_strtolower(mb_substr(mb_trim((string) $locale), 0, 2));
 
         return \in_array($locale, self::SUPPORTED, true) ? $locale : null;
     }

@@ -12,6 +12,7 @@
 
 namespace App\Controller\Authentification;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Service\Registration\RegistrationLocaleResolver;
@@ -19,7 +20,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * Reçoit les indices de langue / fuseau horaire du navigateur pendant le tunnel

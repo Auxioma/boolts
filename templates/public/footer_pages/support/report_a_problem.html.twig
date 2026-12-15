@@ -23,11 +23,11 @@
 {% endblock %}
 
 {% block guide_content %}
-    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+    {{ include('public/navbar_pages/_guide_content.html.twig', {
         p: p,
         figure_src: 'images/pages/assistance/signaler-probleme-article.jpg',
         related_src: 'images/pages/assistance/securite-confiance.jpg',
         related_title: 'footer.support.safety'|trans,
         related_href: path('app_support_safety_and_trust'),
-    } only %}
+    }, false) }}
 {% endblock %}

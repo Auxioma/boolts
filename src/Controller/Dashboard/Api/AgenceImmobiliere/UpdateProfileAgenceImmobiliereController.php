@@ -12,6 +12,7 @@
 
 namespace App\Controller\Dashboard\Api\AgenceImmobiliere;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\HoraireOuverture;
 use App\Entity\User;
 use App\Form\Dashboard\AgenceImmobiliere\ProfileAgenceType;
@@ -25,7 +26,6 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * HTTP controller for module Dashboard / Api / AgenceImmobiliere / UpdateProfileAgenceImmobiliereController.

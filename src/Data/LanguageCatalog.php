@@ -214,26 +214,26 @@ final class LanguageCatalog
      */
     public static function flagFor(string $languageCode): ?string
     {
-        $country = self::LANGUAGES[strtolower($languageCode)]['country'] ?? null;
+        $country = self::LANGUAGES[mb_strtolower($languageCode)]['country'] ?? null;
 
         if (null === $country) {
             return null;
         }
 
-        $country = strtoupper($country);
+        $country = mb_strtoupper($country);
 
         if (str_contains($country, '-')) {
             // Drapeau de subdivision : 🏴 + caractères "tag" + terminateur.
             $flag = mb_chr(0x1F3F4);
-            foreach (str_split(strtolower(str_replace('-', '', $country))) as $char) {
-                $flag .= mb_chr(0xE0000 + ord($char));
+            foreach (mb_str_split(mb_strtolower(str_replace('-', '', $country))) as $char) {
+                $flag .= mb_chr(0xE0000 + \ord($char));
             }
 
             return $flag.mb_chr(0xE007F);
         }
 
         // Drapeau national : deux "regional indicator symbols".
-        return mb_chr(0x1F1E6 + ord($country[0]) - ord('A'))
-            .mb_chr(0x1F1E6 + ord($country[1]) - ord('A'));
+        return mb_chr(0x1F1E6 + \ord($country[0]) - \ord('A'))
+            .mb_chr(0x1F1E6 + \ord($country[1]) - \ord('A'));
     }
 }

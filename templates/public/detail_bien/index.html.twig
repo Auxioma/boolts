@@ -86,15 +86,15 @@
                         <div class="row">
                             {% if property.titreDuLogement|trim is not empty %}
                                 <h2 class="mb-24 mb-24-0">
-                                    {{ property.titreDuLogement }} 
+                                    {{ property.titreDuLogement }}
                                 </h2>
                             {% endif %}
 
-                            {% if totalPictures > 5 %} 
+                            {% if totalPictures > 5 %}
                                 {{ include('public/detail_bien/_partials/image/plus_cinq_image.html.twig') }}
                             {% elseif totalPictures == 5 %}
                                 {{ include('public/detail_bien/_partials/image/cinq_image.html.twig') }}
-                        
+
                             {% elseif totalPictures == 3 or totalPictures == 4 %}
                                 {{ include('public/detail_bien/_partials/image/trois_image.html.twig') }}
                             {% elseif totalPictures == 2 %}
@@ -141,9 +141,9 @@
                                                     class="bt-contact-card__link"
                                                 >     <p class="p-accent mb-0">
                                                         {{ property.user.entreprise }}
-              
+
                                                         <i class="icon-chevron-right ms-1"></i>
-                                                   
+
                                                     </p> </a>
                                                 <p class="bt-contact-card__address">
                                                     {{ 'detail_bien.contact.agency_type'|trans }} -
@@ -188,9 +188,6 @@
                                                 </a>
                                             {% endif %}
 
-
-
-
                                             {% if property.user.numeroContact is not empty %}
                                                 <a href="tel:{{ property.user.numeroContact }}" class="agence-btn agence-btn-primary p-accent">
                                                     <i class="icon-phone"></i>
@@ -234,8 +231,6 @@
         </main>
 
         {{ include('public/detail_bien/_partials/composant/call_info_mobile.html.twig') }}
-
-
 
         {# ========================= #}
         {# MODALE 1 : GRILLE PHOTOS #}

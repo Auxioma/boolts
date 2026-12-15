@@ -23,11 +23,11 @@
 {% endblock %}
 
 {% block guide_content %}
-    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+    {{ include('public/navbar_pages/_guide_content.html.twig', {
         p: p,
         figure_src: 'images/pages/professionnels/illustration-professionnels.jpg',
         related_src: 'images/pages/professionnels/agent-independant-rendez-vous.jpg',
         related_title: 'navbar.pro.independent_agents'|trans,
         related_href: path('app_professionals_independent_agents'),
-    } only %}
+    }, false) }}
 {% endblock %}

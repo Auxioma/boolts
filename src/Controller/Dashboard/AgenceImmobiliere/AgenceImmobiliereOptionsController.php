@@ -12,6 +12,7 @@
 
 namespace App\Controller\Dashboard\AgenceImmobiliere;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\AgencyNotification;
 use App\Entity\Billing\AgencyPaymentMethod;
 use App\Entity\Billing\Enum\BoosterTransactionType;
@@ -47,7 +48,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Controller\Traits\TranslatesMessages;
 
 #[Route(name: 'agence_immobiliere_')]
 #[IsGranted('ROLE_AGENCE')]

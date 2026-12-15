@@ -23,11 +23,11 @@
 {% endblock %}
 
 {% block guide_content %}
-    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+    {{ include('public/navbar_pages/_guide_content.html.twig', {
         p: p,
         figure_src: 'images/pages/monde/notre-expansion-article.jpg',
         related_src: 'images/pages/monde/devenez-pionnier.jpg',
         related_title: 'footer.world.pioneer'|trans,
         related_href: path('app_global_become_a_pioneer'),
-    } only %}
+    }, false) }}
 {% endblock %}

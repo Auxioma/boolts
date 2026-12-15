@@ -14,6 +14,7 @@ namespace App\Repository;
 
 use App\Entity\Billing\Enum\PropertyBoostStatus;
 use App\Entity\Booster\PropertyBoost;
+use App\Entity\Devise;
 use App\Entity\Enum\StatutAnnonceImmobiliere;
 use App\Entity\Favoris;
 use App\Entity\Property;
@@ -230,6 +231,14 @@ class PropertyRepository extends ServiceEntityRepository
                 ->addOrderBy('p.createdAt', 'DESC');
         }
 
+        if (self::SORT_PRICE === $sort) {
+            return $this->applyPriceSort($queryBuilder, $direction);
+        }
+
+        if (self::SORT_SURFACE === $sort) {
+            return $this->applySurfaceSort($queryBuilder, $direction);
+        }
+
         return $queryBuilder->orderBy('p.createdAt', $direction);
     }
 
@@ -278,7 +287,15 @@ class PropertyRepository extends ServiceEntityRepository
         'p.createdAt',
         'p.views',
         'favorisCount',
+        self::SORT_PRICE,
+        self::SORT_SURFACE,
     ];
+
+    /** Tri par prix : prix de vente, ou loyer + charges pour une location. */
+    public const string SORT_PRICE = 'price';
+
+    /** Tri par surface totale. */
+    public const string SORT_SURFACE = 'surface';
 
     /**
      * Statuts affichés dans la liste principale paginée / filtrable
@@ -307,7 +324,8 @@ class PropertyRepository extends ServiceEntityRepository
     private const string PRICE_RANGE_EXPRESSION = 'COALESCE(NULLIF(p.prix, 0), NULLIF(p.montantLoyerHorsCharge, 0))';
 
     /**
-     * @param list<StatutAnnonceImmobiliere> $statuts statuts visibles (défaut : liste « Mes biens »)
+     * @param list<StatutAnnonceImmobiliere> $statuts     statuts visibles (défaut : liste « Mes biens »)
+     * @param Devise|null                    $priceDevise devise d'affichage, pour le tri par prix
      */
     public function findPropertysByUserWithFiltersQuery(
         User $user,
@@ -317,6 +335,7 @@ class PropertyRepository extends ServiceEntityRepository
         string $direction = 'DESC',
         ?string $locale = null,
         array $statuts = self::MES_BIENS_LISTED_STATUTS,
+        ?Devise $priceDevise = null,
     ): QueryBuilder {
         if (
             isset($filters['modal_filter'])
@@ -655,6 +674,14 @@ class PropertyRepository extends ServiceEntityRepository
                 ->addOrderBy('p.id', $direction);
         }
 
+        if (self::SORT_PRICE === $sort) {
+            return $this->applyPriceSort($qb, $direction, $priceDevise);
+        }
+
+        if (self::SORT_SURFACE === $sort) {
+            return $this->applySurfaceSort($qb, $direction);
+        }
+
         /*
          * Tri par date de création de l'annonce.
          */
@@ -930,6 +957,7 @@ class PropertyRepository extends ServiceEntityRepository
         ?string $paysIsoCode = null,
         string $sort = 'p.createdAt',
         string $direction = 'DESC',
+        ?Devise $priceDevise = null,
     ): QueryBuilder {
         $qb = $this->createQueryBuilder('p')
             ->leftJoin('p.translations', 'pt')
@@ -972,7 +1000,7 @@ class PropertyRepository extends ServiceEntityRepository
                 ->setParameter('cp', mb_trim($cp));
         }
 
-        return $this->applyPublicSearchSort($qb, $sort, $direction);
+        return $this->applyPublicSearchSort($qb, $sort, $direction, $priceDevise);
     }
 
     /**
@@ -981,7 +1009,7 @@ class PropertyRepository extends ServiceEntityRepository
      * Les compteurs passent par des sous-requêtes corrélées pour rester
      * compatibles avec les requêtes en DISTINCT / jointures de traductions.
      */
-    private function applyPublicSearchSort(QueryBuilder $qb, string $sort, string $direction): QueryBuilder
+    private function applyPublicSearchSort(QueryBuilder $qb, string $sort, string $direction, ?Devise $priceDevise): QueryBuilder
     {
         $direction = 'ASC' === mb_strtoupper($direction) ? 'ASC' : 'DESC';
 
@@ -999,9 +1027,88 @@ class PropertyRepository extends ServiceEntityRepository
                 ->addOrderBy('p.id', $direction);
         }
 
+        if (self::SORT_PRICE === $sort) {
+            return $this->applyPriceSort($qb, $direction, $priceDevise);
+        }
+
+        if (self::SORT_SURFACE === $sort) {
+            return $this->applySurfaceSort($qb, $direction);
+        }
+
         return $qb
             ->orderBy('p.createdAt', $direction)
             ->addOrderBy('p.id', $direction);
+    }
+
+    /**
+     * Tri sur le montant affiché au visiteur : prix pour une vente, loyer + charges
+     * pour une location. Les biens sans prix sont toujours placés en dernier.
+     *
+     * Avec $priceDevise, les montants convertis (property_prix_devise) sont utilisés
+     * lorsqu'ils existent, comme dans {@see \App\Twig\PropertyPriceExtension}.
+     */
+    private function applyPriceSort(QueryBuilder $qb, string $direction, ?Devise $priceDevise = null): QueryBuilder
+    {
+        // Location : même repère que la page d'accueil (slug français de la transaction).
+        $qb
+            ->leftJoin('p.typeTransaction', 'sortTransaction')
+            ->leftJoin('sortTransaction.translations', 'sortRental', 'WITH', "sortRental.locale = 'fr' AND sortRental.slug = 'louer'");
+
+        // Les charges du bien sont en VARCHAR : "1 200,50" doit valoir 1200.50.
+        $charges = 'p.montantDesCharges';
+        foreach ([' ' => '', "\u{00A0}" => '', "\u{202F}" => '', ',' => '.'] as $search => $replacement) {
+            $charges = \sprintf("REPLACE(%s, '%s', '%s')", $charges, $search, $replacement);
+        }
+
+        $amount = self::displayedAmountExpression('p', $charges);
+
+        if (null !== $priceDevise) {
+            $qb
+                ->leftJoin('p.user', 'sortAgency')
+                ->leftJoin(
+                    'p.prixDevises',
+                    'sortPrix',
+                    'WITH',
+                    'sortPrix.devise = :sortDevise AND COALESCE(IDENTITY(p.devise), IDENTITY(sortAgency.devise)) <> :sortDevise'
+                )
+                ->setParameter('sortDevise', $priceDevise->getId());
+
+            $amount = \sprintf(
+                'CASE WHEN sortPrix.id IS NOT NULL THEN %s ELSE %s END',
+                self::displayedAmountExpression('sortPrix', 'sortPrix.montantDesCharges'),
+                $amount
+            );
+        }
+
+        // NULL est classé en dernier en DESC, mais en premier en ASC : d'où la borne haute.
+        if ('ASC' === $direction) {
+            $amount = \sprintf('COALESCE(%s, 1000000000000000000000)', $amount);
+        }
+
+        return $qb
+            ->addSelect($amount.' AS HIDDEN priceAmount')
+            ->orderBy('priceAmount', $direction)
+            ->addOrderBy('p.id', $direction);
+    }
+
+    /**
+     * Tri par surface totale. Les biens sans surface sont toujours placés en dernier.
+     */
+    private function applySurfaceSort(QueryBuilder $qb, string $direction): QueryBuilder
+    {
+        return $qb
+            ->addSelect('CASE WHEN p.surfaceTotal > 0 THEN 0 ELSE 1 END AS HIDDEN surfaceMissing')
+            ->orderBy('surfaceMissing', 'ASC')
+            ->addOrderBy('p.surfaceTotal', $direction)
+            ->addOrderBy('p.id', $direction);
+    }
+
+    private static function displayedAmountExpression(string $alias, string $charges): string
+    {
+        $price = \sprintf('NULLIF(%s.prix, 0)', $alias);
+        $rent = \sprintf('(NULLIF(%s.montantLoyerHorsCharge, 0) + COALESCE(%s, 0))', $alias, $charges);
+
+        return \sprintf('CASE WHEN sortRental.id IS NOT NULL THEN COALESCE(%2$s, %1$s) ELSE COALESCE(%1$s, %2$s) END', $price, $rent);
     }
 
     /**
@@ -1291,6 +1398,7 @@ class PropertyRepository extends ServiceEntityRepository
         ?string $paysIsoCode = null,
         string $sort = 'p.createdAt',
         string $direction = 'DESC',
+        ?Devise $priceDevise = null,
     ): QueryBuilder {
         $queryBuilder = $this->findBySearchQueryBuilder(
             $transactionTypeId,
@@ -1300,7 +1408,8 @@ class PropertyRepository extends ServiceEntityRepository
             $locale,
             $paysIsoCode,
             $sort,
-            $direction
+            $direction,
+            $priceDevise
         );
 
         $queryBuilder
@@ -1888,7 +1997,7 @@ class PropertyRepository extends ServiceEntityRepository
      *
      * @return array<int, Property>
      */
-    public function findForPublicSearch(array $filters, ?string $locale = null, string $sort = 'p.createdAt', string $direction = 'DESC'): array
+    public function findForPublicSearch(array $filters, ?string $locale = null, string $sort = 'p.createdAt', string $direction = 'DESC', ?Devise $priceDevise = null): array
     {
         if (isset($filters['modal_filter']) && \is_array($filters['modal_filter'])) {
             $filters = $filters['modal_filter'];
@@ -2056,7 +2165,7 @@ class PropertyRepository extends ServiceEntityRepository
                 ->setParameter('dpe', array_map('strtoupper', $dpe));
         }
 
-        return $this->applyPublicSearchSort($qb, $sort, $direction)
+        return $this->applyPublicSearchSort($qb, $sort, $direction, $priceDevise)
             ->getQuery()
             ->getResult();
     }
@@ -2172,6 +2281,7 @@ class PropertyRepository extends ServiceEntityRepository
      * « Mes biens ».
      *
      * @param list<StatutAnnonceImmobiliere> $statuts statuts visibles (défaut : liste « Mes biens »)
+     *
      * @return list<string>
      */
     public function findAgencyFilterCountries(
@@ -2197,6 +2307,7 @@ class PropertyRepository extends ServiceEntityRepository
      * à un pays.
      *
      * @param list<StatutAnnonceImmobiliere> $statuts statuts visibles (défaut : liste « Mes biens »)
+     *
      * @return list<string>
      */
     public function findAgencyFilterCities(
@@ -2232,6 +2343,7 @@ class PropertyRepository extends ServiceEntityRepository
      * district de la traduction), éventuellement restreints à une ville.
      *
      * @param list<StatutAnnonceImmobiliere> $statuts statuts visibles (défaut : liste « Mes biens »)
+     *
      * @return list<string>
      */
     public function findAgencyFilterDistricts(
@@ -2288,8 +2400,7 @@ class PropertyRepository extends ServiceEntityRepository
         User $user,
         ?string $locale,
         array $statuts = self::MES_BIENS_LISTED_STATUTS,
-    ): QueryBuilder
-    {
+    ): QueryBuilder {
         $qb = $this->createQueryBuilder('p')
             ->innerJoin('p.translations', 'pt')
             ->andWhere('p.user = :user')

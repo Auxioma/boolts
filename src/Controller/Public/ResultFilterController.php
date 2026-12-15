@@ -99,7 +99,7 @@ final class ResultFilterController extends AbstractController
             'selectedLocationJson' => null,
 
             // Pays de l'URL au lancement de la recherche (cf. SearchController::localizeSessionModalFilterCountry()).
-            'urlCountry' => strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, '')),
+            'urlCountry' => mb_strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, '')),
 
             /*
              * Filtres de la modale correspondant au lien : transaction + type de bien + pays.
@@ -143,14 +143,14 @@ final class ResultFilterController extends AbstractController
     public function navbar(Request $request): RedirectResponse
     {
         $locale = $request->getLocale();
-        $countryCode = strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, ''));
+        $countryCode = mb_strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, ''));
 
         if (!Countries::exists($countryCode)) {
             throw $this->createNotFoundException('Ce pays est introuvable.');
         }
 
         $transaction = null;
-        $transactionSlug = trim((string) $request->query->get('transaction', ''));
+        $transactionSlug = mb_trim((string) $request->query->get('transaction', ''));
 
         if ('' !== $transactionSlug) {
             $transaction = $this->findTransactionBySlug($transactionSlug, 'fr');
@@ -280,7 +280,7 @@ final class ResultFilterController extends AbstractController
             'selectedLocationJson' => null,
 
             // Pays de l'URL au lancement de la recherche (cf. SearchController::localizeSessionModalFilterCountry()).
-            'urlCountry' => strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, '')),
+            'urlCountry' => mb_strtoupper((string) $request->attributes->get(UrlCountryResolver::ROUTE_PARAM, '')),
 
             /*
              * Filtres de la modale : pays + ville, sous tous leurs noms connus

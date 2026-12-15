@@ -25,7 +25,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class WorldController extends AbstractController
 {
     /**
-     * Pays couverts
+     * Pays couverts.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/global/countries-covered/',
@@ -39,7 +39,7 @@ final class WorldController extends AbstractController
     }
 
     /**
-     * Notre expansion
+     * Notre expansion.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/global/our-expansion/',
@@ -53,7 +53,7 @@ final class WorldController extends AbstractController
     }
 
     /**
-     * Devenez pionnier dans votre pays
+     * Devenez pionnier dans votre pays.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/global/become-a-pioneer/',
@@ -67,7 +67,7 @@ final class WorldController extends AbstractController
     }
 
     /**
-     * Devenir partenaire
+     * Devenir partenaire.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/global/become-a-partner/',

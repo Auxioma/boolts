@@ -12,6 +12,7 @@
 
 namespace App\Controller\Dashboard\AgenceImmobiliere;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\Document\RequiredDocument;
 use App\Entity\Document\UserDocumentRequest;
 use App\Entity\Document\UserDocumentSubmission;
@@ -52,9 +53,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
-use App\Controller\Traits\TranslatesMessages;
 
-#[Route(path: PublicRoute::PREFIX.'/dashboard/pro', name: 'agence_immobiliere_', requirements: PublicRoute::REQUIREMENTS)] 
+#[Route(path: PublicRoute::PREFIX.'/dashboard/pro', name: 'agence_immobiliere_', requirements: PublicRoute::REQUIREMENTS)]
 /**
  * HTTP controller for module Dashboard / AgenceImmobiliere / DashboardController.
  *
@@ -963,7 +963,7 @@ final class DashboardController extends AbstractController
         $sort = $request->query->getString('performance_sort', 'created');
         $direction = mb_strtoupper($request->query->getString('performance_direction', 'desc'));
 
-        if (!\in_array($sort, ['created', 'views'], true)) {
+        if (!\in_array($sort, ['created', 'views', PropertyRepository::SORT_PRICE, PropertyRepository::SORT_SURFACE], true)) {
             $sort = 'created';
         }
 
@@ -1012,341 +1012,341 @@ final class DashboardController extends AbstractController
         return ['custom', $start, $end];
     }
 
-private function buildChart(
-    ChartBuilderInterface $chartBuilder,
-    array $statistics
-): Chart {
-    $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
+    private function buildChart(
+        ChartBuilderInterface $chartBuilder,
+        array $statistics,
+    ): Chart {
+        $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
 
-    $chart->setData([
-        'labels' => $statistics['series']['labels'],
+        $chart->setData([
+            'labels' => $statistics['series']['labels'],
 
-        'datasets' => [
-            // =====================================================
-            // VUES DU PROFIL
-            // =====================================================
-            [
-                'label' => $this->t('agency_dashboard.statistics.chart.profile_views'),
-                'data' => $statistics['series']['profileViews'],
+            'datasets' => [
+                // =====================================================
+                // VUES DU PROFIL
+                // =====================================================
+                [
+                    'label' => $this->t('agency_dashboard.statistics.chart.profile_views'),
+                    'data' => $statistics['series']['profileViews'],
 
-                'borderColor' => '#2563eb',
-                'borderWidth' => 2,
-                'backgroundColor' => 'transparent',
+                    'borderColor' => '#2563eb',
+                    'borderWidth' => 2,
+                    'backgroundColor' => 'transparent',
 
-                'pointStyle' => 'circle',
+                    'pointStyle' => 'circle',
 
-                'pointRadius' => 6,
-                'pointHoverRadius' => 6,
-                'pointHitRadius' => 10,
+                    'pointRadius' => 6,
+                    'pointHoverRadius' => 6,
+                    'pointHitRadius' => 10,
 
-                'pointBackgroundColor' => '#ffffff',
-                'pointBorderColor' => '#2563eb',
-                'pointBorderWidth' => 2,
+                    'pointBackgroundColor' => '#ffffff',
+                    'pointBorderColor' => '#2563eb',
+                    'pointBorderWidth' => 2,
 
-                'tension' => 0,
-                'fill' => false,
+                    'tension' => 0,
+                    'fill' => false,
+                ],
+
+                // =====================================================
+                // ANNONCES PUBLIÉES
+                // =====================================================
+                [
+                    'label' => $this->t('agency_dashboard.statistics.chart.published'),
+                    'data' => $statistics['series']['published'],
+
+                    'borderColor' => '#db6513',
+                    'borderWidth' => 2,
+                    'backgroundColor' => 'transparent',
+
+                    'pointStyle' => 'circle',
+
+                    'pointRadius' => 6,
+                    'pointHoverRadius' => 6,
+                    'pointHitRadius' => 10,
+
+                    'pointBackgroundColor' => '#ffffff',
+                    'pointBorderColor' => '#db6513',
+                    'pointBorderWidth' => 2,
+
+                    'tension' => 0,
+                    'fill' => false,
+                ],
+
+                // =====================================================
+                // VUES DES ANNONCES
+                // =====================================================
+                [
+                    'label' => $this->t('agency_dashboard.statistics.chart.views'),
+                    'data' => $statistics['series']['views'],
+
+                    'borderColor' => '#5d00ff',
+                    'borderWidth' => 2,
+                    'backgroundColor' => 'transparent',
+
+                    'pointStyle' => 'circle',
+
+                    'pointRadius' => 6,
+                    'pointHoverRadius' => 6,
+                    'pointHitRadius' => 10,
+
+                    'pointBackgroundColor' => '#ffffff',
+                    'pointBorderColor' => '#5d00ff',
+                    'pointBorderWidth' => 2,
+
+                    'tension' => 0,
+                    'fill' => false,
+                ],
+
+                // =====================================================
+                // MISES EN FAVORIS
+                // =====================================================
+                [
+                    'label' => 'Mises en favoris',
+                    'data' => $statistics['series']['favorites'],
+
+                    'borderColor' => '#00bcb4',
+                    'borderWidth' => 2,
+                    'backgroundColor' => 'transparent',
+
+                    'pointStyle' => 'circle',
+
+                    'pointRadius' => 6,
+                    'pointHoverRadius' => 6,
+                    'pointHitRadius' => 10,
+
+                    'pointBackgroundColor' => '#ffffff',
+                    'pointBorderColor' => '#00bcb4',
+                    'pointBorderWidth' => 2,
+
+                    'tension' => 0,
+                    'fill' => false,
+                ],
+            ],
+        ]);
+
+        $chart->setOptions([
+            // =========================================================
+            // GÉNÉRAL
+            // =========================================================
+            'responsive' => true,
+            'maintainAspectRatio' => false,
+
+            // =========================================================
+            // ANIMATION
+            // =========================================================
+            'animation' => [
+                'duration' => 700,
+                'easing' => 'easeOutQuart',
             ],
 
-            // =====================================================
-            // ANNONCES PUBLIÉES
-            // =====================================================
-            [
-                'label' => $this->t('agency_dashboard.statistics.chart.published'),
-                'data' => $statistics['series']['published'],
-
-                'borderColor' => '#db6513',
-                'borderWidth' => 2,
-                'backgroundColor' => 'transparent',
-
-                'pointStyle' => 'circle',
-
-                'pointRadius' => 6,
-                'pointHoverRadius' => 6,
-                'pointHitRadius' => 10,
-
-                'pointBackgroundColor' => '#ffffff',
-                'pointBorderColor' => '#db6513',
-                'pointBorderWidth' => 2,
-
-                'tension' => 0,
-                'fill' => false,
-            ],
-
-            // =====================================================
-            // VUES DES ANNONCES
-            // =====================================================
-            [
-                'label' => $this->t('agency_dashboard.statistics.chart.views'),
-                'data' => $statistics['series']['views'],
-
-                'borderColor' => '#5d00ff',
-                'borderWidth' => 2,
-                'backgroundColor' => 'transparent',
-
-                'pointStyle' => 'circle',
-
-                'pointRadius' => 6,
-                'pointHoverRadius' => 6,
-                'pointHitRadius' => 10,
-
-                'pointBackgroundColor' => '#ffffff',
-                'pointBorderColor' => '#5d00ff',
-                'pointBorderWidth' => 2,
-
-                'tension' => 0,
-                'fill' => false,
-            ],
-
-            // =====================================================
-            // MISES EN FAVORIS
-            // =====================================================
-            [
-                'label' => 'Mises en favoris',
-                'data' => $statistics['series']['favorites'],
-
-                'borderColor' => '#00bcb4',
-                'borderWidth' => 2,
-                'backgroundColor' => 'transparent',
-
-                'pointStyle' => 'circle',
-
-                'pointRadius' => 6,
-                'pointHoverRadius' => 6,
-                'pointHitRadius' => 10,
-
-                'pointBackgroundColor' => '#ffffff',
-                'pointBorderColor' => '#00bcb4',
-                'pointBorderWidth' => 2,
-
-                'tension' => 0,
-                'fill' => false,
-            ],
-        ],
-    ]);
-
-    $chart->setOptions([
-        // =========================================================
-        // GÉNÉRAL
-        // =========================================================
-        'responsive' => true,
-        'maintainAspectRatio' => false,
-
-        // =========================================================
-        // ANIMATION
-        // =========================================================
-        'animation' => [
-            'duration' => 700,
-            'easing' => 'easeOutQuart',
-        ],
-
-        // =========================================================
-        // HOVER
-        // =========================================================
-        //
-        // Important :
-        // nearest + xy permet de sélectionner uniquement
-        // la ligne / le point le plus proche de la souris.
-        //
-        'interaction' => [
-            'mode' => 'nearest',
-            'axis' => 'xy',
-            'intersect' => false,
-        ],
-
-        // =========================================================
-        // PLUGINS
-        // =========================================================
-        'plugins' => [
-            'legend' => [
-                'display' => false,
-            ],
-
-            // =====================================================
-            // TOOLTIP
-            // =====================================================
-            'tooltip' => [
-                'enabled' => true,
-
-                /*
-                 * Seulement la courbe la plus proche.
-                 *
-                 * Bleu      => vues du profil
-                 * Orange    => annonces publiées
-                 * Violet    => vues annonces
-                 * Turquoise => favoris
-                 */
+            // =========================================================
+            // HOVER
+            // =========================================================
+            //
+            // Important :
+            // nearest + xy permet de sélectionner uniquement
+            // la ligne / le point le plus proche de la souris.
+            //
+            'interaction' => [
                 'mode' => 'nearest',
                 'axis' => 'xy',
                 'intersect' => false,
-
-                /*
-                 * Position automatique autour du point.
-                 */
-                'position' => 'nearest',
-
-                /*
-                 * Centre le tooltip horizontalement
-                 * sur le point.
-                 */
-                'xAlign' => 'center',
-
-                /*
-                 * Tooltip placé sous le point.
-                 *
-                 *          ●
-                 *          ▼
-                 *       ┌───────┐
-                 *       │       │
-                 *       └───────┘
-                 */
-                'yAlign' => 'top',
-
-                // =============================================
-                // STYLE DU TOOLTIP
-                // =============================================
-
-                'backgroundColor' => '#ffffff',
-
-                /*
-                 * Border
-                 */
-                'borderColor' => '#EBECEC',
-                'borderWidth' => 1,
-
-                /*
-                 * Arrondi
-                 */
-                'cornerRadius' => 8,
-
-                /*
-                 * Pointe
-                 */
-                'caretSize' => 6,
-                'caretPadding' => 0,
-
-                /*
-                 * Padding intérieur
-                 */
-                'padding' => [
-                    'top' => 10,
-                    'right' => 14,
-                    'bottom' => 10,
-                    'left' => 14,
-                ],
-
-                // =============================================
-                // DATE
-                // =============================================
-
-                'titleColor' => '#111827',
-
-                'titleFont' => [
-                    'size' => 12,
-                    'weight' => '600',
-                ],
-
-                'titleSpacing' => 4,
-                'titleMarginBottom' => 6,
-
-                // =============================================
-                // VALEUR
-                // =============================================
-
-                'bodyColor' => '#6B7280',
-
-                'bodyFont' => [
-                    'size' => 12,
-                    'weight' => '400',
-                ],
-
-                'bodySpacing' => 5,
-
-                /*
-                 * Pas de carré coloré.
-                 */
-                'displayColors' => false,
-            ],
-        ],
-
-        // =========================================================
-        // ÉLÉMENTS
-        // =========================================================
-        'elements' => [
-            'line' => [
-                'borderWidth' => 2,
-                'tension' => 0,
             ],
 
-            'point' => [
-                'radius' => 6,
-                'hoverRadius' => 6,
-                'borderWidth' => 2,
-                'hitRadius' => 10,
-            ],
-        ],
-
-        // =========================================================
-        // AXES
-        // =========================================================
-        'scales' => [
-            // =====================================================
-            // X
-            // =====================================================
-            'x' => [
-                'grid' => [
-                    'display' => true,
-                    'drawBorder' => true,
+            // =========================================================
+            // PLUGINS
+            // =========================================================
+            'plugins' => [
+                'legend' => [
+                    'display' => false,
                 ],
 
-                'ticks' => [
-                    /*
-                     * Garde toutes les valeurs dans la courbe,
-                     * mais n'affiche qu'un intervalle de dates.
-                     */
-                    'autoSkip' => true,
+                // =====================================================
+                // TOOLTIP
+                // =====================================================
+                'tooltip' => [
+                    'enabled' => true,
 
                     /*
-                     * Maximum 8 dates visibles.
+                     * Seulement la courbe la plus proche.
+                     *
+                     * Bleu      => vues du profil
+                     * Orange    => annonces publiées
+                     * Violet    => vues annonces
+                     * Turquoise => favoris
                      */
-                    'maxTicksLimit' => 8,
+                    'mode' => 'nearest',
+                    'axis' => 'xy',
+                    'intersect' => false,
 
-                    'maxRotation' => 0,
-                    'minRotation' => 0,
+                    /*
+                     * Position automatique autour du point.
+                     */
+                    'position' => 'nearest',
 
-                    'padding' => 8,
+                    /*
+                     * Centre le tooltip horizontalement
+                     * sur le point.
+                     */
+                    'xAlign' => 'center',
+
+                    /*
+                     * Tooltip placé sous le point.
+                     *
+                     *          ●
+                     *          ▼
+                     *       ┌───────┐
+                     *       │       │
+                     *       └───────┘
+                     */
+                    'yAlign' => 'top',
+
+                    // =============================================
+                    // STYLE DU TOOLTIP
+                    // =============================================
+
+                    'backgroundColor' => '#ffffff',
+
+                    /*
+                     * Border
+                     */
+                    'borderColor' => '#EBECEC',
+                    'borderWidth' => 1,
+
+                    /*
+                     * Arrondi
+                     */
+                    'cornerRadius' => 8,
+
+                    /*
+                     * Pointe
+                     */
+                    'caretSize' => 6,
+                    'caretPadding' => 0,
+
+                    /*
+                     * Padding intérieur
+                     */
+                    'padding' => [
+                        'top' => 10,
+                        'right' => 14,
+                        'bottom' => 10,
+                        'left' => 14,
+                    ],
+
+                    // =============================================
+                    // DATE
+                    // =============================================
+
+                    'titleColor' => '#111827',
+
+                    'titleFont' => [
+                        'size' => 12,
+                        'weight' => '600',
+                    ],
+
+                    'titleSpacing' => 4,
+                    'titleMarginBottom' => 6,
+
+                    // =============================================
+                    // VALEUR
+                    // =============================================
+
+                    'bodyColor' => '#6B7280',
+
+                    'bodyFont' => [
+                        'size' => 12,
+                        'weight' => '400',
+                    ],
+
+                    'bodySpacing' => 5,
+
+                    /*
+                     * Pas de carré coloré.
+                     */
+                    'displayColors' => false,
                 ],
             ],
 
-            // =====================================================
-            // Y
-            // =====================================================
-            'y' => [
-                'beginAtZero' => true,
-
-                'grid' => [
-                    'display' => true,
-                    'drawBorder' => true,
+            // =========================================================
+            // ÉLÉMENTS
+            // =========================================================
+            'elements' => [
+                'line' => [
+                    'borderWidth' => 2,
+                    'tension' => 0,
                 ],
 
-                'ticks' => [
-                    /*
-                     * Maximum environ 6 intervalles.
-                     */
-                    'maxTicksLimit' => 6,
-
-                    /*
-                     * Pas de décimales.
-                     */
-                    'precision' => 0,
-
-                    'padding' => 8,
+                'point' => [
+                    'radius' => 6,
+                    'hoverRadius' => 6,
+                    'borderWidth' => 2,
+                    'hitRadius' => 10,
                 ],
             ],
-        ],
-    ]);
 
-    return $chart;
-}
+            // =========================================================
+            // AXES
+            // =========================================================
+            'scales' => [
+                // =====================================================
+                // X
+                // =====================================================
+                'x' => [
+                    'grid' => [
+                        'display' => true,
+                        'drawBorder' => true,
+                    ],
+
+                    'ticks' => [
+                        /*
+                         * Garde toutes les valeurs dans la courbe,
+                         * mais n'affiche qu'un intervalle de dates.
+                         */
+                        'autoSkip' => true,
+
+                        /*
+                         * Maximum 8 dates visibles.
+                         */
+                        'maxTicksLimit' => 8,
+
+                        'maxRotation' => 0,
+                        'minRotation' => 0,
+
+                        'padding' => 8,
+                    ],
+                ],
+
+                // =====================================================
+                // Y
+                // =====================================================
+                'y' => [
+                    'beginAtZero' => true,
+
+                    'grid' => [
+                        'display' => true,
+                        'drawBorder' => true,
+                    ],
+
+                    'ticks' => [
+                        /*
+                         * Maximum environ 6 intervalles.
+                         */
+                        'maxTicksLimit' => 6,
+
+                        /*
+                         * Pas de décimales.
+                         */
+                        'precision' => 0,
+
+                        'padding' => 8,
+                    ],
+                ],
+            ],
+        ]);
+
+        return $chart;
+    }
 
     private function firstDate(array ...$dateLists): ?\DateTimeImmutable
     {

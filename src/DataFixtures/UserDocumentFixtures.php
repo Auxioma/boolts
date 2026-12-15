@@ -93,7 +93,7 @@ final class UserDocumentFixtures extends Fixture implements DependentFixtureInte
             ->setFileName($fileName)
             ->setOriginalFileName($requiredDocument->getName().'.pdf')
             ->setMimeType('application/pdf')
-            ->setFileSize(\strlen(self::PLACEHOLDER_PDF))
+            ->setFileSize(mb_strlen(self::PLACEHOLDER_PDF))
             ->setStoragePath($storagePath)
             ->setChecksum(hash('sha256', self::PLACEHOLDER_PDF))
             ->setAttemptNumber(1);

@@ -126,7 +126,7 @@ final class MessagerieManager
             throw new \LogicException('L’expéditeur ne participe pas à cette conversation.');
         }
 
-        $content = null !== $content ? trim($content) : null;
+        $content = null !== $content ? mb_trim($content) : null;
         $content = '' === $content ? null : $content;
 
         if (null === $content && null === $attachment) {

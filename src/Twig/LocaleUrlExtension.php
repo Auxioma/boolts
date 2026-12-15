@@ -60,7 +60,7 @@ final class LocaleUrlExtension extends AbstractExtension
             $params = ['_locale' => $locale];
 
             if (null !== $country) {
-                $params[UrlCountryResolver::ROUTE_PARAM] = strtolower($country);
+                $params[UrlCountryResolver::ROUTE_PARAM] = mb_strtolower($country);
             }
 
             return $this->urlGenerator->generate('app_home', $params);
@@ -124,7 +124,7 @@ final class LocaleUrlExtension extends AbstractExtension
             }
 
             $country = $this->urlCountryResolver->fromRoute($request);
-            $hreflang = null !== $country ? $locale.'-'.strtoupper($country) : $locale;
+            $hreflang = null !== $country ? $locale.'-'.mb_strtoupper($country) : $locale;
 
             $urls[$hreflang] = $request->getSchemeAndHttpHost().$path;
         }

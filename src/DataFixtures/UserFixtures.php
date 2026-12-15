@@ -261,8 +261,8 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
      */
     private function randomMobile(string $pays): string
     {
-        $digits = static fn (int $count): string => implode(' ', str_split(
-            str_pad((string) random_int(0, 10 ** $count - 1), $count, '0', \STR_PAD_LEFT),
+        $digits = static fn (int $count): string => implode(' ', mb_str_split(
+            mb_str_pad((string) random_int(0, 10 ** $count - 1), $count, '0', \STR_PAD_LEFT),
             2,
         ));
 

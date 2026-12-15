@@ -161,10 +161,10 @@
                                                 <p
                                                     class="finish-setup__formats p-accent"
                                                     data-document-formats
-                                                    data-default-formats="{{ 'agency_dashboard.document.formats'|trans({'%maxFileSizeMb%': requiredDocument.maxFileSizeMb }) }}"
+                                                    data-default-formats="{{ 'agency_dashboard.document.formats'|trans({'%maxFileSizeMb%': requiredDocument.maxFileSizeMb}) }}"
                                                     {% if submittedFileName and not isSubmittedDocumentRejected %}hidden{% endif %}
                                                 >
-                                                    {{ 'agency_dashboard.document.formats'|trans({'%maxFileSizeMb%': requiredDocument.maxFileSizeMb }) }}
+                                                    {{ 'agency_dashboard.document.formats'|trans({'%maxFileSizeMb%': requiredDocument.maxFileSizeMb}) }}
                                                 </p>
 
                                                 {% set documentForm = document_forms[requiredDocument.id] %}
@@ -1056,6 +1056,54 @@
                                                     data-action="dashboard-property-performance#selectSort"
                                                 >
                                                     {{ 'agency_dashboard.sort.views_asc'|trans }}
+                                                </button>
+
+                                                <button
+                                                    class="sort-menu__item {{ performance_sort == 'price' and performance_direction == 'ASC' ? 'sort-menu__item--active' }}"
+                                                    type="button"
+                                                    role="option"
+                                                    aria-selected="{{ performance_sort == 'price' and performance_direction == 'ASC' ? 'true' : 'false' }}"
+                                                    data-sort="price"
+                                                    data-direction="asc"
+                                                    data-action="dashboard-property-performance#selectSort"
+                                                >
+                                                    {{ 'agency_dashboard.sort.price_asc'|trans }}
+                                                </button>
+
+                                                <button
+                                                    class="sort-menu__item {{ performance_sort == 'price' and performance_direction == 'DESC' ? 'sort-menu__item--active' }}"
+                                                    type="button"
+                                                    role="option"
+                                                    aria-selected="{{ performance_sort == 'price' and performance_direction == 'DESC' ? 'true' : 'false' }}"
+                                                    data-sort="price"
+                                                    data-direction="desc"
+                                                    data-action="dashboard-property-performance#selectSort"
+                                                >
+                                                    {{ 'agency_dashboard.sort.price_desc'|trans }}
+                                                </button>
+
+                                                <button
+                                                    class="sort-menu__item {{ performance_sort == 'surface' and performance_direction == 'ASC' ? 'sort-menu__item--active' }}"
+                                                    type="button"
+                                                    role="option"
+                                                    aria-selected="{{ performance_sort == 'surface' and performance_direction == 'ASC' ? 'true' : 'false' }}"
+                                                    data-sort="surface"
+                                                    data-direction="asc"
+                                                    data-action="dashboard-property-performance#selectSort"
+                                                >
+                                                    {{ 'agency_dashboard.sort.surface_asc'|trans }}
+                                                </button>
+
+                                                <button
+                                                    class="sort-menu__item {{ performance_sort == 'surface' and performance_direction == 'DESC' ? 'sort-menu__item--active' }}"
+                                                    type="button"
+                                                    role="option"
+                                                    aria-selected="{{ performance_sort == 'surface' and performance_direction == 'DESC' ? 'true' : 'false' }}"
+                                                    data-sort="surface"
+                                                    data-direction="desc"
+                                                    data-action="dashboard-property-performance#selectSort"
+                                                >
+                                                    {{ 'agency_dashboard.sort.surface_desc'|trans }}
                                                 </button>
                                             </div>
                                         </div>

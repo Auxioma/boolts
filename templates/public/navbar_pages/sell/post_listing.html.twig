@@ -23,11 +23,11 @@
 {% endblock %}
 
 {% block guide_content %}
-    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+    {{ include('public/navbar_pages/_guide_content.html.twig', {
         p: p,
         figure_src: 'images/pages/vendre/salon-appartement-a-vendre.jpg',
         related_src: 'images/pages/vendre/evaluation-prix-appartement.jpg',
         related_title: 'navbar.sell.estimate'|trans,
         related_href: path('app_sell_valuation'),
-    } only %}
+    }, false) }}
 {% endblock %}

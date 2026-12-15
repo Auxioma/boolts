@@ -12,6 +12,7 @@
 
 namespace App\Controller\Dashboard\AgenceImmobiliere;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\AgencyNotification;
 use App\Entity\User;
 use App\Repository\AgencyNotificationRepository;
@@ -23,7 +24,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Controller\Traits\TranslatesMessages;
 
 // La messagerie et les autres pages du dashboard restent conditionnées à la
 // validation des documents (AgencyDocumentVoter), mais les notifications sont

@@ -1,19 +1,27 @@
 <?php
 
-declare(strict_types=1);
+/**
+ * Copyright(c)2026 Boolts (https://boolts.com)
+ *
+ * Ce fichier fait partie d’un projet développé par Auxioma Web Agency pour l’entreprise Pastelit Co.
+ * Tous droits réservés.
+ *
+ * Ce code source est la propriété exclusive de Auxioma Web Agency et Pastelit Co.
+ * Toute reproduction, modification, distribution ou utilisation sans autorisation préalable est interdite.
+ */
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+require dirname(__DIR__).'/vendor/autoload.php';
 
 use Sabberworm\CSS\OutputFormat;
 use Sabberworm\CSS\Parser;
 
-$directory = dirname(__DIR__) . '/assets/styles';
+$directory = dirname(__DIR__).'/assets/styles';
 
 if (!is_dir($directory)) {
-    fwrite(STDERR, sprintf(
-        "Directory not found: %s%s",
+    fwrite(\STDERR, sprintf(
+        'Directory not found: %s%s',
         $directory,
-        PHP_EOL
+        \PHP_EOL
     ));
 
     exit(1);
@@ -35,7 +43,7 @@ foreach ($iterator as $file) {
         continue;
     }
 
-    if (strtolower($file->getExtension()) !== 'css') {
+    if ('css' !== mb_strtolower($file->getExtension())) {
         continue;
     }
 
@@ -43,11 +51,11 @@ foreach ($iterator as $file) {
 
     $content = file_get_contents($path);
 
-    if ($content === false) {
-        fwrite(STDERR, sprintf(
-            "Unable to read: %s%s",
+    if (false === $content) {
+        fwrite(\STDERR, sprintf(
+            'Unable to read: %s%s',
             $path,
-            PHP_EOL
+            \PHP_EOL
         ));
 
         continue;
@@ -61,20 +69,20 @@ foreach ($iterator as $file) {
 
         file_put_contents(
             $path,
-            rtrim($formattedCss) . PHP_EOL
+            mb_rtrim($formattedCss).\PHP_EOL
         );
 
         echo sprintf(
-            "Formatted: %s%s",
+            'Formatted: %s%s',
             $path,
-            PHP_EOL
+            \PHP_EOL
         );
     } catch (Throwable $exception) {
-        fwrite(STDERR, sprintf(
-            "Error in %s: %s%s",
+        fwrite(\STDERR, sprintf(
+            'Error in %s: %s%s',
             $path,
             $exception->getMessage(),
-            PHP_EOL
+            \PHP_EOL
         ));
     }
 }

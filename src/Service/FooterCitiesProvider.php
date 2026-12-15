@@ -102,7 +102,7 @@ final class FooterCitiesProvider
         $data = $this->data ??= $this->readFile();
         $slugger = new AsciiSlugger();
 
-        foreach ($data[strtoupper($countryCode)] ?? [] as $names) {
+        foreach ($data[mb_strtoupper($countryCode)] ?? [] as $names) {
             foreach ($names as $name) {
                 if ($slugger->slug((string) $name)->lower()->toString() === $slug) {
                     return $names;
@@ -111,7 +111,7 @@ final class FooterCitiesProvider
         }
 
         // Fichier absent : liste d'origine (France).
-        if ([] === $data && self::DEFAULT_COUNTRY === strtoupper($countryCode)) {
+        if ([] === $data && self::DEFAULT_COUNTRY === mb_strtoupper($countryCode)) {
             foreach (self::FALLBACK_CITIES as $name) {
                 if ($slugger->slug($name)->lower()->toString() === $slug) {
                     return ['default' => $name];

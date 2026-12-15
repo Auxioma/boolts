@@ -57,7 +57,6 @@ class ProfileAgenceType extends AbstractType
             ->add('codePostal')
             ->add('pays')
 
-
 ->add('entreprise', TextType::class, [
     'required' => false,
     'attr' => [
@@ -68,16 +67,16 @@ class ProfileAgenceType extends AbstractType
     ],
 ])
             ->add('description', TextareaType::class, [
-    'required' => false,
-    'attr' => [
-        'maxlength' => 500,
-        'rows' => 3,
-        'onkeydown' => "if (event.key === 'Enter') event.preventDefault();",
-    ],
-    'constraints' => [
-        new Length(max: 500),
-    ],
-])
+                'required' => false,
+                'attr' => [
+                    'maxlength' => 500,
+                    'rows' => 3,
+                    'onkeydown' => "if (event.key === 'Enter') event.preventDefault();",
+                ],
+                'constraints' => [
+                    new Length(max: 500),
+                ],
+            ])
 
             ->add('numeroContact', TelType::class, [
                 'label' => 'form.phone.label',

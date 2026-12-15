@@ -40,7 +40,7 @@
 
                                     </div>
 
-                                </div> 
+                                </div>
 
                                 {% set bulkFlashTypes = {
                                     mes_biens_pause: 'pause',
@@ -71,8 +71,6 @@
                                 {# ===================================================
                                BARRE DE RECHERCHE / FILTRES / TRI / DÉPÔT
                                =================================================== #}
-
-
 
                                 <div class="property-tools mb-24 d-flex flex-nowrap align-items-center gap-2">
 
@@ -184,8 +182,6 @@
                                             value=""
                                         >
 
-
-
                                         {# ===========================================
                                        BROUILLONS
                                        Règle métier : 4 brouillons max par utilisateur,
@@ -194,7 +190,7 @@
                                         {% if drafts is not empty %}
 
                                             <section class="mes-biens-card mes-biens-drafts mb-24">
-                                                
+
                                                 <h3 class="mb-4">{{ 'agency_listings.drafts'|trans }}</h3>
 
                                                 <div class="mes-biens-drafts-grid">
@@ -299,6 +295,10 @@
                                     {sort: 'p.createdAt', direction: 'asc', label: 'agency_listings.sort.created_asc', short: 'agency_listings.sort.created_asc'},
                                     {sort: 'p.views', direction: 'desc', label: 'agency_listings.sort.views_desc', short: 'agency_listings.sort.views_desc'},
                                     {sort: 'p.views', direction: 'asc', label: 'agency_listings.sort.views_asc', short: 'agency_listings.sort.views_asc'},
+                                    {sort: 'price', direction: 'asc', label: 'agency_listings.sort.price_asc', short: 'agency_listings.sort.price_asc'},
+                                    {sort: 'price', direction: 'desc', label: 'agency_listings.sort.price_desc', short: 'agency_listings.sort.price_desc'},
+                                    {sort: 'surface', direction: 'asc', label: 'agency_listings.sort.surface_asc', short: 'agency_listings.sort.surface_asc'},
+                                    {sort: 'surface', direction: 'desc', label: 'agency_listings.sort.surface_desc', short: 'agency_listings.sort.surface_desc'},
                                 ] %}
 
                                     {% set currentLabel = 'agency_listings.sort.created_desc' %}
@@ -318,7 +318,7 @@
                                             aria-expanded="false"
                                         >
                                             <i class="icon-arrow-down-up"></i>
-                                            <span class="d-none d-lg-inline">{{ 'agency_listings.sort'|trans }} {{ currentLabel|trans }} </span> 
+                                            <span class="d-none d-lg-inline">{{ 'agency_listings.sort'|trans }} {{ currentLabel|trans }} </span>
                                         </button>
 
                                         <div
@@ -341,7 +341,7 @@
                                     </div>
                                 </div>
                                                 </div>
-                                               
+
                                                                                        {# ===========================================
                                        BARRE D'OUTILS : sélection + actions groupées
                                        =========================================== #}
@@ -428,7 +428,7 @@
 
                                             </div>
 
-                                        {% endif %} 
+                                        {% endif %}
 
                                                 <div class="property-listings">
 
@@ -669,7 +669,6 @@
 
                                                                             </div>
 
-
                                                                             {# IMAGE EXACTE DU FIGMA #}
                                                                             <div class="boost-confirm-illustration">
                                                                                 <img
@@ -679,7 +678,6 @@
                                                                                     height="122"
                                                                                 >
                                                                             </div>
-
 
                                                                             {# INFORMATIONS #}
                                                                             <div class="boost-confirm-infos">
@@ -711,7 +709,6 @@
 
                                                                             </div>
 
-
                                                                             {# TEXTE FIGMA #}
                                                                             <p class="boost-confirm-description">
 
@@ -723,7 +720,6 @@
                                                                                 {{ 'agency_listings.boost_modal.paused_notice'|trans }}
 
                                                                             </p>
-
 
                                                                             {# ACTIONS #}
                                                                             <div class="boost-confirm-actions">
@@ -740,7 +736,7 @@
                                                                                     type="submit"
                                                                                     class="boost-confirm-submit"
                                                                                     formaction="{{ path('agence_immobiliere_mes_biens_boost', {
-                                id: property.id
+                                id: property.id,
                             }) }}"
                                                                                     formmethod="post"
                                                                                     name="_property_token"
@@ -750,7 +746,6 @@
                                                                                 </button>
 
                                                                             </div>
-
 
                                                                         {% else %}
 

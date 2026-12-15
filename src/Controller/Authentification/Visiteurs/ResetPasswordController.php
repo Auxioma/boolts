@@ -12,6 +12,7 @@
 
 namespace App\Controller\Authentification\Visiteurs;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\User;
 use App\Form\Authentification\ChangePasswordFormType;
 use App\Form\Authentification\ResetPasswordRequestFormType;
@@ -30,7 +31,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\ResetPassword\Controller\ResetPasswordControllerTrait;
 use SymfonyCasts\Bundle\ResetPassword\Exception\ResetPasswordExceptionInterface;
 use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
-use App\Controller\Traits\TranslatesMessages;
 
 #[Route(
     path: [
@@ -51,9 +51,9 @@ use App\Controller\Traits\TranslatesMessages;
  */
 class ResetPasswordController extends AbstractController
 {
-    use TranslatesMessages;
-
     use ResetPasswordControllerTrait;
+
+    use TranslatesMessages;
 
     /**
      * Handles the __construct controller action.

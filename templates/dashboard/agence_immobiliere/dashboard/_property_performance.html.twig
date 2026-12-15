@@ -25,7 +25,7 @@
                                     href="{{ path('app_public_detail_bien', {slug: property.slug}) }}"
                                     class="text-reset text-decoration-none bleu-hover"
                                     data-turbo-frame="_top"
-                                    
+
                                 >
                                     {{ property.referenceInterne }}
                                 </a>
@@ -65,7 +65,7 @@
 
                 {% if property.id not in boosted_property_ids %}
                     <button
-                        class="btn property-boost-button p-accent" 
+                        class="btn property-boost-button p-accent"
                         type="button"
                         data-bs-toggle="modal"
                         data-bs-target="#propertyPerformanceBoostModal{{ property.id }}"

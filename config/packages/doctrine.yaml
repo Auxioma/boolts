@@ -24,6 +24,9 @@ doctrine:
         identity_generation_preferences:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         auto_mapping: true
+        dql:
+            string_functions:
+                REPLACE: App\Doctrine\Query\ReplaceFunction
         mappings:
             App:
                 type: attribute

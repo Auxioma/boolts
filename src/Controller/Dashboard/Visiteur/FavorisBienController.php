@@ -12,9 +12,9 @@
 
 namespace App\Controller\Dashboard\Visiteur;
 
-use App\Routing\PublicRoute;
 use App\Entity\User;
 use App\Repository\FavorisRepository;
+use App\Routing\PublicRoute;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -49,5 +49,4 @@ final class FavorisBienController extends AbstractController
             'controller_name' => 'FavorisBienController',
         ]);
     }
-
 }

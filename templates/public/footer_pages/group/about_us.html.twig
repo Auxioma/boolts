@@ -23,11 +23,11 @@
 {% endblock %}
 
 {% block guide_content %}
-    {% include 'public/navbar_pages/_guide_content.html.twig' with {
+    {{ include('public/navbar_pages/_guide_content.html.twig', {
         p: p,
         figure_src: 'images/pages/entreprise/qui-sommes-nous-visite.jpg',
         related_src: 'images/pages/entreprise/recrutement.jpg',
         related_title: 'footer.company.careers'|trans,
         related_href: path('app_group_careers'),
-    } only %}
+    }, false) }}
 {% endblock %}

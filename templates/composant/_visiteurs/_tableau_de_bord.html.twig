@@ -5,7 +5,6 @@
  Maintenance: Preserve blocks, includes, macros, and data attributes used by this view.
 #}
 
-
 <!-- Sidebar 1 -->
 <aside class="col-3 col-lg-2 pt-48 pb-32 px-12 aside-dashboard-navbar d-none d-md-block" data-controller="sidebar-tooltip">
     <div class="h-100">
@@ -81,7 +80,7 @@
 
         <div class="px-10 py-10 mt-22 color-active">
             <a data-sidebar-tooltip-target="link" data-tooltip-title="{{ 'agency_dashboard.sidebar.help'|trans }}"
-               href="{{ path('app_dashboard_visiteur_aides') }}"  
+               href="{{ path('app_dashboard_visiteur_aides') }}"
                class="menu-dashboard-title p-accent  {{ app.request.attributes.get('_canonical_route', app.request.attributes.get('_route')) == 'app_dashboard_visiteur_aides' ? 'active' : '' }}">
                 <span>
                     <i class="icon-circle-help mr-10"></i>

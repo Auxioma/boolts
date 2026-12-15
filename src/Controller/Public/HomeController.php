@@ -12,6 +12,7 @@
 
 namespace App\Controller\Public;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\Search\PropertySearchSession;
 use App\Entity\SearchBar\FilterCityCountry;
 use App\Form\SearchBar\FilterCityCountryType;
@@ -29,7 +30,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Uid\Uuid;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * HTTP controller for module Public / HomeController.
@@ -183,7 +183,7 @@ final class HomeController extends AbstractController
      */
     private function countryFlag(string $countryIsoCode): string
     {
-        $code = strtoupper($countryIsoCode);
+        $code = mb_strtoupper($countryIsoCode);
 
         if (1 !== preg_match('/^[A-Z]{2}$/', $code)) {
             return '';

@@ -12,6 +12,7 @@
 
 namespace App\Controller\Dashboard\Visiteur;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\ResetPasswordRequest;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
@@ -21,7 +22,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Controller\Traits\TranslatesMessages;
 
 /**
  * Suppression définitive du compte visiteur (onglet « Connexion et sécurité »).

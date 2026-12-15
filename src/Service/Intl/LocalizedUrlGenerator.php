@@ -46,7 +46,7 @@ final readonly class LocalizedUrlGenerator
         $params['_locale'] = $locale;
 
         if (null !== $country && isset($params[UrlCountryResolver::ROUTE_PARAM])) {
-            $params[UrlCountryResolver::ROUTE_PARAM] = strtolower($country);
+            $params[UrlCountryResolver::ROUTE_PARAM] = mb_strtolower($country);
         }
 
         try {

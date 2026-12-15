@@ -15,13 +15,13 @@ namespace App\Service\Booster;
 use App\Entity\Billing\Payment;
 use App\Entity\Booster\BoosterPackPrice;
 use App\Entity\User;
+use App\Service\Intl\RecipientLocale;
 use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use App\Service\Intl\RecipientLocale;
 
 /**
  * E-mail transactionnel de confirmation envoyé à l'agence après l'achat

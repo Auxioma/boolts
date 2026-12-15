@@ -12,6 +12,7 @@
 
 namespace App\Controller\Dashboard\Api\Billing;
 
+use App\Controller\Traits\TranslatesMessages;
 use App\Entity\Billing\AgencyBillingProfile;
 use App\Entity\Billing\AgencyPaymentMethod;
 use App\Entity\Billing\Enum\PaymentMethodSetupStatus;
@@ -28,7 +29,6 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use App\Controller\Traits\TranslatesMessages;
 
 #[Route(
     path: [

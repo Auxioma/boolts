@@ -39,7 +39,7 @@ final class GroupController extends AbstractController
     }
 
     /**
-     * Recrutement
+     * Recrutement.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/group/careers/',
@@ -53,7 +53,7 @@ final class GroupController extends AbstractController
     }
 
     /**
-     * Espace presse
+     * Espace presse.
      */
     #[Route(
         path: PublicRoute::PREFIX.'/group/press/',
