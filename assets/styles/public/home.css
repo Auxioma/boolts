@@ -2103,7 +2103,16 @@ input {
     display: none;
 }
 
-.home-bt-partout-btn:hover {
+/* Lien posé sur toute la carte, au-dessus des calques. */
+.home-bt-partout-link {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+}
+
+.home-bt-partout-card:hover .home-bt-partout-btn {
     filter: brightness(0.97);
 }
 

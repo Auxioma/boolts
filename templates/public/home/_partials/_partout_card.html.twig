@@ -33,4 +33,9 @@
             {% endfor %}
         </div>
     {% endfor %}
+    {# Toute la carte est cliquable (même page que le bouton, qui reste le lien accessible au clavier). #}
+    {% set url = home_slide_url(slide, locale) %}
+    {% if url not in ['', '#'] %}
+        <a href="{{ url }}" class="home-bt-partout-link" tabindex="-1" aria-hidden="true"></a>
+    {% endif %}
 </article>

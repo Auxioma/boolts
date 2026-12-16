@@ -36,7 +36,7 @@ class MaintenanceAllowedIp
 
     #[ORM\Column(length: 45, unique: true)]
     #[Assert\NotBlank(message: 'Veuillez renseigner une adresse IP.')]
-    #[Assert\Ip(message: 'Cette adresse IP n’est pas valide.')]
+    #[Assert\Ip(version: Assert\Ip::ALL, message: 'Cette adresse IP n’est pas valide.')]
     private string $ipAddress = '';
 
     #[ORM\Column(options: ['default' => true])]
@@ -83,6 +83,9 @@ class MaintenanceAllowedIp
     public function setIpAddress(string $ipAddress): static
     {
         $this->ipAddress = mb_trim($ipAddress);
+
+        // Une IPv6 a plusieurs écritures : on la normalise avant le contrôle d’unicité.
+        $this->normalizeIpAddress();
 
         return $this;
     }
