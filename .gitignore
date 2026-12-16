@@ -9,6 +9,7 @@
 /public/images/
 /public/avatars/
 /public/messagerie/
+/public/video/
 ###< symfony/framework-bundle ###
 
 ###> phpunit/phpunit ###

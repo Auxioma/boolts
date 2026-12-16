@@ -1,361 +1,1104 @@
+{# Textes : translations/maintenance.fr.yaml et maintenance.en.yaml #}
+{% trans_default_domain 'maintenance' %}
 <!doctype html>
-<html lang="{{ app.request.locale|default('fr') }}">
+<html lang="{{ app.request.locale == 'en' ? 'en' : 'fr' }}">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ 'maintenance.meta.title'|trans }}</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{{ "Boolts"|trans }}</title>
 
-    <!-- Bootstrap 5 -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <!-- Bootstrap 5.3.8 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Préchargement des ressources -->
+    <link rel="preload" href="{{ asset('images/home/tagline-white 1.png') }}" as="image">
+    <link rel="preload" href="{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
+    
+    {% set nombresDisponibles = [
+		2, 3, 5, 7, 10, 11, 12, 14,
+		16, 17, 18, 19, 20, 21,
+		23, 24, 25, 27, 28 
+		] %}
+
+		{% set nombre = random(nombresDisponibles) %}
 
     <style>
-        /*
-         * Conversion Figma -> Bootstrap
-         * Figma: BOOLTS / node 5678:23803
-         *
-         * Frame desktop : 1440 x 900
-         * Marge horizontale Figma : 100px
-         * Largeur utile : 1440 - (100 x 2) = 1240px
-         * Bloc texte : 548px
-         */
-
-        :root {
-            --figma-frame-width: 1440px;
-            --figma-frame-height: 900px;
-            --figma-margin: 100px;
-            --figma-container-width: 1240px;
-            --figma-copy-width: 548px;
-
-            --figma-white: #ffffff;
-            --figma-overlay: rgba(0, 0, 0, 0.50);
-
-            --figma-h2-size: 30px;
-            --figma-h2-line-height: 34px;
-            --figma-p-size: 14px;
-            --figma-p-line-height: 20px;
-        }
-
-        html,
-        body {
+        /* Reset et base */
+        html, body {
+            width: 100%;
             min-height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
         }
 
         body {
-            margin: 0;
-            background: #111;
-            font-family: "Eudoxus Sans", "Inter", Arial, Helvetica, sans-serif;
+            background-color: #000;
+            font-family: "Eudoxus Sans", sans-serif;
             -webkit-font-smoothing: antialiased;
-            text-rendering: geometricPrecision;
+            font-smoothing: antialiased;
         }
 
-        /*
-         * La page Figma est un frame 1440x900 plein écran.
-         * À 1440x900, le rendu reprend les dimensions du design.
-         * Sur les autres écrans, le composant reste responsive.
-         */
-        .maintenance-page {
-            position: relative;
-            min-height: 100vh;
-            min-height: 100svh;
-            overflow: hidden;
-            color: var(--figma-white);
-            isolation: isolate;
-        }
-
-        .maintenance-page::before {
-            content: "";
-            position: absolute;
-            inset: 0;
+        /* Vidéo de fond */
+        #videoBg {
+            position: fixed;
+            -webkit-position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100dvh;
             z-index: -2;
-            background:
-                url("https://www.figma.com/api/mcp/asset/b45d352b-4b06-44d6-8552-bc9cbd84d7e9.png")
-                center center / cover no-repeat;
-        }
-
-        .maintenance-page::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: var(--figma-overlay);
-        }
-
-        /*
-         * Équivalent de la grille Figma affichée avec Maj+G :
-         * 100px de marge à gauche + 100px à droite sur 1440px.
-         * Bootstrap conserve sa grille 12 colonnes à l'intérieur.
-         */
-        .figma-bootstrap-container {
-            width: calc(100% - (var(--figma-margin) * 2));
-            max-width: var(--figma-container-width);
-            margin-inline: auto;
-        }
-
-        .maintenance-inner {
-            min-height: 100vh;
-            min-height: 100svh;
-            padding-top: 190px;
-            padding-bottom: 190px;
-        }
-
-        .maintenance-content {
-            gap: 40px;
-        }
-
-        /*
-         * Logo BOOLTS reconstruit avec les assets SVG exacts exportés depuis Figma.
-         * Dimensions / positions issues du frame Figma.
-         */
-        .boolts-logo {
-            position: relative;
-            flex: 0 0 auto;
-            width: 254.004px;
-            height: 109.844px;
-        }
-
-        .boolts-logo img {
-            position: absolute;
-            display: block;
-            max-width: none;
-            user-select: none;
+            opacity: 0;
+            -webkit-transition: opacity 0.6s ease;
+            transition: opacity 0.6s ease;
+            -webkit-object-fit: cover;
+            object-fit: cover;
             pointer-events: none;
         }
 
-        .boolts-logo__part-1 {
-            left: 0;
+        #videoBg.active {
+            opacity: 1;
+        }
+
+        #videoBg::-webkit-media-controls {
+            display: none !important;
+        }
+
+        /* Overlay pour la vidéo (couvre toute la hauteur) */
+        .video-overlay {
+            position: fixed;
+            -webkit-position: fixed;
             top: 0;
-            width: 51.499px;
-            height: 67.697px;
-        }
-
-        .boolts-logo__part-2 {
-            left: 53.78px;
-            top: 17.52px;
-            width: 51.499px;
-            height: 50.177px;
-        }
-
-        .boolts-logo__part-3 {
-            left: 163.35px;
-            top: 0;
-            width: 13.204px;
-            height: 66.641px;
-        }
-
-        .boolts-logo__part-4 {
-            left: 179.44px;
-            top: 5.90px;
-            width: 32.571px;
-            height: 61.27px;
-        }
-
-        .boolts-logo__part-5 {
-            left: 213.77px;
-            top: 17.50px;
-            width: 40.234px;
-            height: 50.129px;
-        }
-
-        .boolts-logo__part-6 {
-            left: 107.60px;
-            top: 17.52px;
-            width: 51.499px;
-            height: 92.324px;
-        }
-
-        .boolts-logo__tagline-left {
             left: 0;
-            top: 75.78px;
-            width: 101.924px;
-            height: 13.095px;
-        }
-
-        .boolts-logo__tagline-right {
-            left: 170.92px;
-            top: 75.32px;
-            width: 83.066px;
-            height: 13.555px;
-        }
-
-        .maintenance-copy {
+            right: 0;
+            bottom: 0;
             width: 100%;
-            max-width: var(--figma-copy-width);
-            gap: 14px;
-            color: var(--figma-white);
+            height: 100dvh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+            pointer-events: none;
         }
 
-        .maintenance-title {
-            margin: 0;
-            font-size: var(--figma-h2-size);
-            line-height: var(--figma-h2-line-height);
-            font-weight: 600;
-            letter-spacing: 0;
+        /* Fallback pour les anciens navigateurs (iOS 15 et inférieur) */
+        @supports not (height: 100dvh) {
+            #videoBg, .video-overlay {
+                height: -webkit-calc(100vh + env(safe-area-inset-bottom));
+                height: calc(100vh + env(safe-area-inset-bottom));
+            }
         }
 
-        .maintenance-text {
-            margin: 0;
-            font-size: var(--figma-p-size);
-            line-height: var(--figma-p-line-height);
+        /* Polices */
+        @font-face {
+            font-family: 'Eudoxus Sans';
+            src: url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Light.woff2') }}') format('woff2'),
+                 url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Light.woff') }}') format('woff'),
+                 url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Light.ttf') }}') format('truetype');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Eudoxus Sans';
+            src: url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Regular.woff2') }}') format('woff2'),
+                 url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Regular.woff') }}') format('woff'),
+                 url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Regular.ttf') }}') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Eudoxus Sans';
+            src: url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Medium.woff2') }}') format('woff2'),
+                 url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Medium.woff') }}') format('woff'),
+                 url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Medium.ttf') }}') format('truetype');
             font-weight: 500;
-            letter-spacing: 0;
-            white-space: normal;
+            font-style: normal;
+            font-display: swap;
         }
 
-        .maintenance-text p {
-            margin: 0;
+        @font-face {
+            font-family: 'Eudoxus Sans';
+            src: url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Bold.woff2') }}') format('woff2'),
+                 url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Bold.woff') }}') format('woff'),
+                 url('{{ asset('fonts/eudoxus/eudoxus/EudoxusSans-Bold.ttf') }}') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
         }
 
-        .maintenance-text__blank-line {
-            height: 20px;
+        /* Conteneur principal */
+        .marge {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-align-items: center;
+            align-items: center;
+            -webkit-justify-content: center;
+            justify-content: center;
+            height: 100dvh;
+            min-height: 100%;
         }
 
-        /*
-         * Responsive Bootstrap :
-         * on conserve la logique visuelle du frame tout en réduisant
-         * les marges sur tablette et mobile.
-         */
-        @media (max-width: 991.98px) {
-            :root {
-                --figma-margin: 48px;
-            }
-
-            .maintenance-inner {
-                padding-top: 120px;
-                padding-bottom: 120px;
-            }
-        }
-
-        @media (max-width: 575.98px) {
-            :root {
-                --figma-margin: 24px;
-            }
-
-            .maintenance-inner {
-                padding-top: 64px;
-                padding-bottom: 64px;
-            }
-
-            .maintenance-content {
-                gap: 32px;
-            }
-
-            .boolts-logo {
-                transform: scale(0.86);
-                transform-origin: center center;
-                margin-top: -8px;
-                margin-bottom: -8px;
-            }
-
-            .maintenance-title {
-                font-size: 26px;
-                line-height: 31px;
-            }
-
-            .maintenance-page::before {
-                background-position: 52% center;
+        @supports not (height: 100dvh) {
+            .marge {
+                height: -webkit-calc(100vh + env(safe-area-inset-bottom));
+                height: calc(100vh + env(safe-area-inset-bottom));
             }
         }
 
-        @media (max-height: 650px) and (orientation: landscape) {
-            .maintenance-inner {
-                padding-top: 48px;
-                padding-bottom: 48px;
-            }
+        /* Boutons */
+        .inscription {
+            display: -webkit-inline-box;
+            display: -webkit-inline-flex;
+            display: inline-flex;
+            -webkit-align-items: center;
+            align-items: center;
+            -webkit-justify-content: center;
+            justify-content: center;
+            white-space: nowrap;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background: var(--Brand-color, #5D00FF);
+            color: #fff;
+            font-family: "Eudoxus Sans";
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            -webkit-transition: -webkit-transform 0.3s ease, -webkit-box-shadow 0.3s ease;
+            transition: -webkit-transform 0.3s ease, -webkit-box-shadow 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, -webkit-transform 0.3s ease, -webkit-box-shadow 0.3s ease;
+        }
 
-            .maintenance-content {
-                gap: 28px;
-            }
+        .inscription:hover {
+            color: #fff;
+            -webkit-transform: translateY(-2px);
+            transform: translateY(-2px);
+            -webkit-box-shadow: 0 12px 30px rgba(93, 0, 255, 0.25);
+            box-shadow: 0 12px 30px rgba(93, 0, 255, 0.25);
+        }
 
-            .boolts-logo {
-                transform: scale(0.82);
-                transform-origin: center center;
-                margin-top: -10px;
-                margin-bottom: -10px;
+        .plusinformation {
+            color: #FFF !important;
+            font-family: "Eudoxus Sans";
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 20px;
+            text-decoration: none;
+            display: -webkit-inline-box;
+            display: -webkit-inline-flex;
+            display: inline-flex;
+            -webkit-align-items: center;
+            align-items: center;
+            gap: 8px;
+            -webkit-transition: -webkit-transform 0.3s ease;
+            transition: -webkit-transform 0.3s ease;
+            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+        }
+
+        .plusinformation:hover {
+            -webkit-transform: translateY(-2px);
+            transform: translateY(-2px);
+            color: #fff !important;
+        }
+
+        .plusinformation svg {
+            flex-shrink: 0;
+        }
+
+        /* Modales */
+        .waitlist-modal .modal-dialog {
+            max-width: 551px;
+        }
+
+        .waitlist-modal .modal-content {
+            position: relative;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            width: 551px;
+            padding: 24px 64px 64px;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+            -webkit-align-items: center;
+            align-items: center;
+            gap: 32px;
+            border-radius: 24px;
+            background: #FFF;
+        }
+
+        .waitlist-modal .custom-close {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            z-index: 5;
+            font-size: 12px;
+            opacity: 1;
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .waitlist-modal .modal-body {
+            padding: 0;
+        }
+
+        .waitlist-switch {
+            width: fit-content;
+            margin: 0 auto 34px;
+            background: #ffffff;
+            border: 2px solid #6c1bff;
+            border-radius: 999px;
+            padding: 4px;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-align-items: center;
+            align-items: center;
+            gap: 4px;
+            -webkit-box-shadow: 0 10px 25px rgba(108, 27, 255, 0.08);
+            box-shadow: 0 10px 25px rgba(108, 27, 255, 0.08);
+        }
+
+        .waitlist-switch .switch-btn {
+            border: 0;
+            background: transparent;
+            color: #6c1bff;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 999px;
+            -webkit-transition: all 0.25s ease;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .waitlist-switch .switch-btn.active {
+            background: #5D00FF;
+            color: #fff;
+        }
+
+        .waitlist-text,
+        label {
+            max-width: 540px;
+            margin: 0 auto 32px;
+            color: var(--50, #858789);
+            font-family: "Eudoxus Sans";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 20px;
+        }
+
+        .waitlist-label {
+            color: var(--100, #0B0F14);
+            font-family: "Eudoxus Sans";
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 20px;
+            margin-bottom: 12px;
+        }
+
+        .waitlist-input {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            padding: 12px 14px;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+            -webkit-align-items: flex-start;
+            align-items: flex-start;
+            gap: 10px;
+            align-self: stretch;
+            border-radius: 8px;
+            border: 2px solid var(--10, #EBECEC);
+            background: var(--White, #FFF);
+            width: 100%;
+        }
+
+        .waitlist-input:focus {
+            border-color: #6c1bff;
+            background: #fff;
+            outline: none;
+        }
+
+        .waitlist-submit {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            height: 44px;
+            padding: 10px 16px;
+            -webkit-justify-content: center;
+            justify-content: center;
+            -webkit-align-items: center;
+            align-items: center;
+            gap: 10px;
+            align-self: stretch;
+            border-radius: 50px;
+            background: var(--Brand-color, #5D00FF);
+            color: #fff;
+            border: none;
+            font-family: "Eudoxus Sans";
+            font-weight: 700;
+            cursor: pointer;
+            -webkit-transition: background 0.3s ease;
+            transition: background 0.3s ease;
+        }
+
+        .waitlist-submit:hover {
+            background: #4a00d4;
+        }
+
+        .waitlist-modal.show {
+            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px);
+        }
+
+        .bg-gris {
+            border-radius: 24px;
+            background: var(--3, #F8F8F8);
+            padding: 24px;
+            width: 100%;
+        }
+
+        /* Modales génériques */
+        .modal-dialog {
+            max-width: 1030px;
+        }
+
+        .modal-content {
+            padding: 111px clamp(16px, calc((100vw - 400px) * (210 / (1440 - 400))), 210px);
+            border-radius: 24px;
+        }
+
+        .modal-title-cv {
+            color: var(--100, #0B0F14);
+            font-family: "Eudoxus Sans";
+            font-size: var(--Typography-H2, 30px);
+            font-style: normal;
+            font-weight: 700;
+            line-height: 34px;
+        }
+
+        .bg-gris1 {
+            border-radius: 24px;
+            background: var(--3, #F8F8F8);
+            padding: 65px 105px;
+        }
+
+        .modal-body p, .modal-body li {
+            color: var(--50, #858789);
+            font-family: "Eudoxus Sans";
+            font-size: var(--Typography-P, 14px);
+            font-style: normal;
+            font-weight: 500;
+            line-height: 20px;
+        }
+
+        .btn-close {
+            -webkit-filter: invert(1);
+            filter: invert(1);
+            opacity: 0.8;
+            -webkit-transition: all 0.2s ease;
+            transition: all 0.2s ease;
+            color: #858789 !important;
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+            -webkit-transform: scale(1.1);
+            transform: scale(1.1);
+        }
+
+        /* Flash message */
+        #flash-success {
+            min-width: 280px;
+            max-width: 420px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.5;
+            -webkit-box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            opacity: 0;
+            -webkit-transform: translateY(-20px);
+            transform: translateY(-20px);
+            -webkit-animation: flashIn 0.4s ease forwards;
+            animation: flashIn 0.4s ease forwards;
+            margin: 0 auto 20px;
+        }
+
+        @-webkit-keyframes flashIn {
+            from {
+                -webkit-opacity: 0;
+                -webkit-transform: translateY(-20px);
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                -webkit-opacity: 1;
+                -webkit-transform: translateY(0);
+                opacity: 1;
+                transform: translateY(0);
             }
         }
+
+        @keyframes flashIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Menu de langue */
+        .wait-page__language {
+            z-index: 3;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            width: 85px;
+            padding: 12px 14px;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+            -webkit-align-items: flex-start;
+            align-items: flex-start;
+            gap: 10px;
+            position: absolute;
+            top: clamp(16px, calc(7.887vw - 13.577px), 50px);
+            right: clamp(16px, calc(7.887vw - 13.577px), 50px);
+            border-radius: 8px;
+            border: 2px solid #FFF;
+        }
+
+        .wait-page__language-button {
+            width: 100%;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            outline: none;
+            cursor: pointer;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-align-items: center;
+            align-items: center;
+            -webkit-justify-content: space-between;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--White, #FFF);
+            font-family: "Eudoxus Sans";
+            font-size: var(--Typography-P, 14px);
+            font-style: normal;
+            font-weight: 500;
+            line-height: 20px;
+        }
+
+        .wait-page__language-button svg {
+            flex-shrink: 0;
+            -webkit-transition: -webkit-transform 0.2s ease;
+            transition: -webkit-transform 0.2s ease;
+            transition: transform 0.2s ease;
+            transition: transform 0.2s ease, -webkit-transform 0.2s ease;
+        }
+
+        .wait-page__language.is-open .wait-page__language-button svg {
+            -webkit-transform: rotate(180deg);
+            transform: rotate(180deg);
+        }
+
+        .wait-page__language-options {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.35);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
+
+        .wait-page__language.is-open .wait-page__language-options {
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .wait-page__language-option {
+            width: 100%;
+            border: 0;
+            border-radius: 6px;
+            padding: 8px 10px;
+            background: transparent;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            color: var(--White, #FFF);
+            font-family: "Eudoxus Sans";
+            font-size: var(--Typography-P, 14px);
+            font-style: normal;
+            font-weight: 500;
+            line-height: 20px;
+        }
+
+        .wait-page__language-option:hover,
+        .wait-page__language-option.is-active {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        /* Footer CGV */
+        .footer-cgv {
+            position: fixed;
+            bottom: 32px;
+            left: 32px;
+            z-index: 20;
+            color: #ffffff;
+            font-family: "Eudoxus Sans";
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            opacity: 0.8;
+            -webkit-transition: all 0.3s ease;
+            transition: all 0.3s ease;
+        }
+
+        .footer-cgv:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Scrollbar personnalisée */
+        #detailsModal .bg-gris1,
+        #detailsModalVente .bg-gris1 {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        #detailsModal .modal-body::-webkit-scrollbar,
+        #detailsModalVente .modal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #detailsModal .modal-body::-webkit-scrollbar-thumb,
+        #detailsModalVente .modal-body::-webkit-scrollbar-thumb {
+            background: rgba(133, 135, 137, 0.4);
+            border-radius: 20px;
+        }
+
+        #detailsModal .modal-body::-webkit-scrollbar-track,
+        #detailsModalVente .modal-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        /* Titres CGV */
+        .title-cgv {
+            color: var(--100, #858789);
+            font-family: "Eudoxus Sans";
+            font-size: var(--Typography-H3, 20px);
+            font-style: normal;
+            font-weight: 700;
+            line-height: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 767.98px) {
+            .waitlist-modal .modal-dialog {
+                max-width: calc(100% - 24px);
+                margin: 12px auto;
+            }
+
+            .waitlist-modal .modal-content {
+                width: 100%;
+                padding: 24px 20px 26px;
+            }
+
+            .waitlist-switch {
+                width: fit-content;
+                -webkit-justify-content: center;
+                justify-content: center;
+            }
+
+            .waitlist-switch .switch-btn {
+                -webkit-flex: 1;
+                flex: 1;
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+
+            .waitlist-label {
+                font-size: 20px;
+            }
+
+            .waitlist-text {
+                font-size: 14px;
+            }
+
+            .footer-cgv {
+                font-size: 12px;
+            }
+
+            .wait-page__language {
+                top: 16px;
+                right: 16px;
+            }
+
+            .wait-page__language-button {
+                font-size: 12px;
+            }
+
+            .wait-page__language-option {
+                font-size: 12px;
+            }
+
+            .marge {
+                height: 100dvh;
+            }
+
+            @supports not (height: 100dvh) {
+                .marge {
+                    height: -webkit-calc(100vh + env(safe-area-inset-bottom));
+                    height: calc(100vh + env(safe-area-inset-bottom));
+                }
+            }
+        }
+		.custom-close {
+		  position: absolute;
+		  top: 28px;
+		  right: 28px;
+		  width: 24px;
+		  height: 24px;
+		  display: flex;
+		  align-items: center;
+		  justify-content: center;
+		  padding: 0;
+		  background: transparent;
+			background-image: none;
+		  background-image: none;
+		  border: none;
+		  background-image: none !important;
+		}
+
+		#detailsModal,
+		#detailsModalVente {
+		backdrop-filter: blur(3px);
+		}
     </style>
 </head>
-
 <body>
-    <!-- Figma node: 5678:23803 -->
-    <main class="maintenance-page container-fluid px-0">
-        <div class="figma-bootstrap-container">
-            <div class="row g-0">
-                <div class="col-12">
-                    <div class="maintenance-inner d-flex align-items-center justify-content-center">
-                        <div class="maintenance-content d-flex flex-column align-items-center text-center w-100">
 
-                            <div
-                                class="boolts-logo"
-                                role="img"
-                                aria-label="{{ 'maintenance.logo_aria_label'|trans }}"
-                            >
-                                <img
-                                    class="boolts-logo__part-1"
-                                    src="https://www.figma.com/api/mcp/asset/597fd157-58da-4a53-af6a-0c28e7f2c651.svg"
-                                    alt=""
-                                >
-                                <img
-                                    class="boolts-logo__part-2"
-                                    src="https://www.figma.com/api/mcp/asset/de882725-5b35-45df-ba10-260d1b731bd1.svg"
-                                    alt=""
-                                >
-                                <img
-                                    class="boolts-logo__part-3"
-                                    src="https://www.figma.com/api/mcp/asset/4818c3f0-8425-464a-8657-458c702e8651.svg"
-                                    alt=""
-                                >
-                                <img
-                                    class="boolts-logo__part-4"
-                                    src="https://www.figma.com/api/mcp/asset/45d89903-ac7f-481f-80c7-997c568472ec.svg"
-                                    alt=""
-                                >
-                                <img
-                                    class="boolts-logo__part-5"
-                                    src="https://www.figma.com/api/mcp/asset/5bc5bdd1-1490-4063-8e67-2fd2b671c5b9.svg"
-                                    alt=""
-                                >
-                                <img
-                                    class="boolts-logo__part-6"
-                                    src="https://www.figma.com/api/mcp/asset/490c7ed8-c107-4cd5-a3dc-5d39080c7f47.svg"
-                                    alt=""
-                                >
-                                <img
-                                    class="boolts-logo__tagline-left"
-                                    src="https://www.figma.com/api/mcp/asset/7f5c0921-7f12-4ca9-8ed5-106fe928cd76.svg"
-                                    alt=""
-                                >
-                                <img
-                                    class="boolts-logo__tagline-right"
-                                    src="https://www.figma.com/api/mcp/asset/d3b45e90-39b2-43e5-aff3-a03c2fe0b526.svg"
-                                    alt=""
-                                >
-                            </div>
+<video 
+    id="videoBg"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    x-webkit-airplay="deny"
+    preload="auto"
+    poster="{{ asset('video/' ~ nombre ~ '.jpg') }}"
+>
+    <source src="{{ asset('video/Boolts-' ~ nombre ~ '.mp4') }}" type="video/mp4">
+    <source src="{{ asset('video/Boolts-' ~ nombre ~ '.webm') }}" type="video/webm">
+    {{ "Votre navigateur ne supporte pas la lecture vidéo."|trans }}
+</video>
 
-                            <section class="maintenance-copy d-flex flex-column align-items-center">
-                                <h1 class="maintenance-title">
-                                    {{ 'maintenance.title'|trans }}
-                                </h1>
+<div class="video-overlay"></div>
 
-                                <div class="maintenance-text w-100">
-                                    <p>
-                                        {{ 'maintenance.text'|trans }}
-                                    </p>
+<!-- Menu de langue -->
+<div class="wait-page__language" data-language-dropdown>
+    <button 
+        type="button"
+        class="wait-page__language-button"
+        aria-label="Choisir la langue"
+        aria-expanded="false"
+    >
+        <span>{{ app.request.locale|upper }}</span>
+        <svg width="8" height="5" viewBox="0 0 8 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1L4 4L7 1" stroke="white" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <div class="wait-page__language-options">
+        <a 
+            href="{{ locale_page_url('fr') }}" 
+            class="wait-page__language-option {{ app.request.locale == 'fr' ? 'is-active' : '' }}"
+        >FR</a>
+        <a 
+            href="{{ locale_page_url('en') }}" 
+            class="wait-page__language-option {{ app.request.locale == 'en' ? 'is-active' : '' }}"
+        >EN</a>
+    </div>
+</div>
 
-                                    <div class="maintenance-text__blank-line" aria-hidden="true"></div>
-
-                                    <p>{{ 'maintenance.thanks'|trans }}</p>
-                                </div>
-                            </section>
-
-                        </div>
-                    </div>
+<!-- Contenu principal -->
+<div class="container marge">
+    <div class="row">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-12 col-md-7 text-center mx-auto">
+                    <img 
+                        src="{{ asset(app.request.locale == 'en' ? 'EN.png' : 'FR.png') }}" 
+                        alt="Boolts Logo" 
+                        class="img-fluid" 
+                        width="692" 
+                        height="405"
+                        loading="lazy"
+                    >
                 </div>
             </div>
         </div>
-    </main>
+
+        <div class="col-12">
+            <div class="row">
+                <div class="col-12 col-lg-5 col-md-5 col-xl-4 col-xxl-3 col-sm-7 text-center mx-auto px-0">
+                    <a href="#" class="inscription" data-bs-toggle="modal" data-bs-target="#waitlistModal">
+                        {{ "S’inscrire sur la liste d’attente"|trans }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12" style="margin-top:24px;">
+            <div class="row">
+                <div class="col-12 col-lg-5 col-md-5 col-xl-4 col-xxl-3 col-sm-7 text-center mx-auto">
+                    <a href="#" class="plusinformation" data-bs-toggle="modal" data-bs-target="#detailsModal">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M12 5V19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        {{ "Plus d’informations"|trans }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="#" class="footer-cgv" data-bs-toggle="modal" data-bs-target="#detailsModalVente">
+    {{ "* Lire les conditions d’utilisation"|trans }}
+</a>
+
+<!-- Modale Liste d'attente -->
+<div class="modal waitlist-modal" id="waitlistModal" tabindex="-1" aria-labelledby="waitlistModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Fermer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#858789" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </button>
+
+            <div class="modal-body">
+                <div class="waitlist-switch">
+                    <button type="button" class="switch-btn" data-value="particulier">
+                        {{ "Particuliers"|trans }}
+                    </button>
+                    <button type="button" class="switch-btn active" data-value="pro">
+                        {{ "Professionnels"|trans }}
+                    </button>
+                </div>
+
+                <div id="flash-success" role="status" hidden>{{ "Merci de vous être inscrit sur la liste d’attente ! Nous vous contacterons bientôt."|trans }}</div>
+
+                <div class="bg-gris">
+                    <div class="waitlist-text">
+                        <p id="dynamicText" class="mt-3">
+                            {{ "Boolts repense l’expérience immobilière. Soyez parmi les premiers professionnels à découvrir une nouvelle façon de chercher, vendre et louer un bien."|trans }}
+                        </p>
+                    </div>
+
+                    {# SIMULATION : le message de confirmation s’affiche, mais l’e-mail n’est ni envoyé ni enregistré. #}
+                    <form id="waitlistForm">
+                    <div>
+                        <label for="waitlistEmail" class="form-label waitlist-label">
+                            {{ "Votre adresse e-mail"|trans }}
+                        </label>
+                        <input type="email" id="waitlistEmail" class="waitlist-input form-control" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-check" style="margin:32px 0;">
+                        <input type="checkbox" id="terms" class="form-check-input" required>
+                        <label class="form-check-label mb-0" for="terms">
+                            {{ "J’accepte les conditions d’utilisation de Boolts.*"|trans }}
+                        </label>
+                    </div>
+
+                    <button type="submit" class="waitlist-submit w-100">
+                        {{ "S’inscrire"|trans }}
+                    </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modale Détails -->
+<div class="modal" id="detailsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered position-relative">
+        <div class="modal-content premium-modal">
+            <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Fermer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#858789" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </button>
+            <div class="bg-gris1 p-4">
+                <h5 class="modal-title-cv">{{ "L’immobilier, réinventé"|trans }}</h5>
+                <div class="modal-body">
+                    <p>{{ "Boolts repense l’expérience immobilière dans son ensemble: plus fluide, plus transparente, plus intuitive."|trans }}<br>
+                    {{ "Acheter, vendre ou louer un bien ne devrait pas être complexe."|trans }}
+                    {{ "Nous construisons une plateforme conçue pour simplifier chaque étape, de la recherche à la mise en relation."|trans }}<br><br></p>
+
+                    <h2 class="title-cgv">{{ "Une expérience repensée de A à Z"|trans }}</h2>
+                    <p class="mb-0">{{ "Aujourd’hui, les plateformes immobilières sont souvent:"|trans }}</p>
+                    <ul>
+                        <li>{{ "saturées d’informations"|trans }}</li>
+                        <li>{{ "peu lisibles"|trans }}</li>
+                        <li>{{ "chronophages"|trans }}</li>
+                    </ul>
+                    <p>{{ "Boolts adopte une approche différente: une interface claire, des informations essentielles, et une navigation pensée pour aller à l’essentiel."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Trouvez plus vite ce qui compte vraiment"|trans }}</h2>
+                    <p class="mb-0">{{ "Chaque élément est conçu pour améliorer la qualité de votre recherche:"|trans }}</p>
+                    <ul>
+                        <li>{{ "une sélection plus pertinente des biens"|trans }}</li>
+                        <li>{{ "une lecture simplifiée des annonces"|trans }}</li>
+                        <li>{{ "une mise en valeur plus juste des propriétés"|trans }}</li>
+                    </ul>
+                    <p>{{ "L’objectif est simple: faire gagner du temps aux acheteurs potentiels et leur permettre de prendre de meilleures décisions."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Une plateforme pensée sans frontières"|trans }}</h2>
+                    <p>{{ "Le marché immobilier est aujourd’hui fragmenté: chaque pays possède ses propres plateformes, ses propres usages."|trans }}</p>
+                    <p>{{ "Boolts simplifie cette réalité en proposant une expérience cohérente et unifiée."|trans }}</p>
+                    <p>{{ "Il devient possible d’explorer des opportunités, localement comme à l’international, sans multiplier les outils ni réapprendre de nouvelles interfaces."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Un écosystème plus intelligent"|trans }}</h2>
+                    <p class="mb-0">{{ "Boolts ne se limite pas aux annonces. La plateforme connecte également les utilisateurs avec des professionnels de confiance:"|trans }}</p>
+                    <ul>
+                        <li>{{ "agents immobiliers"|trans }}</li>
+                        <li>{{ "gestionnaires de biens"|trans }}</li>
+                        <li>{{ "promoteurs immobiliers"|trans }}</li>
+                    </ul>
+                    <p>{{ "Un seul environnement pour faire avancer un projet immobilier de manière fluide."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Pour qui ?"|trans }}</h2>
+                    <p class="mb-0">{{ "Boolts s’adresse à tous ceux qui souhaitent une expérience plus simple et plus efficace"|trans }}</p>
+                    <ul>
+                        <li>{{ "particuliers à la recherche d’un bien"|trans }}</li>
+                        <li>{{ "professionnels souhaitant toucher une audience plus large"|trans }}</li>
+                        <li>{{ "vendeurs souhaitant mieux valoriser leur propriété"|trans }}</li>
+                    </ul>
+
+                    <h2 class="title-cgv">{{ "Une approche centrée sur l’essentiel"|trans }}</h2>
+                    <p>{{ "Nous avons fait le choix de la simplicité."|trans }}</p>
+                    <p>{{ "Pas de complexité inutile."|trans }}</p>
+                    <p>{{ "Pas de surcharge d’information."|trans }}</p>
+                    <p>{{ "Une plateforme pensée pour aller à l’essentiel: mettre en relation les bonnes personnes, avec les bons biens."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Phase de lancement"|trans }}</h2>
+                    <p>{{ "Boolts est actuellement en cours de développement."|trans }}<br>{{ "L’accès sera progressivement ouvert aux premiers utilisateurs inscrits."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Pourquoi rejoindre la liste d’attente"|trans }}</h2>
+                    <p class="mb-0">{{ "S’inscrire dès maintenant permet de:"|trans }}</p>
+                    <ul>
+                        <li>{{ "découvrir les fonctionnalités en priorité"|trans }}</li>
+                        <li>{{ "accéder à Boolts en avant-première"|trans }}</li>
+                        <li>{{ "faire partie des premiers utilisateurs"|trans }}</li>
+                    </ul>
+
+                    <h2 class="title-cgv">{{ "Accès anticipé"|trans }}</h2>
+                    <p>{{ "Rejoignez la liste d’attente pour être informé du lancement et découvrir l'expérience Boolts."|trans }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modale Conditions de vente -->
+<div class="modal" id="detailsModalVente" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered position-relative">
+        <div class="modal-content premium-modal">
+            <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Fermer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="#858789" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </button>
+            <div class="bg-gris1 p-4">
+                <h5 class="modal-title-cv">{{ "Conditions d’utilisation"|trans }}</h5>
+                <div class="modal-body">
+                    <h2 class="title-cgv">{{ "Objet"|trans }}</h2>
+                    <p>{{ "Les présentes conditions d’utilisation ont pour objet de définir les modalités d’accès et d’utilisation du site Boolts (ci-après « le Site »). Le Site permet aux utilisateurs de s’inscrire à une liste d’attente afin d’être informés du lancement de la plateforme."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Collecte des données"|trans }}</h2>
+                    <p class="mb-0">{{ "Dans le cadre de l’inscription à la liste d’attente, l’utilisateur est amené à fournir son adresse email. Cette donnée est collectée et traitée uniquement dans les finalités suivantes :"|trans }}</p>
+                    <ul>
+                        <li>{{ "notification du lancement de la plateforme Boolts"|trans }}</li>
+                        <li>{{ "communication d’informations liées à son ouverture"|trans }}</li>
+                    </ul>
+                    <p>{{ "Aucune donnée personnelle n’est vendue, cédée ou utilisée à des fins commerciales tierces."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Durée de conservation"|trans }}</h2>
+                    <p>{{ "Les données sont conservées uniquement pendant la période nécessaire au lancement du service, sauf demande de suppression par l’utilisateur."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Droits des utilisateurs"|trans }}</h2>
+                    <p class="mb-0">{{ "Conformément à la réglementation en vigueur, l’utilisateur peut demander à tout moment:"|trans }}</p>
+                    <ul>
+                        <li>{{ "l’accès à ses données"|trans }}</li>
+                        <li>{{ "leur rectification"|trans }}</li>
+                        <li>{{ "leur suppression"|trans }}</li>
+                    </ul>
+                    <p>{{ "en contactant : contact@boolts.com"|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Responsabilité"|trans }}</h2>
+                    <p>{{ "Le Site est accessible en l’état. L’éditeur ne saurait être tenu responsable d’une interruption ou d’un dysfonctionnement temporaire."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Évolution du service"|trans }}</h2>
+                    <p>{{ "Boolts étant en phase de lancement, certaines fonctionnalités peuvent évoluer sans préavis."|trans }}</p>
+
+                    <h2 class="title-cgv">{{ "Contact"|trans }}</h2>
+                    <p>{{ "Pour toute question : contact@boolts.com"|trans }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5.3.8 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+<!-- Scripts personnalisés -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Gestion du menu déroulant de langue
+        const dropdown = document.querySelector('[data-language-dropdown]');
+        if (dropdown) {
+            const button = dropdown.querySelector('.wait-page__language-button');
+            button.addEventListener('click', function () {
+                const isOpen = dropdown.classList.toggle('is-open');
+                button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!dropdown.contains(event.target)) {
+                    dropdown.classList.remove('is-open');
+                    button.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    dropdown.classList.remove('is-open');
+                    button.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        // Gestion de la vidéo de fond (optimisée pour iOS)
+        const video = document.getElementById('videoBg');
+        if (video) {
+            // Configuration obligatoire pour iOS
+            video.muted = true;
+            video.defaultMuted = true;
+            video.playsInline = true;
+            video.setAttribute('muted', '');
+            video.setAttribute('playsinline', '');
+            video.setAttribute('webkit-playsinline', '');
+
+            // Charger explicitement la vidéo (iOS ignore parfois preload="auto")
+            video.load();
+
+            let hasPlayed = false;
+
+            function showVideo() {
+                video.classList.add('active');
+            }
+
+            function tryPlayVideo() {
+                if (hasPlayed) return;
+
+                const playPromise = video.play();
+
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(function () {
+                            hasPlayed = true;
+                            showVideo();
+                        })
+                        .catch(function () {
+                            // Si la lecture échoue (ex: Low Power Mode), on affiche au moins le poster
+                            showVideo();
+                        });
+                } else {
+                    hasPlayed = true;
+                    showVideo();
+                }
+            }
+
+            // Essayer de jouer dès que la vidéo est prête
+            video.addEventListener('canplay', tryPlayVideo, { once: true });
+            video.addEventListener('loadeddata', tryPlayVideo, { once: true });
+
+            // Fallback : premier clic/touch de l'utilisateur
+            document.addEventListener('click', tryPlayVideo, { once: true });
+            document.addEventListener('touchstart', tryPlayVideo, { once: true });
+
+            // Si la vidéo est déjà en cache, essayer immédiatement
+            if (video.readyState >= 3) {
+                tryPlayVideo();
+            }
+        }
+
+        // Gestion des boutons switch (Particulier/Pro)
+        const buttons = document.querySelectorAll('.switch-btn');
+        const textContainer = document.getElementById('dynamicText');
+
+        const textPro = {{ "Boolts repense l’expérience immobilière. Soyez parmi les premiers professionnels à découvrir une nouvelle façon de chercher, vendre et louer un bien."|trans|json_encode|raw }};
+        const textParticulier = {{ "Boolts repense l’expérience immobilière. Soyez parmi les premiers particuliers à découvrir une nouvelle façon de chercher, vendre et louer un bien."|trans|json_encode|raw }};
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function () {
+                buttons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                if (this.dataset.value === 'pro') {
+                    textContainer.textContent = textPro;
+                } else if (this.dataset.value === 'particulier') {
+                    textContainer.textContent = textParticulier;
+                }
+            });
+        });
+
+        // Liste d'attente : simulation, aucune donnée n'est envoyée ni enregistrée
+        const waitlistForm = document.getElementById('waitlistForm');
+        const waitlistSuccess = document.getElementById('flash-success');
+
+        waitlistForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            waitlistForm.reset();
+            waitlistSuccess.hidden = false;
+        });
+
+        document.getElementById('waitlistModal').addEventListener('hidden.bs.modal', function () {
+            waitlistSuccess.hidden = true;
+        });
+    });
+</script>
 </body>
 </html>
