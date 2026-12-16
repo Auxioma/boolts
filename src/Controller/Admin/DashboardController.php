@@ -141,5 +141,8 @@ class DashboardController extends AbstractDashboardController
             'fas fa-network-wired'
         )
             ->setAction(Action::INDEX);
+
+        yield MenuItem::linkTo(AdminLogCrudController::class, 'Journal des actions', 'fas fa-clipboard-list')
+            ->setAction(Action::INDEX);
     }
 }
