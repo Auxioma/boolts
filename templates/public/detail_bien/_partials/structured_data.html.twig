@@ -1,0 +1,193 @@
+{#
+ Template: templates/public/detail_bien/_partials/structured_data.html.twig
+ Role: Données structurées schema.org (JSON-LD) d'un bien en vente ou en location.
+ Context: property ; langue et pays viennent de l'URL (/{pays}-{langue}/).
+ Maintenance: Google exige que ces valeurs correspondent à ce que la page affiche (prix, devise, textes).
+   schema.org n'accepte pas un logement dans Offer.itemOffered : le bien est donc
+   l'entité principale (mainEntity) de l'annonce (RealEstateListing), qui porte l'offre.
+#}
+
+{% set availabilities = {
+    publiee: 'https://schema.org/InStock',
+    disponible: 'https://schema.org/InStock',
+    vendue: 'https://schema.org/SoldOut',
+    louee: 'https://schema.org/SoldOut',
+} %}
+
+{# Aucune donnée structurée pour une annonce qui n'est pas publique (brouillon, en attente, refusée…) #}
+{% if availabilities[property.statut.value] is defined %}
+    {% set url = locale_canonical_url() %}
+    {% set country = app.request.attributes.get('_country')|default('')|upper %}
+    {% set language = app.request.locale ~ (country ? '-' ~ country) %}
+    {% set amounts = property_price(property) %}
+
+    {# Les slugs français servent d'identifiants stables, quelle que soit la langue affichée #}
+    {% set transactionSlug = property.typeTransaction ? property.typeTransaction.translate('fr', false).slug : '' %}
+    {% set typeSlug = property.typeBien ? property.typeBien.translate('fr', false).slug : '' %}
+    {% set schemaType = {
+        appartement: 'Apartment',
+        maison: 'House',
+        villa: 'House',
+        terrain: 'Place',
+        'parking-garage-box': 'Place',
+    }[typeSlug]|default('Accommodation') %}
+    {% set isAccommodation = schemaType != 'Place' %}
+
+    {# Même titre que celui affiché en tête de fiche, avec la ville à défaut de quartier #}
+    {% set name = 'detail_bien.head.title'|trans({
+        '%type%': property.typeBien ? property.typeBien.name : '',
+        '%transaction%': property.typeTransaction ? property.typeTransaction.name : '',
+        '%district%': property.district ?: property.ville,
+        '%country%': property.pays,
+    })|trim %}
+
+    {% set images = [] %}
+    {% for picture in property.propertyImages %}
+        {% set imageSrc = vich_uploader_asset(picture, 'imageFile') %}
+        {% if imageSrc %}
+            {% set images = images|merge([absolute_url(imageSrc)]) %}
+        {% endif %}
+    {% endfor %}
+
+    {# La rue et la position exacte ne sont données que si l'agence a choisi d'afficher l'adresse #}
+    {% set item = {
+        '@type': schemaType,
+        '@id': url ~ '#property',
+        name: name,
+        address: {
+            '@type': 'PostalAddress',
+            streetAddress: property.showAdresse ? property.adresse : null,
+            postalCode: property.codePostal,
+            addressLocality: property.ville,
+            addressRegion: property.region,
+            addressCountry: property.codeIsoPays ? property.codeIsoPays|upper : property.pays,
+        }|filter(value => value is not empty),
+    } %}
+
+    {% if property.showAdresse and property.latitude is not empty and property.longitude is not empty %}
+        {% set item = item|merge({
+            geo: {
+                '@type': 'GeoCoordinates',
+                latitude: property.latitude + 0,
+                longitude: property.longitude + 0,
+            },
+        }) %}
+    {% endif %}
+
+    {% set features = [] %}
+    {% for feature in property.caracteristique %}
+        {% if feature.nom is not empty %}
+            {% set features = features|merge([{'@type': 'LocationFeatureSpecification', name: feature.nom, value: true}]) %}
+        {% endif %}
+    {% endfor %}
+    {% if features is not empty %}
+        {% set item = item|merge({amenityFeature: features}) %}
+    {% endif %}
+
+    {% set surface = property.surfaceTotal is not empty and property.surfaceTotal > 0 ? property.surfaceTotal + 0 : null %}
+
+    {% if isAccommodation %}
+        {% if property.typeBien and property.typeBien.name is not empty %}
+            {% set item = item|merge({accommodationCategory: property.typeBien.name}) %}
+        {% endif %}
+        {% if surface %}
+            {% set item = item|merge({floorSize: {'@type': 'QuantitativeValue', value: surface, unitCode: 'MTK'}}) %}
+        {% endif %}
+        {# Chambres et salles de bains sont enregistrées en texte : seuls les nombres entiers sont repris #}
+        {% if property.chambres|default('') matches '/^\\d+$/' %}
+            {% set item = item|merge({numberOfBedrooms: property.chambres + 0}) %}
+        {% endif %}
+        {% if property.salleDeBains|default('') matches '/^\\d+$/' %}
+            {% set item = item|merge({numberOfBathroomsTotal: property.salleDeBains + 0}) %}
+        {% endif %}
+        {% if property.anneeConstruction %}
+            {% set item = item|merge({yearBuilt: property.anneeConstruction}) %}
+        {% endif %}
+    {% elseif surface %}
+        {# floorSize est réservé aux logements : la surface d'un terrain ou d'un parking est une propriété additionnelle #}
+        {% set item = item|merge({
+            additionalProperty: {'@type': 'PropertyValue', propertyID: 'surface', name: 'm²', value: surface, unitCode: 'MTK'},
+        }) %}
+    {% endif %}
+
+    {% set listing = {
+        '@context': 'https://schema.org',
+        '@type': 'RealEstateListing',
+        '@id': url ~ '#listing',
+        url: url,
+        name: name,
+        inLanguage: language,
+        mainEntity: item,
+    } %}
+
+    {% set description = property.descriptionLogement|default('')|striptags|trim %}
+    {% if description is not empty %}
+        {% set listing = listing|merge({description: description}) %}
+    {% endif %}
+    {% if images is not empty %}
+        {% set listing = listing|merge({image: images}) %}
+    {% endif %}
+    {% if property.createdAt %}
+        {% set listing = listing|merge({datePosted: property.createdAt|date('c')}) %}
+    {% endif %}
+    {% if property.updatedAt %}
+        {% set listing = listing|merge({dateModified: property.updatedAt|date('c')}) %}
+    {% endif %}
+
+    {# Prix : mêmes montants et même devise que sur la fiche #}
+    {% set isRental = transactionSlug == 'louer' %}
+    {% set price = isRental
+        ? (amounts.loyer is not null ? amounts.loyer + (amounts.charges ?? 0) : null)
+        : amounts.prix %}
+
+    {% if price and amounts.code %}
+        {% set offer = {
+            '@type': 'Offer',
+            url: url,
+            availability: availabilities[property.statut.value],
+            businessFunction: 'http://purl.org/goodrelations/v1#' ~ (isRental ? 'LeaseOut' : 'Sell'),
+        } %}
+
+        {% if isRental %}
+            {# Loyer mensuel, charges comprises #}
+            {% set offer = offer|merge({
+                priceSpecification: {
+                    '@type': 'UnitPriceSpecification',
+                    price: price|round,
+                    priceCurrency: amounts.code,
+                    unitCode: 'MON',
+                    referenceQuantity: {'@type': 'QuantitativeValue', value: 1, unitCode: 'MON'},
+                },
+            }) %}
+        {% else %}
+            {% set offer = offer|merge({price: price|round, priceCurrency: amounts.code}) %}
+        {% endif %}
+
+        {% set agency = property.user %}
+        {% if agency and agency.entreprise is not empty %}
+            {% set agencyAddress = {
+                streetAddress: agency.adresseContact,
+                postalCode: agency.codePostalContact,
+                addressLocality: agency.villeContact,
+                addressCountry: agency.paysContact,
+            }|filter(value => value is not empty) %}
+            {% set agencyLogo = agency.imageName ? vich_uploader_asset(agency, 'imageFile') : null %}
+
+            {% set offer = offer|merge({
+                offeredBy: {
+                    '@type': 'RealEstateAgent',
+                    name: agency.entreprise,
+                    url: agency.slug ? url('app_public_detail_agence', {slug: agency.slug}) : null,
+                    logo: agencyLogo ? absolute_url(agencyLogo) : null,
+                    image: agencyLogo ? absolute_url(agencyLogo) : null,
+                    address: agencyAddress is not empty ? {'@type': 'PostalAddress'}|merge(agencyAddress) : null,
+                }|filter(value => value is not null),
+            }) %}
+        {% endif %}
+
+        {% set listing = listing|merge({offers: offer}) %}
+    {% endif %}
+
+    {# JSON_HEX_TAG : un texte saisi par une agence ne peut pas fermer la balise <script> #}
+    <script type="application/ld+json">{{ listing|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>
+{% endif %}

@@ -1,0 +1,40 @@
+{#
+ Template: templates/composant/__header/_navbar_structured_data.html.twig
+ Role: Données structurées schema.org (JSON-LD) du menu principal.
+ Context: topbarMenus, défini par _navbar.html.twig : tout changement du menu est repris automatiquement.
+ Maintenance: un SiteNavigationElement par onglet, qui contient ses liens (hasPart). Les entrées sans page sont ignorées.
+#}
+
+{% set siteUrl = app.request.schemeAndHttpHost ~ '/' %}
+{% set country = app.request.attributes.get('_country')|default('')|upper %}
+{% set language = app.request.locale ~ (country ? '-' ~ country) %}
+{% set navigation = [] %}
+
+{% for menu in topbarMenus %}
+    {% set links = [] %}
+
+    {% for item, link in menu.items %}
+        {% set route = link.route ?? link %}
+        {% if route %}
+            {% set links = links|merge([{
+                '@type': 'SiteNavigationElement',
+                name: item|trans,
+                url: url(route, link.params ?? {}),
+            }]) %}
+        {% endif %}
+    {% endfor %}
+
+    {% if links is not empty %}
+        {% set navigation = navigation|merge([{
+            '@type': 'SiteNavigationElement',
+            name: menu.label|trans,
+            inLanguage: language,
+            isPartOf: {'@type': 'WebSite', '@id': siteUrl ~ '#website', name: 'Boolts', url: siteUrl},
+            hasPart: links,
+        }]) %}
+    {% endif %}
+{% endfor %}
+
+{% if navigation is not empty %}
+    <script type="application/ld+json">{{ {'@context': 'https://schema.org', '@graph': navigation}|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>
+{% endif %}

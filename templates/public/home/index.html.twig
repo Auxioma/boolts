@@ -9,6 +9,11 @@
 
 {% block title %}{{ 'home.meta.title'|trans }}{% endblock %}
 
+{% block seo_locale %}
+    {{ parent() }}
+    {{ include('public/home/_partials/structured_data.html.twig') }}
+{% endblock %}
+
 {% block body %}
     {% if showLocaleBanner ?? true %}
         {{ include('public/home/_partials/composant/locale_banner.html.twig') }}

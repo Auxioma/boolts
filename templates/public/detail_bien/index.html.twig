@@ -9,6 +9,11 @@
 
 {% block title %}{{ 'detail_bien.meta.title'|trans }}{% endblock %}
 
+{% block seo_locale %}
+    {{ parent() }}
+    {{ include('public/detail_bien/_partials/structured_data.html.twig') }}
+{% endblock %}
+
 {# Pas de barre de navigation mobile globale sur la fiche annonce #}
 {% block mobile_tabbar %}{% endblock %}
 

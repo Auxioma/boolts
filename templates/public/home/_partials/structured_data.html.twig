@@ -1,0 +1,132 @@
+{#
+ Template: templates/public/home/_partials/structured_data.html.twig
+ Role: Données structurées schema.org (JSON-LD) de l'accueil : site, société et biens affichés en vente et en location.
+ Context: mêmes listes de biens que _property_sections.html.twig ; langue et pays viennent de l'URL.
+ Maintenance: ne décrire que les biens réellement affichés, avec les mêmes prix et la même devise que les cartes.
+   Le détail complet de chaque bien est sur sa fiche (public/detail_bien/_partials/structured_data.html.twig).
+#}
+
+{% set url = locale_canonical_url() %}
+{% set siteUrl = app.request.schemeAndHttpHost ~ '/' %}
+{% set country = app.request.attributes.get('_country')|default('')|upper %}
+{% set language = app.request.locale ~ (country ? '-' ~ country) %}
+
+{% set lists = [] %}
+
+{% for list in [
+    {
+        key: 'sale',
+        name: 'home.listings.sale'|trans,
+        properties: [aLaUneVente|default([]), logementPopulaireVente|default([]), logementAjouterRecementVente|default([])],
+    },
+    {
+        key: 'rent',
+        name: 'home.listings.rent'|trans,
+        properties: [aLaUneLocation|default([]), logementPopulaireLocation|default([]), logementAjouterRecementLocation|default([])],
+    },
+] %}
+    {% set isRental = list.key == 'rent' %}
+    {% set elements = [] %}
+    {% set seen = [] %}
+
+    {% for properties in list.properties %}
+        {% for property in properties %}
+            {# Un même bien peut apparaître dans plusieurs rubriques : il n'est listé qu'une fois #}
+            {% if property.id not in seen %}
+                {% set seen = seen|merge([property.id]) %}
+                {% set propertyUrl = url('app_public_detail_bien', {slug: property.slug}) %}
+                {% set amounts = property_price(property) %}
+                {% set price = isRental
+                    ? (amounts.loyer is not null ? amounts.loyer + (amounts.charges ?? 0) : null)
+                    : amounts.prix %}
+
+                {% set item = {
+                    '@type': 'RealEstateListing',
+                    '@id': propertyUrl ~ '#listing',
+                    url: propertyUrl,
+                    name: 'detail_bien.head.title'|trans({
+                        '%type%': property.typeBien ? property.typeBien.name : '',
+                        '%transaction%': property.typeTransaction ? property.typeTransaction.name : '',
+                        '%district%': property.district ?: property.ville,
+                        '%country%': property.pays,
+                    })|trim,
+                } %}
+
+                {% set picture = property.propertyImages|first %}
+                {% set imageSrc = picture ? vich_uploader_asset(picture, 'imageFile') : null %}
+                {% if imageSrc %}
+                    {% set item = item|merge({image: absolute_url(imageSrc)}) %}
+                {% endif %}
+
+                {% if price and amounts.code %}
+                    {% set offer = {
+                        '@type': 'Offer',
+                        url: propertyUrl,
+                        availability: 'https://schema.org/InStock',
+                        businessFunction: 'http://purl.org/goodrelations/v1#' ~ (isRental ? 'LeaseOut' : 'Sell'),
+                    } %}
+                    {# Location : loyer mensuel, charges comprises #}
+                    {% set offer = offer|merge(isRental
+                        ? {
+                            priceSpecification: {
+                                '@type': 'UnitPriceSpecification',
+                                price: price|round,
+                                priceCurrency: amounts.code,
+                                unitCode: 'MON',
+                                referenceQuantity: {'@type': 'QuantitativeValue', value: 1, unitCode: 'MON'},
+                            },
+                        }
+                        : {price: price|round, priceCurrency: amounts.code}) %}
+                    {% set item = item|merge({offers: offer}) %}
+                {% endif %}
+
+                {% set elements = elements|merge([{'@type': 'ListItem', position: elements|length + 1, item: item}]) %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+
+    {% if elements is not empty %}
+        {% set lists = lists|merge([{
+            '@type': 'ItemList',
+            '@id': url ~ '#' ~ list.key,
+            name: list.name,
+            numberOfItems: elements|length,
+            itemListElement: elements,
+        }]) %}
+    {% endif %}
+{% endfor %}
+
+{% set page = {
+    '@type': 'WebPage',
+    '@id': url ~ '#webpage',
+    url: url,
+    name: 'home.meta.title'|trans,
+    inLanguage: language,
+    isPartOf: {'@id': siteUrl ~ '#website'},
+} %}
+{% if lists is not empty %}
+    {% set page = page|merge({mainEntity: lists}) %}
+{% endif %}
+
+{% set data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            '@id': siteUrl ~ '#organization',
+            name: 'Boolts',
+            url: siteUrl,
+        },
+        {
+            '@type': 'WebSite',
+            '@id': siteUrl ~ '#website',
+            name: 'Boolts',
+            url: siteUrl,
+            publisher: {'@id': siteUrl ~ '#organization'},
+        },
+        page,
+    ],
+} %}
+
+{# JSON_HEX_TAG : un texte saisi par une agence ne peut pas fermer la balise <script> #}
+<script type="application/ld+json">{{ data|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}</script>

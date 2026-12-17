@@ -6,7 +6,7 @@
 #}
 
 <!DOCTYPE html>
-<html lang="{{ app.request.locale starts with 'fr' ? 'fr' : 'en' }}" data-controller="desktop-viewport" data-desktop-viewport-width-value="1440">
+<html lang="{{ app.request.locale }}" data-controller="desktop-viewport" data-desktop-viewport-width-value="1440">
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}{{ 'common.meta.default_title'|trans }}{% endblock %}</title>

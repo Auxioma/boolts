@@ -31,7 +31,7 @@ use Twig\TwigFunction;
  */
 final class PropertyPriceExtension extends AbstractExtension
 {
-    /** @var array<int, array{prix: ?float, loyer: ?float, charges: ?float, depot: ?float, signe: string}> */
+    /** @var array<int, array{prix: ?float, loyer: ?float, charges: ?float, depot: ?float, signe: string, code: ?string}> */
     private array $memo = [];
 
     public function __construct(
@@ -48,7 +48,7 @@ final class PropertyPriceExtension extends AbstractExtension
     }
 
     /**
-     * @return array{prix: ?float, loyer: ?float, charges: ?float, depot: ?float, signe: string}
+     * @return array{prix: ?float, loyer: ?float, charges: ?float, depot: ?float, signe: string, code: ?string}
      */
     public function propertyPrice(Property $property): array
     {
@@ -77,6 +77,7 @@ final class PropertyPriceExtension extends AbstractExtension
                 'charges' => $this->toNumber($converted->getMontantDesCharges()),
                 'depot' => $this->toNumber($converted->getMontantDepotDeGarantie()),
                 'signe' => $visitorDevise->getSigne() ?? '€',
+                'code' => $visitorDevise->getCode(),
             ];
         }
 
@@ -86,6 +87,7 @@ final class PropertyPriceExtension extends AbstractExtension
             'charges' => $this->toNumber($property->getMontantDesCharges()),
             'depot' => $this->toNumber($property->getMontantDepotDeGarantie()),
             'signe' => $sourceDevise?->getSigne() ?? '€',
+            'code' => $sourceDevise?->getCode(),
         ];
     }
 
