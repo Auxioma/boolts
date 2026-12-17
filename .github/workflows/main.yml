@@ -70,6 +70,8 @@ jobs:
 
             php bin/console c:c --env=prod
 
+            php bin/console cache:pool:clear cache.app --env=prod
+
             echo "Déploiement terminé avec succès."
 
           EOF

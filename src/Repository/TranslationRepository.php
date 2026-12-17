@@ -26,6 +26,21 @@ class TranslationRepository extends ServiceEntityRepository
         parent::__construct($registry, Translation::class);
     }
 
+    /**
+     * @return array<string, string> Textes d'une langue, indexés par clé de traduction
+     */
+    public function findTextsByLocale(string $locale): array
+    {
+        $rows = $this->createQueryBuilder('t')
+            ->select('t.translationKey', 't.translation')
+            ->andWhere('t.locale = :locale')
+            ->setParameter('locale', $locale)
+            ->getQuery()
+            ->getArrayResult();
+
+        return array_column($rows, 'translation', 'translationKey');
+    }
+
     //    /**
     //     * @return Translation[] Returns an array of Translation objects
     //     */

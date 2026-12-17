@@ -22,6 +22,15 @@ liip_imagine:
                     size: [320, 214]
                     mode: outbound
 
+        # Photo des cartes de biens : allégée sans recadrage (c'est le CSS qui recadre).
+        property_card:
+            quality: 80
+            format: webp
+            filters:
+                auto_rotate: ~
+                downscale:
+                    max: [800, 800]
+
         property_card_mobile_webp:
             quality: 100
             format: webp

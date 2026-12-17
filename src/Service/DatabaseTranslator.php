@@ -16,6 +16,8 @@ use App\Repository\TranslationRepository;
 use Symfony\Component\Translation\MessageCatalogue;
 use Symfony\Component\Translation\MessageCatalogueInterface;
 use Symfony\Component\Translation\TranslatorBagInterface;
+use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Translation\LocaleAwareInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -36,34 +38,45 @@ class DatabaseTranslator implements TranslatorInterface, TranslatorBagInterface,
     // Langue actuelle
     private $locale;
 
-    // Indique si les traductions ont déjà été chargées depuis la base
-    private bool $loaded = false;
+    // Filet de sécurité si la table est modifiée hors de Doctrine (SQL direct, migration)
+    private const int CACHE_TTL = 3600;
 
     /**
-     * Constructeur.
-     *
      * @param TranslatorInterface   $translator            Symfony translator de fallback
      * @param TranslationRepository $translationRepository Repository pour les traductions en DB
+     * @param CacheInterface        $cache                 Cache applicatif, une entrée par langue
      */
-    public function __construct(TranslatorInterface $translator, TranslationRepository $translationRepository)
-    {
+    public function __construct(
+        TranslatorInterface $translator,
+        TranslationRepository $translationRepository,
+        private readonly CacheInterface $cache,
+    ) {
         $this->translator = $translator;
         $this->translationRepository = $translationRepository;
         $this->locale = $translator->getLocale(); // Initialise avec la locale par défaut
     }
 
     /**
-     * Charge toutes les traductions depuis la base de données.
-     * Les stocke dans le tableau $translations par locale et clé.
+     * Clé de cache des traductions d'une langue (vidée par TranslationCacheSubscriber).
      */
-    public function loadTranslations(): void
+    public static function cacheKey(string $locale): string
     {
-        $this->loaded = true;
-        $translations = $this->translationRepository->findAll();
+        return 'database_translations_'.hash('xxh128', $locale);
+    }
 
-        foreach ($translations as $translation) {
-            $this->translations[$translation->getLocale()][$translation->getTranslationKey()] = $translation->getTranslation();
-        }
+    /**
+     * Charge, une seule fois, les traductions de la langue demandée uniquement.
+     */
+    private function loadLocale(string $locale): void
+    {
+        $this->translations[$locale] ??= $this->cache->get(
+            self::cacheKey($locale),
+            function (ItemInterface $item) use ($locale): array {
+                $item->expiresAfter(self::CACHE_TTL);
+
+                return $this->translationRepository->findTextsByLocale($locale);
+            },
+        );
     }
 
     /**
@@ -80,10 +93,7 @@ class DatabaseTranslator implements TranslatorInterface, TranslatorBagInterface,
     {
         $locale = $locale ?? $this->getLocale();
 
-        // Chargement paresseux (CLI, workers, rendu avant le TranslationSubscriber)
-        if (!$this->loaded) {
-            $this->loadTranslations();
-        }
+        $this->loadLocale($locale);
 
         // Si la traduction existe dans la base, on l'utilise
         if (isset($this->translations[$locale][$id])) {
@@ -120,9 +130,7 @@ class DatabaseTranslator implements TranslatorInterface, TranslatorBagInterface,
     public function getCatalogue(?string $locale = null): MessageCatalogueInterface
     {
         $locale = $locale ?? $this->getLocale();
-        if (!$this->loaded) {
-            $this->loadTranslations();
-        }
+        $this->loadLocale($locale);
         $catalogue = new MessageCatalogue($locale);
 
         if (isset($this->translations[$locale])) {

@@ -55,7 +55,7 @@ services:
     # please note that last definitions always *replace* previous ones
     App\Service\DatabaseTranslator:
         decorates: 'translator'
-        arguments: ['@.inner', '@App\Repository\TranslationRepository']
+        arguments: ['@.inner', '@App\Repository\TranslationRepository', '@cache.app']
 
     App\Mailer\TwoFactorEmailMailer:
         arguments:

@@ -66,8 +66,8 @@ final class FooterPropertyTypesExtension extends AbstractExtension
      */
     public function getCombinations(): array
     {
-        $categories = $this->categoryBienRepository->findBy([], ['id' => 'ASC']);
-        $transactions = $this->categoryBienTransactionRepository->findBy([], ['id' => 'ASC']);
+        $categories = $this->categoryBienRepository->findAllWithTranslations();
+        $transactions = $this->categoryBienTransactionRepository->findAllWithTranslations();
 
         $combinations = [];
 

@@ -26,6 +26,21 @@ class CategoryBienRepository extends ServiceEntityRepository
         parent::__construct($registry, CategoryBien::class);
     }
 
+    /**
+     * Toutes les catégories avec leurs traductions, en une seule requête.
+     *
+     * @return list<CategoryBien>
+     */
+    public function findAllWithTranslations(): array
+    {
+        return $this->createQueryBuilder('c')
+            ->addSelect('t')
+            ->leftJoin('c.translations', 't')
+            ->orderBy('c.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return CategoryBien[] Returns an array of CategoryBien objects
     //     */

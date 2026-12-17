@@ -110,9 +110,7 @@ final class HomeController extends AbstractController
         $bannerCountryIsoCode = null !== $bannerCountryLocale ? (string) $visitorLocale['countryCode'] : 'FR';
         $bannerCountryLocale ??= 'fr';
 
-        $transactions = $categoryBienTransactionRepository->findBy([], [
-            'id' => 'ASC',
-        ]);
+        $transactions = $categoryBienTransactionRepository->findAllWithTranslations();
 
         $filter = new FilterCityCountry();
 
@@ -286,7 +284,7 @@ final class HomeController extends AbstractController
         $venteId = $this->categoryBienTransactionRepository->findIdByFrenchSlug('acheter') ?? 0;
         $locationId = $this->categoryBienTransactionRepository->findIdByFrenchSlug('louer') ?? 0;
 
-        return [
+        $sections = [
             'logementPopulaireVente' => $this->propertyRepository->logementPopulaire($countryIsoCode, $locale, $venteId),
             'logementAjouterRecementVente' => $this->propertyRepository->logemntRecementAjouter($countryIsoCode, $city, $locale, $venteId, $latitude, $longitude),
             'logementPopulaireLocation' => $this->propertyRepository->logementPopulaire($countryIsoCode, $locale, $locationId),
@@ -294,6 +292,10 @@ final class HomeController extends AbstractController
             'aLaUneLocation' => $this->propertyRepository->findActiveBoostedForHome($countryIsoCode, $city, $locale, $locationId, $latitude, $longitude),
             'aLaUneVente' => $this->propertyRepository->findActiveBoostedForHome($countryIsoCode, $city, $locale, $venteId, $latitude, $longitude),
         ];
+
+        $this->propertyRepository->preloadCardData(array_merge(...array_values($sections)));
+
+        return $sections;
     }
 
     private function buildLastSearchSessionLabel(PropertySearchSession $searchSession): ?string

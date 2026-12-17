@@ -36,6 +36,30 @@ class PropertyRepository extends ServiceEntityRepository
     }
 
     /**
+     * Charge en deux requêtes les traductions et les photos des biens affichés en
+     * cartes, au lieu de deux requêtes par bien.
+     *
+     * @param list<Property> $properties
+     */
+    public function preloadCardData(array $properties): void
+    {
+        if ([] === $properties) {
+            return;
+        }
+
+        foreach (['translations' => 'locale', 'propertyImages' => 'position'] as $association => $order) {
+            $this->createQueryBuilder('p')
+                ->addSelect('related')
+                ->leftJoin('p.'.$association, 'related')
+                ->andWhere('p IN (:properties)')
+                ->setParameter('properties', $properties)
+                ->orderBy('related.'.$order, 'ASC')
+                ->getQuery()
+                ->getResult();
+        }
+    }
+
+    /**
      * @return list<\DateTimeImmutable>
      */
     public function findPublishedDatesForDashboard(User $user, ?\DateTimeImmutable $start, \DateTimeImmutable $end): array

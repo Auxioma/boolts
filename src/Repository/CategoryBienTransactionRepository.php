@@ -27,6 +27,21 @@ class CategoryBienTransactionRepository extends ServiceEntityRepository
     }
 
     /**
+     * Toutes les catégories avec leurs traductions, en une seule requête.
+     *
+     * @return list<CategoryBienTransaction>
+     */
+    public function findAllWithTranslations(): array
+    {
+        return $this->createQueryBuilder('c')
+            ->addSelect('t')
+            ->leftJoin('c.translations', 't')
+            ->orderBy('c.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * Identifiant d'un type de transaction à partir de son slug français
      * (« acheter », « louer »), stable contrairement à l'identifiant en base.
      */
