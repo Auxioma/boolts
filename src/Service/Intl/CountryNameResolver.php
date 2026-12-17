@@ -12,6 +12,7 @@
 
 namespace App\Service\Intl;
 
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Intl\Countries;
 
 /**
@@ -29,6 +30,15 @@ final class CountryNameResolver
      * @var array<string, string>|null
      */
     private ?array $nameToCode = null;
+
+    /**
+     * @param list<string> $locales
+     */
+    public function __construct(
+        #[Autowire('%app.languages%')]
+        private readonly array $locales = ['fr', 'en', 'es', 'de', 'pt', 'it', 'nl', 'hu'],
+    ) {
+    }
 
     /**
      * Retourne le code ISO alpha-2 correspondant à la valeur fournie.
@@ -83,7 +93,7 @@ final class CountryNameResolver
 
         $map = [];
 
-        foreach (['fr', 'en'] as $locale) {
+        foreach ($this->locales as $locale) {
             try {
                 foreach (Countries::getNames($locale) as $code => $name) {
                     $map[$this->normalizeKey($name)] = $code;

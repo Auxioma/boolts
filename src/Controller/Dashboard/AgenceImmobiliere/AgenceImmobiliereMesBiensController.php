@@ -27,11 +27,12 @@ use App\Routing\PublicRoute;
 use App\Service\Billing\AgencyPropertyQuotaCalculator;
 use App\Service\Booster\BoostException;
 use App\Service\Booster\PropertyBoostService;
-use App\Service\MapboxAddressTranslator;
+use App\Service\Intl\CountryNameResolver;
 use App\Service\NumericSlugGenerator;
 use App\Service\Property\AgencyPropertySubmissionMailer;
 use App\Service\Property\CountryCodeResolver;
 use App\Service\Property\PropertyNotificationLabeler;
+use App\Service\Property\PropertyTranslationSynchronizer;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -57,6 +58,7 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
 
     public function __construct(
         private readonly TranslatorInterface $translator,
+        private readonly CountryNameResolver $countryNameResolver,
     ) {
     }
 
@@ -959,7 +961,7 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
         AgencyPropertyQuotaCalculator $agencyPropertyQuotaCalculator,
         EntityManagerInterface $entityManager,
         NumericSlugGenerator $numericSlugGenerator,
-        MapboxAddressTranslator $mapboxAddressTranslator,
+        PropertyTranslationSynchronizer $propertyTranslationSynchronizer,
         AgencyPropertySubmissionMailer $agencyPropertySubmissionMailer,
         PropertyNotificationLabeler $propertyNotificationLabeler,
     ): Response {
@@ -1200,7 +1202,8 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
                     session: $session,
                     entityManager: $entityManager,
                     numericSlugGenerator: $numericSlugGenerator,
-                    mapboxAddressTranslator: $mapboxAddressTranslator,
+                    propertyTranslationSynchronizer: $propertyTranslationSynchronizer,
+                    formLocale: $request->getLocale(),
                 );
 
                 /*
@@ -1236,7 +1239,8 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
                     session: $session,
                     entityManager: $entityManager,
                     numericSlugGenerator: $numericSlugGenerator,
-                    mapboxAddressTranslator: $mapboxAddressTranslator,
+                    propertyTranslationSynchronizer: $propertyTranslationSynchronizer,
+                    formLocale: $request->getLocale(),
                 );
 
                 $this->clearMesBiensSession(
@@ -1480,10 +1484,7 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
              * ==============================================================
              */
             if (3 === $step) {
-                $this->syncAddressTranslationsFromMapbox(
-                    $mesBiens,
-                    $mapboxAddressTranslator
-                );
+                $propertyTranslationSynchronizer->syncAddress($mesBiens);
 
                 $entityManager->flush();
 
@@ -1622,9 +1623,9 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
              * ==============================================================
              */
             if (7 === $step) {
-                $this->syncDescriptionTranslationsFromForm(
+                $propertyTranslationSynchronizer->syncDescription(
                     $mesBiens,
-                    $form
+                    $request->getLocale()
                 );
 
                 $entityManager->flush();
@@ -1863,7 +1864,8 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
         SessionInterface $session,
         EntityManagerInterface $entityManager,
         NumericSlugGenerator $numericSlugGenerator,
-        MapboxAddressTranslator $mapboxAddressTranslator,
+        PropertyTranslationSynchronizer $propertyTranslationSynchronizer,
+        string $formLocale,
     ): void {
         if (null === $mesBiens->getId()) {
             if (null === $mesBiens->getTypeBien()) {
@@ -1891,10 +1893,7 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
         }
 
         if (3 === $step) {
-            $this->syncAddressTranslationsFromMapbox(
-                $mesBiens,
-                $mapboxAddressTranslator
-            );
+            $propertyTranslationSynchronizer->syncAddress($mesBiens);
         }
 
         if (6 === $step) {
@@ -1905,9 +1904,9 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
         }
 
         if (7 === $step) {
-            $this->syncDescriptionTranslationsFromForm(
+            $propertyTranslationSynchronizer->syncDescription(
                 $mesBiens,
-                $form
+                $formLocale
             );
         }
 
@@ -1924,97 +1923,6 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
             $mesBiens,
             $session
         );
-    }
-
-    private function syncAddressTranslationsFromMapbox(
-        Property $mesBiens,
-        MapboxAddressTranslator $mapboxAddressTranslator,
-    ): void {
-        $mapboxId = $mesBiens
-            ->getMapboxId();
-
-        $sessionToken = $mesBiens
-            ->getSessionIdMapbox();
-
-        $isFixtureMapboxId = null !== $mapboxId
-            && str_starts_with(
-                $mapboxId,
-                'fixture-'
-            );
-
-        if (
-            !$mapboxId
-            || $isFixtureMapboxId
-        ) {
-            return;
-        }
-
-        foreach (
-            ['fr', 'en'] as $locale
-        ) {
-            $address = $mapboxAddressTranslator
-                ->translateByMapboxId(
-                    mapboxId: $mapboxId,
-                    sessionToken: $sessionToken,
-                    locale: $locale
-                );
-
-            if (null === $address) {
-                continue;
-            }
-
-            /*
-             * Le code ISO du pays n'est pas traduisible : on le pose une seule
-             * fois sur le bien, à partir de la réponse Mapbox (source fiable).
-             */
-            if (null !== ($address['codeIsoPays'] ?? null)) {
-                $mesBiens->setCodeIsoPays(
-                    $address['codeIsoPays']
-                );
-            }
-
-            $translation = $mesBiens->translate(
-                $locale
-            );
-
-            $translation->setAdresse(
-                $address['adresse']
-            );
-
-            $translation->setVille(
-                $address['ville']
-            );
-
-            $translation->setPays(
-                $address['pays']
-            );
-
-            $translation->setFullAddress(
-                $address['fullAddress']
-            );
-
-            $translation->setRegion(
-                $address['region']
-            );
-
-            $translation->setDistrict(
-                $address['district']
-            );
-
-            $translation->setLocality(
-                $address['locality']
-            );
-
-            $translation->setNeighborhood(
-                $address['neighborhood']
-            );
-
-            $translation->setPoi(
-                $address['poi']
-            );
-        }
-
-        $mesBiens->mergeNewTranslations();
     }
 
     /**
@@ -2037,37 +1945,6 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
 
             ++$position;
         }
-    }
-
-    private function syncDescriptionTranslationsFromForm(
-        Property $mesBiens,
-        FormInterface $form,
-    ): void {
-        $title = $form
-            ->get('titreDuLogement')
-            ->getData();
-
-        $description = $form
-            ->get('descriptionLogement')
-            ->getData();
-
-        foreach (
-            ['fr', 'en'] as $locale
-        ) {
-            $translation = $mesBiens->translate(
-                $locale
-            );
-
-            $translation->setTitreDuLogement(
-                $title
-            );
-
-            $translation->setDescriptionLogement(
-                $description
-            );
-        }
-
-        $mesBiens->mergeNewTranslations();
     }
 
     /**
@@ -2273,20 +2150,7 @@ final class AgenceImmobiliereMesBiensController extends AbstractController
      */
     private function isFranceCountry(?string $country): bool
     {
-        if (null === $country) {
-            return false;
-        }
-
-        $country = mb_strtolower(
-            mb_trim($country),
-            'UTF-8'
-        );
-
-        return \in_array(
-            $country,
-            ['fr', 'france'],
-            true
-        );
+        return 'FR' === $this->countryNameResolver->toAlphaTwoCode($country);
     }
 
     /**

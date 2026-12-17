@@ -1669,7 +1669,7 @@ class PropertyRepository extends ServiceEntityRepository
                     mb_trim((string) $countryCode)
                 );
 
-                foreach (['fr', 'en'] as $countryLocale) {
+                foreach (array_unique(array_filter(['fr', 'en', $locale])) as $countryLocale) {
                     try {
                         $translatedCountryName = Countries::getName(
                             $countryCode,

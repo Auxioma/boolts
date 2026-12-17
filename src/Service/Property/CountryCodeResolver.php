@@ -12,6 +12,7 @@
 
 namespace App\Service\Property;
 
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Intl\Countries;
 
 /**
@@ -23,12 +24,21 @@ final class CountryCodeResolver
     /** @var array<string, string>|null */
     private ?array $map = null;
 
+    /**
+     * @param list<string> $locales
+     */
+    public function __construct(
+        #[Autowire('%app.languages%')]
+        private readonly array $locales = ['fr', 'en', 'es', 'de', 'pt', 'it', 'nl', 'hu'],
+    ) {
+    }
+
     public function resolve(string $name): ?string
     {
         if (null === $this->map) {
             $this->map = [];
 
-            foreach (['fr', 'en'] as $locale) {
+            foreach ($this->locales as $locale) {
                 try {
                     foreach (Countries::getNames($locale) as $code => $countryName) {
                         $this->map[$this->normalizeKey($countryName)] = $code;
