@@ -18,6 +18,7 @@ use App\Entity\User;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
@@ -26,12 +27,21 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
+use EasyCorp\Bundle\EasyAdminBundle\Filter\ChoiceFilter;
 
 /**
  * @extends AbstractCrudController<UserDocumentRequest>
  */
 final class UserDocumentRequestCrudController extends AbstractCrudController
 {
+    private const array STATUS_CHOICES = [
+        'En attente d’envoi' => DocumentRequestStatus::WAITING_UPLOAD,
+        'En cours de vérification' => DocumentRequestStatus::UNDER_REVIEW,
+        'Refusé' => DocumentRequestStatus::REJECTED,
+        'Validé' => DocumentRequestStatus::APPROVED,
+        'Bloqué' => DocumentRequestStatus::BLOCKED,
+    ];
+
     public static function getEntityFqcn(): string
     {
         return UserDocumentRequest::class;
@@ -55,6 +65,13 @@ final class UserDocumentRequestCrudController extends AbstractCrudController
             ->disable(Action::EDIT, Action::DELETE);
     }
 
+    public function configureFilters(Filters $filters): Filters
+    {
+        return $filters
+            ->add(ChoiceFilter::new('status', 'Statut')
+                ->setChoices(array_map(static fn (DocumentRequestStatus $status): string => $status->value, self::STATUS_CHOICES)));
+    }
+
     public function configureFields(string $pageName): iterable
     {
         $user = AssociationField::new('user', 'Utilisateur')
@@ -70,13 +87,7 @@ final class UserDocumentRequestCrudController extends AbstractCrudController
             IdField::new('id', 'ID'),
             $user,
             $requiredDocument,
-            ChoiceField::new('status', 'Statut')->setChoices([
-                'En attente d’envoi' => DocumentRequestStatus::WAITING_UPLOAD,
-                'En cours de vérification' => DocumentRequestStatus::UNDER_REVIEW,
-                'Refusé' => DocumentRequestStatus::REJECTED,
-                'Validé' => DocumentRequestStatus::APPROVED,
-                'Bloqué' => DocumentRequestStatus::BLOCKED,
-            ]),
+            ChoiceField::new('status', 'Statut')->setChoices(self::STATUS_CHOICES),
             BooleanField::new('blocked', 'Bloquée'),
             TextareaField::new('blockedReason', 'Motif du blocage')->hideOnIndex(),
             IntegerField::new('submissionCount', 'Nombre d’envois'),

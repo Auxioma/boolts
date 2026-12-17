@@ -12,6 +12,12 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Billing\Enum\SubscriptionStatus;
+use App\Entity\Enum\DocumentRequestStatus;
+use App\Entity\Enum\StatutAnnonceImmobiliere;
+use App\Entity\Enum\SupportTicketStatus;
+use App\Service\Dashboard\AdminDashboardStats;
+use App\Service\Dashboard\GoogleAnalyticsStats;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
@@ -20,15 +26,76 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
 use EasyCorp\Bundle\EasyAdminBundle\Contracts\Menu\MenuItemInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
+use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
 {
+    public function __construct(
+        private readonly AdminDashboardStats $stats,
+        private readonly GoogleAnalyticsStats $googleAnalyticsStats,
+        private readonly AdminUrlGenerator $adminUrlGenerator,
+    ) {
+    }
+
     public function index(): Response
     {
-        return $this->render('bundles/EasyAdminBundle/Page/home_page.html.twig');
+        $recoverableStatuses = array_map(
+            static fn (SubscriptionStatus $status): string => $status->value,
+            AdminDashboardStats::recoverableFailureStatuses(),
+        );
+
+        return $this->render('bundles/EasyAdminBundle/Page/home_page.html.twig', [
+            'analytics' => $this->googleAnalyticsStats->last30Days(),
+            'todos' => [
+                [
+                    'label' => 'Annonces à valider',
+                    'icon' => 'fa-building',
+                    'count' => $this->stats->countPendingProperties(),
+                    'url' => $this->indexUrl(PropertyCrudController::class, ['filters' => [
+                        'statut' => ['comparison' => '=', 'value' => [StatutAnnonceImmobiliere::PENDING->value]],
+                    ]]),
+                ],
+                [
+                    'label' => 'Documents à vérifier',
+                    'icon' => 'fa-file-lines',
+                    'count' => $this->stats->countDocumentsUnderReview(),
+                    'url' => $this->indexUrl(UserDocumentRequestCrudController::class, ['filters' => [
+                        'status' => ['comparison' => '=', 'value' => DocumentRequestStatus::UNDER_REVIEW->value],
+                    ]]),
+                ],
+                [
+                    'label' => 'Tickets ouverts',
+                    'icon' => 'fa-headset',
+                    'count' => $this->stats->countOpenTickets(),
+                    'url' => $this->indexUrl(SupportTicketCrudController::class, ['filters' => [
+                        'status' => ['comparison' => '=', 'value' => SupportTicketStatus::OPEN->value],
+                    ]]),
+                ],
+                [
+                    'label' => 'Abonnements en échec de paiement',
+                    'icon' => 'fa-credit-card',
+                    'count' => $this->stats->countSubscriptionsInPaymentFailure(),
+                    'url' => $this->indexUrl(AgencySubscriptionCrudController::class, ['filters' => [
+                        'status' => ['comparison' => '=', 'value' => $recoverableStatuses],
+                    ]]),
+                ],
+            ],
+            'agencies' => $this->stats->countAgencies(),
+            'visitors' => $this->stats->countVisitors(),
+            'published_properties' => $this->stats->countPublishedProperties(),
+            'subscriptions_by_plan' => $this->stats->countActivePaidSubscriptionsByPlan(),
+            'revenue' => $this->stats->currentMonthRevenueByCurrency(),
+            'urls' => [
+                'agencies' => $this->indexUrl(UserCrudController::class, ['role' => 'ROLE_AGENCE']),
+                'visitors' => $this->indexUrl(UserCrudController::class, ['role' => 'ROLE_USER']),
+                'published' => $this->indexUrl(PropertyCrudController::class, ['filters' => [
+                    'statut' => ['comparison' => '=', 'value' => [StatutAnnonceImmobiliere::PUBLIEE->value]],
+                ]]),
+            ],
+        ]);
     }
 
     public function configureDashboard(): Dashboard
@@ -144,5 +211,19 @@ class DashboardController extends AbstractDashboardController
 
         yield MenuItem::linkTo(AdminLogCrudController::class, 'Journal des actions', 'fas fa-clipboard-list')
             ->setAction(Action::INDEX);
+    }
+
+    /**
+     * @param class-string         $controller
+     * @param array<string, mixed> $parameters
+     */
+    private function indexUrl(string $controller, array $parameters): string
+    {
+        return $this->adminUrlGenerator
+            ->unsetAll()
+            ->setController($controller)
+            ->setAction(Action::INDEX)
+            ->setAll($parameters)
+            ->generateUrl();
     }
 }

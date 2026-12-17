@@ -1,12 +1,139 @@
 {#
  Template: templates/bundles/EasyAdminBundle/Page/home_page.html.twig
- Role: Renders the bundles/EasyAdminBundle/Page Twig view.
- Context: Provided by the rendering controller, parent template, or including template.
+ Role: Accueil du back-office : audience Google Analytics, éléments à traiter et chiffres clés.
+ Context: Rendue par App\Controller\Admin\DashboardController::index().
  Maintenance: Preserve blocks, includes, macros, and data attributes used by this view.
 #}
 
 {% extends '@EasyAdmin/layout.html.twig' %}
 
-{% block content %}
+{% block content_title %}Tableau de bord{% endblock %}
 
+{% block main %}
+    <section class="mb-5">
+        <h2 class="h5 mb-3">
+            Google Analytics <span class="text-muted small">30 derniers jours</span>
+            {% if analytics.status == 'demo' %}
+                <span class="badge bg-warning text-dark">Données fictives (clés de test)</span>
+            {% endif %}
+        </h2>
+        {% if analytics.status == 'error' %}
+            <div class="alert alert-warning mb-0">
+                Google Analytics est indisponible. Vérifiez les clés GOOGLE_ANALYTICS_* ; le détail de l’erreur est dans les logs.
+            </div>
+        {% else %}
+            <div class="row g-3">
+                {% for metric, card in {
+                    activeUsers: {label: 'Utilisateurs actifs', icon: 'fa-users'},
+                    sessions: {label: 'Sessions', icon: 'fa-chart-line'},
+                    screenPageViews: {label: 'Pages vues', icon: 'fa-eye'},
+                    averageSessionDuration: {label: 'Durée moyenne d’une session', icon: 'fa-clock'},
+                } %}
+                    {% set value = analytics.metrics[metric] %}
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="text-muted mb-2"><i class="fas {{ card.icon }} me-1" aria-hidden="true"></i> {{ card.label }}</div>
+                                <div class="fs-2 fw-bold">
+                                    {%- if metric == 'averageSessionDuration' -%}
+                                        {%- set seconds = value.current|round -%}
+                                        {{ seconds // 60 }} min {{ '%02d'|format(seconds % 60) }} s
+                                    {%- else -%}
+                                        {{ value.current|number_format(0, ',', ' ') }}
+                                    {%- endif -%}
+                                </div>
+                                {% if value.previous > 0 %}
+                                    {% set change = ((value.current - value.previous) / value.previous * 100)|round %}
+                                    <div class="small {{ change < 0 ? 'text-danger' : 'text-success' }}">{{ change > 0 ? '+' }}{{ change }} % par rapport aux 30 jours précédents</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="mb-5">
+        <h2 class="h5 mb-3">À traiter</h2>
+        <div class="row g-3">
+            {% for todo in todos %}
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <a class="card h-100 text-decoration-none {{ todo.count > 0 ? 'border-warning' }}" href="{{ todo.url }}">
+                        <div class="card-body">
+                            <div class="text-muted mb-2"><i class="fas {{ todo.icon }} me-1" aria-hidden="true"></i> {{ todo.label }}</div>
+                            <div class="fs-2 fw-bold {{ todo.count > 0 ? 'text-warning' : 'text-muted' }}">{{ todo.count }}</div>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h2 class="h5 mb-3">Chiffres clés</h2>
+        <div class="row g-3">
+            {% for card in [
+                {label: 'Agences', icon: 'fa-building', count: agencies.total, recent: agencies.recent, url: urls.agencies},
+                {label: 'Visiteurs', icon: 'fa-user', count: visitors.total, recent: visitors.recent, url: urls.visitors},
+                {label: 'Annonces publiées', icon: 'fa-house', count: published_properties, recent: null, url: urls.published},
+            ] %}
+                <div class="col-12 col-sm-6 col-xl-4">
+                    <a class="card h-100 text-decoration-none" href="{{ card.url }}">
+                        <div class="card-body">
+                            <div class="text-muted mb-2"><i class="fas {{ card.icon }} me-1" aria-hidden="true"></i> {{ card.label }}</div>
+                            <div class="fs-2 fw-bold">{{ card.count }}</div>
+                            {% if card.recent is not null %}
+                                <div class="text-muted small">+{{ card.recent }} sur 30 jours</div>
+                            {% endif %}
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+
+            <div class="col-12 col-xl-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted mb-2"><i class="fas fa-box me-1" aria-hidden="true"></i> Abonnements payants actifs</div>
+                        <div class="fs-2 fw-bold">{{ subscriptions_by_plan|reduce((sum, count) => sum + count, 0) }}</div>
+                        {% for name, count in subscriptions_by_plan %}
+                            <div class="d-flex justify-content-between small"><span>{{ name }}</span><span>{{ count }}</span></div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-8">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted mb-2"><i class="fas fa-receipt me-1" aria-hidden="true"></i> Chiffre d’affaires du mois</div>
+                        {% if revenue is empty %}
+                            <div class="text-muted">Aucun paiement encaissé ce mois-ci.</div>
+                        {% else %}
+                            <table class="table table-sm mb-0">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Devise</th>
+                                        <th scope="col" class="text-end">Abonnements</th>
+                                        <th scope="col" class="text-end">Boosts</th>
+                                        <th scope="col" class="text-end">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in revenue %}
+                                        <tr>
+                                            <td>{{ row.code }}</td>
+                                            <td class="text-end">{{ row.subscriptions|minor_amount(row.code) }}</td>
+                                            <td class="text-end">{{ row.boosts|minor_amount(row.code) }}</td>
+                                            <td class="text-end fw-bold">{{ row.total|minor_amount(row.code) }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 {% endblock %}

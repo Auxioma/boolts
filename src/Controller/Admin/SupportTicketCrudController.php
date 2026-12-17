@@ -82,7 +82,7 @@ class SupportTicketCrudController extends AbstractCrudController
     public function configureFilters(Filters $filters): Filters
     {
         return $filters
-            ->add(ChoiceFilter::new('status', 'Statut')->setChoices(self::STATUS_CHOICES));
+            ->add(ChoiceFilter::new('status', 'Statut')->setChoices(array_map(static fn (SupportTicketStatus $status): string => $status->value, self::STATUS_CHOICES)));
     }
 
     public function configureFields(string $pageName): iterable
